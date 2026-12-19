@@ -35,7 +35,7 @@ export default function LoginPage() {
 
     const result = await startOAuthLogin("google");
     if (result.ok) {
-      // 브라우저가 Google 로그인 화면으로 이동한다. 성공 후 /auth/callback → /me 흐름.
+      // 브라우저가 Google 로그인 화면으로 이동한다. 성공 후 /auth/callback → / (메인) 흐름.
       return;
     }
 

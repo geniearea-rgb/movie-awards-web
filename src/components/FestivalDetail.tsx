@@ -9,11 +9,18 @@ import { ArrowLeftIcon, CheckIcon, SearchIcon } from "./icons";
 import Poster from "./Poster";
 import SearchModal from "./SearchModal";
 import SignOutButton from "./SignOutButton";
+import UserProgressWidget from "./UserProgressWidget";
 
 type Props = {
   festival: Festival;
   initialWatched: string[];
+  /** 로그인 사용자의 전체 고유 영화 중 본 영화 수 (서버 계산) */
+  initialOverallDone: number;
+  /** 전체 고유 영화 수 */
+  overallTotal: number;
   isLoggedIn: boolean;
+  displayName: string;
+  avatarUrl: string | null;
 };
 
 type Filter = "all" | "watched" | "unwatched";
@@ -27,11 +34,24 @@ const FILTERS: { key: Filter; label: string }[] = [
 export default function FestivalDetail({
   festival,
   initialWatched,
+  initialOverallDone,
+  overallTotal,
   isLoggedIn,
+  displayName,
+  avatarUrl,
 }: Props) {
   const { watched, pendingIds, toggleWatched, toast } = useWatched(
     initialWatched,
     isLoggedIn
+  );
+
+  // 이 영화제에서 체크를 바꾼 만큼 헤더의 전체 정복률도 함께 움직인다.
+  const overallDone = Math.max(
+    0,
+    Math.min(
+      overallTotal,
+      initialOverallDone + (watched.size - initialWatched.length)
+    )
   );
   const [filter, setFilter] = useState<Filter>("all");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -47,7 +67,7 @@ export default function FestivalDetail({
 
   return (
     <>
-      <header className="topbar">
+      <header className="topbar topbar-detail">
         <div className="topbar-inner">
           <div className="detail-brand">
             <Link href="/" className="back-link back-link-icon" aria-label="영화제 목록으로">
@@ -57,6 +77,15 @@ export default function FestivalDetail({
           </div>
 
           <div className="topbar-actions">
+            {isLoggedIn && (
+              <UserProgressWidget
+                displayName={displayName}
+                avatarUrl={avatarUrl}
+                done={overallDone}
+                total={overallTotal}
+              />
+            )}
+
             <button
               type="button"
               className="icon-btn"

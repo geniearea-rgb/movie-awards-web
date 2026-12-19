@@ -24,7 +24,7 @@ function getPublicOrigin(request: NextRequest, url: URL): string {
  * Google 로그인 인증이 끝나 돌아오는 콜백.
  * 1) code → 세션 교환
  * 2) 로그인 전에 눌렀던 영화(ma_pending_movie 쿠키)가 있으면 watched_movies에 자동 저장
- * 3) /me (본인 전용 페이지) 로 이동
+ * 3) / (메인 페이지) 로 이동 — 상단 프로필/정복률 위젯을 누르면 /me 내 기록으로 이동
  */
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -104,7 +104,7 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  const redirectUrl = new URL("/me", origin);
+  const redirectUrl = new URL("/", origin);
   if (pending) redirectUrl.searchParams.set("checked", pending.movie.id);
   if (saveFailed) redirectUrl.searchParams.set("save", "error");
 

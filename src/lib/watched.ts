@@ -43,6 +43,18 @@ export async function getWatchedMovieIds(
   }
 }
 
+/** 상단 프로필에 보여 줄 Google 프로필 사진 주소. 없으면 null. */
+export function getUserAvatarUrl(user: User): string | null {
+  const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
+  const candidates = [meta.avatar_url, meta.picture];
+  for (const candidate of candidates) {
+    if (typeof candidate === "string" && candidate.trim().length > 0) {
+      return candidate.trim();
+    }
+  }
+  return null;
+}
+
 /** 화면에 보여 줄 이름(Google 이름 / 이메일 앞부분). */
 export function getUserDisplayName(user: User): string {
   const meta = (user.user_metadata ?? {}) as Record<string, unknown>;

@@ -1,11 +1,21 @@
 import HomeBoard from "@/components/HomeBoard";
+import { findMovie } from "@/data/festivals";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
-import { getCurrentUser, getUserDisplayName, getWatchedMovieIds } from "@/lib/watched";
+import {
+  getCurrentUser,
+  getUserAvatarUrl,
+  getUserDisplayName,
+  getWatchedMovieIds,
+} from "@/lib/watched";
 
 export const dynamic = "force-dynamic";
 
 type HomePageProps = {
-  searchParams: Promise<{ auth_error?: string }>;
+  searchParams: Promise<{
+    auth_error?: string;
+    checked?: string;
+    save?: string;
+  }>;
 };
 
 function authErrorText(code: string): string {
@@ -17,18 +27,31 @@ function authErrorText(code: string): string {
 }
 
 export default async function HomePage({ searchParams }: HomePageProps) {
-  const { auth_error } = await searchParams;
+  const { auth_error, checked, save } = await searchParams;
 
   const supabase = await getSupabaseServerClient();
   const user = await getCurrentUser(supabase);
   const watchedIds = await getWatchedMovieIds(supabase, user?.id ?? null);
+
+  // 로그인 직후 /auth/callback 에서 돌아올 때: 방금 누른 영화가 저장됐는지 배너로 알려 준다.
+  const savedMovie = checked ? findMovie(checked) : undefined;
+  const saveFailed = save === "error";
+  const savedTitle =
+    !saveFailed &&
+    savedMovie !== undefined &&
+    watchedIds.includes(savedMovie.movie.id)
+      ? savedMovie.movie.title
+      : null;
 
   return (
     <HomeBoard
       initialWatched={watchedIds}
       isLoggedIn={user !== null}
       displayName={user ? getUserDisplayName(user) : ""}
+      avatarUrl={user ? getUserAvatarUrl(user) : null}
       authError={auth_error ? authErrorText(auth_error) : null}
+      savedTitle={savedTitle}
+      saveFailed={saveFailed}
     />
   );
 }
