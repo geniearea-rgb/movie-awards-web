@@ -6,7 +6,10 @@
 //   · 백상예술대상(영화부문): 영화 대상·작품상·감독상·남자최우수연기상·여자최우수연기상
 //   · 칸: 황금종려상·그랑프리·감독상 / 베니스: 황금사자상·심사위원대상·감독상 / 베를린: 황금곰상·심사위원대상·감독상
 //   · 아카데미: 작품상·감독상·남우주연상·여우주연상 / 골든글로브: 드라마 작품상·뮤지컬·코미디 작품상·감독상
-// - 2000~2024 영화는 로컬 포스터 파일이 없어(poster: "") 다크 시네마틱 타이포그래피 포스터로 자동 렌더링된다.
+// - 포스터: 2025~2026 수기 데이터 31장 + 2000~2024 476편(고유 영화) 모두 public/posters/ 로컬 JPEG.
+//   · 2000~2024 포스터는 위키백과(영어·한국어·기타 언어판) 문서 대표 이미지, 일부는 TMDB에서 받아
+//     가로 320px·JPEG 품질 74로 리사이즈했다. poster가 비거나 로드에 실패하면 Poster.tsx가
+//     타이포그래피 포스터로 대체한다.
 
 export type Movie = {
   id: string;
@@ -524,14 +527,14 @@ export const FESTIVALS: Festival[] = [
         "title": "서울의 봄",
         "meta": "김성수 감독 · 2023",
         "awards": "최우수작품상 · 남우주연상(황정민)",
-        "poster": ""
+        "poster": "posters/12_12_the_day_2023.jpg"
       },
       {
         "id": "exhuma_2024",
         "title": "파묘",
         "meta": "장재현 감독 · 2024",
         "awards": "감독상 · 여우주연상(김고은)",
-        "poster": ""
+        "poster": "posters/exhuma_2024.jpg"
       }
     ]
   },
@@ -549,21 +552,21 @@ export const FESTIVALS: Festival[] = [
         "title": "리볼버",
         "meta": "오승욱 감독 · 2024",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/revolver_2024.jpg"
       },
       {
         "id": "12_12_the_day_2023",
         "title": "서울의 봄",
         "meta": "김성수 감독 · 2023",
         "awards": "최우수감독상 · 남우주연상(정우성)",
-        "poster": ""
+        "poster": "posters/12_12_the_day_2023.jpg"
       },
       {
         "id": "q117418298_2023",
         "title": "정순",
         "meta": "정지혜 감독 · 2023",
         "awards": "여우주연상(김금순)",
-        "poster": ""
+        "poster": "posters/q117418298_2023.jpg"
       }
     ]
   },
@@ -581,21 +584,21 @@ export const FESTIVALS: Festival[] = [
         "title": "룸 넥스트 도어",
         "meta": "페드로 알모도바르 감독 · 2024",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/the_room_next_door_2024.jpg"
       },
       {
         "id": "vermiglio_2024",
         "title": "베르밀리오",
         "meta": "Maura Delpero 감독 · 2024",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/vermiglio_2024.jpg"
       },
       {
         "id": "the_brutalist_2024",
         "title": "브루탈리스트",
         "meta": "브레이디 코베이 감독 · 2024",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_brutalist_2024.jpg"
       }
     ]
   },
@@ -613,21 +616,21 @@ export const FESTIVALS: Festival[] = [
         "title": "아노라",
         "meta": "션 베이커 감독 · 2024",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/anora_2024.jpg"
       },
       {
         "id": "all_we_imagine_as_light_2024",
         "title": "빛으로 상상하는 모든 것",
         "meta": "파얄 카파디아 감독 · 2024",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/all_we_imagine_as_light_2024.jpg"
       },
       {
         "id": "grand_tour_2024",
         "title": "Grand Tour",
         "meta": "미겔 고메스 감독 · 2024",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/grand_tour_2024.jpg"
       }
     ]
   },
@@ -645,14 +648,14 @@ export const FESTIVALS: Festival[] = [
         "title": "서울의 봄",
         "meta": "김성수 감독 · 2023",
         "awards": "영화 대상(김성수) · 작품상 · 남자최우수연기상(황정민)",
-        "poster": ""
+        "poster": "posters/12_12_the_day_2023.jpg"
       },
       {
         "id": "exhuma_2024",
         "title": "파묘",
         "meta": "장재현 감독 · 2024",
         "awards": "감독상 · 여자최우수연기상(김고은)",
-        "poster": ""
+        "poster": "posters/exhuma_2024.jpg"
       }
     ]
   },
@@ -670,14 +673,14 @@ export const FESTIVALS: Festival[] = [
         "title": "오펜하이머",
         "meta": "크리스토퍼 놀런 감독 · 2023",
         "awards": "작품상 · 감독상 · 남우주연상(킬리언 머피)",
-        "poster": ""
+        "poster": "posters/oppenheimer_2023.jpg"
       },
       {
         "id": "poor_things_2023",
         "title": "가여운 것들",
         "meta": "요르고스 란티모스 감독 · 2023",
         "awards": "여우주연상(엠마 스톤)",
-        "poster": ""
+        "poster": "posters/poor_things_2023.jpg"
       }
     ]
   },
@@ -695,21 +698,21 @@ export const FESTIVALS: Festival[] = [
         "title": "다호메이",
         "meta": "마티 디오프 감독 · 2024",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/dahomey_2024.jpg"
       },
       {
         "id": "a_traveler_s_needs_2024",
         "title": "여행자의 필요",
         "meta": "홍상수 감독 · 2024",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/a_traveler_s_needs_2024.jpg"
       },
       {
         "id": "pepe_2024",
         "title": "Pepe",
         "meta": "Nelson Carlo de Los Santos Arias 감독 · 2024",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/pepe_2024.jpg"
       }
     ]
   },
@@ -727,14 +730,14 @@ export const FESTIVALS: Festival[] = [
         "title": "오펜하이머",
         "meta": "크리스토퍼 놀런 감독 · 2023",
         "awards": "드라마 작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/oppenheimer_2023.jpg"
       },
       {
         "id": "poor_things_2023",
         "title": "가여운 것들",
         "meta": "요르고스 란티모스 감독 · 2023",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/poor_things_2023.jpg"
       }
     ]
   },
@@ -752,21 +755,21 @@ export const FESTIVALS: Festival[] = [
         "title": "밀수",
         "meta": "류승완 감독 · 2023",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/smugglers_2023.jpg"
       },
       {
         "id": "concrete_utopia_2023",
         "title": "콘크리트 유토피아",
         "meta": "엄태화 감독 · 2023",
         "awards": "감독상 · 남우주연상(이병헌)",
-        "poster": ""
+        "poster": "posters/concrete_utopia_2023.jpg"
       },
       {
         "id": "sleep_2023",
         "title": "잠",
         "meta": "유재선 감독 · 2023",
         "awards": "여우주연상(정유미)",
-        "poster": ""
+        "poster": "posters/sleep_2023.jpg"
       }
     ]
   },
@@ -784,21 +787,21 @@ export const FESTIVALS: Festival[] = [
         "title": "콘크리트 유토피아",
         "meta": "엄태화 감독 · 2023",
         "awards": "최우수작품상 · 남우주연상(이병헌)",
-        "poster": ""
+        "poster": "posters/concrete_utopia_2023.jpg"
       },
       {
         "id": "next_sohee_2023",
         "title": "다음 소희",
         "meta": "정주리 감독 · 2023",
         "awards": "최우수감독상",
-        "poster": ""
+        "poster": "posters/next_sohee_2023.jpg"
       },
       {
         "id": "q130598081_2023",
         "title": "비닐하우스",
         "meta": "이솔희 감독 · 2023",
         "awards": "여우주연상(김서형)",
-        "poster": ""
+        "poster": "posters/q130598081_2023.jpg"
       }
     ]
   },
@@ -816,21 +819,21 @@ export const FESTIVALS: Festival[] = [
         "title": "가여운 것들",
         "meta": "요르고스 란티모스 감독 · 2023",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/poor_things_2023.jpg"
       },
       {
         "id": "evil_does_not_exist_2023",
         "title": "악은 존재하지 않는다",
         "meta": "하마구치 류스케 감독 · 2023",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/evil_does_not_exist_2023.jpg"
       },
       {
         "id": "io_capitano_2023",
         "title": "이오 카피타노",
         "meta": "마테오 가로네 감독 · 2023",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/io_capitano_2023.jpg"
       }
     ]
   },
@@ -848,21 +851,21 @@ export const FESTIVALS: Festival[] = [
         "title": "추락의 해부",
         "meta": "쥐스틴 트리에 감독 · 2023",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/anatomy_of_a_fall_2023.jpg"
       },
       {
         "id": "the_zone_of_interest_2023",
         "title": "더 존 오브 인터레스트",
         "meta": "조너선 글레이저 감독 · 2023",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/the_zone_of_interest_2023.jpg"
       },
       {
         "id": "the_taste_of_things_2023",
         "title": "프렌치 수프",
         "meta": "쩐아잉흥 감독 · 2023",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_taste_of_things_2023.jpg"
       }
     ]
   },
@@ -880,14 +883,14 @@ export const FESTIVALS: Festival[] = [
         "title": "헤어질 결심",
         "meta": "박찬욱 감독 · 2022",
         "awards": "영화 대상 · 감독상 · 여자최우수연기상(탕웨이)",
-        "poster": ""
+        "poster": "posters/decision_to_leave_2022.jpg"
       },
       {
         "id": "the_night_owl_2022",
         "title": "올빼미",
         "meta": "안태진 감독 · 2022",
         "awards": "작품상 · 남자최우수연기상(류준열)",
-        "poster": ""
+        "poster": "posters/the_night_owl_2022.jpg"
       }
     ]
   },
@@ -905,14 +908,14 @@ export const FESTIVALS: Festival[] = [
         "title": "에브리씽 에브리웨어 올 앤 원스",
         "meta": "대니얼 콴, 대니얼 샤이너트 감독 · 2022",
         "awards": "작품상 · 감독상 · 여우주연상(양자경)",
-        "poster": ""
+        "poster": "posters/everything_everywhere_all_at_once_2022.jpg"
       },
       {
         "id": "the_whale_2022",
         "title": "더 웨일",
         "meta": "대런 아로노프스키 감독 · 2022",
         "awards": "남우주연상(브렌던 프레이저)",
-        "poster": ""
+        "poster": "posters/the_whale_2022.jpg"
       }
     ]
   },
@@ -930,21 +933,21 @@ export const FESTIVALS: Festival[] = [
         "title": "아다망에서",
         "meta": "니콜라 필리베르 감독 · 2023",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/on_the_adamant_2023.jpg"
       },
       {
         "id": "afire_2023",
         "title": "어파이어",
         "meta": "크리스티안 페촐트 감독 · 2023",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/afire_2023.jpg"
       },
       {
         "id": "the_plough_2023",
         "title": "The Plough",
         "meta": "필리프 가렐 감독 · 2023",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_plough_2023.jpg"
       }
     ]
   },
@@ -962,14 +965,14 @@ export const FESTIVALS: Festival[] = [
         "title": "더 파벨만스",
         "meta": "스티븐 스필버그 감독 · 2022",
         "awards": "드라마 작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/the_fabelmans_2022.jpg"
       },
       {
         "id": "the_banshees_of_inisherin_2022",
         "title": "더 밴쉬즈 오브 이니셔린",
         "meta": "마틴 맥도나 감독 · 2022",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/the_banshees_of_inisherin_2022.jpg"
       }
     ]
   },
@@ -987,7 +990,7 @@ export const FESTIVALS: Festival[] = [
         "title": "헤어질 결심",
         "meta": "박찬욱 감독 · 2022",
         "awards": "최우수작품상 · 감독상 · 남우주연상(박해일) · 여우주연상(탕웨이)",
-        "poster": ""
+        "poster": "posters/decision_to_leave_2022.jpg"
       }
     ]
   },
@@ -1005,14 +1008,14 @@ export const FESTIVALS: Festival[] = [
         "title": "헤어질 결심",
         "meta": "박찬욱 감독 · 2022",
         "awards": "최우수작품상 · 남우주연상(박해일) · 여우주연상(탕웨이)",
-        "poster": ""
+        "poster": "posters/decision_to_leave_2022.jpg"
       },
       {
         "id": "hansan_rising_dragon_2022",
         "title": "한산: 용의 출현",
         "meta": "김한민 감독 · 2022",
         "awards": "최우수감독상",
-        "poster": ""
+        "poster": "posters/hansan_rising_dragon_2022.jpg"
       }
     ]
   },
@@ -1030,21 +1033,21 @@ export const FESTIVALS: Festival[] = [
         "title": "모든 아름다움과 유혈사태",
         "meta": "로라 포이트러스 감독 · 2022",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/all_the_beauty_and_the_bloodshed_2022.jpg"
       },
       {
         "id": "saint_omer_2022",
         "title": "생토메르",
         "meta": "알리스 디오프 감독 · 2022",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/saint_omer_2022.jpg"
       },
       {
         "id": "bones_and_all_2022",
         "title": "본즈 & 올",
         "meta": "루카 구아다니노 감독 · 2022",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/bones_and_all_2022.jpg"
       }
     ]
   },
@@ -1062,28 +1065,28 @@ export const FESTIVALS: Festival[] = [
         "title": "슬픔의 삼각형",
         "meta": "루벤 외스틀룬드 감독 · 2022",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/triangle_of_sadness_2022.jpg"
       },
       {
         "id": "close_2022",
         "title": "클로즈",
         "meta": "뤼카스 돈트 감독 · 2022",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/close_2022.jpg"
       },
       {
         "id": "stars_at_noon_2022",
         "title": "한낮의 별",
         "meta": "클레르 드니 감독 · 2022",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/stars_at_noon_2022.jpg"
       },
       {
         "id": "decision_to_leave_2022",
         "title": "헤어질 결심",
         "meta": "박찬욱 감독 · 2022",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/decision_to_leave_2022.jpg"
       }
     ]
   },
@@ -1101,21 +1104,21 @@ export const FESTIVALS: Festival[] = [
         "title": "모가디슈",
         "meta": "류승완 감독 · 2021",
         "awards": "영화 대상(류승완) · 작품상",
-        "poster": ""
+        "poster": "posters/escape_from_mogadishu_2021.jpg"
       },
       {
         "id": "kingmaker_2022",
         "title": "킹메이커",
         "meta": "변성현 감독 · 2022",
         "awards": "감독상 · 남자최우수연기상(설경구)",
-        "poster": ""
+        "poster": "posters/kingmaker_2022.jpg"
       },
       {
         "id": "in_front_of_your_face_2021",
         "title": "당신 얼굴 앞에서",
         "meta": "홍상수 감독 · 2021",
         "awards": "여자최우수연기상(이혜영)",
-        "poster": ""
+        "poster": "posters/in_front_of_your_face_2021.jpg"
       }
     ]
   },
@@ -1133,28 +1136,28 @@ export const FESTIVALS: Festival[] = [
         "title": "Q104686893",
         "meta": "샨 헤이더 감독 · 2021",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/coda_2021.jpg"
       },
       {
         "id": "the_power_of_the_dog_2021",
         "title": "파워 오브 도그",
         "meta": "제인 캠피언 감독 · 2021",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_power_of_the_dog_2021.jpg"
       },
       {
         "id": "king_richard_2021",
         "title": "킹 리차드",
         "meta": "Reinaldo Marcus Green 감독 · 2021",
         "awards": "남우주연상(윌 스미스)",
-        "poster": ""
+        "poster": "posters/king_richard_2021.jpg"
       },
       {
         "id": "the_eyes_of_tammy_faye_2021",
         "title": "타미 페이의 눈",
         "meta": "마이클 쇼월터 감독 · 2021",
         "awards": "여우주연상(제시카 채스테인)",
-        "poster": ""
+        "poster": "posters/the_eyes_of_tammy_faye_2021.jpg"
       }
     ]
   },
@@ -1172,21 +1175,21 @@ export const FESTIVALS: Festival[] = [
         "title": "Alcarràs",
         "meta": "Carla Simón 감독 · 2022",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/alcarras_2022.jpg"
       },
       {
         "id": "the_novelist_s_film_2022",
         "title": "소설가의 영화",
         "meta": "홍상수 감독 · 2022",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/the_novelist_s_film_2022.jpg"
       },
       {
         "id": "both_sides_of_the_blade_2022",
         "title": "파이어",
         "meta": "클레르 드니 감독 · 2022",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/both_sides_of_the_blade_2022.jpg"
       }
     ]
   },
@@ -1204,14 +1207,14 @@ export const FESTIVALS: Festival[] = [
         "title": "파워 오브 도그",
         "meta": "제인 캠피언 감독 · 2021",
         "awards": "드라마 작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/the_power_of_the_dog_2021.jpg"
       },
       {
         "id": "west_side_story_2021",
         "title": "웨스트 사이드 스토리",
         "meta": "스티븐 스필버그 감독 · 2021",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/west_side_story_2021.jpg"
       }
     ]
   },
@@ -1229,21 +1232,21 @@ export const FESTIVALS: Festival[] = [
         "title": "모가디슈",
         "meta": "류승완 감독 · 2021",
         "awards": "최우수작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/escape_from_mogadishu_2021.jpg"
       },
       {
         "id": "the_book_of_fish_2021",
         "title": "자산어보",
         "meta": "이준익 감독 · 2021",
         "awards": "남우주연상(설경구)",
-        "poster": ""
+        "poster": "posters/the_book_of_fish_2021.jpg"
       },
       {
         "id": "three_sisters_2021",
         "title": "세자매",
         "meta": "이승원 감독 · 2021",
         "awards": "여우주연상(문소리)",
-        "poster": ""
+        "poster": "posters/three_sisters_2021.jpg"
       }
     ]
   },
@@ -1261,28 +1264,28 @@ export const FESTIVALS: Festival[] = [
         "title": "모가디슈",
         "meta": "류승완 감독 · 2021",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/escape_from_mogadishu_2021.jpg"
       },
       {
         "id": "the_book_of_fish_2021",
         "title": "자산어보",
         "meta": "이준익 감독 · 2021",
         "awards": "최우수감독상",
-        "poster": ""
+        "poster": "posters/the_book_of_fish_2021.jpg"
       },
       {
         "id": "voice_of_silence_2020",
         "title": "소리도 없이",
         "meta": "홍의정 감독 · 2020",
         "awards": "남우주연상(유아인)",
-        "poster": ""
+        "poster": "posters/voice_of_silence_2020.jpg"
       },
       {
         "id": "the_call_2020",
         "title": "콜",
         "meta": "이충현 감독 · 2020",
         "awards": "여우주연상(전종서)",
-        "poster": ""
+        "poster": "posters/the_call_2020.jpg"
       }
     ]
   },
@@ -1300,21 +1303,21 @@ export const FESTIVALS: Festival[] = [
         "title": "레벤느망",
         "meta": "오드리 디완 감독 · 2021",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/happening_2021.jpg"
       },
       {
         "id": "the_hand_of_god_2021",
         "title": "신의 손",
         "meta": "파올로 소렌티노 감독 · 2021",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/the_hand_of_god_2021.jpg"
       },
       {
         "id": "the_power_of_the_dog_2021",
         "title": "파워 오브 도그",
         "meta": "제인 캠피언 감독 · 2021",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_power_of_the_dog_2021.jpg"
       }
     ]
   },
@@ -1332,28 +1335,28 @@ export const FESTIVALS: Festival[] = [
         "title": "티탄",
         "meta": "줄리아 뒤쿠르노 감독 · 2021",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/titane_2021.jpg"
       },
       {
         "id": "compartment_no_6_2021",
         "title": "6번 칸",
         "meta": "유호 쿠오스마넨 감독 · 2021",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/compartment_no_6_2021.jpg"
       },
       {
         "id": "a_hero_2021",
         "title": "어 히어로",
         "meta": "아스가르 파르하디 감독 · 2021",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/a_hero_2021.jpg"
       },
       {
         "id": "annette_2021",
         "title": "아네트",
         "meta": "레오스 카락스 감독 · 2021",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/annette_2021.jpg"
       }
     ]
   },
@@ -1371,28 +1374,28 @@ export const FESTIVALS: Festival[] = [
         "title": "자산어보",
         "meta": "이준익 감독 · 2021",
         "awards": "영화 대상(이준익)",
-        "poster": ""
+        "poster": "posters/the_book_of_fish_2021.jpg"
       },
       {
         "id": "samjin_company_english_class_2020",
         "title": "삼진그룹 영어토익반",
         "meta": "이종필 감독 · 2020",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/samjin_company_english_class_2020.jpg"
       },
       {
         "id": "voice_of_silence_2020",
         "title": "소리도 없이",
         "meta": "홍의정 감독 · 2020",
         "awards": "감독상 · 남자최우수연기상(유아인)",
-        "poster": ""
+        "poster": "posters/voice_of_silence_2020.jpg"
       },
       {
         "id": "the_call_2020",
         "title": "콜",
         "meta": "이충현 감독 · 2020",
         "awards": "여자최우수연기상(전종서)",
-        "poster": ""
+        "poster": "posters/the_call_2020.jpg"
       }
     ]
   },
@@ -1410,14 +1413,14 @@ export const FESTIVALS: Festival[] = [
         "title": "노마드랜드",
         "meta": "클로이 자오 감독 · 2020",
         "awards": "작품상 · 감독상 · 여우주연상(프랜시스 맥도먼드)",
-        "poster": ""
+        "poster": "posters/nomadland_2020.jpg"
       },
       {
         "id": "the_father_2020",
         "title": "더 파더",
         "meta": "플로리앙 젤레르 감독 · 2020",
         "awards": "남우주연상(앤서니 홉킨스)",
-        "poster": ""
+        "poster": "posters/the_father_2020.jpg"
       }
     ]
   },
@@ -1435,21 +1438,21 @@ export const FESTIVALS: Festival[] = [
         "title": "배드 럭 뱅잉 오어 루니 폰",
         "meta": "라두 주데 감독 · 2021",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/bad_luck_banging_or_loony_porn_2021.jpg"
       },
       {
         "id": "wheel_of_fortune_and_fantasy_2021",
         "title": "우연과 상상",
         "meta": "하마구치 류스케 감독 · 2021",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/wheel_of_fortune_and_fantasy_2021.jpg"
       },
       {
         "id": "natural_light_2021",
         "title": "Natural Light",
         "meta": "Dénes Nagy 감독 · 2021",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/natural_light_2021.jpg"
       }
     ]
   },
@@ -1467,14 +1470,14 @@ export const FESTIVALS: Festival[] = [
         "title": "노마드랜드",
         "meta": "클로이 자오 감독 · 2020",
         "awards": "드라마 작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/nomadland_2020.jpg"
       },
       {
         "id": "borat_subsequent_moviefilm_2020",
         "title": "보랏 속편",
         "meta": "제이슨 울리너 감독 · 2020",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/borat_subsequent_moviefilm_2020.jpg"
       }
     ]
   },
@@ -1492,28 +1495,28 @@ export const FESTIVALS: Festival[] = [
         "title": "남산의 부장들",
         "meta": "우민호 감독 · 2020",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/the_man_standing_next_2020.jpg"
       },
       {
         "id": "moonlit_winter_2019",
         "title": "윤희에게",
         "meta": "임대형 감독 · 2019",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/moonlit_winter_2019.jpg"
       },
       {
         "id": "voice_of_silence_2020",
         "title": "소리도 없이",
         "meta": "홍의정 감독 · 2020",
         "awards": "남우주연상(유아인)",
-        "poster": ""
+        "poster": "posters/voice_of_silence_2020.jpg"
       },
       {
         "id": "honest_candidate_2020",
         "title": "정직한 후보",
         "meta": "장유정 감독 · 2020",
         "awards": "여우주연상(라미란)",
-        "poster": ""
+        "poster": "posters/honest_candidate_2020.jpg"
       }
     ]
   },
@@ -1531,28 +1534,28 @@ export const FESTIVALS: Festival[] = [
         "title": "벌새",
         "meta": "김보라 감독 · 2018",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/house_of_hummingbird_2018.jpg"
       },
       {
         "id": "tune_in_for_love_2019",
         "title": "유열의 음악앨범",
         "meta": "정지우 감독 · 2019",
         "awards": "최우수감독상",
-        "poster": ""
+        "poster": "posters/tune_in_for_love_2019.jpg"
       },
       {
         "id": "the_man_standing_next_2020",
         "title": "남산의 부장들",
         "meta": "우민호 감독 · 2020",
         "awards": "남우주연상(이병헌)",
-        "poster": ""
+        "poster": "posters/the_man_standing_next_2020.jpg"
       },
       {
         "id": "kim_ji_young_born_1982_2019",
         "title": "82년생 김지영",
         "meta": "김도영 감독 · 2019",
         "awards": "여우주연상(정유미)",
-        "poster": ""
+        "poster": "posters/kim_ji_young_born_1982_2019.jpg"
       }
     ]
   },
@@ -1570,21 +1573,21 @@ export const FESTIVALS: Festival[] = [
         "title": "노마드랜드",
         "meta": "클로이 자오 감독 · 2020",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/nomadland_2020.jpg"
       },
       {
         "id": "new_order_2020",
         "title": "뉴 오더",
         "meta": "미셸 프랑코 감독 · 2020",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/new_order_2020.jpg"
       },
       {
         "id": "wife_of_a_spy_2020",
         "title": "스파이의 아내",
         "meta": "구로사와 기요시 감독 · 2020",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/wife_of_a_spy_2020.jpg"
       }
     ]
   },
@@ -1602,28 +1605,28 @@ export const FESTIVALS: Festival[] = [
         "title": "기생충",
         "meta": "봉준호 감독 · 2019",
         "awards": "영화 대상(봉준호) · 작품상",
-        "poster": ""
+        "poster": "posters/parasite_2019.jpg"
       },
       {
         "id": "house_of_hummingbird_2018",
         "title": "벌새",
         "meta": "김보라 감독 · 2018",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/house_of_hummingbird_2018.jpg"
       },
       {
         "id": "the_man_standing_next_2020",
         "title": "남산의 부장들",
         "meta": "우민호 감독 · 2020",
         "awards": "남자최우수연기상(이병헌)",
-        "poster": ""
+        "poster": "posters/the_man_standing_next_2020.jpg"
       },
       {
         "id": "birthday_2019",
         "title": "생일",
         "meta": "이종언 감독 · 2019",
         "awards": "여자최우수연기상(전도연)",
-        "poster": ""
+        "poster": "posters/birthday_2019.jpg"
       }
     ]
   },
@@ -1641,21 +1644,21 @@ export const FESTIVALS: Festival[] = [
         "title": "기생충",
         "meta": "봉준호 감독 · 2019",
         "awards": "작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/parasite_2019.jpg"
       },
       {
         "id": "joker_2019",
         "title": "조커",
         "meta": "토드 필립스 감독 · 2019",
         "awards": "남우주연상(호아킨 피닉스)",
-        "poster": ""
+        "poster": "posters/joker_2019.jpg"
       },
       {
         "id": "judy_2019",
         "title": "주디",
         "meta": "루퍼트 굴드 감독 · 2019",
         "awards": "여우주연상(러네이 젤위거)",
-        "poster": ""
+        "poster": "posters/judy_2019.jpg"
       }
     ]
   },
@@ -1673,21 +1676,21 @@ export const FESTIVALS: Festival[] = [
         "title": "사탄은 없다",
         "meta": "Mohammad Rasoulof 감독 · 2020",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/there_is_no_evil_2020.jpg"
       },
       {
         "id": "never_rarely_sometimes_always_2020",
         "title": "네버 레얼리 썸타임즈 올웨이즈",
         "meta": "일라이자 히트먼 감독 · 2020",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/never_rarely_sometimes_always_2020.jpg"
       },
       {
         "id": "the_woman_who_ran_2020",
         "title": "도망친 여자",
         "meta": "홍상수 감독 · 2020",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_woman_who_ran_2020.jpg"
       }
     ]
   },
@@ -1705,14 +1708,14 @@ export const FESTIVALS: Festival[] = [
         "title": "1917",
         "meta": "샘 멘디스 감독 · 2019",
         "awards": "드라마 작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/1917_2019.jpg"
       },
       {
         "id": "once_upon_a_time_in_hollywood_2019",
         "title": "원스 어폰 어 타임 인 할리우드",
         "meta": "쿠엔틴 타란티노 감독 · 2019",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/once_upon_a_time_in_hollywood_2019.jpg"
       }
     ]
   },
@@ -1730,14 +1733,14 @@ export const FESTIVALS: Festival[] = [
         "title": "기생충",
         "meta": "봉준호 감독 · 2019",
         "awards": "최우수작품상 · 감독상 · 여우주연상(조여정)",
-        "poster": ""
+        "poster": "posters/parasite_2019.jpg"
       },
       {
         "id": "innocent_witness_2019",
         "title": "증인",
         "meta": "이한 감독 · 2019",
         "awards": "남우주연상(정우성)",
-        "poster": ""
+        "poster": "posters/innocent_witness_2019.jpg"
       }
     ]
   },
@@ -1755,28 +1758,28 @@ export const FESTIVALS: Festival[] = [
         "title": "기생충",
         "meta": "봉준호 감독 · 2019",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/parasite_2019.jpg"
       },
       {
         "id": "dark_figure_of_crime_2018",
         "title": "암수살인",
         "meta": "김태균 감독 · 2018",
         "awards": "최우수감독상",
-        "poster": ""
+        "poster": "posters/dark_figure_of_crime_2018.jpg"
       },
       {
         "id": "hotel_by_the_river_2018",
         "title": "강변호텔",
         "meta": "홍상수 감독 · 2018",
         "awards": "남우주연상(기주봉)",
-        "poster": ""
+        "poster": "posters/hotel_by_the_river_2018.jpg"
       },
       {
         "id": "birthday_2019",
         "title": "생일",
         "meta": "이종언 감독 · 2019",
         "awards": "여우주연상(전도연)",
-        "poster": ""
+        "poster": "posters/birthday_2019.jpg"
       }
     ]
   },
@@ -1794,21 +1797,21 @@ export const FESTIVALS: Festival[] = [
         "title": "조커",
         "meta": "토드 필립스 감독 · 2019",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/joker_2019.jpg"
       },
       {
         "id": "an_officer_and_a_spy_2019",
         "title": "장교와 스파이",
         "meta": "로만 폴란스키 감독 · 2019",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/an_officer_and_a_spy_2019.jpg"
       },
       {
         "id": "about_endlessness_2019",
         "title": "끝없음에 관하여",
         "meta": "로이 안데르손 감독 · 2019",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/about_endlessness_2019.jpg"
       }
     ]
   },
@@ -1826,21 +1829,21 @@ export const FESTIVALS: Festival[] = [
         "title": "기생충",
         "meta": "봉준호 감독 · 2019",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/parasite_2019.jpg"
       },
       {
         "id": "atlantics_2019",
         "title": "애틀랜틱스",
         "meta": "마티 디오프 감독 · 2019",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/atlantics_2019.jpg"
       },
       {
         "id": "young_ahmed_2019",
         "title": "영 아메드",
         "meta": "뤼크 다르덴, 장피에르 다르덴 감독 · 2019",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/young_ahmed_2019.jpg"
       }
     ]
   },
@@ -1858,28 +1861,28 @@ export const FESTIVALS: Festival[] = [
         "title": "증인",
         "meta": "이한 감독 · 2019",
         "awards": "영화 대상(정우성)",
-        "poster": ""
+        "poster": "posters/innocent_witness_2019.jpg"
       },
       {
         "id": "the_spy_gone_north_2018",
         "title": "공작",
         "meta": "윤종빈 감독 · 2018",
         "awards": "작품상 · 남자최우수연기상(이성민)",
-        "poster": ""
+        "poster": "posters/the_spy_gone_north_2018.jpg"
       },
       {
         "id": "swing_kids_2018",
         "title": "스윙키즈",
         "meta": "강형철 감독 · 2018",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/swing_kids_2018.jpg"
       },
       {
         "id": "miss_baek_2018",
         "title": "미쓰백",
         "meta": "이지원 감독 · 2018",
         "awards": "여자최우수연기상(한지민)",
-        "poster": ""
+        "poster": "posters/miss_baek_2018.jpg"
       }
     ]
   },
@@ -1897,28 +1900,28 @@ export const FESTIVALS: Festival[] = [
         "title": "그린 북",
         "meta": "피터 패럴리 감독 · 2018",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/green_book_2018.jpg"
       },
       {
         "id": "roma_2018",
         "title": "로마",
         "meta": "알폰소 쿠아론 감독 · 2018",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/roma_2018.jpg"
       },
       {
         "id": "bohemian_rhapsody_2018",
         "title": "보헤미안 랩소디",
         "meta": "브라이언 싱어 감독 · 2018",
         "awards": "남우주연상(라미 말렉)",
-        "poster": ""
+        "poster": "posters/bohemian_rhapsody_2018.jpg"
       },
       {
         "id": "the_favourite_2018",
         "title": "더 페이버릿: 여왕의 여자",
         "meta": "요르고스 란티모스 감독 · 2018",
         "awards": "여우주연상(올리비아 콜먼)",
-        "poster": ""
+        "poster": "posters/the_favourite_2018.jpg"
       }
     ]
   },
@@ -1936,21 +1939,21 @@ export const FESTIVALS: Festival[] = [
         "title": "시너님스",
         "meta": "나다브 라피드 감독 · 2019",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/synonyms_2019.jpg"
       },
       {
         "id": "by_the_grace_of_god_2018",
         "title": "신의 은총으로",
         "meta": "프랑수아 오종 감독 · 2018",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/by_the_grace_of_god_2018.jpg"
       },
       {
         "id": "i_was_at_home_but_2019",
         "title": "I Was at Home, But …",
         "meta": "앙겔라 샤넬레크 감독 · 2019",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/i_was_at_home_but_2019.jpg"
       }
     ]
   },
@@ -1968,21 +1971,21 @@ export const FESTIVALS: Festival[] = [
         "title": "보헤미안 랩소디",
         "meta": "브라이언 싱어 감독 · 2018",
         "awards": "드라마 작품상",
-        "poster": ""
+        "poster": "posters/bohemian_rhapsody_2018.jpg"
       },
       {
         "id": "green_book_2018",
         "title": "그린 북",
         "meta": "피터 패럴리 감독 · 2018",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/green_book_2018.jpg"
       },
       {
         "id": "roma_2018",
         "title": "로마",
         "meta": "알폰소 쿠아론 감독 · 2018",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/roma_2018.jpg"
       }
     ]
   },
@@ -2000,21 +2003,21 @@ export const FESTIVALS: Festival[] = [
         "title": "1987",
         "meta": "장준환 감독 · 2017",
         "awards": "최우수작품상 · 남우주연상(김윤석)",
-        "poster": ""
+        "poster": "posters/1987_when_the_day_comes_2017.jpg"
       },
       {
         "id": "the_spy_gone_north_2018",
         "title": "공작",
         "meta": "윤종빈 감독 · 2018",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_spy_gone_north_2018.jpg"
       },
       {
         "id": "miss_baek_2018",
         "title": "미쓰백",
         "meta": "이지원 감독 · 2018",
         "awards": "여우주연상(한지민)",
-        "poster": ""
+        "poster": "posters/miss_baek_2018.jpg"
       }
     ]
   },
@@ -2032,21 +2035,21 @@ export const FESTIVALS: Festival[] = [
         "title": "공작",
         "meta": "윤종빈 감독 · 2018",
         "awards": "최우수작품상 · 남우주연상(이성민)",
-        "poster": ""
+        "poster": "posters/the_spy_gone_north_2018.jpg"
       },
       {
         "id": "burning_2018",
         "title": "버닝",
         "meta": "이창동 감독 · 2018",
         "awards": "최우수감독상",
-        "poster": ""
+        "poster": "posters/burning_2018.jpg"
       },
       {
         "id": "herstory_2018",
         "title": "허스토리",
         "meta": "민규동 감독 · 2018",
         "awards": "여우주연상(김희애)",
-        "poster": ""
+        "poster": "posters/herstory_2018.jpg"
       }
     ]
   },
@@ -2064,21 +2067,21 @@ export const FESTIVALS: Festival[] = [
         "title": "로마",
         "meta": "알폰소 쿠아론 감독 · 2018",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/roma_2018.jpg"
       },
       {
         "id": "the_favourite_2018",
         "title": "더 페이버릿: 여왕의 여자",
         "meta": "요르고스 란티모스 감독 · 2018",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/the_favourite_2018.jpg"
       },
       {
         "id": "the_sisters_brothers_2018",
         "title": "시스터스 브라더스",
         "meta": "자크 오디아르 감독 · 2018",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_sisters_brothers_2018.jpg"
       }
     ]
   },
@@ -2096,21 +2099,21 @@ export const FESTIVALS: Festival[] = [
         "title": "어느 가족",
         "meta": "고레에다 히로카즈 감독 · 2018",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/shoplifters_2018.jpg"
       },
       {
         "id": "blackkklansman_2018",
         "title": "블랙클랜스맨",
         "meta": "스파이크 리 감독 · 2018",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/blackkklansman_2018.jpg"
       },
       {
         "id": "cold_war_2018",
         "title": "콜드 워",
         "meta": "파베우 파블리코프스키 감독 · 2018",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/cold_war_2018.jpg"
       }
     ]
   },
@@ -2128,28 +2131,28 @@ export const FESTIVALS: Festival[] = [
         "title": "1987",
         "meta": "장준환 감독 · 2017",
         "awards": "영화 대상 · 남자최우수연기상(김윤석)",
-        "poster": ""
+        "poster": "posters/1987_when_the_day_comes_2017.jpg"
       },
       {
         "id": "the_fortress_2017",
         "title": "남한산성",
         "meta": "황동혁 감독 · 2017",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/the_fortress_2017.jpg"
       },
       {
         "id": "along_with_the_gods_the_two_worlds_2017",
         "title": "신과함께: 죄와 벌",
         "meta": "김용화 감독 · 2017",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/along_with_the_gods_the_two_worlds_2017.jpg"
       },
       {
         "id": "i_can_speak_2017",
         "title": "아이 캔 스피크",
         "meta": "김현석 감독 · 2017",
         "awards": "여자최우수연기상(나문희)",
-        "poster": ""
+        "poster": "posters/i_can_speak_2017.jpg"
       }
     ]
   },
@@ -2167,21 +2170,21 @@ export const FESTIVALS: Festival[] = [
         "title": "셰이프 오브 워터: 사랑의 모양",
         "meta": "기예르모 델 토로 감독 · 2017",
         "awards": "작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/the_shape_of_water_2017.jpg"
       },
       {
         "id": "darkest_hour_2017",
         "title": "다키스트 아워",
         "meta": "조 라이트 감독 · 2017",
         "awards": "남우주연상(게리 올드먼)",
-        "poster": ""
+        "poster": "posters/darkest_hour_2017.jpg"
       },
       {
         "id": "three_billboards_outside_ebbing_missouri_2017",
         "title": "쓰리 빌보드",
         "meta": "마틴 맥도나 감독 · 2017",
         "awards": "여우주연상(프랜시스 맥도먼드)",
-        "poster": ""
+        "poster": "posters/three_billboards_outside_ebbing_missouri_2017.jpg"
       }
     ]
   },
@@ -2199,21 +2202,21 @@ export const FESTIVALS: Festival[] = [
         "title": "터치 미 낫",
         "meta": "아디나 핀틸리에 감독 · 2018",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/touch_me_not_2018.jpg"
       },
       {
         "id": "mug_2018",
         "title": "얼굴",
         "meta": "마우고자타 슈모프스카 감독 · 2018",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/mug_2018.jpg"
       },
       {
         "id": "isle_of_dogs_2018",
         "title": "아일 오브 독스",
         "meta": "웨스 앤더슨 감독 · 2018",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/isle_of_dogs_2018.jpg"
       }
     ]
   },
@@ -2231,21 +2234,21 @@ export const FESTIVALS: Festival[] = [
         "title": "쓰리 빌보드",
         "meta": "마틴 맥도나 감독 · 2017",
         "awards": "드라마 작품상",
-        "poster": ""
+        "poster": "posters/three_billboards_outside_ebbing_missouri_2017.jpg"
       },
       {
         "id": "lady_bird_2017",
         "title": "레이디 버드",
         "meta": "그레타 거윅 감독 · 2017",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/lady_bird_2017.jpg"
       },
       {
         "id": "the_shape_of_water_2017",
         "title": "셰이프 오브 워터: 사랑의 모양",
         "meta": "기예르모 델 토로 감독 · 2017",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_shape_of_water_2017.jpg"
       }
     ]
   },
@@ -2263,14 +2266,14 @@ export const FESTIVALS: Festival[] = [
         "title": "택시운전사",
         "meta": "장훈 감독 · 2017",
         "awards": "최우수작품상 · 남우주연상(송강호)",
-        "poster": ""
+        "poster": "posters/a_taxi_driver_2017.jpg"
       },
       {
         "id": "i_can_speak_2017",
         "title": "아이 캔 스피크",
         "meta": "김현석 감독 · 2017",
         "awards": "감독상 · 여우주연상(나문희)",
-        "poster": ""
+        "poster": "posters/i_can_speak_2017.jpg"
       }
     ]
   },
@@ -2288,21 +2291,21 @@ export const FESTIVALS: Festival[] = [
         "title": "택시운전사",
         "meta": "장훈 감독 · 2017",
         "awards": "최우수작품상 · 남우주연상(송강호)",
-        "poster": ""
+        "poster": "posters/a_taxi_driver_2017.jpg"
       },
       {
         "id": "asura_the_city_of_madness_2016",
         "title": "아수라",
         "meta": "김성수 감독 · 2016",
         "awards": "최우수감독상",
-        "poster": ""
+        "poster": "posters/asura_the_city_of_madness_2016.jpg"
       },
       {
         "id": "the_bacchus_lady_2016",
         "title": "죽여주는 여자",
         "meta": "이재용 감독 · 2016",
         "awards": "여우주연상(윤여정)",
-        "poster": ""
+        "poster": "posters/the_bacchus_lady_2016.jpg"
       }
     ]
   },
@@ -2320,21 +2323,21 @@ export const FESTIVALS: Festival[] = [
         "title": "셰이프 오브 워터: 사랑의 모양",
         "meta": "기예르모 델 토로 감독 · 2017",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/the_shape_of_water_2017.jpg"
       },
       {
         "id": "foxtrot_2017",
         "title": "폭스트롯",
         "meta": "사무엘 마오즈 감독 · 2017",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/foxtrot_2017.jpg"
       },
       {
         "id": "custody_2017",
         "title": "아직 끝나지 않았다",
         "meta": "그자비에 르그랑 감독 · 2017",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/custody_2017.jpg"
       }
     ]
   },
@@ -2352,21 +2355,21 @@ export const FESTIVALS: Festival[] = [
         "title": "더 스퀘어",
         "meta": "루벤 외스틀룬드 감독 · 2017",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/the_square_2017.jpg"
       },
       {
         "id": "bpm_beats_per_minute_2017",
         "title": "120BPM",
         "meta": "로뱅 캉피요 감독 · 2017",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/bpm_beats_per_minute_2017.jpg"
       },
       {
         "id": "the_beguiled_2017",
         "title": "매혹당한 사람들",
         "meta": "소피아 코폴라 감독 · 2017",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_beguiled_2017.jpg"
       }
     ]
   },
@@ -2384,28 +2387,28 @@ export const FESTIVALS: Festival[] = [
         "title": "아가씨",
         "meta": "박찬욱 감독 · 2016",
         "awards": "영화 대상(박찬욱)",
-        "poster": ""
+        "poster": "posters/the_handmaiden_2016.jpg"
       },
       {
         "id": "the_wailing_2016",
         "title": "곡성",
         "meta": "나홍진 감독 · 2016",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/the_wailing_2016.jpg"
       },
       {
         "id": "the_age_of_shadows_2016",
         "title": "밀정",
         "meta": "김지운 감독 · 2016",
         "awards": "감독상 · 남자최우수연기상(송강호)",
-        "poster": ""
+        "poster": "posters/the_age_of_shadows_2016.jpg"
       },
       {
         "id": "the_last_princess_2016",
         "title": "덕혜옹주",
         "meta": "허진호 감독 · 2016",
         "awards": "여자최우수연기상(손예진)",
-        "poster": ""
+        "poster": "posters/the_last_princess_2016.jpg"
       }
     ]
   },
@@ -2423,21 +2426,21 @@ export const FESTIVALS: Festival[] = [
         "title": "문라이트",
         "meta": "배리 젱킨스 감독 · 2016",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/moonlight_2016.jpg"
       },
       {
         "id": "la_la_land_2016",
         "title": "라라랜드",
         "meta": "데이미언 셔젤 감독 · 2016",
         "awards": "감독상 · 여우주연상(엠마 스톤)",
-        "poster": ""
+        "poster": "posters/la_la_land_2016.jpg"
       },
       {
         "id": "manchester_by_the_sea_2016",
         "title": "맨체스터 바이 더 씨",
         "meta": "케네스 로너건 감독 · 2016",
         "awards": "남우주연상(케이시 애플렉)",
-        "poster": ""
+        "poster": "posters/manchester_by_the_sea_2016.jpg"
       }
     ]
   },
@@ -2455,21 +2458,21 @@ export const FESTIVALS: Festival[] = [
         "title": "우리는 같은 꿈을 꾼다",
         "meta": "에네디 일디코 감독 · 2017",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/on_body_and_soul_2017.jpg"
       },
       {
         "id": "felicite_2017",
         "title": "펠리시테",
         "meta": "Alain Gomis 감독 · 2017",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/felicite_2017.jpg"
       },
       {
         "id": "the_other_side_of_hope_2017",
         "title": "희망의 건너편",
         "meta": "아키 카우리스매키 감독 · 2017",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_other_side_of_hope_2017.jpg"
       }
     ]
   },
@@ -2487,14 +2490,14 @@ export const FESTIVALS: Festival[] = [
         "title": "문라이트",
         "meta": "배리 젱킨스 감독 · 2016",
         "awards": "드라마 작품상",
-        "poster": ""
+        "poster": "posters/moonlight_2016.jpg"
       },
       {
         "id": "la_la_land_2016",
         "title": "라라랜드",
         "meta": "데이미언 셔젤 감독 · 2016",
         "awards": "뮤지컬·코미디 작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/la_la_land_2016.jpg"
       }
     ]
   },
@@ -2512,21 +2515,21 @@ export const FESTIVALS: Festival[] = [
         "title": "내부자들",
         "meta": "우민호 감독 · 2015",
         "awards": "최우수작품상 · 남우주연상(이병헌)",
-        "poster": ""
+        "poster": "posters/inside_men_2015.jpg"
       },
       {
         "id": "the_wailing_2016",
         "title": "곡성",
         "meta": "나홍진 감독 · 2016",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_wailing_2016.jpg"
       },
       {
         "id": "the_handmaiden_2016",
         "title": "아가씨",
         "meta": "박찬욱 감독 · 2016",
         "awards": "여우주연상(김민희)",
-        "poster": ""
+        "poster": "posters/the_handmaiden_2016.jpg"
       }
     ]
   },
@@ -2544,28 +2547,28 @@ export const FESTIVALS: Festival[] = [
         "title": "베테랑",
         "meta": "류승완 감독 · 2015",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/veteran_2015.jpg"
       },
       {
         "id": "dongju_the_portrait_of_a_poet_2016",
         "title": "동주",
         "meta": "이준익 감독 · 2016",
         "awards": "최우수감독상",
-        "poster": ""
+        "poster": "posters/dongju_the_portrait_of_a_poet_2016.jpg"
       },
       {
         "id": "inside_men_2015",
         "title": "내부자들",
         "meta": "우민호 감독 · 2015",
         "awards": "남우주연상(이병헌)",
-        "poster": ""
+        "poster": "posters/inside_men_2015.jpg"
       },
       {
         "id": "the_truth_beneath_2016",
         "title": "비밀은 없다",
         "meta": "이경미 감독 · 2016",
         "awards": "여우주연상(손예진)",
-        "poster": ""
+        "poster": "posters/the_truth_beneath_2016.jpg"
       }
     ]
   },
@@ -2583,28 +2586,28 @@ export const FESTIVALS: Festival[] = [
         "title": "떠나간 여인",
         "meta": "라브 디아스 감독 · 2016",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/the_woman_who_left_2016.jpg"
       },
       {
         "id": "nocturnal_animals_2016",
         "title": "녹터널 애니멀스",
         "meta": "톰 포드 감독 · 2016",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/nocturnal_animals_2016.jpg"
       },
       {
         "id": "the_untamed_2016",
         "title": "The Untamed",
         "meta": "아마트 에스칼란테 감독 · 2016",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_untamed_2016.jpg"
       },
       {
         "id": "paradise_2016",
         "title": "파라다이스",
         "meta": "안드레이 콘찰로프스키 감독 · 2016",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/paradise_2016.jpg"
       }
     ]
   },
@@ -2622,28 +2625,28 @@ export const FESTIVALS: Festival[] = [
         "title": "나, 다니엘 블레이크",
         "meta": "켄 로치 감독 · 2016",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/i_daniel_blake_2016.jpg"
       },
       {
         "id": "it_s_only_the_end_of_the_world_2016",
         "title": "단지 세상의 끝",
         "meta": "그자비에 돌란 감독 · 2016",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/it_s_only_the_end_of_the_world_2016.jpg"
       },
       {
         "id": "graduation_2016",
         "title": "바칼로레아",
         "meta": "크리스티안 문지우 감독 · 2016",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/graduation_2016.jpg"
       },
       {
         "id": "personal_shopper_2016",
         "title": "퍼스널 쇼퍼",
         "meta": "올리비에 아사야스 감독 · 2016",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/personal_shopper_2016.jpg"
       }
     ]
   },
@@ -2661,35 +2664,35 @@ export const FESTIVALS: Festival[] = [
         "title": "사도",
         "meta": "이준익 감독 · 2015",
         "awards": "영화 대상(이준익)",
-        "poster": ""
+        "poster": "posters/the_throne_2015.jpg"
       },
       {
         "id": "assassination_2015",
         "title": "암살",
         "meta": "최동훈 감독 · 2015",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/assassination_2015.jpg"
       },
       {
         "id": "veteran_2015",
         "title": "베테랑",
         "meta": "류승완 감독 · 2015",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/veteran_2015.jpg"
       },
       {
         "id": "inside_men_2015",
         "title": "내부자들",
         "meta": "우민호 감독 · 2015",
         "awards": "남자최우수연기상(이병헌)",
-        "poster": ""
+        "poster": "posters/inside_men_2015.jpg"
       },
       {
         "id": "the_shameless_2015",
         "title": "무뢰한",
         "meta": "오승욱 감독 · 2015",
         "awards": "여자최우수연기상(전도연)",
-        "poster": ""
+        "poster": "posters/the_shameless_2015.jpg"
       }
     ]
   },
@@ -2707,21 +2710,21 @@ export const FESTIVALS: Festival[] = [
         "title": "스포트라이트",
         "meta": "토머스 매카시 감독 · 2015",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/spotlight_2015.jpg"
       },
       {
         "id": "the_revenant_2015",
         "title": "더 레버넌트",
         "meta": "알레한드로 곤살레스 이냐리투 감독 · 2015",
         "awards": "감독상 · 남우주연상(레오나르도 디카프리오)",
-        "poster": ""
+        "poster": "posters/the_revenant_2015.jpg"
       },
       {
         "id": "room_2015",
         "title": "룸",
         "meta": "레니 에이브러햄슨 감독 · 2015",
         "awards": "여우주연상(브리 라슨)",
-        "poster": ""
+        "poster": "posters/room_2015.jpg"
       }
     ]
   },
@@ -2739,21 +2742,21 @@ export const FESTIVALS: Festival[] = [
         "title": "화염의 바다",
         "meta": "잔프랑코 로시 감독 · 2016",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/fire_at_sea_2016.jpg"
       },
       {
         "id": "death_in_sarajevo_2016",
         "title": "사라예보의 죽음",
         "meta": "다니스 타노비치 감독 · 2016",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/death_in_sarajevo_2016.jpg"
       },
       {
         "id": "things_to_come_2016",
         "title": "다가오는 것들",
         "meta": "미아 한센뢰베 감독 · 2016",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/things_to_come_2016.jpg"
       }
     ]
   },
@@ -2771,14 +2774,14 @@ export const FESTIVALS: Festival[] = [
         "title": "더 레버넌트",
         "meta": "알레한드로 곤살레스 이냐리투 감독 · 2015",
         "awards": "드라마 작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/the_revenant_2015.jpg"
       },
       {
         "id": "the_martian_2015",
         "title": "마션",
         "meta": "리들리 스콧 감독 · 2015",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/the_martian_2015.jpg"
       }
     ]
   },
@@ -2796,28 +2799,28 @@ export const FESTIVALS: Festival[] = [
         "title": "암살",
         "meta": "최동훈 감독 · 2015",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/assassination_2015.jpg"
       },
       {
         "id": "veteran_2015",
         "title": "베테랑",
         "meta": "류승완 감독 · 2015",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/veteran_2015.jpg"
       },
       {
         "id": "the_throne_2015",
         "title": "사도",
         "meta": "이준익 감독 · 2015",
         "awards": "남우주연상(유아인)",
-        "poster": ""
+        "poster": "posters/the_throne_2015.jpg"
       },
       {
         "id": "alice_in_earnestland_2015",
         "title": "성실한 나라의 앨리스",
         "meta": "안국진 감독 · 2015",
         "awards": "여우주연상(이정현)",
-        "poster": ""
+        "poster": "posters/alice_in_earnestland_2015.jpg"
       }
     ]
   },
@@ -2835,21 +2838,21 @@ export const FESTIVALS: Festival[] = [
         "title": "무뢰한",
         "meta": "오승욱 감독 · 2015",
         "awards": "최우수작품상 · 여우주연상(전도연)",
-        "poster": ""
+        "poster": "posters/the_shameless_2015.jpg"
       },
       {
         "id": "the_classified_file_2015",
         "title": "극비수사",
         "meta": "곽경택 감독 · 2015",
         "awards": "최우수감독상",
-        "poster": ""
+        "poster": "posters/the_classified_file_2015.jpg"
       },
       {
         "id": "assassination_2015",
         "title": "암살",
         "meta": "최동훈 감독 · 2015",
         "awards": "남우주연상(이정재)",
-        "poster": ""
+        "poster": "posters/assassination_2015.jpg"
       }
     ]
   },
@@ -2867,21 +2870,21 @@ export const FESTIVALS: Festival[] = [
         "title": "먼 곳으로부터",
         "meta": "Lorenzo Vigas 감독 · 2015",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/from_afar_2015.jpg"
       },
       {
         "id": "anomalisa_2015",
         "title": "아노말리사",
         "meta": "찰리 코프먼, 듀크 존슨 감독 · 2015",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/anomalisa_2015.jpg"
       },
       {
         "id": "the_clan_2015",
         "title": "클랜",
         "meta": "파블로 트라페로 감독 · 2015",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_clan_2015.jpg"
       }
     ]
   },
@@ -2899,21 +2902,21 @@ export const FESTIVALS: Festival[] = [
         "title": "디판",
         "meta": "자크 오디아르 감독 · 2015",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/dheepan_2015.jpg"
       },
       {
         "id": "son_of_saul_2015",
         "title": "사울의 아들",
         "meta": "네메시 옐레시 라슬로 감독 · 2015",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/son_of_saul_2015.jpg"
       },
       {
         "id": "the_assassin_2015",
         "title": "자객 섭은낭",
         "meta": "허우샤오셴 감독 · 2015",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_assassin_2015.jpg"
       }
     ]
   },
@@ -2931,28 +2934,28 @@ export const FESTIVALS: Festival[] = [
         "title": "명량",
         "meta": "김한민 감독 · 2014",
         "awards": "영화 대상(최민식)",
-        "poster": ""
+        "poster": "posters/the_admiral_roaring_currents_2014.jpg"
       },
       {
         "id": "revivre_2014",
         "title": "화장",
         "meta": "임권택 감독 · 2014",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/revivre_2014.jpg"
       },
       {
         "id": "a_hard_day_2014",
         "title": "끝까지 간다",
         "meta": "김성훈 감독 · 2014",
         "awards": "감독상 · 남자최우수연기상(이선균 · 조진웅)",
-        "poster": ""
+        "poster": "posters/a_hard_day_2014.jpg"
       },
       {
         "id": "cart_2014",
         "title": "카트",
         "meta": "부지영 감독 · 2014",
         "awards": "여자최우수연기상(염정아)",
-        "poster": ""
+        "poster": "posters/cart_2014.jpg"
       }
     ]
   },
@@ -2970,21 +2973,21 @@ export const FESTIVALS: Festival[] = [
         "title": "버드맨",
         "meta": "알레한드로 곤살레스 이냐리투 감독 · 2014",
         "awards": "작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/birdman_2014.jpg"
       },
       {
         "id": "the_theory_of_everything_2014",
         "title": "사랑에 대한 모든 것",
         "meta": "제임스 마시 감독 · 2014",
         "awards": "남우주연상(에디 레드메인)",
-        "poster": ""
+        "poster": "posters/the_theory_of_everything_2014.jpg"
       },
       {
         "id": "still_alice_2014",
         "title": "스틸 앨리스",
         "meta": "워시 웨스트모얼랜드, 리처드 글랫저 감독 · 2014",
         "awards": "여우주연상(줄리앤 무어)",
-        "poster": ""
+        "poster": "posters/still_alice_2014.jpg"
       }
     ]
   },
@@ -3002,28 +3005,28 @@ export const FESTIVALS: Festival[] = [
         "title": "택시",
         "meta": "자파르 파나히 감독 · 2015",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/taxi_2015.jpg"
       },
       {
         "id": "the_club_2015",
         "title": "더 클럽",
         "meta": "파블로 라라인 감독 · 2015",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/the_club_2015.jpg"
       },
       {
         "id": "body_2015",
         "title": "Body",
         "meta": "마우고자타 슈모프스카 감독 · 2015",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/body_2015.jpg"
       },
       {
         "id": "aferim_2015",
         "title": "아페림!",
         "meta": "라두 주데 감독 · 2015",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/aferim_2015.jpg"
       }
     ]
   },
@@ -3041,14 +3044,14 @@ export const FESTIVALS: Festival[] = [
         "title": "보이후드",
         "meta": "리처드 링클레이터 감독 · 2014",
         "awards": "드라마 작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/boyhood_2014.jpg"
       },
       {
         "id": "the_grand_budapest_hotel_2014",
         "title": "그랜드 부다페스트 호텔",
         "meta": "웨스 앤더슨 감독 · 2014",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/the_grand_budapest_hotel_2014.jpg"
       }
     ]
   },
@@ -3066,21 +3069,21 @@ export const FESTIVALS: Festival[] = [
         "title": "변호인",
         "meta": "양우석 감독 · 2013",
         "awards": "최우수작품상 · 남우주연상(송강호)",
-        "poster": ""
+        "poster": "posters/the_attorney_2013.jpg"
       },
       {
         "id": "the_admiral_roaring_currents_2014",
         "title": "명량",
         "meta": "김한민 감독 · 2014",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_admiral_roaring_currents_2014.jpg"
       },
       {
         "id": "han_gong_ju_2013",
         "title": "한공주",
         "meta": "이수진 감독 · 2013",
         "awards": "여우주연상(천우희)",
-        "poster": ""
+        "poster": "posters/han_gong_ju_2013.jpg"
       }
     ]
   },
@@ -3098,28 +3101,28 @@ export const FESTIVALS: Festival[] = [
         "title": "명량",
         "meta": "김한민 감독 · 2014",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/the_admiral_roaring_currents_2014.jpg"
       },
       {
         "id": "our_sunhi_2013",
         "title": "우리 선희",
         "meta": "홍상수 감독 · 2013",
         "awards": "최우수감독상",
-        "poster": ""
+        "poster": "posters/our_sunhi_2013.jpg"
       },
       {
         "id": "the_attorney_2013",
         "title": "변호인",
         "meta": "양우석 감독 · 2013",
         "awards": "남우주연상(송강호)",
-        "poster": ""
+        "poster": "posters/the_attorney_2013.jpg"
       },
       {
         "id": "miss_granny_2014",
         "title": "수상한 그녀",
         "meta": "황동혁 감독 · 2014",
         "awards": "여우주연상(심은경)",
-        "poster": ""
+        "poster": "posters/miss_granny_2014.jpg"
       }
     ]
   },
@@ -3137,21 +3140,21 @@ export const FESTIVALS: Festival[] = [
         "title": "비둘기, 가지에 앉아 존재를 성찰하다",
         "meta": "로이 안데르손 감독 · 2014",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/a_pigeon_sat_on_a_branch_reflecting_on_existence_2014.jpg"
       },
       {
         "id": "the_look_of_silence_2014",
         "title": "침묵의 시선",
         "meta": "조슈아 오펜하이머 감독 · 2014",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/the_look_of_silence_2014.jpg"
       },
       {
         "id": "the_postman_s_white_nights_2014",
         "title": "더 포스트맨즈 화이트 나잇츠",
         "meta": "안드레이 콘찰로프스키 감독 · 2014",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_postman_s_white_nights_2014.jpg"
       }
     ]
   },
@@ -3169,21 +3172,21 @@ export const FESTIVALS: Festival[] = [
         "title": "윈터 슬립",
         "meta": "누리 빌게 세일란 감독 · 2014",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/winter_sleep_2014.jpg"
       },
       {
         "id": "the_wonders_2014",
         "title": "The Wonders",
         "meta": "알리체 로르바케르 감독 · 2014",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/the_wonders_2014.jpg"
       },
       {
         "id": "foxcatcher_2014",
         "title": "폭스캐처",
         "meta": "베넷 밀러 감독 · 2014",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/foxcatcher_2014.jpg"
       }
     ]
   },
@@ -3201,28 +3204,28 @@ export const FESTIVALS: Festival[] = [
         "title": "변호인",
         "meta": "양우석 감독 · 2013",
         "awards": "영화 대상(송강호) · 작품상",
-        "poster": ""
+        "poster": "posters/the_attorney_2013.jpg"
       },
       {
         "id": "snowpiercer_2013",
         "title": "설국열차",
         "meta": "봉준호 감독 · 2013",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/snowpiercer_2013.jpg"
       },
       {
         "id": "hope_2013",
         "title": "소원",
         "meta": "이준익 감독 · 2013",
         "awards": "남자최우수연기상(설경구)",
-        "poster": ""
+        "poster": "posters/hope_2013.jpg"
       },
       {
         "id": "miss_granny_2014",
         "title": "수상한 그녀",
         "meta": "황동혁 감독 · 2014",
         "awards": "여자최우수연기상(심은경)",
-        "poster": ""
+        "poster": "posters/miss_granny_2014.jpg"
       }
     ]
   },
@@ -3240,28 +3243,28 @@ export const FESTIVALS: Festival[] = [
         "title": "노예 12년",
         "meta": "스티브 매퀸 감독 · 2013",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/12_years_a_slave_2013.jpg"
       },
       {
         "id": "gravity_2013",
         "title": "그래비티",
         "meta": "알폰소 쿠아론 감독 · 2013",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/gravity_2013.jpg"
       },
       {
         "id": "dallas_buyers_club_2013",
         "title": "더 달라스 바이어스 클럽",
         "meta": "장 마크 발레 감독 · 2013",
         "awards": "남우주연상(매슈 매코너헤이)",
-        "poster": ""
+        "poster": "posters/dallas_buyers_club_2013.jpg"
       },
       {
         "id": "blue_jasmine_2013",
         "title": "블루 재스민",
         "meta": "우디 앨런 감독 · 2013",
         "awards": "여우주연상(케이트 블란쳇)",
-        "poster": ""
+        "poster": "posters/blue_jasmine_2013.jpg"
       }
     ]
   },
@@ -3279,21 +3282,21 @@ export const FESTIVALS: Festival[] = [
         "title": "백일염화",
         "meta": "댜오이난 감독 · 2014",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/black_coal_thin_ice_2014.jpg"
       },
       {
         "id": "the_grand_budapest_hotel_2014",
         "title": "그랜드 부다페스트 호텔",
         "meta": "웨스 앤더슨 감독 · 2014",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/the_grand_budapest_hotel_2014.jpg"
       },
       {
         "id": "boyhood_2014",
         "title": "보이후드",
         "meta": "리처드 링클레이터 감독 · 2014",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/boyhood_2014.jpg"
       }
     ]
   },
@@ -3311,21 +3314,21 @@ export const FESTIVALS: Festival[] = [
         "title": "노예 12년",
         "meta": "스티브 매퀸 감독 · 2013",
         "awards": "드라마 작품상",
-        "poster": ""
+        "poster": "posters/12_years_a_slave_2013.jpg"
       },
       {
         "id": "american_hustle_2013",
         "title": "아메리칸 허슬",
         "meta": "데이비드 O. 러셀 감독 · 2013",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/american_hustle_2013.jpg"
       },
       {
         "id": "gravity_2013",
         "title": "그래비티",
         "meta": "알폰소 쿠아론 감독 · 2013",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/gravity_2013.jpg"
       }
     ]
   },
@@ -3343,28 +3346,28 @@ export const FESTIVALS: Festival[] = [
         "title": "소원",
         "meta": "이준익 감독 · 2013",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/hope_2013.jpg"
       },
       {
         "id": "snowpiercer_2013",
         "title": "설국열차",
         "meta": "봉준호 감독 · 2013",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/snowpiercer_2013.jpg"
       },
       {
         "id": "new_world_2013",
         "title": "신세계",
         "meta": "박훈정 감독 · 2013",
         "awards": "남우주연상(황정민)",
-        "poster": ""
+        "poster": "posters/new_world_2013.jpg"
       },
       {
         "id": "cold_eyes_2013",
         "title": "감시자들",
         "meta": "조의석 감독 · 2013",
         "awards": "여우주연상(한효주)",
-        "poster": ""
+        "poster": "posters/cold_eyes_2013.jpg"
       }
     ]
   },
@@ -3382,28 +3385,28 @@ export const FESTIVALS: Festival[] = [
         "title": "설국열차",
         "meta": "봉준호 감독 · 2013",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/snowpiercer_2013.jpg"
       },
       {
         "id": "the_berlin_file_2013",
         "title": "베를린",
         "meta": "류승완 감독 · 2013",
         "awards": "최우수감독상",
-        "poster": ""
+        "poster": "posters/the_berlin_file_2013.jpg"
       },
       {
         "id": "new_world_2013",
         "title": "신세계",
         "meta": "박훈정 감독 · 2013",
         "awards": "남우주연상(황정민)",
-        "poster": ""
+        "poster": "posters/new_world_2013.jpg"
       },
       {
         "id": "cold_eyes_2013",
         "title": "감시자들",
         "meta": "조의석 감독 · 2013",
         "awards": "여우주연상(한효주)",
-        "poster": ""
+        "poster": "posters/cold_eyes_2013.jpg"
       }
     ]
   },
@@ -3421,21 +3424,21 @@ export const FESTIVALS: Festival[] = [
         "title": "성스러운 도로",
         "meta": "잔프랑코 로시 감독 · 2013",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/sacro_gra_2013.jpg"
       },
       {
         "id": "stray_dogs_2013",
         "title": "떠돌이 개",
         "meta": "차이밍량 감독 · 2013",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/stray_dogs_2013.jpg"
       },
       {
         "id": "miss_violence_2013",
         "title": "은밀한 가족",
         "meta": "Alexandros Avranas 감독 · 2013",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/miss_violence_2013.jpg"
       }
     ]
   },
@@ -3453,21 +3456,21 @@ export const FESTIVALS: Festival[] = [
         "title": "가장 따뜻한 색, 블루",
         "meta": "압둘라티프 케시시 감독 · 2013",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/blue_is_the_warmest_colour_2013.jpg"
       },
       {
         "id": "inside_llewyn_davis_2013",
         "title": "인사이드 르윈",
         "meta": "조엘 코엔, 이선 코엔 감독 · 2013",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/inside_llewyn_davis_2013.jpg"
       },
       {
         "id": "heli_2013",
         "title": "헬리",
         "meta": "아마트 에스칼란테 감독 · 2013",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/heli_2013.jpg"
       }
     ]
   },
@@ -3485,28 +3488,28 @@ export const FESTIVALS: Festival[] = [
         "title": "7번방의 선물",
         "meta": "이환경 감독 · 2013",
         "awards": "영화 대상(류승룡)",
-        "poster": ""
+        "poster": "posters/miracle_in_cell_no_7_2013.jpg"
       },
       {
         "id": "masquerade_2012",
         "title": "광해, 왕이 된 남자",
         "meta": "추창민 감독 · 2012",
         "awards": "작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/masquerade_2012.jpg"
       },
       {
         "id": "the_berlin_file_2013",
         "title": "베를린",
         "meta": "류승완 감독 · 2013",
         "awards": "남자최우수연기상(하정우)",
-        "poster": ""
+        "poster": "posters/the_berlin_file_2013.jpg"
       },
       {
         "id": "very_ordinary_couple_2013",
         "title": "연애의 온도",
         "meta": "노덕 감독 · 2013",
         "awards": "여자최우수연기상(김민희)",
-        "poster": ""
+        "poster": "posters/very_ordinary_couple_2013.jpg"
       }
     ]
   },
@@ -3524,28 +3527,28 @@ export const FESTIVALS: Festival[] = [
         "title": "아르고",
         "meta": "벤 애플렉 감독 · 2012",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/argo_2012.jpg"
       },
       {
         "id": "life_of_pi_2012",
         "title": "라이프 오브 파이",
         "meta": "리안 감독 · 2012",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/life_of_pi_2012.jpg"
       },
       {
         "id": "lincoln_2012",
         "title": "링컨",
         "meta": "스티븐 스필버그 감독 · 2012",
         "awards": "남우주연상(다니엘 데이 루이스)",
-        "poster": ""
+        "poster": "posters/lincoln_2012.jpg"
       },
       {
         "id": "silver_linings_playbook_2012",
         "title": "실버 라이닝스 플레이북",
         "meta": "데이비드 O. 러셀 감독 · 2012",
         "awards": "여우주연상(제니퍼 로렌스)",
-        "poster": ""
+        "poster": "posters/silver_linings_playbook_2012.jpg"
       }
     ]
   },
@@ -3563,21 +3566,21 @@ export const FESTIVALS: Festival[] = [
         "title": "아들의 자리",
         "meta": "Călin Peter Netzer 감독 · 2013",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/child_s_pose_2013.jpg"
       },
       {
         "id": "an_episode_in_the_life_of_an_iron_picker_2013",
         "title": "어느 남편의 부인 살리기",
         "meta": "다니스 타노비치 감독 · 2013",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/an_episode_in_the_life_of_an_iron_picker_2013.jpg"
       },
       {
         "id": "prince_avalanche_2013",
         "title": "프린스 아발란체",
         "meta": "데이비드 고든 그린 감독 · 2013",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/prince_avalanche_2013.jpg"
       }
     ]
   },
@@ -3595,14 +3598,14 @@ export const FESTIVALS: Festival[] = [
         "title": "아르고",
         "meta": "벤 애플렉 감독 · 2012",
         "awards": "드라마 작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/argo_2012.jpg"
       },
       {
         "id": "les_miserables_2012",
         "title": "레미제라블",
         "meta": "톰 후퍼 감독 · 2012",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/les_miserables_2012.jpg"
       }
     ]
   },
@@ -3620,28 +3623,28 @@ export const FESTIVALS: Festival[] = [
         "title": "피에타",
         "meta": "김기덕 감독 · 2012",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/pieta_2012.jpg"
       },
       {
         "id": "broken_arrow_2012",
         "title": "부러진 화살",
         "meta": "정지영 감독 · 2012",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/broken_arrow_2012.jpg"
       },
       {
         "id": "nameless_gangster_rules_of_the_time_2012",
         "title": "범죄와의 전쟁: 나쁜놈들 전성시대",
         "meta": "윤종빈 감독 · 2012",
         "awards": "남우주연상(최민식)",
-        "poster": ""
+        "poster": "posters/nameless_gangster_rules_of_the_time_2012.jpg"
       },
       {
         "id": "all_about_my_wife_2012",
         "title": "내 아내의 모든 것",
         "meta": "민규동 감독 · 2012",
         "awards": "여우주연상(임수정)",
-        "poster": ""
+        "poster": "posters/all_about_my_wife_2012.jpg"
       }
     ]
   },
@@ -3659,28 +3662,28 @@ export const FESTIVALS: Festival[] = [
         "title": "은교",
         "meta": "정지우 감독 · 2012",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/eungyo_2012.jpg"
       },
       {
         "id": "q16185044_2011",
         "title": "완득이",
         "meta": "이한 감독 · 2011",
         "awards": "최우수감독상",
-        "poster": ""
+        "poster": "posters/q16185044_2011.jpg"
       },
       {
         "id": "nameless_gangster_rules_of_the_time_2012",
         "title": "범죄와의 전쟁: 나쁜놈들 전성시대",
         "meta": "윤종빈 감독 · 2012",
         "awards": "남우주연상(최민식)",
-        "poster": ""
+        "poster": "posters/nameless_gangster_rules_of_the_time_2012.jpg"
       },
       {
         "id": "helpless_2012",
         "title": "화차",
         "meta": "변영주 감독 · 2012",
         "awards": "여우주연상(김민희)",
-        "poster": ""
+        "poster": "posters/helpless_2012.jpg"
       }
     ]
   },
@@ -3698,21 +3701,21 @@ export const FESTIVALS: Festival[] = [
         "title": "피에타",
         "meta": "김기덕 감독 · 2012",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/pieta_2012.jpg"
       },
       {
         "id": "paradise_faith_2012",
         "title": "Paradise: Faith",
         "meta": "Ulrich Seidl 감독 · 2012",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/paradise_faith_2012.jpg"
       },
       {
         "id": "the_master_2012",
         "title": "더 마스터",
         "meta": "폴 토머스 앤더슨 감독 · 2012",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_master_2012.jpg"
       }
     ]
   },
@@ -3730,21 +3733,21 @@ export const FESTIVALS: Festival[] = [
         "title": "아무르",
         "meta": "미하엘 하네케 감독 · 2012",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/amour_2012.jpg"
       },
       {
         "id": "reality_2012",
         "title": "리얼리티 : 꿈의 미로",
         "meta": "마테오 가로네 감독 · 2012",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/reality_2012.jpg"
       },
       {
         "id": "post_tenebras_lux_2012",
         "title": "어둠 뒤에 빛이 있으라",
         "meta": "카를로스 레이가다스 감독 · 2012",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/post_tenebras_lux_2012.jpg"
       }
     ]
   },
@@ -3762,28 +3765,28 @@ export const FESTIVALS: Festival[] = [
         "title": "범죄와의 전쟁: 나쁜놈들 전성시대",
         "meta": "윤종빈 감독 · 2012",
         "awards": "영화 대상",
-        "poster": ""
+        "poster": "posters/nameless_gangster_rules_of_the_time_2012.jpg"
       },
       {
         "id": "broken_arrow_2012",
         "title": "부러진 화살",
         "meta": "정지영 감독 · 2011",
         "awards": "작품상 · 남자최우수연기상(안성기)",
-        "poster": ""
+        "poster": "posters/broken_arrow_2012.jpg"
       },
       {
         "id": "helpless_2012",
         "title": "화차",
         "meta": "변영주 감독 · 2012",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/helpless_2012.jpg"
       },
       {
         "id": "dancing_queen_2012",
         "title": "댄싱퀸",
         "meta": "이석훈 감독 · 2012",
         "awards": "여자최우수연기상(엄정화)",
-        "poster": ""
+        "poster": "posters/dancing_queen_2012.jpg"
       }
     ]
   },
@@ -3801,14 +3804,14 @@ export const FESTIVALS: Festival[] = [
         "title": "아티스트",
         "meta": "미셸 하자나비시우스 감독 · 2011",
         "awards": "작품상 · 감독상 · 남우주연상(장 뒤자르댕)",
-        "poster": ""
+        "poster": "posters/the_artist_2011.jpg"
       },
       {
         "id": "the_iron_lady_2011",
         "title": "철의 여인",
         "meta": "필리다 로이드 감독 · 2011",
         "awards": "여우주연상(메릴 스트립)",
-        "poster": ""
+        "poster": "posters/the_iron_lady_2011.jpg"
       }
     ]
   },
@@ -3826,21 +3829,21 @@ export const FESTIVALS: Festival[] = [
         "title": "시저는 죽어야 한다",
         "meta": "Paolo Taviani, 비토리오 타비아니 감독 · 2012",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/caesar_must_die_2012.jpg"
       },
       {
         "id": "just_the_wind_2012",
         "title": "바람처럼",
         "meta": "베네덱 플리고프 감독 · 2012",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/just_the_wind_2012.jpg"
       },
       {
         "id": "barbara_2012",
         "title": "바르바라",
         "meta": "크리스티안 페촐트 감독 · 2012",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/barbara_2012.jpg"
       }
     ]
   },
@@ -3858,21 +3861,21 @@ export const FESTIVALS: Festival[] = [
         "title": "디센던트",
         "meta": "알렉산더 페인 감독 · 2011",
         "awards": "드라마 작품상",
-        "poster": ""
+        "poster": "posters/the_descendants_2011.jpg"
       },
       {
         "id": "the_artist_2011",
         "title": "아티스트",
         "meta": "미셸 하자나비시우스 감독 · 2011",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/the_artist_2011.jpg"
       },
       {
         "id": "hugo_2011",
         "title": "휴고",
         "meta": "마틴 스코세이지 감독 · 2011",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/hugo_2011.jpg"
       }
     ]
   },
@@ -3890,21 +3893,21 @@ export const FESTIVALS: Festival[] = [
         "title": "부당거래",
         "meta": "류승완 감독 · 2010",
         "awards": "최우수작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/the_unjust_2010.jpg"
       },
       {
         "id": "war_of_the_arrows_2011",
         "title": "최종병기 활",
         "meta": "김한민 감독 · 2011",
         "awards": "남우주연상(박해일)",
-        "poster": ""
+        "poster": "posters/war_of_the_arrows_2011.jpg"
       },
       {
         "id": "blind_2011",
         "title": "블라인드",
         "meta": "안상훈 감독 · 2011",
         "awards": "여우주연상(김하늘)",
-        "poster": ""
+        "poster": "posters/blind_2011.jpg"
       }
     ]
   },
@@ -3922,28 +3925,28 @@ export const FESTIVALS: Festival[] = [
         "title": "고지전",
         "meta": "장훈 감독 · 2011",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/the_front_line_2011.jpg"
       },
       {
         "id": "late_autumn_2011",
         "title": "만추",
         "meta": "김태용 감독 · 2011",
         "awards": "최우수감독상",
-        "poster": ""
+        "poster": "posters/late_autumn_2011.jpg"
       },
       {
         "id": "the_unjust_2010",
         "title": "부당거래",
         "meta": "류승완 감독 · 2010",
         "awards": "남우주연상(류승범)",
-        "poster": ""
+        "poster": "posters/the_unjust_2010.jpg"
       },
       {
         "id": "oki_s_movie_2010",
         "title": "옥희의 영화",
         "meta": "홍상수 감독 · 2010",
         "awards": "여우주연상(정유미)",
-        "poster": ""
+        "poster": "posters/oki_s_movie_2010.jpg"
       }
     ]
   },
@@ -3961,21 +3964,21 @@ export const FESTIVALS: Festival[] = [
         "title": "파우스트",
         "meta": "알렉산드르 소쿠로프 감독 · 2011",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/faust_2011.jpg"
       },
       {
         "id": "terraferma_2011",
         "title": "Terraferma",
         "meta": "에마누엘레 크리알레세 감독 · 2011",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/terraferma_2011.jpg"
       },
       {
         "id": "people_mountain_people_sea_2011",
         "title": "People Mountain People Sea",
         "meta": "차이 샹준 감독 · 2011",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/people_mountain_people_sea_2011.jpg"
       }
     ]
   },
@@ -3993,28 +3996,28 @@ export const FESTIVALS: Festival[] = [
         "title": "트리 오브 라이프",
         "meta": "테런스 맬릭 감독 · 2011",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/the_tree_of_life_2011.jpg"
       },
       {
         "id": "once_upon_a_time_in_anatolia_2011",
         "title": "원스 어폰 어 타임 인 아나톨리아",
         "meta": "누리 빌게 세일란 감독 · 2011",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/once_upon_a_time_in_anatolia_2011.jpg"
       },
       {
         "id": "the_kid_with_a_bike_2011",
         "title": "자전거를 탄 소년",
         "meta": "뤼크 다르덴, 장피에르 다르덴 감독 · 2011",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/the_kid_with_a_bike_2011.jpg"
       },
       {
         "id": "drive_2011",
         "title": "드라이브",
         "meta": "니콜라스 빈딩 레픈 감독 · 2011",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/drive_2011.jpg"
       }
     ]
   },
@@ -4032,35 +4035,35 @@ export const FESTIVALS: Festival[] = [
         "title": "악마를 보았다",
         "meta": "김지운 감독 · 2010",
         "awards": "영화 대상(이병헌)",
-        "poster": ""
+        "poster": "posters/i_saw_the_devil_2010.jpg"
       },
       {
         "id": "the_man_from_nowhere_2010",
         "title": "아저씨",
         "meta": "이정범 감독 · 2010",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/the_man_from_nowhere_2010.jpg"
       },
       {
         "id": "poetry_2010",
         "title": "시",
         "meta": "이창동 감독 · 2010",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/poetry_2010.jpg"
       },
       {
         "id": "the_yellow_sea_2010",
         "title": "황해",
         "meta": "나홍진 감독 · 2010",
         "awards": "남자최우수연기상(하정우)",
-        "poster": ""
+        "poster": "posters/the_yellow_sea_2010.jpg"
       },
       {
         "id": "late_autumn_2011",
         "title": "만추",
         "meta": "김태용 감독 · 2011",
         "awards": "여자최우수연기상(탕웨이)",
-        "poster": ""
+        "poster": "posters/late_autumn_2011.jpg"
       }
     ]
   },
@@ -4078,14 +4081,14 @@ export const FESTIVALS: Festival[] = [
         "title": "킹스 스피치",
         "meta": "톰 후퍼 감독 · 2010",
         "awards": "작품상 · 감독상 · 남우주연상(콜린 퍼스)",
-        "poster": ""
+        "poster": "posters/the_king_s_speech_2010.jpg"
       },
       {
         "id": "black_swan_2010",
         "title": "블랙 스완",
         "meta": "대런 아로노프스키 감독 · 2010",
         "awards": "여우주연상(내털리 포트먼)",
-        "poster": ""
+        "poster": "posters/black_swan_2010.jpg"
       }
     ]
   },
@@ -4103,21 +4106,21 @@ export const FESTIVALS: Festival[] = [
         "title": "씨민과 나데르의 별거",
         "meta": "아스가르 파르하디 감독 · 2011",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/a_separation_2011.jpg"
       },
       {
         "id": "the_turin_horse_2011",
         "title": "토리노의 말",
         "meta": "벌라 타르, Ágnes Hranitzky 감독 · 2011",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/the_turin_horse_2011.jpg"
       },
       {
         "id": "sleeping_sickness_2011",
         "title": "Sleeping Sickness",
         "meta": "울리히 쾰러 감독 · 2011",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/sleeping_sickness_2011.jpg"
       }
     ]
   },
@@ -4135,14 +4138,14 @@ export const FESTIVALS: Festival[] = [
         "title": "소셜 네트워크",
         "meta": "데이비드 핀처 감독 · 2010",
         "awards": "드라마 작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/the_social_network_2010.jpg"
       },
       {
         "id": "the_kids_are_all_right_2010",
         "title": "에브리바디 올라잇",
         "meta": "리사 촐로덴코 감독 · 2010",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/the_kids_are_all_right_2010.jpg"
       }
     ]
   },
@@ -4160,28 +4163,28 @@ export const FESTIVALS: Festival[] = [
         "title": "의형제",
         "meta": "장훈 감독 · 2010",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/secret_reunion_2010.jpg"
       },
       {
         "id": "moss_2010",
         "title": "이끼",
         "meta": "강우석 감독 · 2010",
         "awards": "감독상 · 남우주연상(정재영)",
-        "poster": ""
+        "poster": "posters/moss_2010.jpg"
       },
       {
         "id": "poetry_2010",
         "title": "시",
         "meta": "이창동 감독 · 2010",
         "awards": "여우주연상(윤정희)",
-        "poster": ""
+        "poster": "posters/poetry_2010.jpg"
       },
       {
         "id": "midnight_fm_2010",
         "title": "심야의 FM",
         "meta": "김상만 감독 · 2010",
         "awards": "여우주연상(수애)",
-        "poster": ""
+        "poster": "posters/midnight_fm_2010.jpg"
       }
     ]
   },
@@ -4199,21 +4202,21 @@ export const FESTIVALS: Festival[] = [
         "title": "시",
         "meta": "이창동 감독 · 2010",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/poetry_2010.jpg"
       },
       {
         "id": "hahaha_2010",
         "title": "하하하",
         "meta": "홍상수 감독 · 2010",
         "awards": "최우수감독상 · 여우주연상(문소리)",
-        "poster": ""
+        "poster": "posters/hahaha_2010.jpg"
       },
       {
         "id": "moss_2010",
         "title": "이끼",
         "meta": "강우석 감독 · 2010",
         "awards": "남우주연상(정재영)",
-        "poster": ""
+        "poster": "posters/moss_2010.jpg"
       }
     ]
   },
@@ -4231,21 +4234,21 @@ export const FESTIVALS: Festival[] = [
         "title": "썸웨어",
         "meta": "소피아 코폴라 감독 · 2010",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/somewhere_2010.jpg"
       },
       {
         "id": "essential_killing_2010",
         "title": "특급 살인",
         "meta": "예지 스콜리모프스키 감독 · 2010",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/essential_killing_2010.jpg"
       },
       {
         "id": "the_last_circus_2010",
         "title": "광대를 위한 슬픈 발라드",
         "meta": "알렉스 데 라 이글레시아 감독 · 2010",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_last_circus_2010.jpg"
       }
     ]
   },
@@ -4263,21 +4266,21 @@ export const FESTIVALS: Festival[] = [
         "title": "엉클 분미",
         "meta": "아피찻퐁 위라세타쿤 감독 · 2010",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/uncle_boonmee_who_can_recall_his_past_lives_2010.jpg"
       },
       {
         "id": "of_gods_and_men_2010",
         "title": "신과 인간",
         "meta": "그자비에 보부아 감독 · 2010",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/of_gods_and_men_2010.jpg"
       },
       {
         "id": "on_tour_2010",
         "title": "On Tour",
         "meta": "마티외 아말릭 감독 · 2010",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/on_tour_2010.jpg"
       }
     ]
   },
@@ -4295,28 +4298,28 @@ export const FESTIVALS: Festival[] = [
         "title": "해운대",
         "meta": "윤제균 감독 · 2009",
         "awards": "영화 대상(윤제균)",
-        "poster": ""
+        "poster": "posters/tidal_wave_2009.jpg"
       },
       {
         "id": "take_off_2009",
         "title": "국가대표",
         "meta": "김용화 감독 · 2009",
         "awards": "작품상 · 남자최우수연기상(하정우)",
-        "poster": ""
+        "poster": "posters/take_off_2009.jpg"
       },
       {
         "id": "secret_reunion_2010",
         "title": "의형제",
         "meta": "장훈 감독 · 2010",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/secret_reunion_2010.jpg"
       },
       {
         "id": "closer_to_heaven_2009",
         "title": "내 사랑 내 곁에",
         "meta": "박진표 감독 · 2009",
         "awards": "여자최우수연기상(하지원)",
-        "poster": ""
+        "poster": "posters/closer_to_heaven_2009.jpg"
       }
     ]
   },
@@ -4334,21 +4337,21 @@ export const FESTIVALS: Festival[] = [
         "title": "허트 로커",
         "meta": "캐스린 비글로 감독 · 2008",
         "awards": "작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/the_hurt_locker_2008.jpg"
       },
       {
         "id": "crazy_heart_2009",
         "title": "크레이지 하트",
         "meta": "스콧 쿠퍼 감독 · 2009",
         "awards": "남우주연상(제프 브리지스)",
-        "poster": ""
+        "poster": "posters/crazy_heart_2009.jpg"
       },
       {
         "id": "the_blind_side_2009",
         "title": "블라인드 사이드",
         "meta": "존 리 행콕 감독 · 2009",
         "awards": "여우주연상(샌드라 불럭)",
-        "poster": ""
+        "poster": "posters/the_blind_side_2009.jpg"
       }
     ]
   },
@@ -4366,21 +4369,21 @@ export const FESTIVALS: Festival[] = [
         "title": "허니",
         "meta": "세미 카플라노글루 감독 · 2010",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/honey_2010.jpg"
       },
       {
         "id": "if_i_want_to_whistle_i_whistle_2010",
         "title": "휘파람을 불고 싶다",
         "meta": "Florin Șerban 감독 · 2010",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/if_i_want_to_whistle_i_whistle_2010.jpg"
       },
       {
         "id": "the_ghost_writer_2010",
         "title": "유령 작가",
         "meta": "로만 폴란스키 감독 · 2010",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_ghost_writer_2010.jpg"
       }
     ]
   },
@@ -4398,14 +4401,14 @@ export const FESTIVALS: Festival[] = [
         "title": "아바타",
         "meta": "제임스 카메론 감독 · 2009",
         "awards": "드라마 작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/avatar_2009.jpg"
       },
       {
         "id": "the_hangover_2009",
         "title": "더 행오버",
         "meta": "토드 필립스 감독 · 2009",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/the_hangover_2009.jpg"
       }
     ]
   },
@@ -4423,21 +4426,21 @@ export const FESTIVALS: Festival[] = [
         "title": "마더",
         "meta": "봉준호 감독 · 2009",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/mother_2009.jpg"
       },
       {
         "id": "take_off_2009",
         "title": "국가대표",
         "meta": "김용화 감독 · 2009",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/take_off_2009.jpg"
       },
       {
         "id": "closer_to_heaven_2009",
         "title": "내 사랑 내 곁에",
         "meta": "박진표 감독 · 2009",
         "awards": "남우주연상(김명민) · 여우주연상(하지원)",
-        "poster": ""
+        "poster": "posters/closer_to_heaven_2009.jpg"
       }
     ]
   },
@@ -4455,21 +4458,21 @@ export const FESTIVALS: Festival[] = [
         "title": "마더",
         "meta": "봉준호 감독 · 2009",
         "awards": "최우수작품상 · 여우주연상(김혜자)",
-        "poster": ""
+        "poster": "posters/mother_2009.jpg"
       },
       {
         "id": "tidal_wave_2009",
         "title": "해운대",
         "meta": "윤제균 감독 · 2009",
         "awards": "최우수감독상",
-        "poster": ""
+        "poster": "posters/tidal_wave_2009.jpg"
       },
       {
         "id": "my_dear_enemy_2008",
         "title": "멋진 하루",
         "meta": "이윤기 감독 · 2008",
         "awards": "남우주연상(하정우)",
-        "poster": ""
+        "poster": "posters/my_dear_enemy_2008.jpg"
       }
     ]
   },
@@ -4487,21 +4490,21 @@ export const FESTIVALS: Festival[] = [
         "title": "레바논",
         "meta": "사무엘 마오즈 감독 · 2009",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/lebanon_2009.jpg"
       },
       {
         "id": "soul_kitchen_2009",
         "title": "소울 키친",
         "meta": "파티흐 아킨 감독 · 2009",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/soul_kitchen_2009.jpg"
       },
       {
         "id": "women_without_men_2009",
         "title": "Women Without Men",
         "meta": "시린 네샤트, Shoja Azari 감독 · 2009",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/women_without_men_2009.jpg"
       }
     ]
   },
@@ -4519,21 +4522,21 @@ export const FESTIVALS: Festival[] = [
         "title": "하얀 리본",
         "meta": "미하엘 하네케 감독 · 2009",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/the_white_ribbon_2009.jpg"
       },
       {
         "id": "a_prophet_2009",
         "title": "예언자",
         "meta": "자크 오디아르 감독 · 2009",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/a_prophet_2009.jpg"
       },
       {
         "id": "kinatay_2009",
         "title": "도살",
         "meta": "브릴란테 멘도사 감독 · 2009",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/kinatay_2009.jpg"
       }
     ]
   },
@@ -4551,35 +4554,35 @@ export const FESTIVALS: Festival[] = [
         "title": "강철중: 공공의 적 1-1",
         "meta": "강우석 감독 · 2008",
         "awards": "영화 대상(강우석)",
-        "poster": ""
+        "poster": "posters/public_enemy_returns_2008.jpg"
       },
       {
         "id": "viva_love_2008",
         "title": "경축! 우리 사랑",
         "meta": "오점균 감독 · 2008",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/viva_love_2008.jpg"
       },
       {
         "id": "my_dear_enemy_2008",
         "title": "멋진 하루",
         "meta": "이윤기 감독 · 2008",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/my_dear_enemy_2008.jpg"
       },
       {
         "id": "a_frozen_flower_2008",
         "title": "쌍화점",
         "meta": "유하 감독 · 2008",
         "awards": "남자최우수연기상(주진모)",
-        "poster": ""
+        "poster": "posters/a_frozen_flower_2008.jpg"
       },
       {
         "id": "my_wife_got_married_2008",
         "title": "아내가 결혼했다",
         "meta": "정윤수 감독 · 2008",
         "awards": "여자최우수연기상(손예진)",
-        "poster": ""
+        "poster": "posters/my_wife_got_married_2008.jpg"
       }
     ]
   },
@@ -4597,21 +4600,21 @@ export const FESTIVALS: Festival[] = [
         "title": "슬럼독 밀리어네어",
         "meta": "대니 보일, Loveleen Tandan 감독 · 2008",
         "awards": "작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/slumdog_millionaire_2008.jpg"
       },
       {
         "id": "milk_2008",
         "title": "밀크",
         "meta": "거스 밴샌트 감독 · 2008",
         "awards": "남우주연상(숀 펜)",
-        "poster": ""
+        "poster": "posters/milk_2008.jpg"
       },
       {
         "id": "the_reader_2008",
         "title": "더 리더: 책 읽어주는 남자",
         "meta": "스티븐 돌드리 감독 · 2008",
         "awards": "여우주연상(케이트 윈슬렛)",
-        "poster": ""
+        "poster": "posters/the_reader_2008.jpg"
       }
     ]
   },
@@ -4629,28 +4632,28 @@ export const FESTIVALS: Festival[] = [
         "title": "밀크 오브 소로우: 슬픈 모유",
         "meta": "클라우디아 요사 감독 · 2009",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/the_milk_of_sorrow_2009.jpg"
       },
       {
         "id": "everyone_else_2009",
         "title": "Everyone Else",
         "meta": "마렌 아데 감독 · 2009",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/everyone_else_2009.jpg"
       },
       {
         "id": "giant_2009",
         "title": "Giant",
         "meta": "Adrián Biniez 감독 · 2009",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/giant_2009.jpg"
       },
       {
         "id": "about_elly_2009",
         "title": "어바웃 엘리",
         "meta": "아스가르 파르하디 감독 · 2009",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/about_elly_2009.jpg"
       }
     ]
   },
@@ -4668,14 +4671,14 @@ export const FESTIVALS: Festival[] = [
         "title": "슬럼독 밀리어네어",
         "meta": "대니 보일, Loveleen Tandan 감독 · 2008",
         "awards": "드라마 작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/slumdog_millionaire_2008.jpg"
       },
       {
         "id": "vicky_cristina_barcelona_2008",
         "title": "내 남자의 아내도 좋아",
         "meta": "우디 앨런 감독 · 2008",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/vicky_cristina_barcelona_2008.jpg"
       }
     ]
   },
@@ -4693,28 +4696,28 @@ export const FESTIVALS: Festival[] = [
         "title": "우리 생애 최고의 순간",
         "meta": "임순례 감독 · 2008",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/forever_the_moment_2008.jpg"
       },
       {
         "id": "the_good_the_bad_the_weird_2008",
         "title": "좋은 놈, 나쁜 놈, 이상한 놈",
         "meta": "김지운 감독 · 2008",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_good_the_bad_the_weird_2008.jpg"
       },
       {
         "id": "the_chaser_2008",
         "title": "추격자",
         "meta": "나홍진 감독 · 2008",
         "awards": "남우주연상(김윤석)",
-        "poster": ""
+        "poster": "posters/the_chaser_2008.jpg"
       },
       {
         "id": "my_wife_got_married_2008",
         "title": "아내가 결혼했다",
         "meta": "정윤수 감독 · 2008",
         "awards": "여우주연상(손예진)",
-        "poster": ""
+        "poster": "posters/my_wife_got_married_2008.jpg"
       }
     ]
   },
@@ -4732,21 +4735,21 @@ export const FESTIVALS: Festival[] = [
         "title": "밤과 낮",
         "meta": "홍상수 감독 · 2008",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/night_and_day_2008.jpg"
       },
       {
         "id": "the_chaser_2008",
         "title": "추격자",
         "meta": "나홍진 감독 · 2008",
         "awards": "최우수감독상 · 남우주연상(김윤석)",
-        "poster": ""
+        "poster": "posters/the_chaser_2008.jpg"
       },
       {
         "id": "q12590762_2008",
         "title": "님은 먼 곳에",
         "meta": "이준익 감독 · 2008",
         "awards": "여우주연상(수애)",
-        "poster": ""
+        "poster": "posters/q12590762_2008.jpg"
       }
     ]
   },
@@ -4764,21 +4767,21 @@ export const FESTIVALS: Festival[] = [
         "title": "더 레슬러",
         "meta": "대런 아로노프스키 감독 · 2008",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/the_wrestler_2008.jpg"
       },
       {
         "id": "teza_2008",
         "title": "Teza",
         "meta": "Haile Gerima 감독 · 2008",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/teza_2008.jpg"
       },
       {
         "id": "paper_soldier_2008",
         "title": "Paper Soldier",
         "meta": "Aleksei Alekseivich German 감독 · 2008",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/paper_soldier_2008.jpg"
       }
     ]
   },
@@ -4796,21 +4799,21 @@ export const FESTIVALS: Festival[] = [
         "title": "클래스",
         "meta": "로랑 캉테 감독 · 2008",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/the_class_2008.jpg"
       },
       {
         "id": "gomorrah_2008",
         "title": "고모라",
         "meta": "마테오 가로네 감독 · 2008",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/gomorrah_2008.jpg"
       },
       {
         "id": "three_monkeys_2008",
         "title": "쓰리 몽키스",
         "meta": "누리 빌게 세일란 감독 · 2008",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/three_monkeys_2008.jpg"
       }
     ]
   },
@@ -4828,35 +4831,35 @@ export const FESTIVALS: Festival[] = [
         "title": "추격자",
         "meta": "나홍진 감독 · 2008",
         "awards": "영화 대상",
-        "poster": ""
+        "poster": "posters/the_chaser_2008.jpg"
       },
       {
         "id": "forever_the_moment_2008",
         "title": "우리 생애 최고의 순간",
         "meta": "임순례 감독 · 2008",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/forever_the_moment_2008.jpg"
       },
       {
         "id": "secret_sunshine_2007",
         "title": "밀양",
         "meta": "이창동 감독 · 2007",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/secret_sunshine_2007.jpg"
       },
       {
         "id": "q12603629_2007",
         "title": "스카우트",
         "meta": "김현석 감독 · 2007",
         "awards": "남자최우수연기상(임창정)",
-        "poster": ""
+        "poster": "posters/q12603629_2007.jpg"
       },
       {
         "id": "hellcats_2008",
         "title": "뜨거운 것이 좋아",
         "meta": "권칠인 감독 · 2008",
         "awards": "여자최우수연기상(김민희)",
-        "poster": ""
+        "poster": "posters/hellcats_2008.jpg"
       }
     ]
   },
@@ -4874,21 +4877,21 @@ export const FESTIVALS: Festival[] = [
         "title": "노인을 위한 나라는 없다",
         "meta": "조엘 코엔, 이선 코엔 감독 · 2007",
         "awards": "작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/no_country_for_old_men_2007.jpg"
       },
       {
         "id": "there_will_be_blood_2007",
         "title": "데어 윌 비 블러드",
         "meta": "폴 토머스 앤더슨 감독 · 2007",
         "awards": "남우주연상(다니엘 데이 루이스)",
-        "poster": ""
+        "poster": "posters/there_will_be_blood_2007.jpg"
       },
       {
         "id": "la_vie_en_rose_2007",
         "title": "라 비 앙 로즈",
         "meta": "올리비에 다한 감독 · 2007",
         "awards": "여우주연상(마리옹 코티야르)",
-        "poster": ""
+        "poster": "posters/la_vie_en_rose_2007.jpg"
       }
     ]
   },
@@ -4906,21 +4909,21 @@ export const FESTIVALS: Festival[] = [
         "title": "엘리트 스쿼드",
         "meta": "조제 파질랴 감독 · 2007",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/elite_squad_2007.jpg"
       },
       {
         "id": "standard_operating_procedure_2008",
         "title": "Standard Operating Procedure",
         "meta": "에롤 모리스 감독 · 2008",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/standard_operating_procedure_2008.jpg"
       },
       {
         "id": "there_will_be_blood_2007",
         "title": "데어 윌 비 블러드",
         "meta": "폴 토머스 앤더슨 감독 · 2007",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/there_will_be_blood_2007.jpg"
       }
     ]
   },
@@ -4938,21 +4941,21 @@ export const FESTIVALS: Festival[] = [
         "title": "어톤먼트",
         "meta": "조 라이트 감독 · 2007",
         "awards": "드라마 작품상",
-        "poster": ""
+        "poster": "posters/atonement_2007.jpg"
       },
       {
         "id": "sweeney_todd_the_demon_barber_of_fleet_street_2007",
         "title": "스위니 토드: 어느 잔혹한 이발사 이야기",
         "meta": "팀 버턴 감독 · 2007",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/sweeney_todd_the_demon_barber_of_fleet_street_2007.jpg"
       },
       {
         "id": "the_diving_bell_and_the_butterfly_2007",
         "title": "잠수종과 나비",
         "meta": "줄리언 슈나벨 감독 · 2007",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_diving_bell_and_the_butterfly_2007.jpg"
       }
     ]
   },
@@ -4970,21 +4973,21 @@ export const FESTIVALS: Festival[] = [
         "title": "우아한 세계",
         "meta": "한재림 감독 · 2007",
         "awards": "최우수작품상 · 남우주연상(송강호)",
-        "poster": ""
+        "poster": "posters/the_show_must_go_on_2007.jpg"
       },
       {
         "id": "happiness_2007",
         "title": "행복",
         "meta": "허진호 감독 · 2007",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/happiness_2007.jpg"
       },
       {
         "id": "secret_sunshine_2007",
         "title": "밀양",
         "meta": "이창동 감독 · 2007",
         "awards": "여우주연상(전도연)",
-        "poster": ""
+        "poster": "posters/secret_sunshine_2007.jpg"
       }
     ]
   },
@@ -5002,28 +5005,28 @@ export const FESTIVALS: Festival[] = [
         "title": "색, 계",
         "meta": "리안 감독 · 2007",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/lust_caution_2007.jpg"
       },
       {
         "id": "the_secret_of_the_grain_2007",
         "title": "생선 쿠스쿠스",
         "meta": "압둘라티프 케시시 감독 · 2007",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/the_secret_of_the_grain_2007.jpg"
       },
       {
         "id": "i_m_not_there_2007",
         "title": "아임 낫 데어",
         "meta": "토드 헤인즈 감독 · 2007",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/i_m_not_there_2007.jpg"
       },
       {
         "id": "redacted_2007",
         "title": "리댁티드",
         "meta": "브라이언 드 팔마 감독 · 2007",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/redacted_2007.jpg"
       }
     ]
   },
@@ -5041,21 +5044,21 @@ export const FESTIVALS: Festival[] = [
         "title": "4개월, 3주... 그리고 2일",
         "meta": "크리스티안 문지우 감독 · 2007",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/4_months_3_weeks_and_2_days_2007.jpg"
       },
       {
         "id": "the_mourning_forest_2007",
         "title": "너를 보내는 숲",
         "meta": "가와세 나오미 감독 · 2007",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/the_mourning_forest_2007.jpg"
       },
       {
         "id": "the_diving_bell_and_the_butterfly_2007",
         "title": "잠수종과 나비",
         "meta": "줄리언 슈나벨 감독 · 2007",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_diving_bell_and_the_butterfly_2007.jpg"
       }
     ]
   },
@@ -5073,28 +5076,28 @@ export const FESTIVALS: Festival[] = [
         "title": "타짜",
         "meta": "최동훈 감독 · 2006",
         "awards": "영화 대상 · 감독상",
-        "poster": ""
+        "poster": "posters/tazza_the_high_rollers_2006.jpg"
       },
       {
         "id": "the_host_2006",
         "title": "괴물",
         "meta": "봉준호 감독 · 2006",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/the_host_2006.jpg"
       },
       {
         "id": "bloody_tie_2006",
         "title": "사생결단",
         "meta": "최호 감독 · 2006",
         "awards": "남자최우수연기상(류승범)",
-        "poster": ""
+        "poster": "posters/bloody_tie_2006.jpg"
       },
       {
         "id": "the_old_garden_2006",
         "title": "오래된 정원",
         "meta": "임상수 감독 · 2006",
         "awards": "여자최우수연기상(염정아)",
-        "poster": ""
+        "poster": "posters/the_old_garden_2006.jpg"
       }
     ]
   },
@@ -5112,21 +5115,21 @@ export const FESTIVALS: Festival[] = [
         "title": "디파티드",
         "meta": "마틴 스코세이지 감독 · 2006",
         "awards": "작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/the_departed_2006.jpg"
       },
       {
         "id": "the_last_king_of_scotland_2006",
         "title": "라스트 킹",
         "meta": "케빈 맥도널드 감독 · 2006",
         "awards": "남우주연상(포리스트 휘터커)",
-        "poster": ""
+        "poster": "posters/the_last_king_of_scotland_2006.jpg"
       },
       {
         "id": "the_queen_2006",
         "title": "더 퀸",
         "meta": "스티븐 프리어스 감독 · 2006",
         "awards": "여우주연상(헬렌 미렌)",
-        "poster": ""
+        "poster": "posters/the_queen_2006.jpg"
       }
     ]
   },
@@ -5144,21 +5147,21 @@ export const FESTIVALS: Festival[] = [
         "title": "투야의 결혼",
         "meta": "왕취안안 감독 · 2006",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/tuya_s_marriage_2006.jpg"
       },
       {
         "id": "the_other_2007",
         "title": "El otro",
         "meta": "Ariel Rotter 감독 · 2007",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/the_other_2007.jpg"
       },
       {
         "id": "beaufort_2007",
         "title": "보포트",
         "meta": "요세프 시다르 감독 · 2007",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/beaufort_2007.jpg"
       }
     ]
   },
@@ -5176,21 +5179,21 @@ export const FESTIVALS: Festival[] = [
         "title": "바벨",
         "meta": "알레한드로 곤살레스 이냐리투 감독 · 2006",
         "awards": "드라마 작품상",
-        "poster": ""
+        "poster": "posters/babel_2006.jpg"
       },
       {
         "id": "dreamgirls_2006",
         "title": "드림걸즈",
         "meta": "빌 콘던 감독 · 2006",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/dreamgirls_2006.jpg"
       },
       {
         "id": "the_departed_2006",
         "title": "디파티드",
         "meta": "마틴 스코세이지 감독 · 2006",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_departed_2006.jpg"
       }
     ]
   },
@@ -5208,28 +5211,28 @@ export const FESTIVALS: Festival[] = [
         "title": "괴물",
         "meta": "봉준호 감독 · 2006",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/the_host_2006.jpg"
       },
       {
         "id": "family_ties_2006",
         "title": "가족의 탄생",
         "meta": "김태용 감독 · 2006",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/family_ties_2006.jpg"
       },
       {
         "id": "radio_star_2006",
         "title": "라디오 스타",
         "meta": "이준익 감독 · 2006",
         "awards": "남우주연상(안성기 · 박중훈)",
-        "poster": ""
+        "poster": "posters/radio_star_2006.jpg"
       },
       {
         "id": "tazza_the_high_rollers_2006",
         "title": "타짜",
         "meta": "최동훈 감독 · 2006",
         "awards": "여우주연상(김혜수)",
-        "poster": ""
+        "poster": "posters/tazza_the_high_rollers_2006.jpg"
       }
     ]
   },
@@ -5247,21 +5250,21 @@ export const FESTIVALS: Festival[] = [
         "title": "스틸 라이프",
         "meta": "지아장커 감독 · 2006",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/still_life_2006.jpg"
       },
       {
         "id": "dry_season_2006",
         "title": "Daratt",
         "meta": "무함마드 살레 아룬 감독 · 2006",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/dry_season_2006.jpg"
       },
       {
         "id": "private_fears_in_public_places_2006",
         "title": "Private Fears in Public Places",
         "meta": "알랭 레네 감독 · 2006",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/private_fears_in_public_places_2006.jpg"
       }
     ]
   },
@@ -5279,21 +5282,21 @@ export const FESTIVALS: Festival[] = [
         "title": "보리밭을 흔드는 바람",
         "meta": "켄 로치 감독 · 2006",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/the_wind_that_shakes_the_barley_2006.jpg"
       },
       {
         "id": "flanders_2006",
         "title": "Flanders",
         "meta": "브뤼노 뒤몽 감독 · 2006",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/flanders_2006.jpg"
       },
       {
         "id": "babel_2006",
         "title": "바벨",
         "meta": "알레한드로 곤살레스 이냐리투 감독 · 2006",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/babel_2006.jpg"
       }
     ]
   },
@@ -5311,35 +5314,35 @@ export const FESTIVALS: Festival[] = [
         "title": "왕의 남자",
         "meta": "이준익 감독 · 2005",
         "awards": "영화 대상",
-        "poster": ""
+        "poster": "posters/the_king_and_the_clown_2005.jpg"
       },
       {
         "id": "blood_rain_2005",
         "title": "혈의 누",
         "meta": "김대승 감독 · 2005",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/blood_rain_2005.jpg"
       },
       {
         "id": "duelist_2005",
         "title": "형사 Duelist",
         "meta": "이명세 감독 · 2005",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/duelist_2005.jpg"
       },
       {
         "id": "a_bittersweet_life_2005",
         "title": "달콤한 인생",
         "meta": "김지운 감독 · 2005",
         "awards": "남자최우수연기상(이병헌)",
-        "poster": ""
+        "poster": "posters/a_bittersweet_life_2005.jpg"
       },
       {
         "id": "lady_vengeance_2005",
         "title": "친절한 금자씨",
         "meta": "박찬욱 감독 · 2005",
         "awards": "여자최우수연기상(이영애)",
-        "poster": ""
+        "poster": "posters/lady_vengeance_2005.jpg"
       }
     ]
   },
@@ -5357,28 +5360,28 @@ export const FESTIVALS: Festival[] = [
         "title": "크래쉬",
         "meta": "폴 해기스 감독 · 2004",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/crash_2004.jpg"
       },
       {
         "id": "brokeback_mountain_2005",
         "title": "브로크백 마운틴",
         "meta": "리안 감독 · 2005",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/brokeback_mountain_2005.jpg"
       },
       {
         "id": "capote_2005",
         "title": "카포티",
         "meta": "베넷 밀러 감독 · 2005",
         "awards": "남우주연상(필립 시모어 호프먼)",
-        "poster": ""
+        "poster": "posters/capote_2005.jpg"
       },
       {
         "id": "walk_the_line_2005",
         "title": "앙코르",
         "meta": "제임스 맨골드 감독 · 2005",
         "awards": "여우주연상(리스 위더스푼)",
-        "poster": ""
+        "poster": "posters/walk_the_line_2005.jpg"
       }
     ]
   },
@@ -5396,28 +5399,28 @@ export const FESTIVALS: Festival[] = [
         "title": "그르바비차",
         "meta": "야스밀라 주바니치 감독 · 2006",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/grbavica_2006.jpg"
       },
       {
         "id": "a_soap_2006",
         "title": "소프",
         "meta": "페르닐레 피셰르 크리스텐센 감독 · 2006",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/a_soap_2006.jpg"
       },
       {
         "id": "offside_2006",
         "title": "오프사이드",
         "meta": "자파르 파나히 감독 · 2006",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/offside_2006.jpg"
       },
       {
         "id": "the_road_to_guantanamo_2006",
         "title": "관타나모로 가는 길",
         "meta": "마이클 윈터보텀, 매트 화이트크로스 감독 · 2006",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_road_to_guantanamo_2006.jpg"
       }
     ]
   },
@@ -5435,14 +5438,14 @@ export const FESTIVALS: Festival[] = [
         "title": "브로크백 마운틴",
         "meta": "리안 감독 · 2005",
         "awards": "드라마 작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/brokeback_mountain_2005.jpg"
       },
       {
         "id": "walk_the_line_2005",
         "title": "앙코르",
         "meta": "제임스 맨골드 감독 · 2005",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/walk_the_line_2005.jpg"
       }
     ]
   },
@@ -5460,14 +5463,14 @@ export const FESTIVALS: Festival[] = [
         "title": "친절한 금자씨",
         "meta": "박찬욱 감독 · 2005",
         "awards": "최우수작품상 · 여우주연상(이영애)",
-        "poster": ""
+        "poster": "posters/lady_vengeance_2005.jpg"
       },
       {
         "id": "you_are_my_sunshine_2005",
         "title": "너는 내 운명",
         "meta": "박진표 감독 · 2005",
         "awards": "감독상 · 남우주연상(황정민)",
-        "poster": ""
+        "poster": "posters/you_are_my_sunshine_2005.jpg"
       }
     ]
   },
@@ -5485,21 +5488,21 @@ export const FESTIVALS: Festival[] = [
         "title": "브로크백 마운틴",
         "meta": "리안 감독 · 2005",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/brokeback_mountain_2005.jpg"
       },
       {
         "id": "mary_2005",
         "title": "마리아",
         "meta": "에이블 페라라 감독 · 2005",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/mary_2005.jpg"
       },
       {
         "id": "regular_lovers_2005",
         "title": "Regular Lovers",
         "meta": "필리프 가렐 감독 · 2005",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/regular_lovers_2005.jpg"
       }
     ]
   },
@@ -5517,21 +5520,21 @@ export const FESTIVALS: Festival[] = [
         "title": "더 차일드",
         "meta": "뤼크 다르덴, 장피에르 다르덴 감독 · 2005",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/l_enfant_2005.jpg"
       },
       {
         "id": "broken_flowers_2005",
         "title": "브로큰 플라워",
         "meta": "짐 자무시 감독 · 2005",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/broken_flowers_2005.jpg"
       },
       {
         "id": "cache_2005",
         "title": "히든",
         "meta": "미하엘 하네케 감독 · 2005",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/cache_2005.jpg"
       }
     ]
   },
@@ -5549,28 +5552,28 @@ export const FESTIVALS: Festival[] = [
         "title": "말아톤",
         "meta": "정윤철 감독 · 2005",
         "awards": "영화 대상 · 남자최우수연기상(조승우)",
-        "poster": ""
+        "poster": "posters/marathon_2005.jpg"
       },
       {
         "id": "the_president_s_last_bang_2005",
         "title": "그때 그사람들",
         "meta": "임상수 감독 · 2005",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/the_president_s_last_bang_2005.jpg"
       },
       {
         "id": "my_mother_the_mermaid_2004",
         "title": "인어공주",
         "meta": "박흥식 감독 · 2004",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/my_mother_the_mermaid_2004.jpg"
       },
       {
         "id": "q16220386_2004",
         "title": "얼굴 없는 미녀",
         "meta": "김인식 감독 · 2004",
         "awards": "여자최우수연기상(김혜수)",
-        "poster": ""
+        "poster": "posters/q16220386_2004.jpg"
       }
     ]
   },
@@ -5588,14 +5591,14 @@ export const FESTIVALS: Festival[] = [
         "title": "밀리언 달러 베이비",
         "meta": "클린트 이스트우드 감독 · 2004",
         "awards": "작품상 · 감독상 · 여우주연상(힐러리 스왱크)",
-        "poster": ""
+        "poster": "posters/million_dollar_baby_2004.jpg"
       },
       {
         "id": "ray_2004",
         "title": "레이",
         "meta": "테일러 핵퍼드 감독 · 2004",
         "awards": "남우주연상(제이미 폭스)",
-        "poster": ""
+        "poster": "posters/ray_2004.jpg"
       }
     ]
   },
@@ -5613,21 +5616,21 @@ export const FESTIVALS: Festival[] = [
         "title": "U-Carmen eKhayelitsha",
         "meta": "Mark Dornford-May 감독 · 2005",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/u_carmen_ekhayelitsha_2005.jpg"
       },
       {
         "id": "peacock_2005",
         "title": "Peacock",
         "meta": "구장웨이 감독 · 2005",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/peacock_2005.jpg"
       },
       {
         "id": "sophie_scholl_the_final_days_2005",
         "title": "소피 숄의 마지막 날들",
         "meta": "마르크 로테문트 감독 · 2005",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/sophie_scholl_the_final_days_2005.jpg"
       }
     ]
   },
@@ -5645,21 +5648,21 @@ export const FESTIVALS: Festival[] = [
         "title": "에비에이터",
         "meta": "마틴 스코세이지 감독 · 2004",
         "awards": "드라마 작품상",
-        "poster": ""
+        "poster": "posters/the_aviator_2004.jpg"
       },
       {
         "id": "sideways_2004",
         "title": "사이드웨이",
         "meta": "알렉산더 페인 감독 · 2004",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/sideways_2004.jpg"
       },
       {
         "id": "million_dollar_baby_2004",
         "title": "밀리언 달러 베이비",
         "meta": "클린트 이스트우드 감독 · 2004",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/million_dollar_baby_2004.jpg"
       }
     ]
   },
@@ -5677,21 +5680,21 @@ export const FESTIVALS: Festival[] = [
         "title": "실미도",
         "meta": "강우석 감독 · 2003",
         "awards": "최우수작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/silmido_2003.jpg"
       },
       {
         "id": "taegukgi_2004",
         "title": "태극기 휘날리며",
         "meta": "강제규 감독 · 2004",
         "awards": "남우주연상(장동건)",
-        "poster": ""
+        "poster": "posters/taegukgi_2004.jpg"
       },
       {
         "id": "someone_special_2004",
         "title": "아는 여자",
         "meta": "장진 감독 · 2004",
         "awards": "여우주연상(이나영)",
-        "poster": ""
+        "poster": "posters/someone_special_2004.jpg"
       }
     ]
   },
@@ -5709,21 +5712,21 @@ export const FESTIVALS: Festival[] = [
         "title": "베라 드레이크",
         "meta": "마이크 리 감독 · 2004",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/vera_drake_2004.jpg"
       },
       {
         "id": "the_sea_inside_2004",
         "title": "씨 인사이드",
         "meta": "알레한드로 아메나바르 감독 · 2004",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/the_sea_inside_2004.jpg"
       },
       {
         "id": "3_iron_2004",
         "title": "빈 집",
         "meta": "김기덕 감독 · 2004",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/3_iron_2004.jpg"
       }
     ]
   },
@@ -5741,21 +5744,21 @@ export const FESTIVALS: Festival[] = [
         "title": "화씨 9/11",
         "meta": "마이클 무어 감독 · 2004",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/11_2004.jpg"
       },
       {
         "id": "oldboy_2003",
         "title": "올드보이",
         "meta": "박찬욱 감독 · 2003",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/oldboy_2003.jpg"
       },
       {
         "id": "exils_2004",
         "title": "추방된 사람들",
         "meta": "토니 가틀리프 감독 · 2004",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/exils_2004.jpg"
       }
     ]
   },
@@ -5773,28 +5776,28 @@ export const FESTIVALS: Festival[] = [
         "title": "실미도",
         "meta": "강우석 감독 · 2003",
         "awards": "영화 대상(강우석)",
-        "poster": ""
+        "poster": "posters/silmido_2003.jpg"
       },
       {
         "id": "taegukgi_2004",
         "title": "태극기 휘날리며",
         "meta": "강제규 감독 · 2004",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/taegukgi_2004.jpg"
       },
       {
         "id": "oldboy_2003",
         "title": "올드보이",
         "meta": "박찬욱 감독 · 2003",
         "awards": "감독상 · 남자최우수연기상(최민식)",
-        "poster": ""
+        "poster": "posters/oldboy_2003.jpg"
       },
       {
         "id": "too_beautiful_to_lie_2004",
         "title": "그녀를 믿지 마세요",
         "meta": "배형준 감독 · 2004",
         "awards": "여자최우수연기상(김하늘)",
-        "poster": ""
+        "poster": "posters/too_beautiful_to_lie_2004.jpg"
       }
     ]
   },
@@ -5812,21 +5815,21 @@ export const FESTIVALS: Festival[] = [
         "title": "반지의 제왕: 왕의 귀환",
         "meta": "피터 잭슨 감독 · 2003",
         "awards": "작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/the_lord_of_the_rings_the_return_of_the_king_2003.jpg"
       },
       {
         "id": "mystic_river_2003",
         "title": "미스틱 리버",
         "meta": "클린트 이스트우드 감독 · 2003",
         "awards": "남우주연상(숀 펜)",
-        "poster": ""
+        "poster": "posters/mystic_river_2003.jpg"
       },
       {
         "id": "monster_2003",
         "title": "몬스터",
         "meta": "패티 젱킨스 감독 · 2003",
         "awards": "여우주연상(샤를리즈 테론)",
-        "poster": ""
+        "poster": "posters/monster_2003.jpg"
       }
     ]
   },
@@ -5844,21 +5847,21 @@ export const FESTIVALS: Festival[] = [
         "title": "미치고 싶을 때",
         "meta": "파티흐 아킨 감독 · 2004",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/head_on_2004.jpg"
       },
       {
         "id": "lost_embrace_2003",
         "title": "Lost Embrace",
         "meta": "다니엘 부르만 감독 · 2003",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/lost_embrace_2003.jpg"
       },
       {
         "id": "samaritan_girl_2004",
         "title": "사마리아",
         "meta": "김기덕 감독 · 2004",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/samaritan_girl_2004.jpg"
       }
     ]
   },
@@ -5876,14 +5879,14 @@ export const FESTIVALS: Festival[] = [
         "title": "반지의 제왕: 왕의 귀환",
         "meta": "피터 잭슨 감독 · 2003",
         "awards": "드라마 작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/the_lord_of_the_rings_the_return_of_the_king_2003.jpg"
       },
       {
         "id": "lost_in_translation_2003",
         "title": "사랑도 통역이 되나요?",
         "meta": "소피아 코폴라 감독 · 2003",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/lost_in_translation_2003.jpg"
       }
     ]
   },
@@ -5901,21 +5904,21 @@ export const FESTIVALS: Festival[] = [
         "title": "봄 여름 가을 겨울 그리고 봄",
         "meta": "김기덕 감독 · 2003",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/spring_summer_fall_winter_and_spring_2003.jpg"
       },
       {
         "id": "oldboy_2003",
         "title": "올드보이",
         "meta": "박찬욱 감독 · 2003",
         "awards": "감독상 · 남우주연상(최민식)",
-        "poster": ""
+        "poster": "posters/oldboy_2003.jpg"
       },
       {
         "id": "singles_2003",
         "title": "싱글즈",
         "meta": "권칠인 감독 · 2003",
         "awards": "여우주연상(장진영)",
-        "poster": ""
+        "poster": "posters/singles_2003.jpg"
       }
     ]
   },
@@ -5933,21 +5936,21 @@ export const FESTIVALS: Festival[] = [
         "title": "리턴",
         "meta": "안드레이 즈뱌긴체프 감독 · 2003",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/the_return_2003.jpg"
       },
       {
         "id": "the_kite_2003",
         "title": "The Kite",
         "meta": "Randa Chahal Sabag 감독 · 2003",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/the_kite_2003.jpg"
       },
       {
         "id": "zatoichi_2003",
         "title": "자토이치",
         "meta": "기타노 다케시 감독 · 2003",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/zatoichi_2003.jpg"
       }
     ]
   },
@@ -5965,14 +5968,14 @@ export const FESTIVALS: Festival[] = [
         "title": "엘리펀트",
         "meta": "거스 밴샌트 감독 · 2003",
         "awards": "황금종려상 · 감독상",
-        "poster": ""
+        "poster": "posters/elephant_2003.jpg"
       },
       {
         "id": "uzak_2002",
         "title": "우작",
         "meta": "누리 빌게 세일란 감독 · 2002",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/uzak_2002.jpg"
       }
     ]
   },
@@ -5990,28 +5993,28 @@ export const FESTIVALS: Festival[] = [
         "title": "집으로...",
         "meta": "이정향 감독 · 2002",
         "awards": "영화 대상",
-        "poster": ""
+        "poster": "posters/the_way_home_2002.jpg"
       },
       {
         "id": "oasis_2002",
         "title": "오아시스",
         "meta": "이창동 감독 · 2002",
         "awards": "작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/oasis_2002.jpg"
       },
       {
         "id": "jail_breakers_2002",
         "title": "광복절 특사",
         "meta": "김상진 감독 · 2002",
         "awards": "남자최우수연기상(차승원)",
-        "poster": ""
+        "poster": "posters/jail_breakers_2002.jpg"
       },
       {
         "id": "marriage_is_a_crazy_thing_2002",
         "title": "결혼은, 미친 짓이다",
         "meta": "유하 감독 · 2002",
         "awards": "여자최우수연기상(엄정화)",
-        "poster": ""
+        "poster": "posters/marriage_is_a_crazy_thing_2002.jpg"
       }
     ]
   },
@@ -6029,21 +6032,21 @@ export const FESTIVALS: Festival[] = [
         "title": "시카고",
         "meta": "롭 마셜 감독 · 2002",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/chicago_2002.jpg"
       },
       {
         "id": "the_pianist_2002",
         "title": "피아니스트 (The Pianist)",
         "meta": "로만 폴란스키 감독 · 2002",
         "awards": "감독상 · 남우주연상(에이드리언 브로디)",
-        "poster": ""
+        "poster": "posters/the_pianist_2002.jpg"
       },
       {
         "id": "the_hours_2002",
         "title": "디 아워스",
         "meta": "스티븐 돌드리 감독 · 2002",
         "awards": "여우주연상(니콜 키드먼)",
-        "poster": ""
+        "poster": "posters/the_hours_2002.jpg"
       }
     ]
   },
@@ -6061,21 +6064,21 @@ export const FESTIVALS: Festival[] = [
         "title": "인 디스 월드",
         "meta": "마이클 윈터보텀 감독 · 2002",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/in_this_world_2002.jpg"
       },
       {
         "id": "adaptation_2002",
         "title": "어댑테이션",
         "meta": "스파이크 존스 감독 · 2002",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/adaptation_2002.jpg"
       },
       {
         "id": "son_frere_2003",
         "title": "그의 형제",
         "meta": "파트리스 셰로 감독 · 2003",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/son_frere_2003.jpg"
       }
     ]
   },
@@ -6093,21 +6096,21 @@ export const FESTIVALS: Festival[] = [
         "title": "디 아워스",
         "meta": "스티븐 돌드리 감독 · 2002",
         "awards": "드라마 작품상",
-        "poster": ""
+        "poster": "posters/the_hours_2002.jpg"
       },
       {
         "id": "chicago_2002",
         "title": "시카고",
         "meta": "롭 마셜 감독 · 2002",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/chicago_2002.jpg"
       },
       {
         "id": "gangs_of_new_york_2002",
         "title": "갱스 오브 뉴욕",
         "meta": "마틴 스코세이지 감독 · 2002",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/gangs_of_new_york_2002.jpg"
       }
     ]
   },
@@ -6125,21 +6128,21 @@ export const FESTIVALS: Festival[] = [
         "title": "취화선",
         "meta": "임권택 감독 · 2002",
         "awards": "최우수작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/chi_hwa_seon_2002.jpg"
       },
       {
         "id": "public_enemy_2002",
         "title": "공공의 적",
         "meta": "강우석 감독 · 2002",
         "awards": "남우주연상(설경구)",
-        "poster": ""
+        "poster": "posters/public_enemy_2002.jpg"
       },
       {
         "id": "ardor_2002",
         "title": "밀애",
         "meta": "변영주 감독 · 2002",
         "awards": "여우주연상(김윤진)",
-        "poster": ""
+        "poster": "posters/ardor_2002.jpg"
       }
     ]
   },
@@ -6157,21 +6160,21 @@ export const FESTIVALS: Festival[] = [
         "title": "막달레나 시스터즈",
         "meta": "피터 멀런 감독 · 2002",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/the_magdalene_sisters_2002.jpg"
       },
       {
         "id": "house_of_fools_2002",
         "title": "House of Fools",
         "meta": "안드레이 콘찰로프스키 감독 · 2002",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/house_of_fools_2002.jpg"
       },
       {
         "id": "oasis_2002",
         "title": "오아시스",
         "meta": "이창동 감독 · 2002",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/oasis_2002.jpg"
       }
     ]
   },
@@ -6189,28 +6192,28 @@ export const FESTIVALS: Festival[] = [
         "title": "피아니스트 (The Pianist)",
         "meta": "로만 폴란스키 감독 · 2002",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/the_pianist_2002.jpg"
       },
       {
         "id": "the_man_without_a_past_2002",
         "title": "과거가 없는 남자",
         "meta": "아키 카우리스매키 감독 · 2002",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/the_man_without_a_past_2002.jpg"
       },
       {
         "id": "chi_hwa_seon_2002",
         "title": "취화선",
         "meta": "임권택 감독 · 2002",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/chi_hwa_seon_2002.jpg"
       },
       {
         "id": "punch_drunk_love_2002",
         "title": "펀치 드렁크 러브",
         "meta": "폴 토머스 앤더슨 감독 · 2002",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/punch_drunk_love_2002.jpg"
       }
     ]
   },
@@ -6228,35 +6231,35 @@ export const FESTIVALS: Festival[] = [
         "title": "공공의 적",
         "meta": "강우석 감독 · 2002",
         "awards": "영화 대상(설경구)",
-        "poster": ""
+        "poster": "posters/public_enemy_2002.jpg"
       },
       {
         "id": "waikiki_brothers_2001",
         "title": "와이키키 브라더스",
         "meta": "임순례 감독 · 2001",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/waikiki_brothers_2001.jpg"
       },
       {
         "id": "one_fine_spring_day_2001",
         "title": "봄날은 간다",
         "meta": "허진호 감독 · 2001",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/one_fine_spring_day_2001.jpg"
       },
       {
         "id": "bad_guy_2001",
         "title": "나쁜 남자",
         "meta": "김기덕 감독 · 2001",
         "awards": "남자최우수연기상(조재현)",
-        "poster": ""
+        "poster": "posters/bad_guy_2001.jpg"
       },
       {
         "id": "take_care_of_my_cat_2001",
         "title": "고양이를 부탁해",
         "meta": "정재은 감독 · 2001",
         "awards": "여자최우수연기상(배두나)",
-        "poster": ""
+        "poster": "posters/take_care_of_my_cat_2001.jpg"
       }
     ]
   },
@@ -6274,21 +6277,21 @@ export const FESTIVALS: Festival[] = [
         "title": "뷰티풀 마인드",
         "meta": "론 하워드 감독 · 2001",
         "awards": "작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/a_beautiful_mind_2001.jpg"
       },
       {
         "id": "training_day_2001",
         "title": "트레이닝 데이",
         "meta": "앤트완 퓨콰 감독 · 2001",
         "awards": "남우주연상(덴절 워싱턴)",
-        "poster": ""
+        "poster": "posters/training_day_2001.jpg"
       },
       {
         "id": "monster_s_ball_2001",
         "title": "몬스터 볼",
         "meta": "마르크 포르스터 감독 · 2001",
         "awards": "여우주연상(할리 베리)",
-        "poster": ""
+        "poster": "posters/monster_s_ball_2001.jpg"
       }
     ]
   },
@@ -6306,28 +6309,28 @@ export const FESTIVALS: Festival[] = [
         "title": "블러디 선데이",
         "meta": "폴 그린그래스 감독 · 2002",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/bloody_sunday_2002.jpg"
       },
       {
         "id": "spirited_away_2001",
         "title": "센과 치히로의 행방불명",
         "meta": "미야자키 하야오 감독 · 2001",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/spirited_away_2001.jpg"
       },
       {
         "id": "grill_point_2002",
         "title": "Grill Point",
         "meta": "안드레아스 드레센 감독 · 2002",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/grill_point_2002.jpg"
       },
       {
         "id": "monday_morning_2002",
         "title": "Monday Morning",
         "meta": "오타르 이오셀리아니 감독 · 2002",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/monday_morning_2002.jpg"
       }
     ]
   },
@@ -6345,21 +6348,21 @@ export const FESTIVALS: Festival[] = [
         "title": "뷰티풀 마인드",
         "meta": "론 하워드 감독 · 2001",
         "awards": "드라마 작품상",
-        "poster": ""
+        "poster": "posters/a_beautiful_mind_2001.jpg"
       },
       {
         "id": "moulin_rouge_2001",
         "title": "물랑 루즈",
         "meta": "배즈 루어먼 감독 · 2001",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/moulin_rouge_2001.jpg"
       },
       {
         "id": "gosford_park_2001",
         "title": "고스포드 파크",
         "meta": "로버트 올트먼 감독 · 2001",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/gosford_park_2001.jpg"
       }
     ]
   },
@@ -6377,21 +6380,21 @@ export const FESTIVALS: Festival[] = [
         "title": "봄날은 간다",
         "meta": "허진호 감독 · 2001",
         "awards": "최우수작품상",
-        "poster": ""
+        "poster": "posters/one_fine_spring_day_2001.jpg"
       },
       {
         "id": "failan_2001",
         "title": "파이란",
         "meta": "송해성 감독 · 2001",
         "awards": "감독상 · 남우주연상(최민식)",
-        "poster": ""
+        "poster": "posters/failan_2001.jpg"
       },
       {
         "id": "sorum_2001",
         "title": "소름",
         "meta": "윤종찬 감독 · 2001",
         "awards": "여우주연상(장진영)",
-        "poster": ""
+        "poster": "posters/sorum_2001.jpg"
       }
     ]
   },
@@ -6409,21 +6412,21 @@ export const FESTIVALS: Festival[] = [
         "title": "몬순 웨딩",
         "meta": "미라 나이어 감독 · 2001",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/monsoon_wedding_2001.jpg"
       },
       {
         "id": "dog_days_2001",
         "title": "Dog Days",
         "meta": "Ulrich Seidl 감독 · 2001",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/dog_days_2001.jpg"
       },
       {
         "id": "secret_ballot_2001",
         "title": "비밀 투표",
         "meta": "Babak Payami 감독 · 2001",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/secret_ballot_2001.jpg"
       }
     ]
   },
@@ -6441,28 +6444,28 @@ export const FESTIVALS: Festival[] = [
         "title": "아들의 방",
         "meta": "난니 모레티 감독 · 2001",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/the_son_s_room_2001.jpg"
       },
       {
         "id": "the_piano_teacher_2001",
         "title": "피아니스트 (The Piano Teacher)",
         "meta": "미하엘 하네케 감독 · 2001",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/the_piano_teacher_2001.jpg"
       },
       {
         "id": "the_man_who_wasn_t_there_2001",
         "title": "그 남자는 거기 없었다",
         "meta": "조엘 코엔 감독 · 2001",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/the_man_who_wasn_t_there_2001.jpg"
       },
       {
         "id": "mulholland_drive_2001",
         "title": "멀홀랜드 드라이브",
         "meta": "데이비드 린치 감독 · 2001",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/mulholland_drive_2001.jpg"
       }
     ]
   },
@@ -6480,21 +6483,21 @@ export const FESTIVALS: Festival[] = [
         "title": "리베라 메",
         "meta": "양윤호 감독 · 2000",
         "awards": "영화 대상 · 작품상 · 남자최우수연기상(최민수)",
-        "poster": ""
+        "poster": "posters/libera_me_2000.jpg"
       },
       {
         "id": "joint_security_area_2000",
         "title": "공동경비구역 JSA",
         "meta": "박찬욱 감독 · 2000",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/joint_security_area_2000.jpg"
       },
       {
         "id": "i_wish_i_had_a_wife_2001",
         "title": "나도 아내가 있었으면 좋겠다",
         "meta": "박흥식 감독 · 2001",
         "awards": "여자최우수연기상(전도연)",
-        "poster": ""
+        "poster": "posters/i_wish_i_had_a_wife_2001.jpg"
       }
     ]
   },
@@ -6512,21 +6515,21 @@ export const FESTIVALS: Festival[] = [
         "title": "글래디에이터",
         "meta": "리들리 스콧 감독 · 2000",
         "awards": "작품상 · 남우주연상(러셀 크로)",
-        "poster": ""
+        "poster": "posters/gladiator_2000.jpg"
       },
       {
         "id": "traffic_2000",
         "title": "트래픽",
         "meta": "스티븐 소더버그 감독 · 2000",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/traffic_2000.jpg"
       },
       {
         "id": "erin_brockovich_2000",
         "title": "에린 브로코비치",
         "meta": "스티븐 소더버그 감독 · 2000",
         "awards": "여우주연상(줄리아 로버츠)",
-        "poster": ""
+        "poster": "posters/erin_brockovich_2000.jpg"
       }
     ]
   },
@@ -6544,21 +6547,21 @@ export const FESTIVALS: Festival[] = [
         "title": "정사",
         "meta": "파트리스 셰로 감독 · 2001",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/intimacy_2001.jpg"
       },
       {
         "id": "beijing_bicycle_2001",
         "title": "17세의 자전거",
         "meta": "왕샤오솨이 감독 · 2001",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/beijing_bicycle_2001.jpg"
       },
       {
         "id": "betelnut_beauty_2001",
         "title": "Betelnut Beauty",
         "meta": "Lin Cheng-Sheng 감독 · 2001",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/betelnut_beauty_2001.jpg"
       }
     ]
   },
@@ -6576,21 +6579,21 @@ export const FESTIVALS: Festival[] = [
         "title": "글래디에이터",
         "meta": "리들리 스콧 감독 · 2000",
         "awards": "드라마 작품상",
-        "poster": ""
+        "poster": "posters/gladiator_2000.jpg"
       },
       {
         "id": "almost_famous_2000",
         "title": "올모스트 페이머스",
         "meta": "캐머런 크로 감독 · 2000",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/almost_famous_2000.jpg"
       },
       {
         "id": "crouching_tiger_hidden_dragon_2000",
         "title": "와호장룡",
         "meta": "리안 감독 · 2000",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/crouching_tiger_hidden_dragon_2000.jpg"
       }
     ]
   },
@@ -6608,21 +6611,21 @@ export const FESTIVALS: Festival[] = [
         "title": "공동경비구역 JSA",
         "meta": "박찬욱 감독 · 2000",
         "awards": "최우수작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/joint_security_area_2000.jpg"
       },
       {
         "id": "peppermint_candy_2000",
         "title": "박하사탕",
         "meta": "이창동 감독 · 2000",
         "awards": "남우주연상(설경구)",
-        "poster": ""
+        "poster": "posters/peppermint_candy_2000.jpg"
       },
       {
         "id": "q21576755_2000",
         "title": "물고기자리",
         "meta": "김형태 감독 · 2000",
         "awards": "여우주연상(이미연)",
-        "poster": ""
+        "poster": "posters/q21576755_2000.jpg"
       }
     ]
   },
@@ -6640,21 +6643,21 @@ export const FESTIVALS: Festival[] = [
         "title": "써클",
         "meta": "자파르 파나히 감독 · 2000",
         "awards": "황금사자상",
-        "poster": ""
+        "poster": "posters/the_circle_2000.jpg"
       },
       {
         "id": "before_night_falls_2000",
         "title": "비포 나잇 폴스",
         "meta": "줄리언 슈나벨 감독 · 2000",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/before_night_falls_2000.jpg"
       },
       {
         "id": "uttara_2000",
         "title": "Uttara",
         "meta": "부다뎁 다스쿱타 감독 · 2000",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/uttara_2000.jpg"
       }
     ]
   },
@@ -6672,21 +6675,21 @@ export const FESTIVALS: Festival[] = [
         "title": "어둠 속의 댄서",
         "meta": "라르스 폰 트리에르 감독 · 2000",
         "awards": "황금종려상",
-        "poster": ""
+        "poster": "posters/dancer_in_the_dark_2000.jpg"
       },
       {
         "id": "devils_on_the_doorstep_2000",
         "title": "귀신이 온다",
         "meta": "장원 감독 · 2000",
         "awards": "그랑프리",
-        "poster": ""
+        "poster": "posters/devils_on_the_doorstep_2000.jpg"
       },
       {
         "id": "yi_yi_2000",
         "title": "하나 그리고 둘",
         "meta": "에드워드 양 감독 · 2000",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/yi_yi_2000.jpg"
       }
     ]
   },
@@ -6704,28 +6707,28 @@ export const FESTIVALS: Festival[] = [
         "title": "춘향뎐",
         "meta": "임권택 감독 · 2000",
         "awards": "영화 대상 · 감독상",
-        "poster": ""
+        "poster": "posters/chunhyang_2000.jpg"
       },
       {
         "id": "q16176372_1999",
         "title": "간첩 리철진",
         "meta": "장진 감독 · 1999",
         "awards": "작품상",
-        "poster": ""
+        "poster": "posters/q16176372_1999.jpg"
       },
       {
         "id": "nowhere_to_hide_1999",
         "title": "인정사정 볼 것 없다",
         "meta": "이명세 감독 · 1999",
         "awards": "남자최우수연기상(박중훈)",
-        "poster": ""
+        "poster": "posters/nowhere_to_hide_1999.jpg"
       },
       {
         "id": "q12602936_1999",
         "title": "송어",
         "meta": "박종원 감독 · 1999",
         "awards": "여자최우수연기상(강수연)",
-        "poster": ""
+        "poster": "posters/q12602936_1999.jpg"
       }
     ]
   },
@@ -6743,14 +6746,14 @@ export const FESTIVALS: Festival[] = [
         "title": "아메리칸 뷰티",
         "meta": "샘 멘디스 감독 · 1999",
         "awards": "작품상 · 감독상 · 남우주연상(케빈 스페이시)",
-        "poster": ""
+        "poster": "posters/american_beauty_1999.jpg"
       },
       {
         "id": "boys_don_t_cry_1999",
         "title": "소년은 울지 않는다",
         "meta": "킴벌리 피어스 감독 · 1999",
         "awards": "여우주연상(힐러리 스왱크)",
-        "poster": ""
+        "poster": "posters/boys_don_t_cry_1999.jpg"
       }
     ]
   },
@@ -6768,21 +6771,21 @@ export const FESTIVALS: Festival[] = [
         "title": "매그놀리아",
         "meta": "폴 토머스 앤더슨 감독 · 1999",
         "awards": "황금곰상",
-        "poster": ""
+        "poster": "posters/magnolia_1999.jpg"
       },
       {
         "id": "the_road_home_1999",
         "title": "집으로 가는 길",
         "meta": "장이머우 감독 · 1999",
         "awards": "심사위원대상",
-        "poster": ""
+        "poster": "posters/the_road_home_1999.jpg"
       },
       {
         "id": "man_on_the_moon_1999",
         "title": "맨 온 더 문",
         "meta": "밀로시 포르만 감독 · 1999",
         "awards": "감독상",
-        "poster": ""
+        "poster": "posters/man_on_the_moon_1999.jpg"
       }
     ]
   },
@@ -6800,14 +6803,14 @@ export const FESTIVALS: Festival[] = [
         "title": "아메리칸 뷰티",
         "meta": "샘 멘디스 감독 · 1999",
         "awards": "드라마 작품상 · 감독상",
-        "poster": ""
+        "poster": "posters/american_beauty_1999.jpg"
       },
       {
         "id": "toy_story_2_1999",
         "title": "토이 스토리 2",
         "meta": "존 래시터, 리 언크리치, 애쉬 브래넌 감독 · 1999",
         "awards": "뮤지컬·코미디 작품상",
-        "poster": ""
+        "poster": "posters/toy_story_2_1999.jpg"
       }
     ]
   }

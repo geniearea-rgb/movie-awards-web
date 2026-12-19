@@ -16,7 +16,8 @@ type Props = {
 /**
  * 영화 포스터.
  * - 2025~2026: public/posters/ 의 로컬 이미지
- * - 2000~2024: poster가 비어 있거나 이미지를 못 불러오면(onError) 다크 시네마틱
+ * - 2000~2024: public/posters/{영화 id}.jpg 로컬 이미지
+ * - poster가 비어 있거나 이미지를 못 불러오면(onError) 다크 시네마틱
  *   타이포그래피 포스터를 대신 그려 깨진 이미지가 절대 보이지 않게 한다.
  */
 export default function Poster({

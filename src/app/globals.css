@@ -515,9 +515,9 @@ button {
   outline: 2px solid var(--green);
   outline-offset: 2px;
 }
-/* 로그아웃: 대표 수상작 포스터 배경 + 어두운 그라데이션 */
+/* 로그아웃: 대표 수상작 포스터 배경 + Frame 99 빈티지 비네팅(상단·우측 순흑 + 스포트라이트) */
 .festival-card.card-out {
-  background: var(--card-out);
+  background: #000000;
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .card-out:hover {
@@ -526,31 +526,85 @@ button {
 .festival-card-bg {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   container-type: inline-size;
-  background: #0b0b0b;
+  background: #000000;
 }
 .festival-card-bg .poster-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  transform: scale(1.04);
+  filter: brightness(0.92) saturate(0.96);
 }
 .festival-card-bg .typo-poster {
   padding: 7cqw 8cqw;
 }
+/* 가장자리 미세 블러 — 타원 스포트라이트 바깥만 흐리게 */
+.festival-card-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  -webkit-mask-image: radial-gradient(
+    70% 62% at 32% 58%,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0) 55%,
+    rgba(0, 0, 0, 0.5) 80%,
+    #000000 100%
+  );
+  mask-image: radial-gradient(
+    70% 62% at 32% 58%,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0) 55%,
+    rgba(0, 0, 0, 0.5) 80%,
+    #000000 100%
+  );
+}
+/* 레이어드 그라데이션: 상단→하단, 우측→좌측, 타원형 radial spotlight */
 .festival-card-shade {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.82) 0%,
-    rgba(0, 0, 0, 0.36) 30%,
-    rgba(0, 0, 0, 0.12) 55%,
-    rgba(0, 0, 0, 0.5) 78%,
-    rgba(0, 0, 0, 0.86) 100%
-  );
+  background:
+    linear-gradient(
+      180deg,
+      #000000 0%,
+      rgba(0, 0, 0, 0.97) 10%,
+      rgba(0, 0, 0, 0.86) 18%,
+      rgba(0, 0, 0, 0.55) 24%,
+      rgba(0, 0, 0, 0.25) 30%,
+      rgba(0, 0, 0, 0.08) 36%,
+      rgba(0, 0, 0, 0) 44%,
+      rgba(0, 0, 0, 0) 60%,
+      rgba(0, 0, 0, 0.14) 70%,
+      rgba(0, 0, 0, 0.5) 82%,
+      rgba(0, 0, 0, 0.85) 93%,
+      rgba(0, 0, 0, 0.97) 100%
+    ),
+    linear-gradient(
+      270deg,
+      #000000 0%,
+      rgba(0, 0, 0, 0.98) 4%,
+      rgba(0, 0, 0, 0.9) 12%,
+      rgba(0, 0, 0, 0.62) 22%,
+      rgba(0, 0, 0, 0.3) 32%,
+      rgba(0, 0, 0, 0.1) 42%,
+      rgba(0, 0, 0, 0) 50%
+    ),
+    radial-gradient(
+      70% 62% at 32% 58%,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0) 45%,
+      rgba(0, 0, 0, 0.18) 70%,
+      rgba(0, 0, 0, 0.5) 85%,
+      rgba(0, 0, 0, 0.85) 100%,
+      rgba(0, 0, 0, 0.95) 120%
+    );
 }
 .festival-card-top {
   position: relative;
@@ -767,15 +821,42 @@ button {
 .typo-poster.as-bg .typo-poster-foot {
   display: none;
 }
+/* 홈 카드 배경용: 좌상단 카드 제목({회차}회 {영화제명}·{YYYY.MM})과 절대 겹치지 않게
+   제목을 카드 하단 쪽으로 내리고, 좌하단 `총 N` 배지·우하단 트로피 자리만 비워 둔다. */
+.typo-poster.as-bg {
+  justify-content: flex-end;
+  padding: 8cqw 8cqw 30cqw;
+  background-color: #000000;
+}
+.typo-poster.as-bg .typo-poster-glow {
+  background: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.5) 30%,
+    rgba(0, 0, 0, 0) 60%
+  );
+}
 .typo-poster.as-bg .typo-poster-body {
-  margin: auto 0;
+  margin: 0;
   gap: 2.4cqw;
+  padding-right: 22cqw;
 }
 .typo-poster.as-bg .typo-poster-title {
-  font-size: 13.5cqw;
+  font-size: 11.5cqw;
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 .typo-poster.as-bg .typo-poster-credit {
-  font-size: 4.4cqw;
+  font-size: 4.2cqw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.typo-poster.as-bg .typo-poster-watermark {
+  display: none;
 }
 .trophy-bluedragon {
   --accent: #5b8cff;
@@ -873,6 +954,13 @@ button {
     gap: 28px 16px;
   }
 }
+/* 데스크톱: 한 줄에 4개 카드 */
+@media (min-width: 1024px) {
+  .movie-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+}
 .poster-item {
   min-width: 0;
 }
@@ -934,6 +1022,7 @@ button {
 }
 .poster-credit {
   min-width: 0;
+  flex: 1 1 auto;
 }
 .poster-director {
   margin: 0;
@@ -997,6 +1086,61 @@ button {
   min-height: 32px;
   padding: 0 12px;
   font-size: 12.5px;
+}
+
+/* 4열 폭(약 220px 카드)에서 감독/연도와 버튼이 깔끔하게 한 줄에 들어가도록 */
+@media (min-width: 1024px) {
+  .poster-info {
+    gap: 6px;
+    padding: 0 2px;
+  }
+  .poster-director {
+    font-size: 14px;
+  }
+  .poster-year {
+    font-size: 12px;
+  }
+  .state-btn {
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    gap: 4px;
+  }
+  .state-btn-icon {
+    width: 14px;
+    height: 14px;
+  }
+  .poster-pill-title {
+    top: 10px;
+    left: 10px;
+    max-width: calc(100% - 20px);
+    padding: 5px 9px;
+    font-size: 13.5px;
+  }
+  .poster-pill-awards {
+    right: 8px;
+    bottom: 8px;
+    max-width: calc(100% - 16px);
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
+/* 서브페이지 포스터의 타이포 폴백은 알약(제목·수상명)과 겹치지 않게 상·하단 줄을 숨긴다 */
+.poster-media .typo-poster-top,
+.poster-media .typo-poster-foot {
+  display: none;
+}
+.poster-media .typo-poster-body {
+  margin: auto 0;
+  padding: 12cqw 4cqw 10cqw;
+  align-items: center;
+  text-align: center;
+}
+.poster-media .typo-poster-title {
+  font-size: 13cqw;
+}
+.poster-media .typo-poster-credit {
+  font-size: 4.2cqw;
 }
 
 @media (max-width: 420px) {
