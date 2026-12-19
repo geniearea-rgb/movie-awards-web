@@ -8529,15 +8529,8 @@ export const FESTIVALS: Festival[] = [
         "id": "the_king_and_the_clown_2005",
         "title": "왕의 남자",
         "meta": "이준익 감독 · 2005",
-        "awards": "작품상 · 감독상 · 남우조연상(유해진) · 각본상",
+        "awards": "작품상 · 감독상 · 남우주연상(감우성) · 남우조연상(유해진) · 각본상",
         "poster": "posters/the_king_and_the_clown_2005.jpg"
-      },
-      {
-        "id": "king_and_the_clown_2005",
-        "title": "왕의남자",
-        "meta": "이준익 감독 · 2005",
-        "awards": "남우주연상(감우성)",
-        "poster": "posters/king_and_the_clown_2005.jpg"
       },
       {
         "id": "you_are_my_sunshine_2005",

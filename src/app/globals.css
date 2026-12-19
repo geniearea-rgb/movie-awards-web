@@ -225,10 +225,10 @@ button {
 .user-progress {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  width: 220px;
+  gap: 5px;
+  width: 236px;
   min-width: 0;
-  flex: 0 1 220px;
+  flex: 0 1 236px;
   padding: 2px;
   border-radius: 10px;
   color: inherit;
@@ -246,12 +246,12 @@ button {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 6px;
+  gap: 7px;
   min-width: 0;
 }
 .user-avatar {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -274,7 +274,7 @@ button {
 }
 .user-progress-name {
   min-width: 0;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -283,47 +283,79 @@ button {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.user-progress-stats {
+.user-progress-row {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
   gap: 8px;
   min-width: 0;
-  line-height: 1;
 }
-.user-progress-count {
-  font-size: 12.5px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-.user-progress-done {
-  color: var(--green);
-}
-.user-progress-slash {
-  color: #9a9a9a;
-  font-weight: 600;
-}
-.user-progress-pct {
-  font-size: 12.5px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: var(--green);
-  white-space: nowrap;
-}
+/* 두꺼운 알약 진행률 바 — 초록 필(왼쪽에 본 수) + 트랙(오른쪽에 전체 수) */
 .user-progress-bar {
+  position: relative;
   display: block;
-  height: 5px;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 16px;
   border-radius: 999px;
-  background: #333333;
+  background: #444444;
+  /* 안쪽 숫자 크기 기준으로 필 최소 너비(ch·em)가 계산된다 */
+  font-size: 12.5px;
   overflow: hidden;
 }
 .user-progress-fill {
-  display: block;
-  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
   border-radius: 999px;
   background: var(--green);
-  transition: width 200ms ease-out;
+  transition: width 220ms ease-out;
+}
+.user-progress-done,
+.user-progress-total {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1em;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.user-progress-done {
+  left: 10px;
+  color: #111111;
+}
+/* 본 영화가 없을 때는 초록 필이 없으므로 트랙 위에서 밝은 글씨로 */
+.user-progress-done.is-empty {
+  color: #f5f5f5;
+}
+.user-progress-total {
+  right: 10px;
+  color: #f5f5f5;
+}
+/* 초록 필이 전체 수 글자까지 덮을 만큼 길어지면 어두운 글씨로 */
+.user-progress-total.is-on-fill {
+  color: #111111;
+}
+/* 막대가 아주 좁을 때(초소형 화면)는 안쪽 전체 수를 숨겨 숫자끼리 겹치지 않게 */
+.user-progress-bar.is-tight .user-progress-total {
+  display: none;
+}
+.user-progress-bar.is-tight .user-progress-done {
+  left: 5px;
+}
+.user-progress-pct {
+  flex-shrink: 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--green);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 /* 서브페이지·내 기록 상단 (뒤로가기 + 제목) */
@@ -430,24 +462,27 @@ button {
   .user-progress {
     width: 164px;
     flex-basis: 164px;
-    gap: 3px;
+    gap: 4px;
   }
   .user-progress-name {
     font-size: 12.5px;
   }
   .user-avatar {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
   }
   .user-avatar-fallback {
     font-size: 10px;
   }
-  .user-progress-count,
-  .user-progress-pct {
-    font-size: 11.5px;
+  .user-progress-row {
+    gap: 6px;
   }
   .user-progress-bar {
-    height: 4px;
+    height: 14px;
+    font-size: 11px;
+  }
+  .user-progress-pct {
+    font-size: 11.5px;
   }
 }
 
@@ -460,11 +495,28 @@ button {
     font-size: 17px;
   }
   .user-progress {
-    width: 96px;
-    flex-basis: 96px;
+    width: 104px;
+    flex-basis: 104px;
+    gap: 3px;
   }
   .user-progress-name {
     display: none;
+  }
+  .user-progress-row {
+    gap: 5px;
+  }
+  .user-progress-bar {
+    height: 13px;
+    font-size: 10px;
+  }
+  .user-progress-done {
+    left: 6px;
+  }
+  .user-progress-total {
+    right: 6px;
+  }
+  .user-progress-pct {
+    font-size: 10.5px;
   }
   .logout-btn {
     padding: 0 12px;
@@ -480,12 +532,11 @@ button {
     font-size: 16px;
   }
   .user-progress {
-    width: 86px;
-    flex-basis: 86px;
+    width: 96px;
+    flex-basis: 96px;
   }
-  .user-progress-count,
   .user-progress-pct {
-    font-size: 11px;
+    font-size: 10px;
   }
 }
 
@@ -691,7 +742,8 @@ button {
   padding: 10px 8px 8px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: radial-gradient(120% 140% at 50% 0%, #151515 0%, #0b0b0b 72%);
+  /* 그라데이션 없이 바탕과 같은 단색 #0F0F0F */
+  background: #0f0f0f;
 }
 .series-strip-track {
   display: grid;
