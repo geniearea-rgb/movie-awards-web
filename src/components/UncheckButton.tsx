@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { removeFromWatchedSnapshot } from "@/lib/watched-sync";
 
 type Props = {
   movieId: string;
@@ -40,6 +41,7 @@ export default function UncheckButton({ movieId, movieTitle }: Props) {
         .eq("movie_id", movieId);
 
       if (deleteError) throw deleteError;
+      removeFromWatchedSnapshot(movieId);
       router.refresh();
     } catch (err) {
       console.error("[watched_movies] delete failed:", err);

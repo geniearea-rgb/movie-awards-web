@@ -8,12 +8,14 @@ import { formatAwards, parseMeta } from "@/lib/meta";
 import { useWatched } from "@/lib/use-watched";
 import { ArrowLeftIcon, CheckIcon, SearchIcon } from "./icons";
 import Poster from "./Poster";
+import ScrollToTopButton from "./ScrollToTopButton";
 import SearchModal from "./SearchModal";
 import SignOutButton from "./SignOutButton";
 import UserProgressWidget from "./UserProgressWidget";
 
 type Props = {
   festival: Festival;
+  /** 로그인 사용자가 체크한 전체 영화 ID (이 영화제 밖 영화 포함 — 헤더 정복률 계산·동기화 기준) */
   initialWatched: string[];
   /** 로그인 사용자의 전체 고유 영화 중 본 영화 수 (서버 계산) */
   initialOverallDone: number;
@@ -209,6 +211,8 @@ export default function FestivalDetail({
         onToggle={toggleWatched}
         isLoggedIn={isLoggedIn}
       />
+
+      <ScrollToTopButton />
 
       {toast && (
         <div className="toast" role="status">

@@ -17,6 +17,7 @@ import {
   SearchIcon,
 } from "./icons";
 import Poster from "./Poster";
+import ScrollToTopButton from "./ScrollToTopButton";
 import SearchModal from "./SearchModal";
 import SignOutButton from "./SignOutButton";
 import UserProgressWidget from "./UserProgressWidget";
@@ -457,6 +458,8 @@ export default function HomeBoard({
         isLoggedIn={isLoggedIn}
         onOpenFestival={saveHomePosition}
       />
+
+      <ScrollToTopButton />
 
       {toast && (
         <div className="toast" role="status">

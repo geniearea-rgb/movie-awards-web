@@ -21,6 +21,7 @@ import {
 } from "@/lib/watched";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: "내 기록 · 어워드 수상",

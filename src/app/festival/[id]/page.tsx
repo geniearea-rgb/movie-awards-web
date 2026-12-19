@@ -11,6 +11,7 @@ import {
 } from "@/lib/watched";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -39,21 +40,19 @@ export default async function FestivalPage({ params }: PageProps) {
   const user = await getCurrentUser(supabase);
   const watchedIds = await getWatchedMovieIds(supabase, user?.id ?? null);
 
-  const festivalMovieIds = new Set(festival.movies.map((m) => m.id));
-  const festivalWatched = watchedIds.filter((movieId) =>
-    festivalMovieIds.has(movieId)
-  );
-
+  // 헤더의 전체 정복률(initialOverallDone + 이 영화제 체크 변화량)을 정확히 계산하고
+  // 클라이언트 동기화(Supabase 재조회)와 같은 기준으로 맞추기 위해, 이 영화제뿐 아니라
+  // 로그인 사용자가 체크한 전체 영화 ID 를 넘긴다.
   const allMovieIds = new Set(getAllMovieIds());
-  const initialOverallDone = watchedIds.filter((movieId) =>
+  const validWatched = watchedIds.filter((movieId) =>
     allMovieIds.has(movieId)
-  ).length;
+  );
 
   return (
     <FestivalDetail
       festival={festival}
-      initialWatched={festivalWatched}
-      initialOverallDone={initialOverallDone}
+      initialWatched={validWatched}
+      initialOverallDone={validWatched.length}
       overallTotal={allMovieIds.size}
       isLoggedIn={user !== null}
       displayName={user ? getUserDisplayName(user) : ""}

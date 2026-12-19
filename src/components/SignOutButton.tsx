@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { clearWatchedSnapshot } from "@/lib/watched-sync";
 
 export default function SignOutButton() {
   const router = useRouter();
@@ -18,6 +19,7 @@ export default function SignOutButton() {
     } catch (err) {
       console.error("[auth] signOut failed:", err);
     }
+    clearWatchedSnapshot();
     setBusy(false);
     router.push("/");
     router.refresh();
