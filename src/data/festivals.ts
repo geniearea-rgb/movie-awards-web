@@ -9,11 +9,46 @@ export type Movie = {
   poster: string;
 };
 
+export type TrophyKey =
+  | "bluedragon"
+  | "buil"
+  | "venice"
+  | "cannes"
+  | "baeksang"
+  | "oscar"
+  | "berlin"
+  | "globes";
+
 export type Festival = {
   id: string;
+  /** 기존 제목 (상세·내 기록 화면) 예: "26 청룡영화제" */
   title: string;
+  /** 기존 부제 예: "제47회 청룡영화상 · 2026.11" */
   subtitle: string;
+  /** 카드에 표시하는 짧은 제목: "{회차}회 {영화제명}" 예: "47회 청룡영화제" */
+  shortTitle: string;
+  /** 수상 연월 "YYYY.MM" 예: "2026.11" */
+  date: string;
+  /** 연도별 섹션 구분용 */
+  year: number;
+  /** 카드 우측 하단 트로피 일러스트 종류 */
+  trophy: TrophyKey;
   movies: Movie[];
+};
+
+/** public/trophies/ 의 트로피 일러스트 (검은 배경 PNG, 카드에서 screen 블렌드로 합성) */
+export const TROPHY_IMAGES: Record<
+  TrophyKey,
+  { src: string; alt: string }
+> = {
+  bluedragon: { src: "/trophies/bluedragon.png", alt: "청룡 트로피" },
+  buil: { src: "/trophies/buil.png", alt: "부일 트로피" },
+  venice: { src: "/trophies/venice.png", alt: "황금사자 트로피" },
+  cannes: { src: "/trophies/cannes.png", alt: "황금종려 트로피" },
+  baeksang: { src: "/trophies/baeksang.png", alt: "백상 트로피" },
+  oscar: { src: "/trophies/oscar.png", alt: "오스카 트로피" },
+  berlin: { src: "/trophies/berlin.png", alt: "황금곰 트로피" },
+  globes: { src: "/trophies/globes.png", alt: "골든글로브 트로피" },
 };
 
 export const FESTIVALS: Festival[] = [
@@ -21,6 +56,10 @@ export const FESTIVALS: Festival[] = [
     "id": "bluedragon-26",
     "title": "26 청룡영화제",
     "subtitle": "제47회 청룡영화상 · 2026.11",
+    "shortTitle": "47회 청룡영화제",
+    "date": "2026.11",
+    "year": 2026,
+    "trophy": "bluedragon",
     "movies": [
       {
         "id": "hope",
@@ -91,6 +130,10 @@ export const FESTIVALS: Festival[] = [
     "id": "buil-26",
     "title": "26 부일영화상",
     "subtitle": "제35회 부일영화상 · 2026.10",
+    "shortTitle": "35회 부일영화상",
+    "date": "2026.10",
+    "year": 2026,
+    "trophy": "buil",
     "movies": [
       {
         "id": "world_owner",
@@ -147,6 +190,10 @@ export const FESTIVALS: Festival[] = [
     "id": "venice-26",
     "title": "26 베니스 국제영화제",
     "subtitle": "제83회 베네치아 국제영화제 · 2026.09",
+    "shortTitle": "83회 베니스 국제영화제",
+    "date": "2026.09",
+    "year": 2026,
+    "trophy": "venice",
     "movies": [
       {
         "id": "woman_unknown",
@@ -168,6 +215,10 @@ export const FESTIVALS: Festival[] = [
     "id": "cannes-26",
     "title": "26 칸 영화제",
     "subtitle": "제79회 칸 국제영화제 · 2026.05",
+    "shortTitle": "79회 칸 영화제",
+    "date": "2026.05",
+    "year": 2026,
+    "trophy": "cannes",
     "movies": [
       {
         "id": "fjord",
@@ -210,6 +261,10 @@ export const FESTIVALS: Festival[] = [
     "id": "baeksang-26",
     "title": "26 백상예술대상",
     "subtitle": "제62회 백상예술대상 영화부문 · 2026.05",
+    "shortTitle": "62회 백상예술대상",
+    "date": "2026.05",
+    "year": 2026,
+    "trophy": "baeksang",
     "movies": [
       {
         "id": "king_warden",
@@ -280,6 +335,10 @@ export const FESTIVALS: Festival[] = [
     "id": "oscar-26",
     "title": "26 아카데미 시상식",
     "subtitle": "제98회 오스카 · 2026.03",
+    "shortTitle": "98회 아카데미 시상식",
+    "date": "2026.03",
+    "year": 2026,
+    "trophy": "oscar",
     "movies": [
       {
         "id": "one_battle",
@@ -329,6 +388,10 @@ export const FESTIVALS: Festival[] = [
     "id": "berlin-26",
     "title": "26 베를린 국제영화제",
     "subtitle": "제76회 베를리날레 · 2026.02",
+    "shortTitle": "76회 베를린 국제영화제",
+    "date": "2026.02",
+    "year": 2026,
+    "trophy": "berlin",
     "movies": [
       {
         "id": "yellow_letters",
@@ -357,6 +420,10 @@ export const FESTIVALS: Festival[] = [
     "id": "globes-26",
     "title": "26 골든글로브 시상식",
     "subtitle": "제83회 골든글로브 · 2026.01",
+    "shortTitle": "83회 골든글로브",
+    "date": "2026.01",
+    "year": 2026,
+    "trophy": "globes",
     "movies": [
       {
         "id": "hamnet",
@@ -406,6 +473,10 @@ export const FESTIVALS: Festival[] = [
     "id": "bluedragon-25",
     "title": "25 청룡영화제",
     "subtitle": "제46회 청룡영화상 · 2025.11",
+    "shortTitle": "46회 청룡영화제",
+    "date": "2025.11",
+    "year": 2025,
+    "trophy": "bluedragon",
     "movies": [
       {
         "id": "no_other_choice",
@@ -450,4 +521,19 @@ export function findMovie(movieId: string): { movie: Movie; festival: Festival }
     if (movie) return { movie, festival };
   }
   return undefined;
+}
+
+/** 연도 내림차순(같은 연도면 최신 수상일 순)으로 정렬한 영화제 목록 */
+export function getFestivalsSorted(): Festival[] {
+  return [...FESTIVALS].sort((a, b) => {
+    if (b.year !== a.year) return b.year - a.year;
+    return b.date.localeCompare(a.date);
+  });
+}
+
+/** 데이터에 있는 수상 연도 목록 (내림차순) 예: [2026, 2025] */
+export function getFestivalYears(): number[] {
+  const years = new Set<number>();
+  for (const festival of FESTIVALS) years.add(festival.year);
+  return Array.from(years).sort((a, b) => b - a);
 }

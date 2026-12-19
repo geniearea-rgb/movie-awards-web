@@ -1,10 +1,13 @@
-# 🎬 영화제 BEST — 독립 웹서비스
+# 🎬 어워드 수상 — 영화제 BEST
 
-청룡·백상·부일·칸·베니스·베를린·골든글로브·아카데미 영화제 수상작을 포스터로 모아 보고,
+청룡·백상·부일·칸·베니스·베를린·골든글로브·아카데미 영화제 수상작을 **골드 트로피 카드**로 모아 보고,
 **본 영화는 체크해서 계정에 저장**하는 도장 깨기 웹서비스입니다.
 
-- 비로그인 방문자: 영화제 목록 · 수상작 포스터 · 상세 화면을 로그인 없이 모두 볼 수 있음
-- `봤다면 체크` 클릭 → **"내 기록을 저장하려면 3초 로그인"** 모달 → **Google / Kakao 로그인**
+- 비로그인 방문자: 영화제 카드 그리드 · 수상작 포스터 · 상세 화면을 로그인 없이 모두 볼 수 있음
+- 첫 화면: Figma 시안 그대로 — 상단 **어워드 수상** 헤더(검색창 + 파란 로그인 버튼), **연도별 섹션**(`2026 수상작`, `2025 수상작`), 우측 위 **연도 필터 드롭다운**(전체 / 2026 / 2025), 6열 카드 그리드
+- 카드: `47회 청룡영화제`·`2026.11` 같은 짧은 제목/날짜, 좌측 하단 **초록 원형 도넛 게이지**(`4/7`), 우측 하단 **영화제 별 골드 트로피**(`public/trophies/`)
+- 상단 검색창: 영화 제목·감독·수상 내역·영화제 이름으로 검색하면 어느 영화제, 언제 수상했는지와 함께 결과가 떠오르고, 결과에서 바로 **체크/체크 해제**하거나 **영화제 상세로 이동** 가능
+- `봤다면 체크` 클릭 → 비로그인이면 **"내 기록을 저장하려면 3초 로그인"** 모달 → **Google / Kakao 로그인**
 - 로그인 완료(`/auth/callback`) → 방금 누른 영화가 자동으로 DB에 저장되고 **내 기록(`/me`)** 페이지로 이동
 - 로그인 상태: 유저별 체크 기록이 Supabase(`watched_movies`)에 저장되어 새로고침·다른 기기에서도 유지
 
@@ -12,7 +15,7 @@
 
 | 주소 | 설명 |
 | --- | --- |
-| `/` | 영화제 목록 (비로그인도 조회 가능) |
+| `/` | 어워드 수상 홈 — 연도별 카드 그리드, 연도 필터, 영화 검색(비로그인도 조회 가능) |
 | `/festival/[id]` | 영화제 상세 — 수상작 포스터·체크 버튼·전체/안 본 영화/본 영화 필터 |
 | `/me` | 내 기록 — 전체 진행률, 영화제별 진행률, 본 영화 목록, 로그아웃 (비로그인 시 로그인 카드) |
 | `/auth/callback` | Supabase OAuth 코드 교환 + 눌렀던 영화 자동 저장 콜백 |
@@ -21,21 +24,25 @@
 
 ```
 movie-awards-web/
-├─ public/posters/             # 포스터 이미지 31장 (mini-apps/movie-awards/posters 에서 복사)
+├─ public/
+│  ├─ posters/                # 포스터 이미지 31장 (mini-apps/movie-awards/posters 에서 복사)
+│  └─ trophies/               # 영화제별 골드 트로피 일러스트 8종 (검은 배경 PNG, 카드에서 screen 블렌드)
 ├─ src/
 │  ├─ app/
 │  │  ├─ layout.tsx / globals.css
-│  │  ├─ page.tsx              # 영화제 목록 (/)
+│  │  ├─ page.tsx              # 어워드 수상 홈 (/)
 │  │  ├─ festival/[id]/page.tsx
 │  │  ├─ me/page.tsx           # 내 기록 (/me)
 │  │  ├─ auth/callback/route.ts
 │  │  ├─ not-found.tsx / icon.svg
 │  ├─ components/
+│  │  ├─ HomeBoard.tsx         # 헤더 검색·연도 필터·카드 그리드·검색 결과·체크 토글
 │  │  ├─ FestivalDetail.tsx    # 체크 토글 + 로그인 유도 모달
 │  │  ├─ LoginModal.tsx / LoginPanel.tsx / SignOutButton.tsx / UncheckButton.tsx
 │  │  └─ icons.tsx
-│  ├─ data/festivals.ts        # 영화제·수상작 데이터 (data.js 변환본)
+│  ├─ data/festivals.ts        # 영화제·수상작 데이터 (shortTitle·date·year·trophy 포함)
 │  └─ lib/
+│     ├─ search.ts             # 제목·감독·수상·영화제 이름 검색
 │     ├─ auth-client.ts        # 로그인 시작, 눌렀던 영화 기억
 │     ├─ watched.ts            # 서버에서 내 체크 목록 읽기
 │     └─ supabase/ (config.ts, client.ts, server.ts)
@@ -208,12 +215,17 @@ vercel --prod     # 운영 배포
     id: "blue-dragon-27",
     title: "27 청룡영화제",
     subtitle: "제48회 청룡영화상 · 2027.11",
+    shortTitle: "48회 청룡영화제",   // 카드에 보이는 짧은 제목
+    date: "2027.11",                  // 카드 날짜 + 연도 섹션 구분
+    year: 2027,
+    trophy: "bluedragon",             // bluedragon | buil | venice | cannes | baeksang | oscar | berlin | globes
     movies: [
       { id: "some_movie", title: "영화 제목", meta: "감독 · 2027", awards: "최우수작품상", poster: "posters/some_movie.jpg" },
     ],
   }
   ```
 - 포스터: `public/posters/` 에 `some_movie.jpg` 저장
+- 트로피: `public/trophies/` 의 검은 배경 PNG를 쓰고, 새 트로피는 `TROPHY_IMAGES`에 한 줄 추가 (카드에서 `mix-blend-mode: screen`으로 합성되어 검은 배경이 사라짐)
 - `movie.id`는 **영화마다 고유하게** 정하고, 여러 영화제에 같은 영화가 오르면 **같은 id**를 쓰면 한 번 체크할 때 모든 영화제에서 함께 체크됩니다.
 - 수정 후 `git push`(또는 `vercel --prod`)하면 자동 반영. Supabase는 그대로 씁니다.
 

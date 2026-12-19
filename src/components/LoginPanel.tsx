@@ -6,7 +6,7 @@ import {
   startOAuthLogin,
   type OAuthProvider,
 } from "@/lib/auth-client";
-import { GoogleIcon, KakaoIcon, TrophyIcon } from "./icons";
+import { GoldTrophyIcon, GoogleIcon, KakaoIcon } from "./icons";
 import type { LoginNotice } from "./LoginModal";
 
 export default function LoginPanel() {
@@ -40,7 +40,7 @@ export default function LoginPanel() {
 
   return (
     <section className="login-card">
-      <TrophyIcon className="login-card-icon" />
+      <GoldTrophyIcon className="login-card-icon" />
       <h2>내가 본 영화, 기기에 상관없이 저장</h2>
       <p>
         Google 또는 Kakao 계정으로 3초 로그인하면 영화제별 도장 깨기 기록이

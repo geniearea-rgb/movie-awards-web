@@ -1,8 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#111214"/>
-  <path d="M20 13h24v13c0 8.7-5.4 15.6-12 15.6S20 34.7 20 26V13z" fill="#22C55E"/>
-  <path d="M20 18h-7v4.5c0 5.2 3 9 7.8 10" fill="none" stroke="#22C55E" stroke-width="4" stroke-linecap="round"/>
-  <path d="M44 18h7v4.5c0 5.2-3 9-7.8 10" fill="none" stroke="#22C55E" stroke-width="4" stroke-linecap="round"/>
-  <rect x="29" y="41" width="6" height="6" fill="#22C55E"/>
-  <rect x="21" y="47" width="22" height="5" rx="2.5" fill="#22C55E"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD75E"/>
+      <stop offset="0.55" stop-color="#F2AD1C"/>
+      <stop offset="1" stop-color="#C9860B"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#000000"/>
+  <path d="M19 12h26v15.5c0 7.2-5.8 13-13 13s-13-5.8-13-13V12z" fill="url(#g)"/>
+  <path d="M19 16H12v4.5c0 5.6 3.8 10.3 9.2 11.6" fill="none" stroke="#E7A114" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M45 16h7v4.5c0 5.6-3.8 10.3-9.2 11.6" fill="none" stroke="#E7A114" stroke-width="4.4" stroke-linecap="round"/>
+  <rect x="29.3" y="39.5" width="5.4" height="6" fill="#D18F0D"/>
+  <rect x="22.5" y="45" width="19" height="5" rx="2.2" fill="#E7A114"/>
+  <rect x="19" y="49.5" width="26" height="5.5" rx="2.4" fill="#C9860B"/>
 </svg>
