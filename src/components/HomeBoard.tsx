@@ -32,6 +32,28 @@ type Props = {
   saveFailed?: boolean;
 };
 
+/** 영화제 상세로 떠날 때 저장하는 홈 스크롤·연도 필터 상태 */
+const HOME_STATE_KEY = "ma_home_state_v1";
+
+type HomeSavedState = {
+  scrollY: number;
+  yearFilter: string;
+  ts: number;
+};
+
+function readHomeState(): HomeSavedState | null {
+  try {
+    const raw = sessionStorage.getItem(HOME_STATE_KEY);
+    if (!raw) return null;
+    const saved = JSON.parse(raw) as HomeSavedState;
+    if (!saved || typeof saved.scrollY !== "number") return null;
+    if (Date.now() - (saved.ts || 0) > 30 * 60 * 1000) return null;
+    return saved;
+  } catch {
+    return null;
+  }
+}
+
 function DonutGauge({ done, total }: { done: number; total: number }) {
   const size = 52;
   const stroke = 7;
@@ -78,11 +100,14 @@ function FestivalCard({
   done,
   total,
   isLoggedIn,
+  onOpen,
 }: {
   festival: Festival;
   done: number;
   total: number;
   isLoggedIn: boolean;
+  /** 상세로 이동하기 직전에 홈 스크롤 위치를 저장한다 */
+  onOpen: () => void;
 }) {
   const trophy = TROPHY_IMAGES[festival.trophy];
   const allDone = total > 0 && done === total;
@@ -94,6 +119,7 @@ function FestivalCard({
         href={`/festival/${festival.id}`}
         className="festival-card card-out"
         aria-label={`${festival.shortTitle} ${festival.date}, 수상작 총 ${total}편`}
+        onClick={onOpen}
       >
         <div className="festival-card-bg" aria-hidden="true">
           {representative && (
@@ -123,6 +149,7 @@ function FestivalCard({
       href={`/festival/${festival.id}`}
       className={`festival-card card-in${allDone ? " all-done" : ""}`}
       aria-label={`${festival.shortTitle} ${festival.date}, ${total}편 중 ${done}편 봄`}
+      onClick={onOpen}
     >
       <div className="festival-card-bg" aria-hidden="true">
         {representative && (
@@ -166,6 +193,8 @@ export default function HomeBoard({
   );
   const [yearFilter, setYearFilter] = useState<string>("all");
   const [searchOpen, setSearchOpen] = useState(false);
+  // 상세 페이지에서 돌아왔을 때 복원할 스크롤 위치 (null이면 복원 중 아님)
+  const [pendingRestore, setPendingRestore] = useState<number | null>(null);
 
   const overallTotal = allMovieIds.length;
   const overallDone = useMemo(
@@ -186,6 +215,108 @@ export default function HomeBoard({
     url.searchParams.delete("save");
     window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
   }, [savedTitle, saveFailed]);
+
+  // 영화제 카드를 누르기 직전, 현재 스크롤 위치와 연도 필터를 sessionStorage에 남긴다.
+  // (뒤로가기로 홈에 돌아왔을 때 정확히 그 위치·연도로 되돌리기 위함)
+  const saveHomePosition = () => {
+    try {
+      const payload: HomeSavedState = {
+        scrollY: window.scrollY,
+        yearFilter: activeYear,
+        ts: Date.now(),
+      };
+      sessionStorage.setItem(HOME_STATE_KEY, JSON.stringify(payload));
+    } catch {
+      // sessionStorage를 못 쓰는 환경(프라이빗 모드 등)이면 그냥 이동만 한다.
+    }
+  };
+
+  // 홈이 새로 마운트될 때(상세에서 뒤로가기 등) 저장된 상태가 있으면 연도 필터를 먼저 되돌리고,
+  // 스크롤 복원은 다음 이펙트에서 레이아웃이 잡힌 뒤에 수행한다.
+  useEffect(() => {
+    const saved = readHomeState();
+    if (!saved) return;
+    if (
+      saved.yearFilter &&
+      saved.yearFilter !== "all" &&
+      years.includes(Number(saved.yearFilter))
+    ) {
+      setYearFilter(saved.yearFilter);
+    }
+    setPendingRestore(saved.scrollY);
+  }, [years]);
+
+  // bfcache(브라우저 뒤로가기 캐시)·popstate(클라이언트 라우터 뒤로가기)로 돌아온 경우에도 같은 복원을 시도한다.
+  useEffect(() => {
+    const restoreFromSaved = () => {
+      const saved = readHomeState();
+      if (!saved) return;
+      if (
+        saved.yearFilter &&
+        saved.yearFilter !== "all" &&
+        years.includes(Number(saved.yearFilter))
+      ) {
+        setYearFilter(saved.yearFilter);
+      }
+      setPendingRestore(saved.scrollY);
+    };
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) restoreFromSaved();
+    };
+    window.addEventListener("pageshow", onPageShow);
+    window.addEventListener("popstate", restoreFromSaved);
+    return () => {
+      window.removeEventListener("pageshow", onPageShow);
+      window.removeEventListener("popstate", restoreFromSaved);
+    };
+  }, [years]);
+
+  // 레이아웃(필터 적용·카드 렌더)이 완료되어 문서 높이가 충분해질 때까지 rAF로 기다렸다가 스크롤을 복원한다.
+  useEffect(() => {
+    if (pendingRestore === null) return;
+    const target = pendingRestore;
+    let cancelled = false;
+    let rafA = 0;
+    let rafB = 0;
+    let tries = 0;
+
+    const finish = () => {
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      window.scrollTo(0, Math.min(target, maxScroll));
+      try {
+        sessionStorage.removeItem(HOME_STATE_KEY);
+      } catch {
+        // ignore
+      }
+      setPendingRestore(null);
+    };
+
+    const attempt = () => {
+      if (cancelled) return;
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      if (maxScroll >= target - 2 || tries >= 90) {
+        finish();
+        return;
+      }
+      tries += 1;
+      rafB = requestAnimationFrame(attempt);
+    };
+
+    rafA = requestAnimationFrame(() => {
+      rafB = requestAnimationFrame(attempt);
+    });
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafA);
+      cancelAnimationFrame(rafB);
+    };
+  }, [pendingRestore, activeYear]);
 
   return (
     <>
@@ -307,6 +438,7 @@ export default function HomeBoard({
                       done={done}
                       total={festival.movies.length}
                       isLoggedIn={isLoggedIn}
+                      onOpen={saveHomePosition}
                     />
                   );
                 })}
@@ -323,6 +455,7 @@ export default function HomeBoard({
         pendingIds={pendingIds}
         onToggle={toggleWatched}
         isLoggedIn={isLoggedIn}
+        onOpenFestival={saveHomePosition}
       />
 
       {toast && (

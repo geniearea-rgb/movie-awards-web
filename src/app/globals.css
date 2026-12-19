@@ -1164,7 +1164,9 @@ button {
 .poster-media .poster-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* 세로 전단 포스터 전체가 잘리지 않고 보이도록 (비율이 2:3과 달라도 여백만 생김) */
+  object-fit: contain;
+  background: #0b0b0b;
   display: block;
   transition: transform 260ms ease-out;
 }
@@ -1473,7 +1475,8 @@ button {
 .search-result-poster .poster-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #0a0a0a;
 }
 .search-result-body {
   flex: 1;
@@ -1847,7 +1850,8 @@ button {
 .me-poster .poster-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #0a0a0a;
 }
 .movie-body {
   display: flex;

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useMemo, useState, type MouseEvent } from "react";
 import type { Festival } from "@/data/festivals";
 import { formatAwards, parseMeta } from "@/lib/meta";
 import { useWatched } from "@/lib/use-watched";
@@ -40,6 +41,7 @@ export default function FestivalDetail({
   displayName,
   avatarUrl,
 }: Props) {
+  const router = useRouter();
   const { watched, pendingIds, toggleWatched, toast } = useWatched(
     initialWatched,
     isLoggedIn
@@ -56,6 +58,20 @@ export default function FestivalDetail({
   const [filter, setFilter] = useState<Filter>("all");
   const [searchOpen, setSearchOpen] = useState(false);
 
+  // 홈에서 넘어온 경우(저장된 스크롤 상태가 있음) 브라우저 뒤로가기로 돌아가
+  // 홈의 이전 스크롤 위치를 다시 복원한다. 그렇지 않으면 기본 링크("/")로 이동한다.
+  const handleBack = (event: MouseEvent<HTMLAnchorElement>) => {
+    try {
+      const hasSavedHome = sessionStorage.getItem("ma_home_state_v1") !== null;
+      if (hasSavedHome && window.history.length > 1) {
+        event.preventDefault();
+        router.back();
+      }
+    } catch {
+      // sessionStorage를 못 쓰면 기본 링크로 이동
+    }
+  };
+
   const filteredMovies = useMemo(() => {
     return festival.movies.filter((m) => {
       const w = watched.has(m.id);
@@ -70,7 +86,12 @@ export default function FestivalDetail({
       <header className="topbar topbar-detail">
         <div className="topbar-inner">
           <div className="detail-brand">
-            <Link href="/" className="back-link back-link-icon" aria-label="영화제 목록으로">
+            <Link
+              href="/"
+              className="back-link back-link-icon"
+              aria-label="영화제 목록으로"
+              onClick={handleBack}
+            >
               <ArrowLeftIcon className="glyph" />
             </Link>
             <h1 className="detail-title">{festival.shortTitle}</h1>

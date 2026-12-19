@@ -13,6 +13,8 @@ type Props = {
   pendingIds: Set<string>;
   onToggle: (movieId: string) => void;
   isLoggedIn: boolean;
+  /** 영화제 상세로 이동하기 직전 호출 (홈 스크롤 위치 저장용) */
+  onOpenFestival?: () => void;
 };
 
 const SUGGESTIONS = ["청룡", "황금종려상", "봉준호", "아카데미", "2024"];
@@ -24,6 +26,7 @@ export default function SearchModal({
   pendingIds,
   onToggle,
   isLoggedIn,
+  onOpenFestival,
 }: Props) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -161,7 +164,10 @@ export default function SearchModal({
                             <Link
                               href={`/festival/${festival.id}`}
                               className="search-hit"
-                              onClick={onClose}
+                              onClick={() => {
+                                onOpenFestival?.();
+                                onClose();
+                              }}
                             >
                               <span className="search-hit-head">
                                 <span className="search-hit-fest">
