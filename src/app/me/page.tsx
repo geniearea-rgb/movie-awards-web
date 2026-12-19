@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import FloatingBackButton from "@/components/FloatingBackButton";
 import Poster from "@/components/Poster";
 import SignOutButton from "@/components/SignOutButton";
 import UncheckButton from "@/components/UncheckButton";
@@ -272,6 +273,8 @@ export default async function MePage({ searchParams }: MePageProps) {
           ))}
         </div>
       </main>
+
+      <FloatingBackButton />
     </>
   );
 }

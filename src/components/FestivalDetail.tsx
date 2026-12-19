@@ -7,6 +7,7 @@ import type { Festival } from "@/data/festivals";
 import { formatAwards, parseMeta } from "@/lib/meta";
 import { useWatched } from "@/lib/use-watched";
 import { ArrowLeftIcon, CheckIcon, SearchIcon } from "./icons";
+import FloatingBackButton from "./FloatingBackButton";
 import Poster from "./Poster";
 import ScrollToTopButton from "./ScrollToTopButton";
 import SearchModal from "./SearchModal";
@@ -213,6 +214,7 @@ export default function FestivalDetail({
       />
 
       <ScrollToTopButton />
+      <FloatingBackButton />
 
       {toast && (
         <div className="toast" role="status">

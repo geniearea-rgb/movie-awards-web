@@ -1,0 +1,256 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState, type MouseEvent } from "react";
+import {
+  getSeriesYearEntries,
+  type FestivalSeries,
+} from "@/lib/festival-series";
+import { formatAwards, parseMeta } from "@/lib/meta";
+import { useWatched } from "@/lib/use-watched";
+import { ArrowLeftIcon, CheckIcon, ChevronDownIcon, SearchIcon } from "./icons";
+import FloatingBackButton from "./FloatingBackButton";
+import Poster from "./Poster";
+import ScrollToTopButton from "./ScrollToTopButton";
+import SearchModal from "./SearchModal";
+import SignOutButton from "./SignOutButton";
+import UserProgressWidget from "./UserProgressWidget";
+
+type Props = {
+  series: FestivalSeries;
+  /** 로그인 사용자가 체크한 전체 영화 ID (이 영화제 밖 영화 포함 — 헤더 정복률 계산·동기화 기준) */
+  initialWatched: string[];
+  /** 로그인 사용자의 전체 고유 영화 중 본 영화 수 (서버 계산) */
+  initialOverallDone: number;
+  /** 전체 고유 영화 수 */
+  overallTotal: number;
+  isLoggedIn: boolean;
+  displayName: string;
+  avatarUrl: string | null;
+};
+
+/**
+ * 영화제별 연도 페이지 (`/award/[series]`).
+ * 홈의 연도별 섹션과 같은 스타일로, 이 영화제의 회차를 최신 연도부터 나열하고
+ * 영화제 상세(FestivalDetail)와 같은 4열 포스터 카드 그리드로 수상작을 보여 준다.
+ */
+export default function SeriesDetail({
+  series,
+  initialWatched,
+  initialOverallDone,
+  overallTotal,
+  isLoggedIn,
+  displayName,
+  avatarUrl,
+}: Props) {
+  const router = useRouter();
+  const { watched, pendingIds, toggleWatched, toast } = useWatched(
+    initialWatched,
+    isLoggedIn
+  );
+
+  // 이 페이지에서 체크를 바꾼 만큼 헤더의 전체 정복률도 함께 움직인다.
+  const overallDone = Math.max(
+    0,
+    Math.min(
+      overallTotal,
+      initialOverallDone + (watched.size - initialWatched.length)
+    )
+  );
+
+  const [yearFilter, setYearFilter] = useState<string>("all");
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  const years = series.years;
+  const activeYear = years.includes(Number(yearFilter)) ? yearFilter : "all";
+  const visibleYears =
+    activeYear === "all" ? years : years.filter((y) => String(y) === activeYear);
+  const oldestYear = years.length > 0 ? years[years.length - 1] : 0;
+  const newestYear = years.length > 0 ? years[0] : 0;
+
+  // 홈에서 넘어온 경우(저장된 스크롤 상태가 있음) 브라우저 뒤로가기로 돌아가
+  // 홈의 이전 스크롤 위치를 다시 복원한다. 그렇지 않으면 기본 링크("/")로 이동한다.
+  const handleBack = (event: MouseEvent<HTMLAnchorElement>) => {
+    try {
+      const hasSavedHome = sessionStorage.getItem("ma_home_state_v1") !== null;
+      if (hasSavedHome && window.history.length > 1) {
+        event.preventDefault();
+        router.back();
+      }
+    } catch {
+      // sessionStorage를 못 쓰면 기본 링크로 이동
+    }
+  };
+
+  return (
+    <>
+      <header className="topbar topbar-detail">
+        <div className="topbar-inner">
+          <div className="detail-brand">
+            <Link
+              href="/"
+              className="back-link back-link-icon"
+              aria-label="영화제 목록으로"
+              onClick={handleBack}
+            >
+              <ArrowLeftIcon className="glyph" />
+            </Link>
+            <h1 className="detail-title">{series.name}</h1>
+          </div>
+
+          <div className="topbar-actions">
+            {isLoggedIn && (
+              <UserProgressWidget
+                displayName={displayName}
+                avatarUrl={avatarUrl}
+                done={overallDone}
+                total={overallTotal}
+              />
+            )}
+
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label="영화 검색"
+              onClick={() => setSearchOpen(true)}
+            >
+              <SearchIcon className="icon-btn-glyph" />
+            </button>
+            {isLoggedIn ? (
+              <SignOutButton />
+            ) : (
+              <Link href="/login" className="login-cta">
+                로그인
+              </Link>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <main className="wrap detail-wrap">
+        <div className="filter-row series-toolbar">
+          <div className="series-toolbar-meta">
+            <span className="detail-count">총 {series.total}편</span>
+            {years.length > 0 && (
+              <span className="series-toolbar-sub">
+                {oldestYear === newestYear
+                  ? `${newestYear}년`
+                  : `${oldestYear}~${newestYear}`}{" "}
+                · {series.editions.length}개 회차
+              </span>
+            )}
+          </div>
+          <div className="year-filter">
+            <select
+              className="year-select"
+              aria-label="연도 선택"
+              value={activeYear}
+              onChange={(event) => setYearFilter(event.target.value)}
+            >
+              <option value="all">전체</option>
+              {years.map((y) => (
+                <option key={y} value={String(y)}>
+                  {y}
+                </option>
+              ))}
+            </select>
+            <ChevronDownIcon className="year-select-caret" />
+          </div>
+        </div>
+
+        {visibleYears.map((year) => {
+          const entries = getSeriesYearEntries(series, year);
+          const editions = series.editions.filter((e) => e.year === year);
+          const editionLabel = editions
+            .map((e) => e.subtitle.split(" · ")[0])
+            .join(" · ");
+
+          return (
+            <section key={year} className="series-year">
+              <div className="section-head">
+                <div className="section-head-left">
+                  <h2 className="section-heading">{year} 수상작</h2>
+                  {editionLabel && (
+                    <span className="series-edition-sub">{editionLabel}</span>
+                  )}
+                </div>
+                <span className="series-year-count">
+                  총 {entries.length}편
+                </span>
+              </div>
+
+              <div className="movie-grid">
+                {entries.map(({ movie: m, festival: edition }) => {
+                  const w = watched.has(m.id);
+                  const busy = pendingIds.has(m.id);
+                  const { director, year: releaseYear } = parseMeta(m.meta);
+                  return (
+                    <article
+                      key={`${edition.id}-${m.id}`}
+                      className={`poster-item${w ? " watched" : ""}`}
+                    >
+                      <div className="poster-media">
+                        <Poster movie={m} festival={edition} />
+                        <span className="poster-pill poster-pill-title">
+                          {m.title}
+                        </span>
+                        <span className="poster-pill poster-pill-awards">
+                          {formatAwards(m.awards)}
+                        </span>
+                      </div>
+
+                      <div className="poster-info">
+                        <div className="poster-credit">
+                          <p className="poster-director">{director}</p>
+                          {releaseYear && (
+                            <p className="poster-year">{releaseYear}</p>
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          className={`state-btn${w ? " watched" : ""}`}
+                          aria-pressed={w}
+                          disabled={busy}
+                          aria-busy={busy}
+                          onClick={() => toggleWatched(m.id)}
+                        >
+                          {w ? (
+                            <>
+                              <CheckIcon className="state-btn-icon" />
+                              <span>본 영화</span>
+                            </>
+                          ) : (
+                            <span>안 본 영화</span>
+                          )}
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </main>
+
+      <SearchModal
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        watched={watched}
+        pendingIds={pendingIds}
+        onToggle={toggleWatched}
+        isLoggedIn={isLoggedIn}
+      />
+
+      <ScrollToTopButton />
+      <FloatingBackButton />
+
+      {toast && (
+        <div className="toast" role="status">
+          {toast}
+        </div>
+      )}
+    </>
+  );
+}

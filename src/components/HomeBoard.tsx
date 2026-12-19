@@ -9,6 +9,7 @@ import {
   TROPHY_IMAGES,
   type Festival,
 } from "@/data/festivals";
+import { FESTIVAL_SERIES, countSeriesWatched } from "@/lib/festival-series";
 import { useWatched } from "@/lib/use-watched";
 import {
   CheckCircleIcon,
@@ -53,6 +54,69 @@ function readHomeState(): HomeSavedState | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * 헤더 바로 아래 11개 영화제를 한 줄로 나열한 트로피 스트립.
+ * - 로그인 전: 영화제별 등록 수상작 수(총 N편)
+ * - 로그인 후: 본 영화(연두색) / 전체 영화 수 — 체크하는 즉시 함께 움직인다.
+ * - 누르면 `/award/{slug}` (영화제별 연도 페이지)로 이동한다.
+ */
+function SeriesStrip({
+  watched,
+  isLoggedIn,
+  onOpen,
+}: {
+  watched: Set<string>;
+  isLoggedIn: boolean;
+  /** 시리즈 페이지로 떠나기 직전에 홈 스크롤 위치를 저장한다 */
+  onOpen: () => void;
+}) {
+  return (
+    <nav className="series-strip" aria-label="영화제별 수상작 보기">
+      <div className="series-strip-track">
+        {FESTIVAL_SERIES.map((series) => {
+          const done = isLoggedIn ? countSeriesWatched(series, watched) : 0;
+          return (
+            <Link
+              key={series.slug}
+              href={`/award/${series.slug}`}
+              className="series-chip"
+              onClick={onOpen}
+              aria-label={
+                isLoggedIn
+                  ? `${series.name}, ${series.total}편 중 ${done}편 봄`
+                  : `${series.name}, 수상작 총 ${series.total}편`
+              }
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="series-chip-trophy"
+                src={series.trophyImage.src}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+              />
+              <span className="series-chip-name">{series.shortLabel}</span>
+              {isLoggedIn ? (
+                <span className="series-chip-count">
+                  <span
+                    className={`series-done${done > 0 ? " has-watched" : ""}`}
+                  >
+                    {done}
+                  </span>
+                  {" / "}
+                  {series.total}
+                </span>
+              ) : (
+                <span className="series-chip-count">총 {series.total}편</span>
+              )}
+            </Link>
+          );
+        })}
+      </div>
+    </nav>
+  );
 }
 
 function DonutGauge({ done, total }: { done: number; total: number }) {
@@ -393,6 +457,12 @@ export default function HomeBoard({
             영화제 화면에서 다시 체크해 주세요.
           </div>
         )}
+
+        <SeriesStrip
+          watched={watched}
+          isLoggedIn={isLoggedIn}
+          onOpen={saveHomePosition}
+        />
 
         {visibleYears.map((year, index) => {
           const festivals = sortedFestivals.filter((f) => f.year === year);

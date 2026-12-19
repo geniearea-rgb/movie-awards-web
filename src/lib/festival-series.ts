@@ -1,0 +1,127 @@
+import {
+  FESTIVALS,
+  TROPHY_IMAGES,
+  type Festival,
+  type Movie,
+  type TrophyKey,
+} from "@/data/festivals";
+
+/**
+ * 영화제 "시리즈"(연도별 회차를 묶은 하나의 영화제) 도우미.
+ *
+ * `src/data/festivals.ts` 의 FESTIVALS 는 회차 단위(예: "bluedragon-26", "bluedragon-25")라서
+ * 홈 상단의 11개 영화제 스트립과 영화제별 연도 페이지(`/award/[series]`)에서는
+ * 같은 trophy 키를 쓰는 회차들을 하나의 시리즈로 묶어 보여 준다.
+ * 기존 영화·영화제 ID 는 그대로 두고 읽기만 한다.
+ */
+
+export type FestivalSeriesMeta = {
+  /** URL 슬러그 (`/award/{slug}`) */
+  slug: string;
+  /** FESTIVALS[].trophy 와 연결되는 키 */
+  trophy: TrophyKey;
+  /** 상세 페이지 제목·접근성 라벨에 쓰는 이름 */
+  name: string;
+  /** 홈 11개 한 줄 스트립에 쓰는 짧은 이름 */
+  shortLabel: string;
+};
+
+/** 홈 스트립에 나열하는 순서 (TROPHY_IMAGES 순서와 동일) */
+export const FESTIVAL_SERIES_META: FestivalSeriesMeta[] = [
+  { slug: "bluedragon", trophy: "bluedragon", name: "청룡영화상", shortLabel: "청룡" },
+  { slug: "buil", trophy: "buil", name: "부일영화상", shortLabel: "부일" },
+  { slug: "venice", trophy: "venice", name: "베니스 국제영화제", shortLabel: "베니스" },
+  { slug: "cannes", trophy: "cannes", name: "칸 영화제", shortLabel: "칸" },
+  { slug: "baeksang", trophy: "baeksang", name: "백상예술대상", shortLabel: "백상" },
+  { slug: "oscar", trophy: "oscar", name: "아카데미 시상식", shortLabel: "아카데미" },
+  { slug: "berlin", trophy: "berlin", name: "베를린 국제영화제", shortLabel: "베를린" },
+  { slug: "globes", trophy: "globes", name: "골든글로브", shortLabel: "골든글로브" },
+  { slug: "bafta", trophy: "bafta", name: "영국 BAFTA", shortLabel: "BAFTA" },
+  { slug: "daejong", trophy: "daejong", name: "대종상영화제", shortLabel: "대종상" },
+  { slug: "biff", trophy: "biff", name: "부산국제영화제", shortLabel: "부산국제" },
+];
+
+export type FestivalSeries = FestivalSeriesMeta & {
+  /** public/trophies/ 트로피 이미지 (검은 배경 PNG · screen 블렌드용) */
+  trophyImage: { src: string; alt: string };
+  /** 최신 연도(같은 연도면 최신 수상일)부터 정렬한 회차들 */
+  editions: Festival[];
+  /** 이 시리즈의 수상 연도 (내림차순) */
+  years: number[];
+  /** 이 시리즈에 등록된 고유 영화 ID (여러 회차 중복 제거) */
+  movieIds: string[];
+  /** 고유 영화 수 — 스트립 카운터의 전체 값 */
+  total: number;
+};
+
+function sortEditions(a: Festival, b: Festival): number {
+  if (b.year !== a.year) return b.year - a.year;
+  return b.date.localeCompare(a.date);
+}
+
+const ALL_SERIES: FestivalSeries[] = FESTIVAL_SERIES_META.map((meta) => {
+  const editions = FESTIVALS.filter((f) => f.trophy === meta.trophy).sort(
+    sortEditions
+  );
+  const years = Array.from(new Set(editions.map((e) => e.year))).sort(
+    (a, b) => b - a
+  );
+  const seen = new Set<string>();
+  for (const edition of editions) {
+    for (const movie of edition.movies) seen.add(movie.id);
+  }
+  const movieIds = Array.from(seen);
+  return {
+    ...meta,
+    trophyImage: TROPHY_IMAGES[meta.trophy],
+    editions,
+    years,
+    movieIds,
+    total: movieIds.length,
+  };
+});
+
+const SERIES_BY_SLUG = new Map(
+  ALL_SERIES.map((series) => [series.slug, series] as const)
+);
+
+/** 홈 스트립용 — 11개 영화제 시리즈 (고정 순서) */
+export const FESTIVAL_SERIES: FestivalSeries[] = ALL_SERIES;
+
+/** 슬러그로 시리즈 찾기 (`/award/[series]`) */
+export function getSeries(slug: string): FestivalSeries | undefined {
+  return SERIES_BY_SLUG.get(slug);
+}
+
+export type SeriesMovieEntry = {
+  movie: Movie;
+  /** 이 영화가 수상한 회차 (포스터 폴백·타이포 포스터에 쓰임) */
+  festival: Festival;
+};
+
+/** 특정 연도의 이 시리즈 수상작들 (회차 순) */
+export function getSeriesYearEntries(
+  series: FestivalSeries,
+  year: number
+): SeriesMovieEntry[] {
+  const entries: SeriesMovieEntry[] = [];
+  for (const edition of series.editions) {
+    if (edition.year !== year) continue;
+    for (const movie of edition.movies) {
+      entries.push({ movie, festival: edition });
+    }
+  }
+  return entries;
+}
+
+/** 시리즈 고유 영화 중 본 영화 수 (스트립의 `본 영화 / 전체`) */
+export function countSeriesWatched(
+  series: FestivalSeries,
+  watched: Set<string>
+): number {
+  let done = 0;
+  for (const id of series.movieIds) {
+    if (watched.has(id)) done += 1;
+  }
+  return done;
+}
