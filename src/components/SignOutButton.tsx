@@ -26,7 +26,7 @@ export default function SignOutButton() {
   return (
     <button
       type="button"
-      className="signout-btn"
+      className="logout-btn"
       onClick={handleSignOut}
       disabled={busy}
     >

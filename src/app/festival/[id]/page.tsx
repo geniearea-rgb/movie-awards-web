@@ -14,9 +14,9 @@ type PageProps = {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
   const festival = getFestival(id);
-  if (!festival) return { title: "영화제 BEST" };
+  if (!festival) return { title: "어워드 수상" };
   return {
-    title: `${festival.title} · 영화제 BEST`,
+    title: `${festival.shortTitle} · 어워드 수상`,
     description: `${festival.subtitle} 수상작 ${festival.movies.length}편을 포스터로 모아 보고 본 영화를 체크하세요.`,
   };
 }
@@ -40,12 +40,10 @@ export default async function FestivalPage({ params }: PageProps) {
   );
 
   return (
-    <main className="wrap">
-      <FestivalDetail
-        festival={festival}
-        initialWatched={festivalWatched}
-        isLoggedIn={user !== null}
-      />
-    </main>
+    <FestivalDetail
+      festival={festival}
+      initialWatched={festivalWatched}
+      isLoggedIn={user !== null}
+    />
   );
 }

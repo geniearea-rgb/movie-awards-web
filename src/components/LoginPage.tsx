@@ -1,0 +1,115 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { startOAuthLogin } from "@/lib/auth-client";
+import { SUPABASE_CONFIG_HELP } from "@/lib/supabase/config";
+import { ArrowLeftIcon, GoldTrophyIcon, GoogleIcon } from "./icons";
+
+type Notice = { kind: "config" } | { kind: "error"; text: string } | null;
+
+export default function LoginPage() {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<Notice>(null);
+
+  // OAuth 페이지에서 뒤로 돌아왔을 때 버튼이 잠긴 채 남지 않도록
+  useEffect(() => {
+    const onPageShow = () => setBusy(false);
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
+
+  function goBack() {
+    if (typeof window !== "undefined" && window.history.length > 1) {
+      router.back();
+    } else {
+      router.push("/");
+    }
+  }
+
+  async function handleGoogleLogin() {
+    if (busy) return;
+    setNotice(null);
+    setBusy(true);
+
+    const result = await startOAuthLogin("google");
+    if (result.ok) {
+      // 브라우저가 Google 로그인 화면으로 이동한다. 성공 후 /auth/callback → /me 흐름.
+      return;
+    }
+
+    setBusy(false);
+    if (result.reason === "not_configured") {
+      setNotice({ kind: "config" });
+    } else {
+      setNotice({
+        kind: "error",
+        text: `로그인 창을 열지 못했어요. Supabase Authentication에서 Google 로그인이 켜져 있는지 확인해 주세요. (${result.message})`,
+      });
+    }
+  }
+
+  return (
+    <>
+      <header className="topbar">
+        <div className="topbar-inner">
+          <button
+            type="button"
+            className="back-link"
+            onClick={goBack}
+            aria-label="뒤로 가기"
+          >
+            <ArrowLeftIcon className="glyph" />
+            <span className="back-link-text">로그인</span>
+          </button>
+        </div>
+      </header>
+
+      <main className="login-wrap">
+        <div className="login-center">
+          <div className="login-title-row">
+            <GoldTrophyIcon className="login-trophy" />
+            <h1 className="login-title">영화제 수상작 도장 깨기 !! 여기부터</h1>
+          </div>
+          <p className="login-sub">
+            한 번 로그인하면 수상작 정복률이 차곡차곡 쌓여요.
+          </p>
+
+          <button
+            type="button"
+            className="google-btn"
+            onClick={handleGoogleLogin}
+            disabled={busy}
+          >
+            <GoogleIcon />
+            <span>Google 로그인</span>
+          </button>
+
+          {busy && (
+            <p className="login-progress" role="status">
+              Google 로그인 창으로 이동하는 중...
+            </p>
+          )}
+
+          {notice && (
+            <div
+              className={`modal-notice ${notice.kind === "config" ? "config" : "error"}`}
+              role="alert"
+            >
+              {notice.kind === "config" ? (
+                <>
+                  {SUPABASE_CONFIG_HELP}
+                  <br />
+                  자세한 순서는 <code>README.md</code>에 정리해 뒀어요.
+                </>
+              ) : (
+                notice.text
+              )}
+            </div>
+          )}
+        </div>
+      </main>
+    </>
+  );
+}

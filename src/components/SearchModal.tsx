@@ -1,0 +1,220 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { searchMovies } from "@/lib/search";
+import { CheckIcon, CloseIcon, SearchIcon } from "./icons";
+import Poster from "./Poster";
+
+type Props = {
+  open: boolean;
+  onClose: () => void;
+  watched: Set<string>;
+  pendingIds: Set<string>;
+  onToggle: (movieId: string) => void;
+  isLoggedIn: boolean;
+};
+
+const SUGGESTIONS = ["청룡", "황금종려상", "봉준호", "아카데미", "2024"];
+
+export default function SearchModal({
+  open,
+  onClose,
+  watched,
+  pendingIds,
+  onToggle,
+  isLoggedIn,
+}: Props) {
+  const [query, setQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKeyDown);
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 40);
+
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      window.clearTimeout(focusTimer);
+    };
+  }, [open, onClose]);
+
+  const safeQuery = query.trim();
+  const results = useMemo(
+    () => (open && safeQuery ? searchMovies(safeQuery) : []),
+    [open, safeQuery]
+  );
+  const hitCount = results.reduce((sum, r) => sum + r.hits.length, 0);
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="search-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="수상작 검색"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div className="search-sheet">
+        <div className="search-bar">
+          <SearchIcon className="search-bar-icon" />
+          <input
+            ref={inputRef}
+            className="search-input"
+            type="text"
+            inputMode="search"
+            enterKeyHint="search"
+            placeholder="영화 제목, 감독, 영화제, 수상명 검색"
+            aria-label="영화 제목, 감독, 영화제, 수상명 검색"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            autoComplete="off"
+            spellCheck={false}
+          />
+          {query.length > 0 && (
+            <button
+              type="button"
+              className="search-clear"
+              aria-label="검색어 지우기"
+              onClick={() => {
+                setQuery("");
+                inputRef.current?.focus();
+              }}
+            >
+              <CloseIcon className="search-clear-icon" />
+            </button>
+          )}
+          <button
+            type="button"
+            className="search-close"
+            aria-label="검색 닫기"
+            onClick={onClose}
+          >
+            닫기
+          </button>
+        </div>
+
+        {safeQuery ? (
+          <div className="search-results">
+            <p className="search-summary" role="status">
+              &lsquo;{safeQuery}&rsquo; 검색 결과 · {results.length}편 / {hitCount}개
+              수상
+            </p>
+            {results.length === 0 ? (
+              <div className="empty-msg">
+                &lsquo;{safeQuery}&rsquo;에 맞는 수상작이 없어요.
+                <br />
+                영화 제목·감독·영화제·수상명으로 다시 검색해 보세요.
+              </div>
+            ) : (
+              results.map(({ movie, hits }) => {
+                const w = watched.has(movie.id);
+                const busy = pendingIds.has(movie.id);
+                return (
+                  <article
+                    key={movie.id}
+                    className={`search-result${w ? " watched" : ""}`}
+                  >
+                    <div className="search-result-poster">
+                      <Poster movie={movie} festival={hits[0].festival} />
+                    </div>
+                    <div className="search-result-body">
+                      <div className="search-result-head">
+                        <div className="search-result-title-wrap">
+                          <h3 className="search-result-title">{movie.title}</h3>
+                          <p className="search-result-meta">{movie.meta}</p>
+                        </div>
+                        <button
+                          type="button"
+                          className={`state-btn state-btn-sm${w ? " watched" : ""}`}
+                          aria-pressed={w}
+                          disabled={busy}
+                          aria-busy={busy}
+                          onClick={() => onToggle(movie.id)}
+                        >
+                          {w ? (
+                            <>
+                              <CheckIcon className="state-btn-icon" />
+                              <span>본 영화</span>
+                            </>
+                          ) : (
+                            <span>안 본 영화</span>
+                          )}
+                        </button>
+                      </div>
+
+                      <ul className="search-hits">
+                        {hits.map(({ festival, movie: festivalMovie }) => (
+                          <li key={festival.id}>
+                            <Link
+                              href={`/festival/${festival.id}`}
+                              className="search-hit"
+                              onClick={onClose}
+                            >
+                              <span className="search-hit-head">
+                                <span className="search-hit-fest">
+                                  {festival.shortTitle}
+                                </span>
+                                <span className="search-hit-date">
+                                  {festival.date}
+                                </span>
+                              </span>
+                              <span className="search-hit-awards">
+                                {festivalMovie.awards}
+                              </span>
+                              <span className="search-hit-go">영화제 보기 →</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                );
+              })
+            )}
+          </div>
+        ) : (
+          <div className="search-empty">
+            <p className="search-empty-text">
+              보고 싶은 수상작을 찾아보세요. 영화 제목·감독·영화제·수상명으로
+              검색할 수 있어요.
+            </p>
+            <div className="search-suggestions">
+              {SUGGESTIONS.map((word) => (
+                <button
+                  key={word}
+                  type="button"
+                  className="search-suggestion"
+                  onClick={() => {
+                    setQuery(word);
+                    inputRef.current?.focus();
+                  }}
+                >
+                  {word}
+                </button>
+              ))}
+            </div>
+            {!isLoggedIn && (
+              <p className="search-empty-note">
+                로그인하면 검색 결과에서 바로 &lsquo;본 영화&rsquo;를 체크할 수
+                있어요.
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

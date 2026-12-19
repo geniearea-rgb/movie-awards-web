@@ -1,24 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
-  getAllMovieIds,
   getFestivalYears,
   getFestivalsSorted,
   TROPHY_IMAGES,
   type Festival,
 } from "@/data/festivals";
-import { searchMovies } from "@/lib/search";
+import { useWatched } from "@/lib/use-watched";
 import {
-  providerLabel,
-  rememberPendingMovie,
-  startOAuthLogin,
-  type OAuthProvider,
-} from "@/lib/auth-client";
-import { getSupabaseBrowserClient } from "@/lib/supabase/client";
-import { CheckIcon, ChevronDownIcon, GoldTrophyIcon } from "./icons";
-import LoginModal, { type LoginNotice } from "./LoginModal";
+  CheckCircleIcon,
+  ChevronDownIcon,
+  GoldTrophyIcon,
+  SearchIcon,
+} from "./icons";
+import Poster from "./Poster";
+import SearchModal from "./SearchModal";
 import SignOutButton from "./SignOutButton";
 
 type Props = {
@@ -30,7 +28,7 @@ type Props = {
 
 function DonutGauge({ done, total }: { done: number; total: number }) {
   const size = 48;
-  const stroke = 5;
+  const stroke = 5.5;
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
   const ratio = total > 0 ? Math.min(1, Math.max(0, done / total)) : 0;
@@ -44,7 +42,7 @@ function DonutGauge({ done, total }: { done: number; total: number }) {
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="#404040"
+          stroke="var(--gauge-track)"
           strokeWidth={stroke}
         />
         {ratio > 0 && (
@@ -53,8 +51,9 @@ function DonutGauge({ done, total }: { done: number; total: number }) {
             cy={size / 2}
             r={radius}
             fill="none"
-            stroke="#00E600"
+            stroke="var(--green)"
             strokeWidth={stroke}
+            strokeLinecap="round"
             strokeDasharray={`${dash} ${circumference - dash}`}
             transform={`rotate(-90 ${size / 2} ${size / 2})`}
           />
@@ -71,17 +70,51 @@ function FestivalCard({
   festival,
   done,
   total,
+  isLoggedIn,
 }: {
   festival: Festival;
   done: number;
   total: number;
+  isLoggedIn: boolean;
 }) {
   const trophy = TROPHY_IMAGES[festival.trophy];
+  const allDone = total > 0 && done === total;
+
+  if (!isLoggedIn) {
+    const representative = festival.movies[0];
+    return (
+      <Link
+        href={`/festival/${festival.id}`}
+        className="festival-card card-out"
+        aria-label={`${festival.shortTitle} ${festival.date}, 수상작 총 ${total}편`}
+      >
+        <div className="festival-card-bg" aria-hidden="true">
+          {representative && (
+            <Poster movie={representative} festival={festival} variant="background" />
+          )}
+        </div>
+        <span className="festival-card-shade" aria-hidden="true" />
+        <div className="festival-card-top">
+          <h3 className="festival-card-title">{festival.shortTitle}</h3>
+          <p className="festival-card-date">{festival.date}</p>
+        </div>
+        <span className="total-pill">총 {total}</span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="festival-trophy"
+          src={trophy.src}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+        />
+      </Link>
+    );
+  }
 
   return (
     <Link
       href={`/festival/${festival.id}`}
-      className={`festival-card${total > 0 && done === total ? " all-done" : ""}`}
+      className={`festival-card card-in${allDone ? " all-done" : ""}`}
       aria-label={`${festival.shortTitle} ${festival.date}, ${total}편 중 ${done}편 봄`}
     >
       <div className="festival-card-top">
@@ -109,173 +142,17 @@ export default function HomeBoard({
 }: Props) {
   const sortedFestivals = useMemo(() => getFestivalsSorted(), []);
   const years = useMemo(() => getFestivalYears(), []);
-  const allMovieIds = useMemo(() => getAllMovieIds(), []);
 
-  const [watched, setWatched] = useState<Set<string>>(
-    () => new Set(initialWatched)
+  const { watched, pendingIds, toggleWatched, toast } = useWatched(
+    initialWatched,
+    isLoggedIn
   );
-  const [pendingIds, setPendingIds] = useState<Set<string>>(new Set());
-  const [query, setQuery] = useState("");
   const [yearFilter, setYearFilter] = useState<string>("all");
-  const [toast, setToast] = useState<string | null>(null);
-
-  // 로그인 유도 모달
-  const [modalMovieId, setModalMovieId] = useState<string | null>(null);
-  const [loginBusy, setLoginBusy] = useState(false);
-  const [loginNotice, setLoginNotice] = useState<LoginNotice>(null);
-
-  const safeQuery = query.trim();
-  const isSearching = safeQuery.length > 0;
-  const searchResults = useMemo(
-    () => (isSearching ? searchMovies(safeQuery) : []),
-    [safeQuery, isSearching]
-  );
-
-  const watchedCount = useMemo(
-    () => allMovieIds.filter((id) => watched.has(id)).length,
-    [allMovieIds, watched]
-  );
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const activeYear = years.includes(Number(yearFilter)) ? yearFilter : "all";
   const visibleYears =
     activeYear === "all" ? years : years.filter((y) => String(y) === activeYear);
-
-  const modalMovie = modalMovieId
-    ? sortedFestivals
-        .flatMap((f) => f.movies)
-        .find((m) => m.id === modalMovieId)
-    : undefined;
-
-  useEffect(() => {
-    if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), 4000);
-    return () => window.clearTimeout(timer);
-  }, [toast]);
-
-  // OAuth 페이지에서 뒤로 돌아왔을 때 버튼이 잠긴 채 남지 않도록
-  useEffect(() => {
-    const onPageShow = () => setLoginBusy(false);
-    window.addEventListener("pageshow", onPageShow);
-    return () => window.removeEventListener("pageshow", onPageShow);
-  }, []);
-
-  function openLoginModal(movieId: string) {
-    setLoginNotice(null);
-    setLoginBusy(false);
-    setModalMovieId(movieId);
-  }
-
-  function closeLoginModal() {
-    if (loginBusy) return;
-    setModalMovieId(null);
-    setLoginNotice(null);
-  }
-
-  async function handleLogin(provider: OAuthProvider) {
-    if (!modalMovieId) return;
-
-    // 방금 누르려던 영화를 기억해 두고 OAuth 진행
-    rememberPendingMovie(modalMovieId);
-    setLoginNotice(null);
-    setLoginBusy(true);
-
-    const result = await startOAuthLogin(provider);
-    if (result.ok) {
-      // 브라우저가 공급자 로그인 화면으로 이동한다. 성공 후 /auth/callback → /me 흐름.
-      return;
-    }
-
-    setLoginBusy(false);
-    if (result.reason === "not_configured") {
-      setLoginNotice({ kind: "config" });
-    } else {
-      setLoginNotice({
-        kind: "error",
-        text: `로그인 창을 열지 못했어요. Supabase Authentication에서 ${providerLabel(
-          provider
-        )} 로그인이 켜져 있는지 확인해 주세요. (${result.message})`,
-      });
-    }
-  }
-
-  async function toggleWatched(movieId: string) {
-    if (!isLoggedIn) {
-      openLoginModal(movieId);
-      return;
-    }
-    if (pendingIds.has(movieId)) return;
-
-    const supabase = getSupabaseBrowserClient();
-    if (!supabase) {
-      setToast("Supabase가 연결되지 않아 기록을 저장할 수 없어요.");
-      return;
-    }
-
-    const wasWatched = watched.has(movieId);
-
-    // 먼저 화면에 반영하고, 실패하면 되돌린다.
-    setWatched((prev) => {
-      const next = new Set(prev);
-      if (wasWatched) next.delete(movieId);
-      else next.add(movieId);
-      return next;
-    });
-    setPendingIds((prev) => new Set(prev).add(movieId));
-
-    const revert = () => {
-      setWatched((prev) => {
-        const next = new Set(prev);
-        if (wasWatched) next.add(movieId);
-        else next.delete(movieId);
-        return next;
-      });
-    };
-
-    try {
-      const { data: userData, error: userError } = await supabase.auth.getUser();
-      const userId = userData.user?.id;
-
-      if (userError || !userId) {
-        revert();
-        setToast("로그인이 만료됐어요. 다시 로그인해 주세요.");
-        openLoginModal(movieId);
-        return;
-      }
-
-      if (wasWatched) {
-        const { error } = await supabase
-          .from("watched_movies")
-          .delete()
-          .eq("user_id", userId)
-          .eq("movie_id", movieId);
-        if (error) throw error;
-      } else {
-        const { error } = await supabase
-          .from("watched_movies")
-          .upsert(
-            { user_id: userId, movie_id: movieId },
-            { onConflict: "user_id,movie_id", ignoreDuplicates: true }
-          );
-        if (error) throw error;
-      }
-    } catch (err) {
-      console.error("[watched_movies] save failed:", err);
-      revert();
-      setToast("저장에 실패했어요. 잠시 후 다시 시도해 주세요.");
-    } finally {
-      setPendingIds((prev) => {
-        const next = new Set(prev);
-        next.delete(movieId);
-        return next;
-      });
-    }
-  }
-
-  const searchMovieCount = searchResults.length;
-  const searchFestivalHitCount = searchResults.reduce(
-    (sum, result) => sum + result.hits.length,
-    0
-  );
 
   return (
     <>
@@ -287,51 +164,30 @@ export default function HomeBoard({
           </Link>
 
           <div className="topbar-actions">
-            <div className="search-field">
-              <input
-                className="search-input"
-                type="text"
-                inputMode="search"
-                enterKeyHint="search"
-                placeholder="검색"
-                aria-label="영화 제목, 감독, 수상 내역 검색"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === "Escape") setQuery("");
-                }}
-                autoComplete="off"
-                spellCheck={false}
-              />
-              {query.length > 0 && (
-                <button
-                  type="button"
-                  className="search-clear"
-                  aria-label="검색어 지우기"
-                  onClick={() => setQuery("")}
-                >
-                  ×
-                </button>
-              )}
-            </div>
+            {!isLoggedIn && (
+              <Link
+                href="/login"
+                className="login-hint"
+                aria-label="로그인하고 본 영화를 저장하세요"
+              >
+                <CheckCircleIcon className="login-hint-icon" />
+                <span>로그인하고 본 영화를 저장하세요</span>
+              </Link>
+            )}
+
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label="영화 검색"
+              onClick={() => setSearchOpen(true)}
+            >
+              <SearchIcon className="icon-btn-glyph" />
+            </button>
 
             {isLoggedIn ? (
-              <div className="user-area">
-                <span className="total-badge">
-                  {watchedCount} / {allMovieIds.length} 봄
-                </span>
-                <Link
-                  href="/me"
-                  className="avatar-btn"
-                  aria-label="내 기록 보기"
-                  title={`${displayName} 님의 내 기록`}
-                >
-                  {displayName.slice(0, 1)}
-                </Link>
-                <SignOutButton />
-              </div>
+              <SignOutButton />
             ) : (
-              <Link href="/me" className="login-cta">
+              <Link href="/login" className="login-cta">
                 로그인
               </Link>
             )}
@@ -346,163 +202,77 @@ export default function HomeBoard({
           </div>
         )}
 
-        {isSearching ? (
-          <section aria-label="검색 결과">
-            <div className="section-head">
-              <h2 className="section-heading">
-                &lsquo;{safeQuery}&rsquo; 검색 결과
-                <span className="search-count">
-                  {searchMovieCount}편 · {searchFestivalHitCount}개 수상
-                </span>
-              </h2>
-            </div>
-
-            {searchResults.length === 0 ? (
-              <div className="empty-msg">
-                &lsquo;{safeQuery}&rsquo;에 맞는 수상작이 없어요.
-                <br />
-                영화 제목·감독·수상 내역으로 다시 검색해 보세요.
-              </div>
-            ) : (
-              <div className="search-list">
-                {searchResults.map(({ movie, hits }) => {
-                  const w = watched.has(movie.id);
-                  const busy = pendingIds.has(movie.id);
-                  return (
-                    <article
-                      key={movie.id}
-                      className={`search-card${w ? " watched" : ""}`}
+        {visibleYears.map((year, index) => {
+          const festivals = sortedFestivals.filter((f) => f.year === year);
+          return (
+            <section key={year} className="year-section">
+              <div className="section-head">
+                <div className="section-head-left">
+                  <h2 className="section-heading">{year} 수상작</h2>
+                  {index === 0 && !isLoggedIn && (
+                    <span className="section-hint">
+                      수상작중 내가 본 영화는 ?
+                    </span>
+                  )}
+                </div>
+                {index === 0 && (
+                  <div className="year-filter">
+                    <select
+                      className="year-select"
+                      aria-label="연도 선택"
+                      value={activeYear}
+                      onChange={(event) => setYearFilter(event.target.value)}
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        className="search-poster"
-                        src={`/${movie.poster}`}
-                        alt={`${movie.title} 포스터`}
-                        loading="lazy"
-                      />
-                      <div className="search-body">
-                        <div className="search-head">
-                          <div className="search-title-wrap">
-                            <h3 className="search-title">{movie.title}</h3>
-                            <p className="search-meta">{movie.meta}</p>
-                          </div>
-                          <button
-                            type="button"
-                            className={`check-btn${w ? " watched" : ""}`}
-                            aria-pressed={w}
-                            disabled={busy}
-                            aria-busy={busy}
-                            onClick={() => toggleWatched(movie.id)}
-                          >
-                            <CheckIcon />
-                            <span>{w ? "본 영화" : "봤다면 체크"}</span>
-                          </button>
-                        </div>
+                      <option value="all">전체</option>
+                      {years.map((y) => (
+                        <option key={y} value={String(y)}>
+                          {y}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDownIcon className="year-select-caret" />
+                  </div>
+                )}
+              </div>
 
-                        <ul className="search-hits">
-                          {hits.map(({ festival, movie: festivalMovie }) => (
-                            <li key={festival.id}>
-                              <Link
-                                href={`/festival/${festival.id}`}
-                                className="search-hit"
-                              >
-                                <span className="search-hit-head">
-                                  <span className="search-hit-name">
-                                    {festival.shortTitle}
-                                  </span>
-                                  <span className="search-hit-date">
-                                    {festival.date}
-                                  </span>
-                                </span>
-                                <span className="search-hit-awards">
-                                  {festivalMovie.awards}
-                                </span>
-                                <span className="search-hit-go">
-                                  영화제 보기 →
-                                </span>
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </article>
+              <div className="festival-grid">
+                {festivals.map((festival) => {
+                  const done = festival.movies.filter((m) =>
+                    watched.has(m.id)
+                  ).length;
+                  return (
+                    <FestivalCard
+                      key={festival.id}
+                      festival={festival}
+                      done={done}
+                      total={festival.movies.length}
+                      isLoggedIn={isLoggedIn}
+                    />
                   );
                 })}
               </div>
-            )}
-          </section>
-        ) : (
-          <>
-            {visibleYears.map((year, index) => {
-              const festivals = sortedFestivals.filter((f) => f.year === year);
-              return (
-                <section key={year} className="year-section">
-                  <div className="section-head">
-                    <h2 className="section-heading">{year} 수상작</h2>
-                    {index === 0 && (
-                      <div className="year-filter">
-                        <select
-                          className="year-select"
-                          aria-label="연도 선택"
-                          value={activeYear}
-                          onChange={(event) =>
-                            setYearFilter(event.target.value)
-                          }
-                        >
-                          <option value="all">전체</option>
-                          {years.map((y) => (
-                            <option key={y} value={String(y)}>
-                              {y}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDownIcon className="year-select-caret" />
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="festival-grid">
-                    {festivals.map((festival) => {
-                      const done = festival.movies.filter((m) =>
-                        watched.has(m.id)
-                      ).length;
-                      return (
-                        <FestivalCard
-                          key={festival.id}
-                          festival={festival}
-                          done={done}
-                          total={festival.movies.length}
-                        />
-                      );
-                    })}
-                  </div>
-                </section>
-              );
-            })}
-
-            {!isLoggedIn && (
-              <p className="home-foot">
-                로그인 없이 구경할 수 있어요. 본 영화를 체크하면 Google·Kakao
-                3초 로그인 뒤 내 계정에 저장돼요.
-              </p>
-            )}
-          </>
-        )}
+            </section>
+          );
+        })}
       </main>
 
-      <LoginModal
-        open={modalMovieId !== null}
-        movieTitle={modalMovie?.title}
-        busy={loginBusy}
-        notice={loginNotice}
-        onClose={closeLoginModal}
-        onLogin={handleLogin}
+      <SearchModal
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        watched={watched}
+        pendingIds={pendingIds}
+        onToggle={toggleWatched}
+        isLoggedIn={isLoggedIn}
       />
 
       {toast && (
         <div className="toast" role="status">
           {toast}
         </div>
+      )}
+
+      {isLoggedIn && displayName && (
+        <span className="sr-only">{displayName} 님으로 로그인됨</span>
       )}
     </>
   );

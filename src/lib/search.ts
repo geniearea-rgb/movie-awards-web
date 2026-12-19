@@ -25,13 +25,15 @@ function movieHaystack(movie: Movie): string {
 }
 
 function festivalHaystack(festival: Festival): string {
-  return normalizeQuery(`${festival.shortTitle} ${festival.subtitle} ${festival.date}`);
+  return normalizeQuery(
+    `${festival.shortTitle} ${festival.title} ${festival.subtitle} ${festival.date}`
+  );
 }
 
 /**
  * 영화 제목·감독(meta)·수상 내역, 그리고 영화제 이름/연도로 수상작을 찾는다.
- * 영화 자체가 검색어와 맞으면 그 영화가 오른 모든 영화제를,
- * 영화제 이름만 맞으면 해당 영화제만 결과에 담는다.
+ * 영화제별 항목(수상 내역 포함)을 하나씩 대조하므로, 같은 영화라도
+ * 한 영화제에서만 받은 수상명(예: "황금종려상")으로도 그 영화제가 결과에 잡힌다.
  */
 export function searchMovies(rawQuery: string): SearchResult[] {
   const query = normalizeQuery(rawQuery);
@@ -39,31 +41,23 @@ export function searchMovies(rawQuery: string): SearchResult[] {
 
   const festivals = getFestivalsSorted();
 
-  // 영화 id 순서(최신 영화제에 먼저 나온 순)로 묶기
-  const movieOrder: Movie[] = [];
-  const seen = new Set<string>();
-  for (const festival of festivals) {
-    for (const movie of festival.movies) {
-      if (seen.has(movie.id)) continue;
-      seen.add(movie.id);
-      movieOrder.push(movie);
-    }
-  }
-
   const results: SearchResult[] = [];
-  for (const movie of movieOrder) {
-    const movieMatched = movieHaystack(movie).includes(query);
-    const hits: SearchHit[] = [];
+  const byMovieId = new Map<string, SearchResult>();
 
-    for (const festival of festivals) {
-      const festivalMovie = festival.movies.find((m) => m.id === movie.id);
-      if (!festivalMovie) continue;
-      if (movieMatched || festivalHaystack(festival).includes(query)) {
-        hits.push({ festival, movie: festivalMovie });
+  for (const festival of festivals) {
+    const festivalMatched = festivalHaystack(festival).includes(query);
+    for (const festivalMovie of festival.movies) {
+      const movieMatched = movieHaystack(festivalMovie).includes(query);
+      if (!festivalMatched && !movieMatched) continue;
+
+      let result = byMovieId.get(festivalMovie.id);
+      if (!result) {
+        result = { movie: festivalMovie, hits: [] };
+        byMovieId.set(festivalMovie.id, result);
+        results.push(result);
       }
+      result.hits.push({ festival, movie: festivalMovie });
     }
-
-    if (hits.length > 0) results.push({ movie, hits });
   }
 
   return results;

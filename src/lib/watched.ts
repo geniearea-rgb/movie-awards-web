@@ -43,7 +43,7 @@ export async function getWatchedMovieIds(
   }
 }
 
-/** 화면에 보여 줄 이름(Google 이름 / Kakao 닉네임 / 이메일 앞부분). */
+/** 화면에 보여 줄 이름(Google 이름 / 이메일 앞부분). */
 export function getUserDisplayName(user: User): string {
   const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
   const candidates = [

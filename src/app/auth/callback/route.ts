@@ -21,7 +21,7 @@ function getPublicOrigin(request: NextRequest, url: URL): string {
 }
 
 /**
- * OAuth 공급자(Google / Kakao) 인증이 끝나 돌아오는 콜백.
+ * Google 로그인 인증이 끝나 돌아오는 콜백.
  * 1) code → 세션 교환
  * 2) 로그인 전에 눌렀던 영화(ma_pending_movie 쿠키)가 있으면 watched_movies에 자동 저장
  * 3) /me (본인 전용 페이지) 로 이동

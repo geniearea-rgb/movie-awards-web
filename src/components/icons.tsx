@@ -1,33 +1,5 @@
 type IconProps = { className?: string };
 
-export function TrophyIcon({ className }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" rx="16" fill="#111214" />
-      <path
-        d="M20 13h24v13c0 8.7-5.4 15.6-12 15.6S20 34.7 20 26V13z"
-        fill="#22C55E"
-      />
-      <path
-        d="M20 18h-7v4.5c0 5.2 3 9 7.8 10"
-        fill="none"
-        stroke="#22C55E"
-        strokeWidth="4"
-        strokeLinecap="round"
-      />
-      <path
-        d="M44 18h7v4.5c0 5.2-3 9-7.8 10"
-        fill="none"
-        stroke="#22C55E"
-        strokeWidth="4"
-        strokeLinecap="round"
-      />
-      <rect x="29" y="41" width="6" height="6" fill="#22C55E" />
-      <rect x="21" y="47" width="22" height="5" rx="2.5" fill="#22C55E" />
-    </svg>
-  );
-}
-
 export function GoldTrophyIcon({ className }: IconProps) {
   return (
     <svg className={className} viewBox="0 0 32 32" aria-hidden="true">
@@ -97,7 +69,59 @@ export function ArrowLeftIcon({ className }: IconProps) {
   );
 }
 
-export function ChevronRightIcon({ className }: IconProps) {
+export function CheckIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12.5l4.2 4.2L19 7" />
+    </svg>
+  );
+}
+
+/** 원 안에 체크 — 헤더 안내 문구 / "본 영화" 상태 배지용 */
+export function CheckCircleIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10.5" fill="currentColor" />
+      <path
+        d="M7 12.4l3.4 3.4L17 8.8"
+        fill="none"
+        stroke="var(--check-mark, #ffffff)"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function SearchIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="6.6" />
+      <path d="M20 20l-4.2-4.2" />
+    </svg>
+  );
+}
+
+export function CloseIcon({ className }: IconProps) {
   return (
     <svg
       className={className}
@@ -106,27 +130,9 @@ export function ChevronRightIcon({ className }: IconProps) {
       stroke="currentColor"
       strokeWidth="2.4"
       strokeLinecap="round"
-      strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M9 6l6 6-6 6" />
-    </svg>
-  );
-}
-
-export function CheckIcon({ className }: IconProps) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 12.5l4.2 4.2L19 7" />
+      <path d="M6 6l12 12M18 6L6 18" />
     </svg>
   );
 }
@@ -149,17 +155,6 @@ export function GoogleIcon() {
       <path
         fill="#1976D2"
         d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.2-4.1 5.6l6.2 5.2C37 39 44 34 44 24c0-1.3-.1-2.3-.4-3.5z"
-      />
-    </svg>
-  );
-}
-
-export function KakaoIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M12 3C6.5 3 2 6.5 2 10.8c0 2.7 1.8 5.1 4.5 6.5l-1 3.5c-.1.4.3.7.7.5l4.1-2.7c.6.1 1.1.1 1.7.1 5.5 0 10-3.5 10-7.9S17.5 3 12 3z"
       />
     </svg>
   );
