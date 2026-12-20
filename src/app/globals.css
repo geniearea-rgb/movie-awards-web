@@ -2768,7 +2768,7 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: 50% 32%;
-  filter: blur(6px) saturate(1.18) brightness(0.78);
+  filter: blur(6px) saturate(1.18) brightness(0.62);
   opacity: 0.55;
   transform: scale(1.06);
 }
