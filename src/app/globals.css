@@ -3094,7 +3094,7 @@ button {
   }
   .hero-inner {
     height: auto;
-    padding: 0 14px;
+    padding: 0 24px;
   }
   .hero-info {
     max-width: 100%;
@@ -3151,6 +3151,9 @@ button {
   .home-wrap-hero .series-strip {
     margin-left: -14px;
     margin-right: -14px;
+  }
+  .hero-inner {
+    padding: 0 14px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
