@@ -129,16 +129,17 @@ button {
   flex-direction: row;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 10px;
+  /* 우측 클러스터 80% 슬림화 (10px → 8px) */
+  gap: 8px;
   min-width: 0;
 }
 .login-hint {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   margin-right: 4px;
   color: var(--hint);
-  font-size: 13.5px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -149,8 +150,8 @@ button {
   color: #dfe5ff;
 }
 .login-hint-icon {
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
   flex-shrink: 0;
   color: var(--blue-bright);
   --check-mark: #ffffff;
@@ -159,8 +160,10 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  /* 검색 원형 버튼 80% (30px → 24px) */
+  width: 24px;
+  height: 24px;
+  padding: 0;
   flex-shrink: 0;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 999px;
@@ -176,22 +179,23 @@ button {
   transform: scale(0.94);
 }
 .icon-btn-glyph {
-  width: 16px;
-  height: 16px;
+  width: 13px;
+  height: 13px;
 }
 .login-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  height: 28px;
-  min-height: 28px;
-  padding: 0 13px;
+  /* Login/Logout 버튼 80% (28px → 23px) */
+  height: 23px;
+  min-height: 23px;
+  padding: 0 10px;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 999px;
   background: #1d1d1d;
   color: #f0f0f0;
-  font-size: 12.5px;
+  font-size: 10px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -212,14 +216,15 @@ button {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  height: 28px;
-  min-height: 28px;
-  padding: 0 13px;
+  /* Login/Logout 버튼 80% (28px → 23px) */
+  height: 23px;
+  min-height: 23px;
+  padding: 0 10px;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 999px;
   background: #1d1d1d;
   color: #f0f0f0;
-  font-size: 12.5px;
+  font-size: 10px;
   font-weight: 600;
   font-family: inherit;
   line-height: 1;
@@ -243,7 +248,7 @@ button {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 14px;
+  gap: 11px;
   min-width: 0;
   flex: 0 1 auto;
   padding: 0;
@@ -262,20 +267,21 @@ button {
 .user-progress-meter {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   flex: 0 0 auto;
   min-width: 0;
 }
 .user-progress-user {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
   flex: 0 1 auto;
 }
 .user-avatar {
-  width: 28px;
-  height: 28px;
+  /* 아바타 80% (28px → 22px) */
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -291,14 +297,14 @@ button {
   display: block;
 }
 .user-avatar-fallback {
-  font-size: 12px;
+  font-size: 9.5px;
   font-weight: 800;
   line-height: 1;
   color: #e5e5e5;
 }
 .user-progress-name {
   min-width: 0;
-  font-size: 14.5px;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -311,13 +317,14 @@ button {
 .user-progress-bar {
   position: relative;
   display: block;
-  width: 212px;
-  flex: 0 0 212px;
-  height: 16px;
+  /* 게이지 바 80% (212×16 → 170×13) */
+  width: 170px;
+  flex: 0 0 170px;
+  height: 13px;
   border-radius: 999px;
   background: #444444;
   /* 안쪽 숫자 크기 기준으로 필 최소 너비(ch·em)가 계산된다 */
-  font-size: 12.5px;
+  font-size: 10px;
   overflow: hidden;
 }
 .user-progress-fill {
@@ -343,7 +350,7 @@ button {
   pointer-events: none;
 }
 .user-progress-done {
-  left: 10px;
+  left: 8px;
   color: #111111;
 }
 /* 본 영화가 없을 때는 초록 필이 없으므로 트랙 위에서 밝은 글씨로 */
@@ -351,7 +358,7 @@ button {
   color: #f5f5f5;
 }
 .user-progress-total {
-  right: 10px;
+  right: 8px;
   color: #f5f5f5;
 }
 /* 초록 필이 전체 수 글자까지 덮을 만큼 길어지면 어두운 글씨로 */
@@ -363,11 +370,11 @@ button {
   display: none;
 }
 .user-progress-bar.is-tight .user-progress-done {
-  left: 5px;
+  left: 4px;
 }
 .user-progress-pct {
   flex-shrink: 0;
-  font-size: 13.5px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: -0.01em;
   line-height: 1;
@@ -453,55 +460,55 @@ button {
   }
   .login-cta,
   .logout-btn {
-    height: 27px;
-    min-height: 27px;
-    padding: 0 11px;
-    font-size: 12px;
+    height: 22px;
+    min-height: 22px;
+    padding: 0 9px;
+    font-size: 10px;
   }
   .icon-btn {
-    width: 28px;
-    height: 28px;
+    width: 23px;
+    height: 23px;
   }
   .icon-btn-glyph {
-    width: 15px;
-    height: 15px;
+    width: 12px;
+    height: 12px;
   }
   .topbar-actions {
-    gap: 7px;
-  }
-  .user-progress {
-    gap: 10px;
-  }
-  .user-progress-meter {
-    gap: 5px;
-  }
-  .user-progress-user {
     gap: 6px;
   }
+  .user-progress {
+    gap: 8px;
+  }
+  .user-progress-meter {
+    gap: 4px;
+  }
+  .user-progress-user {
+    gap: 5px;
+  }
   .user-progress-bar {
-    width: 150px;
-    flex-basis: 150px;
-    height: 15px;
-    font-size: 11.5px;
+    width: 120px;
+    flex-basis: 120px;
+    height: 12px;
+    font-size: 9.5px;
   }
   .user-progress-done {
-    left: 8px;
+    left: 6px;
   }
   .user-progress-total {
-    right: 8px;
+    right: 6px;
   }
   .user-progress-pct {
-    font-size: 12px;
+    font-size: 10px;
   }
   .user-avatar {
-    width: 24px;
-    height: 24px;
+    width: 19px;
+    height: 19px;
   }
   .user-avatar-fallback {
-    font-size: 11px;
+    font-size: 9px;
   }
   .user-progress-name {
-    font-size: 12.5px;
+    font-size: 10px;
   }
   .back-link-text,
   .detail-title {
@@ -541,50 +548,50 @@ button {
     font-size: 17px;
   }
   .topbar-actions {
-    gap: 6px;
-  }
-  .user-progress {
-    gap: 8px;
-  }
-  .user-progress-meter {
-    gap: 4px;
-  }
-  .user-progress-user {
     gap: 5px;
   }
+  .user-progress {
+    gap: 6px;
+  }
+  .user-progress-meter {
+    gap: 3px;
+  }
+  .user-progress-user {
+    gap: 4px;
+  }
   .user-progress-bar {
-    width: 110px;
-    flex-basis: 110px;
-    height: 14px;
-    font-size: 10.5px;
+    width: 88px;
+    flex-basis: 88px;
+    height: 11px;
+    font-size: 9px;
   }
   .user-progress-done {
-    left: 7px;
+    left: 6px;
   }
   .user-progress-total {
-    right: 7px;
+    right: 6px;
   }
   .user-progress-pct {
-    font-size: 11px;
+    font-size: 9px;
   }
   .user-avatar {
-    width: 22px;
-    height: 22px;
+    width: 18px;
+    height: 18px;
   }
   .logout-btn,
   .login-cta {
-    height: 26px;
-    min-height: 26px;
-    padding: 0 10px;
-    font-size: 11.5px;
+    height: 21px;
+    min-height: 21px;
+    padding: 0 8px;
+    font-size: 9.5px;
   }
   .icon-btn {
-    width: 26px;
-    height: 26px;
+    width: 21px;
+    height: 21px;
   }
   .icon-btn-glyph {
-    width: 14px;
-    height: 14px;
+    width: 11px;
+    height: 11px;
   }
   .back-link-text,
   .detail-title {
@@ -600,8 +607,8 @@ button {
     font-size: 18px;
   }
   .user-progress-bar {
-    width: 132px;
-    flex-basis: 132px;
+    width: 106px;
+    flex-basis: 106px;
   }
 }
 @media (max-width: 430px) {
@@ -613,38 +620,38 @@ button {
     font-size: 16px;
   }
   .topbar-actions {
-    gap: 5px;
+    gap: 4px;
   }
   .user-progress {
-    gap: 6px;
+    gap: 5px;
   }
   .user-progress-bar {
-    width: 88px;
-    flex-basis: 88px;
-    font-size: 10px;
+    width: 70px;
+    flex-basis: 70px;
+    font-size: 8.5px;
   }
   .user-progress-pct {
-    font-size: 10px;
+    font-size: 8.5px;
   }
   .user-avatar {
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
   }
   .user-avatar-fallback {
-    font-size: 10px;
+    font-size: 8px;
   }
   .logout-btn,
   .login-cta {
-    padding: 0 8px;
-    font-size: 11px;
+    padding: 0 6px;
+    font-size: 9px;
   }
   .icon-btn {
-    width: 24px;
-    height: 24px;
+    width: 19px;
+    height: 19px;
   }
   .icon-btn-glyph {
-    width: 13px;
-    height: 13px;
+    width: 10px;
+    height: 10px;
   }
 }
 @media (max-width: 370px) {
@@ -656,11 +663,11 @@ button {
     font-size: 15px;
   }
   .user-progress {
-    gap: 5px;
+    gap: 4px;
   }
   .user-progress-bar {
-    width: 64px;
-    flex-basis: 64px;
+    width: 52px;
+    flex-basis: 52px;
   }
 }
 @media (max-width: 350px) {
@@ -672,16 +679,16 @@ button {
   }
   .logout-btn,
   .login-cta {
-    padding: 0 7px;
-    font-size: 10.5px;
+    padding: 0 5px;
+    font-size: 8.5px;
   }
   .icon-btn {
-    width: 22px;
-    height: 22px;
+    width: 18px;
+    height: 18px;
   }
   .icon-btn-glyph {
-    width: 12px;
-    height: 12px;
+    width: 10px;
+    height: 10px;
   }
 }
 
@@ -890,7 +897,8 @@ button {
 .series-strip-track {
   display: grid;
   grid-template-columns: repeat(11, minmax(0, 1fr));
-  gap: 2px;
+  /* 트로피 간격 살짝 축소 (2px → 0) */
+  gap: 0;
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -907,7 +915,8 @@ button {
   justify-content: flex-start;
   gap: 3px;
   min-width: 0;
-  padding: 4px 2px;
+  /* 칩 좌우 패딩 축소 (2px → 0) — 11개 트로피를 그리드 폭 안에 촘촘하게 */
+  padding: 4px 0;
   border-radius: 12px;
   color: #ffffff;
   text-decoration: none;
@@ -3280,10 +3289,8 @@ button {
   margin: -82px auto 0;
   padding-top: 0;
 }
-.home-wrap-hero .series-strip {
-  margin-left: -24px;
-  margin-right: -24px;
-}
+/* 트로피 스트립은 카드 그리드(.festival-grid = wrap 콘텐츠 폭)와 좌우 끝선을 정확히 맞춘다.
+   (예전처럼 -24px 음수 마진으로 그리드 밖으로 튀어나오지 않는다) */
 
 /* ============================================================
    히어로 (AWARDSEEN)
@@ -3294,8 +3301,9 @@ button {
    ============================================================ */
 .hero {
   position: relative;
-  /* 높이 80% 축소 (440px → 352px) — 아래에 2026 수상작 첫 줄이 한 화면에 들어오도록 */
-  height: 352px;
+  /* 높이 80% 축소(440px → 352px) + 상단 여유 20px(352px → 372px) —
+     상단바 바로 아래 붙어 보이지 않도록 콘텐츠·트로피 스트립을 20px 내린다 */
+  height: 372px;
   overflow: hidden;
   background: var(--bg);
   isolation: isolate;
@@ -3377,7 +3385,8 @@ button {
   max-width: var(--content);
   height: 100%;
   margin: 0 auto;
-  padding: 0 24px var(--hero-pad-bottom);
+  /* 상단 패딩 20px — 히어로 콘텐츠(텍스트·트로피·포스터)를 정확히 20px 아래로 */
+  padding: 20px 24px var(--hero-pad-bottom);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3696,8 +3705,8 @@ button {
 
 @media (max-width: 1024px) {
   .hero {
-    /* 424px의 80% */
-    height: 340px;
+    /* 424px의 80% + 상단 여유 20px */
+    height: 360px;
     --hero-pad-bottom: 78px;
   }
   .hero-poster-card,
@@ -3717,7 +3726,7 @@ button {
 @media (max-width: 820px) {
   .hero {
     height: auto;
-    padding: 18px 0 62px;
+    padding: 38px 0 62px;
   }
   .hero-inner {
     height: auto;
@@ -3784,12 +3793,8 @@ button {
 }
 /* 좁은 화면에서는 홈 wrap 좌우 패딩(14px)에 맞춰 스트립을 꽉 채운다 */
 @media (max-width: 640px) {
-  .home-wrap-hero .series-strip {
-    margin-left: -14px;
-    margin-right: -14px;
-  }
   .hero {
-    padding: 14px 0 62px;
+    padding: 34px 0 62px;
   }
   .hero-inner {
     padding: 0 14px;
@@ -3861,7 +3866,7 @@ button {
 }
 @media (max-width: 480px) {
   .hero {
-    padding: 12px 0 58px;
+    padding: 32px 0 58px;
   }
   .hero-title {
     font-size: 21px;
