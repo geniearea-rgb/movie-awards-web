@@ -215,17 +215,19 @@ export default function SeriesDetail({
                           <span className="poster-pill poster-pill-title">
                             {m.title}
                           </span>
+                        </div>
+                        <div className="poster-bottom">
+                          <RatingControl
+                            movieId={m.id}
+                            movieTitle={m.title}
+                            rating={ratings[m.id]}
+                            onRate={setRating}
+                            busy={ratingPendingIds.has(m.id)}
+                          />
                           <span className="poster-pill poster-pill-awards">
                             {formatAwards(m.awards)}
                           </span>
                         </div>
-                        <RatingControl
-                          movieId={m.id}
-                          movieTitle={m.title}
-                          rating={ratings[m.id]}
-                          onRate={setRating}
-                          busy={ratingPendingIds.has(m.id)}
-                        />
                       </div>
 
                       <div className="poster-info">
