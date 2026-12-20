@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Fragment, useMemo, useState, type MouseEvent } from "react";
+import { useMemo, useState, type MouseEvent } from "react";
+import { getTrailerId } from "@/data/trailers";
 import type { Director, DirectorEntry } from "@/lib/directors";
 import type { RatingMap } from "@/lib/ratings";
 import type { ReviewMap } from "@/lib/reviews";
@@ -22,6 +23,7 @@ import Poster from "./Poster";
 import RatingControl from "./RatingControl";
 import ReviewControl from "./ReviewControl";
 import ScrollToTopButton from "./ScrollToTopButton";
+import { TrailerButton, TrailerHoverArea } from "./TrailerPlayer";
 import SearchModal from "./SearchModal";
 import SignOutButton from "./SignOutButton";
 import UserProgressWidget from "./UserProgressWidget";
@@ -307,46 +309,83 @@ export default function DirectorDetail({
                   </span>
                 </div>
 
-                <div className="movie-grid">
+                <div className="director-list">
                   {group.entries.map((entry) => {
                     const m = entry.movie;
                     const w = watched.has(m.id);
                     const busy = pendingIds.has(m.id);
+                    const trailerId = getTrailerId(m.id);
                     const awardRecords = entry.records.filter(
                       (record) => record.awardsText
                     );
                     return (
                       <article
                         key={m.id}
-                        className={`poster-item${w ? " watched" : ""}`}
+                        className={`director-card${w ? " watched" : ""}`}
                       >
-                        <div className="poster-media">
+                        <TrailerHoverArea
+                          videoId={trailerId}
+                          className={`director-card-media${
+                            trailerId ? " has-trailer" : ""
+                          }`}
+                        >
                           <Poster movie={m} festival={entry.primary} />
-                          <div className="poster-pills">
-                            <span className="poster-pill poster-pill-title">
-                              {m.title}
-                            </span>
+                        </TrailerHoverArea>
+
+                        <div className="director-card-body">
+                          <div className="director-card-head">
+                            <h3 className="director-card-title">{m.title}</h3>
+                            {entry.year && (
+                              <span className="director-card-year">
+                                {entry.year}
+                              </span>
+                            )}
                           </div>
-                          <div className="poster-bottom">
-                            <div className="poster-ctl-group">
-                              <RatingControl
-                                movieId={m.id}
-                                movieTitle={m.title}
-                                rating={ratings[m.id]}
-                                onRate={setRating}
-                                busy={ratingPendingIds.has(m.id)}
-                              />
-                              <ReviewControl
-                                movieId={m.id}
-                                movieTitle={m.title}
-                                review={reviews[m.id]}
-                                onSave={setReview}
-                                busy={reviewPendingIds.has(m.id)}
-                              />
+
+                          <p className="director-card-director">
+                            <DirectorNames
+                              meta={m.meta}
+                              currentName={director.name}
+                            />
+                          </p>
+
+                          {awardRecords.length > 0 && (
+                            <div className="director-card-awards">
+                              {awardRecords.map((record) => (
+                                <p
+                                  key={record.festivalId}
+                                  className="director-award-line"
+                                >
+                                  <span className="award-fest">
+                                    {record.festivalShortTitle}
+                                  </span>{" "}
+                                  <span className="award-name">
+                                    {record.awardsText}
+                                  </span>
+                                </p>
+                              ))}
                             </div>
+                          )}
+
+                          <div className="director-card-controls">
+                            <RatingControl
+                              movieId={m.id}
+                              movieTitle={m.title}
+                              rating={ratings[m.id]}
+                              onRate={setRating}
+                              busy={ratingPendingIds.has(m.id)}
+                              variant="inline"
+                            />
+                            <ReviewControl
+                              movieId={m.id}
+                              movieTitle={m.title}
+                              review={reviews[m.id]}
+                              onSave={setReview}
+                              busy={reviewPendingIds.has(m.id)}
+                            />
                             <button
                               type="button"
-                              className={`state-btn card-state-btn${
+                              className={`state-btn director-state-btn${
                                 w ? " watched" : ""
                               }`}
                               aria-pressed={w}
@@ -364,36 +403,14 @@ export default function DirectorDetail({
                               )}
                               <span>본 영화</span>
                             </button>
+                            {trailerId && (
+                              <TrailerButton
+                                videoId={trailerId}
+                                movieTitle={m.title}
+                                place="row"
+                              />
+                            )}
                           </div>
-                        </div>
-
-                        <div className="poster-info">
-                          <p className="poster-director">
-                            <DirectorNames
-                              meta={m.meta}
-                              currentName={director.name}
-                            />
-                          </p>
-                          {entry.year && (
-                            <p className="poster-year">{entry.year}</p>
-                          )}
-                          {awardRecords.length > 0 && (
-                            <p className="poster-awards poster-awards-merged">
-                              {awardRecords.map((record, index) => (
-                                <Fragment key={record.festivalId}>
-                                  {index > 0 && (
-                                    <span className="award-sep"> · </span>
-                                  )}
-                                  <span className="award-fest">
-                                    {record.festivalShortTitle}
-                                  </span>{" "}
-                                  <span className="award-name">
-                                    {record.awardsText}
-                                  </span>
-                                </Fragment>
-                              ))}
-                            </p>
-                          )}
                         </div>
                       </article>
                     );

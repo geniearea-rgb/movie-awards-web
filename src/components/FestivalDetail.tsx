@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, type MouseEvent } from "react";
+import { getTrailerId } from "@/data/trailers";
 import type { Festival } from "@/data/festivals";
 import { formatAwards, parseMeta } from "@/lib/meta";
 import type { RatingMap } from "@/lib/ratings";
@@ -17,6 +18,7 @@ import Poster from "./Poster";
 import RatingControl from "./RatingControl";
 import ReviewControl from "./ReviewControl";
 import ScrollToTopButton from "./ScrollToTopButton";
+import { TrailerButton, TrailerHoverArea } from "./TrailerPlayer";
 import SearchModal from "./SearchModal";
 import SignOutButton from "./SignOutButton";
 import UserProgressWidget from "./UserProgressWidget";
@@ -203,17 +205,28 @@ export default function FestivalDetail({
               const w = watched.has(m.id);
               const busy = pendingIds.has(m.id);
               const { year } = parseMeta(m.meta);
+              const trailerId = getTrailerId(m.id);
               return (
                 <article
                   key={m.id}
                   className={`poster-item${w ? " watched" : ""}`}
                 >
-                  <div className="poster-media">
+                  <TrailerHoverArea
+                    videoId={trailerId}
+                    className={`poster-media${trailerId ? " has-trailer" : ""}`}
+                  >
                     <Poster movie={m} festival={festival} />
                     <div className="poster-pills">
                       <span className="poster-pill poster-pill-title">
                         {m.title}
                       </span>
+                      {trailerId && (
+                        <TrailerButton
+                          videoId={trailerId}
+                          movieTitle={m.title}
+                          place="poster"
+                        />
+                      )}
                     </div>
                     <div className="poster-bottom">
                       <div className="poster-ctl-group">
@@ -253,7 +266,7 @@ export default function FestivalDetail({
                         <span>본 영화</span>
                       </button>
                     </div>
-                  </div>
+                  </TrailerHoverArea>
 
                   <div className="poster-info">
                     <p className="poster-director">

@@ -5218,3 +5218,588 @@ button {
     transition: none;
   }
 }
+
+/* ============================================================
+   감독별 연도 페이지 (/director/[slug]) — 가로 카드 + 영화별 외곽 라인
+   ============================================================ */
+.director-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.director-card {
+  --poster-ctl-h: 34px;
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 16px;
+  background: #121212;
+  transition: border-color 160ms ease-out, background-color 160ms ease-out,
+    box-shadow 180ms ease-out;
+}
+.director-card:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: #151515;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+}
+.director-card-media {
+  position: relative;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  width: 150px;
+  aspect-ratio: 7 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #111111;
+  container-type: inline-size;
+}
+.director-card-media .poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  background: #111111;
+  display: block;
+}
+.director-card-media .typo-poster-top,
+.director-card-media .typo-poster-foot {
+  display: none;
+}
+.director-card-media .typo-poster-body {
+  margin: auto 0;
+  padding: 12cqw 4cqw 10cqw;
+  align-items: center;
+  text-align: center;
+}
+.director-card-media .typo-poster-title {
+  font-size: 13cqw;
+}
+.director-card-media .typo-poster-credit {
+  font-size: 4.2cqw;
+}
+.director-card-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 2px 2px 0 0;
+}
+.director-card-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+}
+.director-card-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+.director-card-year {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+.director-card-director {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: #d6d6d6;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.director-card-awards {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 2px;
+  min-width: 0;
+}
+.director-award-line {
+  margin: 0;
+  max-width: 100%;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #9a9a9a;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.director-award-line .award-fest {
+  color: #d0d0d0;
+  font-weight: 700;
+}
+.director-card-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+/* 별점 — 인라인 배지 스타일을 카드 컨트롤 높이(34px)에 맞춘다 */
+.director-card-controls .rating-control-inline .rating-badge {
+  box-sizing: border-box;
+  height: var(--poster-ctl-h);
+  min-height: var(--poster-ctl-h);
+  padding: 0 12px;
+  gap: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: #0b0b0b;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.director-card-controls .rating-control-inline .rating-badge:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+}
+.director-card-controls .rating-control-inline .rating-badge-star {
+  width: 15px;
+  height: 15px;
+  color: #ffd21e;
+}
+/* 한줄평 연필 원형 */
+.director-card-controls .review-btn {
+  width: var(--poster-ctl-h);
+  height: var(--poster-ctl-h);
+  min-height: var(--poster-ctl-h);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0b0b0b;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.director-card-controls .review-btn:hover {
+  background: #161616;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+.director-card-controls .review-btn-icon {
+  width: 15px;
+  height: 15px;
+}
+/* ✔/○ 본 영화 — 카드에서는 같은 높이의 pill 로 */
+.director-card-controls .state-btn {
+  height: var(--poster-ctl-h);
+  min-height: var(--poster-ctl-h);
+  padding: 0 13px 0 11px;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0b0b0b;
+  color: #ffffff;
+  font-size: 13px;
+}
+.director-card-controls .state-btn:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: #161616;
+}
+.director-card-controls .state-btn .state-btn-icon {
+  width: 17px;
+  height: 17px;
+}
+.director-card-controls .state-btn .state-btn-icon-off {
+  color: #8a8a8a;
+}
+.director-card-controls .state-btn.watched {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: #0b0b0b;
+  color: var(--green);
+}
+.director-card-controls .state-btn.watched:hover {
+  border-color: rgba(21, 255, 0, 0.4);
+  background: #101a0e;
+}
+.director-card-controls .state-btn.watched .state-btn-icon {
+  color: var(--green);
+  --check-mark: #0b0b0b;
+}
+
+/* ============================================================
+   공식 YouTube 예고편 (▶ 예고편 버튼 · 모달 플레이어 · 0.8초 호버 미리보기)
+   ============================================================ */
+.trailer-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  height: var(--poster-ctl-h, 34px);
+  min-height: var(--poster-ctl-h, 34px);
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms ease-out, background-color 150ms ease-out,
+    border-color 150ms ease-out, color 150ms ease-out;
+}
+.trailer-btn:active {
+  transform: scale(0.96);
+}
+.trailer-btn:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.trailer-btn-icon {
+  display: block;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+/* 감독 카드 컨트롤 줄 — 별점·연필·본 영화와 같은 높이·같은 pill 톤 */
+.trailer-btn-row {
+  height: var(--poster-ctl-h, 34px);
+  min-height: var(--poster-ctl-h, 34px);
+  padding: 0 14px 0 12px;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0b0b0b;
+  color: #ffffff;
+  font-size: 13px;
+}
+.trailer-btn-row .trailer-btn-icon {
+  width: 13px;
+  height: 13px;
+  color: #ffffff;
+}
+.trailer-btn-row:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: #161616;
+}
+/* 포스터 알약 — 제목 알약 아래 작게 */
+.trailer-btn-poster {
+  height: 26px;
+  min-height: 26px;
+  padding: 0 10px 0 8px;
+  gap: 4px;
+  border: 0;
+  background: rgba(8, 8, 8, 0.78);
+  color: #ffffff;
+  font-size: 11.5px;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.trailer-btn-poster .trailer-btn-icon {
+  width: 10px;
+  height: 10px;
+  color: #ffffff;
+}
+.trailer-btn-poster:hover {
+  background: rgba(8, 8, 8, 0.94);
+}
+@container (max-width: 200px) {
+  .trailer-btn-poster {
+    height: 23px;
+    min-height: 23px;
+    padding: 0 8px 0 7px;
+    gap: 3px;
+    font-size: 10.5px;
+  }
+  .trailer-btn-poster .trailer-btn-icon {
+    width: 9px;
+    height: 9px;
+  }
+}
+/* 0.8초 호버 5초 미리보기 — 포스터 위에 덮이는 iframe (클릭은 절대 가로채지 않는다) */
+.trailer-preview {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  background: #000000;
+  pointer-events: none;
+  animation: trailer-preview-in 160ms ease-out;
+}
+.trailer-preview-iframe {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  transform: translateY(-50%);
+  border: 0;
+  display: block;
+  background: #000000;
+  pointer-events: none;
+}
+.trailer-preview-badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.74);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  white-space: nowrap;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.trailer-preview-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 6px rgba(21, 255, 0, 0.85);
+  animation: trailer-preview-pulse 1s ease-in-out infinite;
+}
+.trailer-preview-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 100%;
+  height: 3px;
+  background: var(--green);
+  transform-origin: left center;
+  animation: trailer-preview-progress 5s linear forwards;
+}
+@keyframes trailer-preview-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes trailer-preview-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes trailer-preview-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+/* 예고편 모달 플레이어 */
+.trailer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: trailer-preview-in 140ms ease-out;
+}
+.trailer-modal {
+  width: 100%;
+  max-width: 920px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0b0b0b;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  animation: trailer-modal-in 160ms ease-out;
+}
+.trailer-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px 12px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.trailer-modal-heading {
+  min-width: 0;
+}
+.trailer-modal-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--green);
+  line-height: 1.2;
+}
+.trailer-modal-eyebrow-icon {
+  width: 10px;
+  height: 10px;
+}
+.trailer-modal-title {
+  margin: 3px 0 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trailer-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+.trailer-modal-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+.trailer-modal-close:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.trailer-modal-close-icon {
+  width: 16px;
+  height: 16px;
+}
+.trailer-modal-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+}
+.trailer-modal-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+@keyframes trailer-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (max-width: 640px) {
+  .director-list {
+    gap: 10px;
+  }
+  .director-card {
+    gap: 12px;
+    padding: 10px;
+    border-radius: 14px;
+  }
+  .director-card-media {
+    width: 96px;
+    border-radius: 10px;
+  }
+  .director-card-body {
+    gap: 4px;
+    padding: 1px 0 0 0;
+  }
+  .director-card-head {
+    gap: 2px 8px;
+  }
+  .director-card-title {
+    font-size: 16px;
+  }
+  .director-card-year {
+    font-size: 12px;
+  }
+  .director-card-director {
+    font-size: 12px;
+  }
+  .director-award-line {
+    font-size: 11.5px;
+    line-height: 1.45;
+  }
+  .director-card-controls {
+    --poster-ctl-h: 30px;
+    gap: 6px;
+    padding-top: 8px;
+  }
+  .director-card-controls .rating-control-inline .rating-badge {
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+  .director-card-controls .state-btn {
+    padding: 0 10px 0 8px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .director-card-controls .state-btn .state-btn-icon {
+    width: 15px;
+    height: 15px;
+  }
+  .director-card-controls .review-btn-icon {
+    width: 14px;
+    height: 14px;
+  }
+  .trailer-btn-row {
+    padding: 0 11px 0 10px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .trailer-btn-row .trailer-btn-icon {
+    width: 11px;
+    height: 11px;
+  }
+  .trailer-backdrop {
+    padding: 12px;
+  }
+  .trailer-modal {
+    border-radius: 14px;
+  }
+  .trailer-modal-head {
+    padding: 10px 10px 10px 14px;
+  }
+  .trailer-modal-title {
+    font-size: 15px;
+  }
+  .trailer-preview {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trailer-preview,
+  .trailer-preview-dot,
+  .trailer-preview-progress,
+  .trailer-backdrop,
+  .trailer-modal {
+    animation: none;
+  }
+}
