@@ -1,5 +1,6 @@
 import HomeBoard from "@/components/HomeBoard";
 import { findMovie } from "@/data/festivals";
+import { getMovieRatings } from "@/lib/ratings";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import {
   getCurrentUser,
@@ -33,6 +34,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   const supabase = await getSupabaseServerClient();
   const user = await getCurrentUser(supabase);
   const watchedIds = await getWatchedMovieIds(supabase, user?.id ?? null);
+  const ratings = await getMovieRatings(supabase, user?.id ?? null);
 
   // 로그인 직후 /auth/callback 에서 돌아올 때: 방금 누른 영화가 저장됐는지 배너로 알려 준다.
   const savedMovie = checked ? findMovie(checked) : undefined;
@@ -47,6 +49,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   return (
     <HomeBoard
       initialWatched={watchedIds}
+      initialRatings={ratings}
       isLoggedIn={user !== null}
       displayName={user ? getUserDisplayName(user) : ""}
       avatarUrl={user ? getUserAvatarUrl(user) : null}

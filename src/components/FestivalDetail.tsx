@@ -5,10 +5,13 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState, type MouseEvent } from "react";
 import type { Festival } from "@/data/festivals";
 import { formatAwards, parseMeta } from "@/lib/meta";
+import type { RatingMap } from "@/lib/ratings";
+import { useRatings } from "@/lib/use-ratings";
 import { useWatched } from "@/lib/use-watched";
-import { ArrowLeftIcon, CheckIcon, SearchIcon } from "./icons";
+import { ArrowLeftIcon, CheckCircleIcon, CircleIcon, SearchIcon } from "./icons";
 import FloatingBackButton from "./FloatingBackButton";
 import Poster from "./Poster";
+import RatingControl from "./RatingControl";
 import ScrollToTopButton from "./ScrollToTopButton";
 import SearchModal from "./SearchModal";
 import SignOutButton from "./SignOutButton";
@@ -18,6 +21,8 @@ type Props = {
   festival: Festival;
   /** 로그인 사용자가 체크한 전체 영화 ID (이 영화제 밖 영화 포함 — 헤더 정복률 계산·동기화 기준) */
   initialWatched: string[];
+  /** 로그인 사용자의 개인 별점 (movie_id -> 1~5) */
+  initialRatings: RatingMap;
   /** 로그인 사용자의 전체 고유 영화 중 본 영화 수 (서버 계산) */
   initialOverallDone: number;
   /** 전체 고유 영화 수 */
@@ -29,15 +34,31 @@ type Props = {
 
 type Filter = "all" | "watched" | "unwatched";
 
-const FILTERS: { key: Filter; label: string }[] = [
-  { key: "all", label: "전체" },
-  { key: "watched", label: "본 영화" },
-  { key: "unwatched", label: "안 본 영화" },
+const FILTERS: {
+  key: Filter;
+  label: string;
+  icon: "check" | "circle" | null;
+  ariaLabel: string;
+}[] = [
+  { key: "all", label: "전체", icon: null, ariaLabel: "전체 작품 보기" },
+  {
+    key: "watched",
+    label: "본 영화",
+    icon: "check",
+    ariaLabel: "본 영화 중 체크한 작품만 보기",
+  },
+  {
+    key: "unwatched",
+    label: "본 영화",
+    icon: "circle",
+    ariaLabel: "본 영화 중 체크하지 않은 작품만 보기",
+  },
 ];
 
 export default function FestivalDetail({
   festival,
   initialWatched,
+  initialRatings,
   initialOverallDone,
   overallTotal,
   isLoggedIn,
@@ -49,6 +70,13 @@ export default function FestivalDetail({
     initialWatched,
     isLoggedIn
   );
+  const {
+    ratings,
+    pendingIds: ratingPendingIds,
+    setRating,
+    toast: ratingToast,
+  } = useRatings(initialRatings, isLoggedIn);
+  const activeToast = toast ?? ratingToast;
 
   // 이 영화제에서 체크를 바꾼 만큼 헤더의 전체 정복률도 함께 움직인다.
   const overallDone = Math.max(
@@ -132,15 +160,18 @@ export default function FestivalDetail({
       <main className="wrap detail-wrap">
         <div className="filter-row">
           <div className="filter-chips" role="group" aria-label="영화 필터">
-            {FILTERS.map(({ key, label }) => (
+            {FILTERS.map(({ key, label, icon, ariaLabel }) => (
               <button
                 key={key}
                 type="button"
                 className={`chip chip-${key}${filter === key ? " active" : ""}`}
                 aria-pressed={filter === key}
+                aria-label={ariaLabel}
                 onClick={() => setFilter(key)}
               >
-                {label}
+                {icon === "check" && <CheckCircleIcon className="chip-icon" />}
+                {icon === "circle" && <CircleIcon className="chip-icon" />}
+                <span>{label}</span>
               </button>
             ))}
           </div>
@@ -166,12 +197,21 @@ export default function FestivalDetail({
                 >
                   <div className="poster-media">
                     <Poster movie={m} festival={festival} />
-                    <span className="poster-pill poster-pill-title">
-                      {m.title}
-                    </span>
-                    <span className="poster-pill poster-pill-awards">
-                      {formatAwards(m.awards)}
-                    </span>
+                    <div className="poster-pills">
+                      <span className="poster-pill poster-pill-title">
+                        {m.title}
+                      </span>
+                      <span className="poster-pill poster-pill-awards">
+                        {formatAwards(m.awards)}
+                      </span>
+                    </div>
+                    <RatingControl
+                      movieId={m.id}
+                      movieTitle={m.title}
+                      rating={ratings[m.id]}
+                      onRate={setRating}
+                      busy={ratingPendingIds.has(m.id)}
+                    />
                   </div>
 
                   <div className="poster-info">
@@ -188,13 +228,11 @@ export default function FestivalDetail({
                       onClick={() => toggleWatched(m.id)}
                     >
                       {w ? (
-                        <>
-                          <CheckIcon className="state-btn-icon" />
-                          <span>본 영화</span>
-                        </>
+                        <CheckCircleIcon className="state-btn-icon" />
                       ) : (
-                        <span>안 본 영화</span>
+                        <CircleIcon className="state-btn-icon state-btn-icon-off" />
                       )}
+                      <span>본 영화</span>
                     </button>
                   </div>
                 </article>
@@ -210,15 +248,18 @@ export default function FestivalDetail({
         watched={watched}
         pendingIds={pendingIds}
         onToggle={toggleWatched}
+        ratings={ratings}
+        ratingPendingIds={ratingPendingIds}
+        onRate={setRating}
         isLoggedIn={isLoggedIn}
       />
 
       <ScrollToTopButton />
       <FloatingBackButton />
 
-      {toast && (
+      {activeToast && (
         <div className="toast" role="status">
-          {toast}
+          {activeToast}
         </div>
       )}
     </>

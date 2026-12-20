@@ -2,9 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import FloatingBackButton from "@/components/FloatingBackButton";
-import Poster from "@/components/Poster";
+import MeMovieList from "@/components/MeMovieList";
 import SignOutButton from "@/components/SignOutButton";
-import UncheckButton from "@/components/UncheckButton";
 import { ArrowLeftIcon } from "@/components/icons";
 import {
   FESTIVALS,
@@ -14,6 +13,7 @@ import {
   type Festival,
   type Movie,
 } from "@/data/festivals";
+import { getMovieRatings } from "@/lib/ratings";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import {
   getCurrentUser,
@@ -45,6 +45,7 @@ export default async function MePage({ searchParams }: MePageProps) {
   const displayName = getUserDisplayName(user);
   const watchedIds = await getWatchedMovieIds(supabase, user.id);
   const watched = new Set(watchedIds);
+  const ratings = await getMovieRatings(supabase, user.id);
 
   const allMovieIds = getAllMovieIds();
   const doneUnique = allMovieIds.filter((id) => watched.has(id)).length;
@@ -178,29 +179,7 @@ export default async function MePage({ searchParams }: MePageProps) {
             </Link>
           </div>
         ) : (
-          <div className="me-movie-list">
-            {watchedMovies.map(({ movie, festivals }) => (
-              <div key={movie.id} className="movie-card watched">
-                <div className="me-poster">
-                  <Poster movie={movie} festival={festivals[0]} />
-                </div>
-                <div className="movie-body">
-                  <div>
-                    <h3 className="movie-title">{movie.title}</h3>
-                    <p className="movie-meta">{movie.meta}</p>
-                    <p className="me-fest-tags">
-                      {festivals.map((f) => (
-                        <span key={f.id} className="me-fest-tag">
-                          {f.shortTitle}
-                        </span>
-                      ))}
-                    </p>
-                  </div>
-                  <UncheckButton movieId={movie.id} movieTitle={movie.title} />
-                </div>
-              </div>
-            ))}
-          </div>
+          <MeMovieList items={watchedMovies} initialRatings={ratings} />
         )}
 
         <h2 className="section-title">

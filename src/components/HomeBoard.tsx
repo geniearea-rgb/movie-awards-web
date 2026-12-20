@@ -10,6 +10,8 @@ import {
   type Festival,
 } from "@/data/festivals";
 import { FESTIVAL_SERIES, countSeriesWatched } from "@/lib/festival-series";
+import type { RatingMap } from "@/lib/ratings";
+import { useRatings } from "@/lib/use-ratings";
 import { useWatched } from "@/lib/use-watched";
 import {
   CheckCircleIcon,
@@ -25,6 +27,7 @@ import UserProgressWidget from "./UserProgressWidget";
 
 type Props = {
   initialWatched: string[];
+  initialRatings: RatingMap;
   isLoggedIn: boolean;
   displayName: string;
   avatarUrl: string | null;
@@ -248,6 +251,7 @@ function FestivalCard({
 
 export default function HomeBoard({
   initialWatched,
+  initialRatings,
   isLoggedIn,
   displayName,
   avatarUrl,
@@ -263,6 +267,13 @@ export default function HomeBoard({
     initialWatched,
     isLoggedIn
   );
+  const {
+    ratings,
+    pendingIds: ratingPendingIds,
+    setRating,
+    toast: ratingToast,
+  } = useRatings(initialRatings, isLoggedIn);
+  const activeToast = toast ?? ratingToast;
   const [yearFilter, setYearFilter] = useState<string>("all");
   /** "전체" 보기에서 현재 펼쳐 보여 주는 연도 수 (더 보기 +5년 단위) */
   const [visibleCount, setVisibleCount] = useState<number>(YEARS_PAGE_SIZE);
@@ -566,15 +577,18 @@ export default function HomeBoard({
         watched={watched}
         pendingIds={pendingIds}
         onToggle={toggleWatched}
+        ratings={ratings}
+        ratingPendingIds={ratingPendingIds}
+        onRate={setRating}
         isLoggedIn={isLoggedIn}
         onOpenFestival={saveHomePosition}
       />
 
       <ScrollToTopButton />
 
-      {toast && (
+      {activeToast && (
         <div className="toast" role="status">
-          {toast}
+          {activeToast}
         </div>
       )}
 

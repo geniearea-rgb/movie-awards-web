@@ -1,9 +1,11 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { findMovie } from "@/data/festivals";
+import { RATINGS_TABLE } from "@/lib/ratings";
 import {
   isSupabaseConfigured,
   PENDING_MOVIE_COOKIE,
+  PENDING_RATING_COOKIE,
   SUPABASE_ANON_KEY,
   SUPABASE_URL,
 } from "@/lib/supabase/config";
@@ -104,6 +106,44 @@ export async function GET(request: NextRequest) {
     }
   }
 
+  // 로그인 전에 고른 별점 (쿠키 값: "movie_id:rating") — 테이블이 아직 없으면 조용히 넘어간다.
+  const rawPendingRating = request.cookies.get(PENDING_RATING_COOKIE)?.value;
+  if (rawPendingRating) {
+    try {
+      const decoded = decodeURIComponent(rawPendingRating);
+      const sep = decoded.lastIndexOf(":");
+      const ratingMovieId = sep > 0 ? decoded.slice(0, sep) : "";
+      const ratingValue = sep > 0 ? Number(decoded.slice(sep + 1)) : 0;
+      const target = ratingMovieId ? findMovie(ratingMovieId) : undefined;
+      if (
+        target &&
+        Number.isInteger(ratingValue) &&
+        ratingValue >= 1 &&
+        ratingValue <= 5
+      ) {
+        const { error: ratingError } = await supabase
+          .from(RATINGS_TABLE)
+          .upsert(
+            {
+              user_id: userId,
+              movie_id: target.movie.id,
+              rating: ratingValue,
+              updated_at: new Date().toISOString(),
+            },
+            { onConflict: "user_id,movie_id" }
+          );
+        if (ratingError) {
+          console.warn(
+            "[auth/callback] saving pending rating failed:",
+            ratingError.message
+          );
+        }
+      }
+    } catch (err) {
+      console.warn("[auth/callback] pending rating parse failed:", err);
+    }
+  }
+
   const redirectUrl = new URL("/", origin);
   if (pending) redirectUrl.searchParams.set("checked", pending.movie.id);
   if (saveFailed) redirectUrl.searchParams.set("save", "error");
@@ -117,6 +157,10 @@ export async function GET(request: NextRequest) {
 
   // 사용한 대기 쿠키는 지운다.
   redirectResponse.cookies.set(PENDING_MOVIE_COOKIE, "", {
+    path: "/",
+    maxAge: 0,
+  });
+  redirectResponse.cookies.set(PENDING_RATING_COOKIE, "", {
     path: "/",
     maxAge: 0,
   });

@@ -658,6 +658,66 @@ export const FESTIVALS: Festival[] = [
     ]
   },
   {
+    "id": "buil-25",
+    "title": "25 부일영화상",
+    "subtitle": "제34회 부일영화상 · 2025.09",
+    "shortTitle": "34회 부일영화상",
+    "date": "2025.09",
+    "year": 2025,
+    "trophy": "buil",
+    "movies": [
+      {
+        "id": "house_of_the_seasons_2024",
+        "title": "장손",
+        "meta": "오정민 감독 · 2024",
+        "awards": "최우수작품상",
+        "poster": "posters/house_of_the_seasons_2024.jpg"
+      },
+      {
+        "id": "yadang_2025",
+        "title": "야당",
+        "meta": "황병국 감독 · 2025",
+        "awards": "최우수감독상",
+        "poster": "posters/yadang_2025.jpg"
+      },
+      {
+        "id": "the_match_2025",
+        "title": "승부",
+        "meta": "김형주 감독 · 2025",
+        "awards": "남우주연상(이병헌)",
+        "poster": "posters/the_match_2025.jpg"
+      },
+      {
+        "id": "love_in_the_big_city_2024",
+        "title": "대도시의 사랑법",
+        "meta": "이언희 감독 · 2024",
+        "awards": "여우주연상(김고은)",
+        "poster": "posters/love_in_the_big_city_2024.jpg"
+      },
+      {
+        "id": "uprising_2024",
+        "title": "전, 란",
+        "meta": "김상만 감독 · 2024",
+        "awards": "남우조연상(박정민)",
+        "poster": "posters/uprising_2024.jpg"
+      },
+      {
+        "id": "the_land_of_morning_calm_2024",
+        "title": "The Land of Morning Calm",
+        "meta": "Park Yi-woong 감독 · 2024",
+        "awards": "여우조연상(양희경) · 각본상",
+        "poster": "posters/the_land_of_morning_calm_2024.jpg"
+      },
+      {
+        "id": "victory_2024",
+        "title": "빅토리",
+        "meta": "박범수 감독 · 2024",
+        "awards": "신인여자연기상(이혜리)",
+        "poster": "posters/victory_2024.jpg"
+      }
+    ]
+  },
+  {
     "id": "biff-25",
     "title": "25 부산국제영화제",
     "subtitle": "제30회 부산국제영화제 · 2025.09",
@@ -700,6 +760,253 @@ export const FESTIVALS: Festival[] = [
         "meta": "감독 정보 없음 감독 · 2025",
         "awards": "남우주연상(Takumi Kitamura, Ayano Go, Hayashi Yuta)",
         "poster": "posters/baka_s_identity_2025.jpg"
+      }
+    ]
+  },
+  {
+    "id": "venice-25",
+    "title": "25 베니스 국제영화제",
+    "subtitle": "제82회 베네치아 국제영화제 · 2025.09",
+    "shortTitle": "82회 베니스 국제영화제",
+    "date": "2025.09",
+    "year": 2025,
+    "trophy": "venice",
+    "movies": [
+      {
+        "id": "father_mother_sister_brother_2025",
+        "title": "파더 마더 시스터 브라더",
+        "meta": "짐 자무시 감독 · 2025",
+        "awards": "황금사자상",
+        "poster": "posters/father_mother_sister_brother_2025.jpg"
+      },
+      {
+        "id": "the_voice_of_hind_rajab_2025",
+        "title": "The Voice of Hind Rajab",
+        "meta": "카우테르 벤 하니아 감독 · 2025",
+        "awards": "심사위원대상",
+        "poster": "posters/the_voice_of_hind_rajab_2025.jpg"
+      },
+      {
+        "id": "below_the_clouds_2025",
+        "title": "Below the Clouds",
+        "meta": "잔프랑코 로시 감독 · 2025",
+        "awards": "심사위원특별상",
+        "poster": "posters/below_the_clouds_2025.jpg"
+      },
+      {
+        "id": "the_smashing_machine_2025",
+        "title": "더 스매싱 머신",
+        "meta": "베니 샤프디 감독 · 2025",
+        "awards": "감독상",
+        "poster": "posters/the_smashing_machine_2025.jpg"
+      },
+      {
+        "id": "la_grazia_2025",
+        "title": "La grazia",
+        "meta": "파올로 소렌티노 감독 · 2025",
+        "awards": "남우주연상(토니 세르빌로)",
+        "poster": "posters/la_grazia_2025.jpg"
+      },
+      {
+        "id": "the_sun_rises_on_us_all_2025",
+        "title": "The Sun Rises on Us All",
+        "meta": "차이상쥔 감독 · 2025",
+        "awards": "여우주연상(신즈레이)",
+        "poster": "posters/the_sun_rises_on_us_all_2025.jpg"
+      },
+      {
+        "id": "at_work_2025",
+        "title": "At Work",
+        "meta": "발레리 동젤리 감독 · 2025",
+        "awards": "각본상",
+        "poster": "posters/at_work_2025.jpg"
+      }
+    ]
+  },
+  {
+    "id": "cannes-25",
+    "title": "25 칸 영화제",
+    "subtitle": "제78회 칸 국제영화제 · 2025.05",
+    "shortTitle": "78회 칸 영화제",
+    "date": "2025.05",
+    "year": 2025,
+    "trophy": "cannes",
+    "movies": [
+      {
+        "id": "it_was_just_an_accident_2025",
+        "title": "It Was Just an Accident",
+        "meta": "자파르 파나히 감독 · 2025",
+        "awards": "황금종려상",
+        "poster": "posters/it_was_just_an_accident_2025.jpg"
+      },
+      {
+        "id": "sentimental_value",
+        "title": "센티멘탈 밸류",
+        "meta": "요아킴 트리에 감독 · 2025",
+        "awards": "그랑프리",
+        "poster": "posters/sentimental_value.jpg"
+      },
+      {
+        "id": "sirat_2025",
+        "title": "시라트",
+        "meta": "올리베르 라셰 감독 · 2025",
+        "awards": "심사위원상 (공동)",
+        "poster": "posters/sirat_2025.jpg"
+      },
+      {
+        "id": "sound_of_falling_2025",
+        "title": "사운드 오브 폴링",
+        "meta": "마샤 실린스키 감독 · 2025",
+        "awards": "심사위원상 (공동)",
+        "poster": "posters/sound_of_falling_2025.jpg"
+      },
+      {
+        "id": "the_secret_agent_2025",
+        "title": "The Secret Agent",
+        "meta": "클레베르 멘돈사 필류 감독 · 2025",
+        "awards": "감독상 · 남우주연상(바그네르 모라)",
+        "poster": "posters/the_secret_agent_2025.jpg"
+      },
+      {
+        "id": "the_little_sister_2025",
+        "title": "The Little Sister",
+        "meta": "하프시아 헤르지 감독 · 2025",
+        "awards": "여우주연상(나디아 멜리티)",
+        "poster": "posters/the_little_sister_2025.jpg"
+      },
+      {
+        "id": "young_mothers_2025",
+        "title": "엄마의 시간",
+        "meta": "다르덴 형제 감독 · 2025",
+        "awards": "각본상",
+        "poster": "posters/young_mothers_2025.jpg"
+      }
+    ]
+  },
+  {
+    "id": "baeksang-25",
+    "title": "25 백상예술대상",
+    "subtitle": "제61회 백상예술대상 영화부문 · 2025.05",
+    "shortTitle": "61회 백상예술대상",
+    "date": "2025.05",
+    "year": 2025,
+    "trophy": "baeksang",
+    "movies": [
+      {
+        "id": "harbin",
+        "title": "하얼빈",
+        "meta": "우민호 감독 · 2024",
+        "awards": "영화 대상(홍경표) · 작품상",
+        "poster": "posters/harbin.jpg"
+      },
+      {
+        "id": "revolver_2024",
+        "title": "리볼버",
+        "meta": "오승욱 감독 · 2024",
+        "awards": "감독상 · 여자최우수연기상(전도연)",
+        "poster": "posters/revolver_2024.jpg"
+      },
+      {
+        "id": "pilot_2024",
+        "title": "파일럿",
+        "meta": "김한결 감독 · 2024",
+        "awards": "남자최우수연기상(조정석)",
+        "poster": "posters/pilot_2024.jpg"
+      },
+      {
+        "id": "house_of_the_seasons_2024",
+        "title": "장손",
+        "meta": "오정민 감독 · 2024",
+        "awards": "신인감독상",
+        "poster": "posters/house_of_the_seasons_2024.jpg"
+      },
+      {
+        "id": "uprising_2024",
+        "title": "전, 란",
+        "meta": "김상만 감독 · 2024",
+        "awards": "각본상 · 남자신인연기상(정성일) · 예술상(음악)",
+        "poster": "posters/uprising_2024.jpg"
+      },
+      {
+        "id": "hear_me_our_summer_2024",
+        "title": "청설",
+        "meta": "조선호 감독 · 2024",
+        "awards": "여자신인연기상(노윤서)",
+        "poster": "posters/hear_me_our_summer_2024.jpg"
+      },
+      {
+        "id": "a_normal_family_2024",
+        "title": "보통의 가족",
+        "meta": "허진호 감독 · 2024",
+        "awards": "여자조연상(수현)",
+        "poster": "posters/a_normal_family_2024.jpg"
+      },
+      {
+        "id": "land_of_happiness_2024",
+        "title": "행복의 나라",
+        "meta": "추창민 감독 · 2024",
+        "awards": "남자조연상(유재명)",
+        "poster": "posters/land_of_happiness_2024.jpg"
+      }
+    ]
+  },
+  {
+    "id": "oscar-25",
+    "title": "25 아카데미 시상식",
+    "subtitle": "제97회 오스카 · 2025.03",
+    "shortTitle": "97회 아카데미 시상식",
+    "date": "2025.03",
+    "year": 2025,
+    "trophy": "oscar",
+    "movies": [
+      {
+        "id": "anora_2024",
+        "title": "아노라",
+        "meta": "션 베이커 감독 · 2024",
+        "awards": "작품상 · 감독상 · 여우주연상(마이키 매디슨) · 각본상",
+        "poster": "posters/anora_2024.jpg"
+      },
+      {
+        "id": "the_brutalist_2024",
+        "title": "브루탈리스트",
+        "meta": "브레이디 코베이 감독 · 2024",
+        "awards": "남우주연상(에이드리언 브로디)",
+        "poster": "posters/the_brutalist_2024.jpg"
+      },
+      {
+        "id": "a_real_pain_2024",
+        "title": "리얼 페인",
+        "meta": "제시 아이젠버그 감독 · 2024",
+        "awards": "남우조연상(키런 컬킨)",
+        "poster": "posters/a_real_pain_2024.jpg"
+      },
+      {
+        "id": "emilia_perez_2024",
+        "title": "에밀리아 페레스",
+        "meta": "자크 오디아르 감독 · 2024",
+        "awards": "여우조연상(조이 살다나)",
+        "poster": "posters/emilia_perez_2024.jpg"
+      },
+      {
+        "id": "conclave_2024",
+        "title": "콘클라베",
+        "meta": "에드바르트 베르거 감독 · 2024",
+        "awards": "각본상",
+        "poster": "posters/conclave_2024.jpg"
+      },
+      {
+        "id": "flow_2024",
+        "title": "플로우",
+        "meta": "긴츠 질발로디스 감독 · 2024",
+        "awards": "장편애니메이션상",
+        "poster": "posters/flow_2024.jpg"
+      },
+      {
+        "id": "i_m_still_here_2024",
+        "title": "아임 스틸 히어",
+        "meta": "월터 살레스 감독 · 2024",
+        "awards": "국제장편영화상 (브라질)",
+        "poster": "posters/i_m_still_here_2024.jpg"
       }
     ]
   },
@@ -753,6 +1060,133 @@ export const FESTIVALS: Festival[] = [
         "meta": "닉 파크 · Merlin Crossingham 감독 · 2024",
         "awards": "장편애니메이션상",
         "poster": "posters/wallace_gromit_vengeance_most_fowl_2024.jpg"
+      }
+    ]
+  },
+  {
+    "id": "berlin-25",
+    "title": "25 베를린 국제영화제",
+    "subtitle": "제75회 베를리날레 · 2025.02",
+    "shortTitle": "75회 베를린 국제영화제",
+    "date": "2025.02",
+    "year": 2025,
+    "trophy": "berlin",
+    "movies": [
+      {
+        "id": "dreams_sex_love_2025",
+        "title": "Dreams (Sex Love)",
+        "meta": "다그 요한 하우게루드 감독 · 2025",
+        "awards": "황금곰상",
+        "poster": "posters/dreams_sex_love_2025.jpg"
+      },
+      {
+        "id": "the_blue_trail_2025",
+        "title": "The Blue Trail",
+        "meta": "가브리엘 마스카루 감독 · 2025",
+        "awards": "심사위원대상",
+        "poster": "posters/the_blue_trail_2025.jpg"
+      },
+      {
+        "id": "living_the_land_2025",
+        "title": "Living the Land",
+        "meta": "훠멍 감독 · 2025",
+        "awards": "은곰상 감독상",
+        "poster": "posters/living_the_land_2025.jpg"
+      },
+      {
+        "id": "if_i_had_legs_i_d_kick_you_2025",
+        "title": "다리가 있다면 너를 걷어찰거야",
+        "meta": "메리 브론스타인 감독 · 2025",
+        "awards": "은곰상 주연상(로즈 번)",
+        "poster": "posters/if_i_had_legs_i_d_kick_you_2025.jpg"
+      },
+      {
+        "id": "blue_moon_2025",
+        "title": "Blue Moon",
+        "meta": "리처드 링클레이터 감독 · 2025",
+        "awards": "은곰상 조연상(앤드루 스콧)",
+        "poster": "posters/blue_moon_2025.jpg"
+      },
+      {
+        "id": "the_message_2025",
+        "title": "The Message",
+        "meta": "이반 푼드 감독 · 2025",
+        "awards": "심사위원상",
+        "poster": "posters/the_message_2025.jpg"
+      },
+      {
+        "id": "kontinental_2025",
+        "title": "Kontinental '25",
+        "meta": "라두 주데 감독 · 2025",
+        "awards": "각본상",
+        "poster": "posters/kontinental_2025.jpg"
+      }
+    ]
+  },
+  {
+    "id": "globes-25",
+    "title": "25 골든글로브 시상식",
+    "subtitle": "제82회 골든글로브 · 2025.01",
+    "shortTitle": "82회 골든글로브",
+    "date": "2025.01",
+    "year": 2025,
+    "trophy": "globes",
+    "movies": [
+      {
+        "id": "the_brutalist_2024",
+        "title": "브루탈리스트",
+        "meta": "브레이디 코베이 감독 · 2024",
+        "awards": "드라마 작품상 · 감독상 · 드라마 남우주연상(에이드리언 브로디)",
+        "poster": "posters/the_brutalist_2024.jpg"
+      },
+      {
+        "id": "emilia_perez_2024",
+        "title": "에밀리아 페레스",
+        "meta": "자크 오디아르 감독 · 2024",
+        "awards": "뮤지컬·코미디 작품상 · 여우조연상(조이 살다나) · 비영어권 작품상",
+        "poster": "posters/emilia_perez_2024.jpg"
+      },
+      {
+        "id": "i_m_still_here_2024",
+        "title": "아임 스틸 히어",
+        "meta": "월터 살레스 감독 · 2024",
+        "awards": "드라마 여우주연상(페르난다 토히스)",
+        "poster": "posters/i_m_still_here_2024.jpg"
+      },
+      {
+        "id": "a_different_man_2024",
+        "title": "어 디프런트 맨",
+        "meta": "애런 시킨 감독 · 2024",
+        "awards": "뮤지컬·코미디 남우주연상(세바스찬 스탠)",
+        "poster": "posters/a_different_man_2024.jpg"
+      },
+      {
+        "id": "the_substance_2024",
+        "title": "서브스턴스",
+        "meta": "코랄리 파르자 감독 · 2024",
+        "awards": "뮤지컬·코미디 여우주연상(데미 무어)",
+        "poster": "posters/the_substance_2024.jpg"
+      },
+      {
+        "id": "a_real_pain_2024",
+        "title": "리얼 페인",
+        "meta": "제시 아이젠버그 감독 · 2024",
+        "awards": "남우조연상(키런 컬킨)",
+        "poster": "posters/a_real_pain_2024.jpg"
+      },
+      {
+        "id": "conclave_2024",
+        "title": "콘클라베",
+        "meta": "에드바르트 베르거 감독 · 2024",
+        "awards": "각본상",
+        "poster": "posters/conclave_2024.jpg"
+      },
+      {
+        "id": "flow_2024",
+        "title": "플로우",
+        "meta": "긴츠 질발로디스 감독 · 2024",
+        "awards": "장편애니메이션상",
+        "poster": "posters/flow_2024.jpg"
       }
     ]
   },

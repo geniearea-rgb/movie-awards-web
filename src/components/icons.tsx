@@ -69,6 +69,34 @@ export function ChevronUpIcon({ className }: IconProps) {
   );
 }
 
+/** 빈 원 — 체크되지 않은 "본 영화" 상태 표시용 */
+export function CircleIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9.6" />
+    </svg>
+  );
+}
+
+/** 별 — 개인 별점 배지·팝오버용 (색은 CSS color 로 지정) */
+export function StarIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M12 2.4l2.94 6.14 6.7.87-4.92 4.66 1.24 6.66L12 17.52l-5.96 3.21 1.24-6.66L2.36 9.41l6.7-.87L12 2.4z"
+      />
+    </svg>
+  );
+}
+
 export function ArrowLeftIcon({ className }: IconProps) {
   return (
     <svg

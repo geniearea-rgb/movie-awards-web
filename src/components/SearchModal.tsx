@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { RatingMap } from "@/lib/ratings";
 import { searchMovies } from "@/lib/search";
-import { CheckIcon, CloseIcon, SearchIcon } from "./icons";
+import { CheckCircleIcon, CircleIcon, CloseIcon, SearchIcon } from "./icons";
 import Poster from "./Poster";
+import RatingControl from "./RatingControl";
 
 type Props = {
   open: boolean;
@@ -12,6 +14,9 @@ type Props = {
   watched: Set<string>;
   pendingIds: Set<string>;
   onToggle: (movieId: string) => void;
+  ratings: RatingMap;
+  ratingPendingIds: Set<string>;
+  onRate: (movieId: string, rating: number) => void;
   isLoggedIn: boolean;
   /** 영화제 상세로 이동하기 직전 호출 (홈 스크롤 위치 저장용) */
   onOpenFestival?: () => void;
@@ -25,6 +30,9 @@ export default function SearchModal({
   watched,
   pendingIds,
   onToggle,
+  ratings,
+  ratingPendingIds,
+  onRate,
   isLoggedIn,
   onOpenFestival,
 }: Props) {
@@ -139,23 +147,31 @@ export default function SearchModal({
                           <h3 className="search-result-title">{movie.title}</h3>
                           <p className="search-result-meta">{movie.meta}</p>
                         </div>
-                        <button
-                          type="button"
-                          className={`state-btn state-btn-sm${w ? " watched" : ""}`}
-                          aria-pressed={w}
-                          disabled={busy}
-                          aria-busy={busy}
-                          onClick={() => onToggle(movie.id)}
-                        >
-                          {w ? (
-                            <>
-                              <CheckIcon className="state-btn-icon" />
-                              <span>본 영화</span>
-                            </>
-                          ) : (
-                            <span>안 본 영화</span>
-                          )}
-                        </button>
+                        <div className="search-result-actions">
+                          <RatingControl
+                            variant="inline"
+                            movieId={movie.id}
+                            movieTitle={movie.title}
+                            rating={ratings[movie.id]}
+                            onRate={onRate}
+                            busy={ratingPendingIds.has(movie.id)}
+                          />
+                          <button
+                            type="button"
+                            className={`state-btn state-btn-sm${w ? " watched" : ""}`}
+                            aria-pressed={w}
+                            disabled={busy}
+                            aria-busy={busy}
+                            onClick={() => onToggle(movie.id)}
+                          >
+                            {w ? (
+                              <CheckCircleIcon className="state-btn-icon" />
+                            ) : (
+                              <CircleIcon className="state-btn-icon state-btn-icon-off" />
+                            )}
+                            <span>본 영화</span>
+                          </button>
+                        </div>
                       </div>
 
                       <ul className="search-hits">
@@ -214,8 +230,8 @@ export default function SearchModal({
             </div>
             {!isLoggedIn && (
               <p className="search-empty-note">
-                로그인하면 검색 결과에서 바로 &lsquo;본 영화&rsquo;를 체크할 수
-                있어요.
+                로그인하면 검색 결과에서 바로 &lsquo;본 영화&rsquo; 체크와
+                별점을 남길 수 있어요.
               </p>
             )}
           </div>

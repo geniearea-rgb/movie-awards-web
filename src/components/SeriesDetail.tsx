@@ -8,10 +8,19 @@ import {
   type FestivalSeries,
 } from "@/lib/festival-series";
 import { formatAwards, parseMeta } from "@/lib/meta";
+import type { RatingMap } from "@/lib/ratings";
+import { useRatings } from "@/lib/use-ratings";
 import { useWatched } from "@/lib/use-watched";
-import { ArrowLeftIcon, CheckIcon, ChevronDownIcon, SearchIcon } from "./icons";
+import {
+  ArrowLeftIcon,
+  CheckCircleIcon,
+  ChevronDownIcon,
+  CircleIcon,
+  SearchIcon,
+} from "./icons";
 import FloatingBackButton from "./FloatingBackButton";
 import Poster from "./Poster";
+import RatingControl from "./RatingControl";
 import ScrollToTopButton from "./ScrollToTopButton";
 import SearchModal from "./SearchModal";
 import SignOutButton from "./SignOutButton";
@@ -21,6 +30,8 @@ type Props = {
   series: FestivalSeries;
   /** 로그인 사용자가 체크한 전체 영화 ID (이 영화제 밖 영화 포함 — 헤더 정복률 계산·동기화 기준) */
   initialWatched: string[];
+  /** 로그인 사용자의 개인 별점 (movie_id -> 1~5) */
+  initialRatings: RatingMap;
   /** 로그인 사용자의 전체 고유 영화 중 본 영화 수 (서버 계산) */
   initialOverallDone: number;
   /** 전체 고유 영화 수 */
@@ -38,6 +49,7 @@ type Props = {
 export default function SeriesDetail({
   series,
   initialWatched,
+  initialRatings,
   initialOverallDone,
   overallTotal,
   isLoggedIn,
@@ -49,6 +61,13 @@ export default function SeriesDetail({
     initialWatched,
     isLoggedIn
   );
+  const {
+    ratings,
+    pendingIds: ratingPendingIds,
+    setRating,
+    toast: ratingToast,
+  } = useRatings(initialRatings, isLoggedIn);
+  const activeToast = toast ?? ratingToast;
 
   // 이 페이지에서 체크를 바꾼 만큼 헤더의 전체 정복률도 함께 움직인다.
   const overallDone = Math.max(
@@ -192,12 +211,21 @@ export default function SeriesDetail({
                     >
                       <div className="poster-media">
                         <Poster movie={m} festival={edition} />
-                        <span className="poster-pill poster-pill-title">
-                          {m.title}
-                        </span>
-                        <span className="poster-pill poster-pill-awards">
-                          {formatAwards(m.awards)}
-                        </span>
+                        <div className="poster-pills">
+                          <span className="poster-pill poster-pill-title">
+                            {m.title}
+                          </span>
+                          <span className="poster-pill poster-pill-awards">
+                            {formatAwards(m.awards)}
+                          </span>
+                        </div>
+                        <RatingControl
+                          movieId={m.id}
+                          movieTitle={m.title}
+                          rating={ratings[m.id]}
+                          onRate={setRating}
+                          busy={ratingPendingIds.has(m.id)}
+                        />
                       </div>
 
                       <div className="poster-info">
@@ -216,13 +244,11 @@ export default function SeriesDetail({
                           onClick={() => toggleWatched(m.id)}
                         >
                           {w ? (
-                            <>
-                              <CheckIcon className="state-btn-icon" />
-                              <span>본 영화</span>
-                            </>
+                            <CheckCircleIcon className="state-btn-icon" />
                           ) : (
-                            <span>안 본 영화</span>
+                            <CircleIcon className="state-btn-icon state-btn-icon-off" />
                           )}
+                          <span>본 영화</span>
                         </button>
                       </div>
                     </article>
@@ -240,15 +266,18 @@ export default function SeriesDetail({
         watched={watched}
         pendingIds={pendingIds}
         onToggle={toggleWatched}
+        ratings={ratings}
+        ratingPendingIds={ratingPendingIds}
+        onRate={setRating}
         isLoggedIn={isLoggedIn}
       />
 
       <ScrollToTopButton />
       <FloatingBackButton />
 
-      {toast && (
+      {activeToast && (
         <div className="toast" role="status">
-          {toast}
+          {activeToast}
         </div>
       )}
     </>

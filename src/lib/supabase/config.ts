@@ -11,5 +11,8 @@ export const isSupabaseConfigured =
 // 로그인 유도 전에 "방금 누르려던 영화"를 기억해 두는 쿠키 (OAuth 리다이렉트를 건너와야 해서 쿠키 사용)
 export const PENDING_MOVIE_COOKIE = "ma_pending_movie";
 
+// 로그인 유도 전에 "누르려던 별점"을 기억해 두는 쿠키 (값: "movie_id:rating")
+export const PENDING_RATING_COOKIE = "ma_pending_rating";
+
 export const SUPABASE_CONFIG_HELP =
   "아직 Supabase가 연결되지 않았어요. 프로젝트의 .env.local 파일에 NEXT_PUBLIC_SUPABASE_URL과 NEXT_PUBLIC_SUPABASE_ANON_KEY를 넣고 다시 실행해 주세요. (Vercel이라면 환경변수를 추가한 뒤 재배포) 자세한 순서는 README.md에 정리해 뒀어요.";
