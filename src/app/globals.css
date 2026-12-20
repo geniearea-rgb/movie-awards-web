@@ -2881,6 +2881,10 @@ button {
   max-width: 58%;
   color: inherit;
   text-decoration: none;
+}
+/* 텍스트만 페이드 인 — 히어로 정보 전체에 opacity/transform 애니메이션을 걸면
+   스태킹 컨텍스트가 생겨 트로피의 mix-blend-mode: screen 이 먹지 않는다 */
+.hero-info > span {
   animation: heroInfoIn 560ms ease-out both;
 }
 .hero-info:hover .hero-title {
@@ -2912,7 +2916,6 @@ button {
   object-position: left bottom;
   margin: 0 0 6px -4px;
   mix-blend-mode: screen;
-  filter: drop-shadow(0 4px 12px rgba(255, 196, 60, 0.25));
   user-select: none;
 }
 .hero-fest {
@@ -3153,7 +3156,7 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .hero-poster-layer.is-in,
   .hero-poster-layer.is-out,
-  .hero-info,
+  .hero-info > span,
   .hero-actions {
     animation-duration: 1ms;
   }
