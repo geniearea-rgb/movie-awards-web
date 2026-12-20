@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import FestivalDetail from "@/components/FestivalDetail";
 import { FESTIVALS, getAllMovieIds, getFestival } from "@/data/festivals";
 import { getMovieRatings } from "@/lib/ratings";
+import { getMovieReviews } from "@/lib/reviews";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import {
   getCurrentUser,
@@ -41,6 +42,7 @@ export default async function FestivalPage({ params }: PageProps) {
   const user = await getCurrentUser(supabase);
   const watchedIds = await getWatchedMovieIds(supabase, user?.id ?? null);
   const ratings = await getMovieRatings(supabase, user?.id ?? null);
+  const reviews = await getMovieReviews(supabase, user?.id ?? null);
 
   // 헤더의 전체 정복률(initialOverallDone + 이 영화제 체크 변화량)을 정확히 계산하고
   // 클라이언트 동기화(Supabase 재조회)와 같은 기준으로 맞추기 위해, 이 영화제뿐 아니라
@@ -55,6 +57,7 @@ export default async function FestivalPage({ params }: PageProps) {
       festival={festival}
       initialWatched={validWatched}
       initialRatings={ratings}
+      initialReviews={reviews}
       initialOverallDone={validWatched.length}
       overallTotal={allMovieIds.size}
       isLoggedIn={user !== null}

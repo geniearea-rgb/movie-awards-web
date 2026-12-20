@@ -2,10 +2,12 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { findMovie } from "@/data/festivals";
 import { RATINGS_TABLE } from "@/lib/ratings";
+import { normalizeReview, REVIEWS_TABLE } from "@/lib/reviews";
 import {
   isSupabaseConfigured,
   PENDING_MOVIE_COOKIE,
   PENDING_RATING_COOKIE,
+  PENDING_REVIEW_COOKIE,
   SUPABASE_ANON_KEY,
   SUPABASE_URL,
 } from "@/lib/supabase/config";
@@ -144,6 +146,41 @@ export async function GET(request: NextRequest) {
     }
   }
 
+  // 로그인 전에 쓰고 /login 으로 넘어온 한줄평 (쿠키 값: JSON { m: movie_id, c: comment })
+  const rawPendingReview = request.cookies.get(PENDING_REVIEW_COOKIE)?.value;
+  if (rawPendingReview) {
+    try {
+      const decoded = JSON.parse(decodeURIComponent(rawPendingReview)) as {
+        m?: unknown;
+        c?: unknown;
+      };
+      const reviewMovieId = typeof decoded.m === "string" ? decoded.m : "";
+      const reviewComment = normalizeReview(decoded.c);
+      const target = reviewMovieId ? findMovie(reviewMovieId) : undefined;
+      if (target && reviewComment) {
+        const { error: reviewError } = await supabase
+          .from(REVIEWS_TABLE)
+          .upsert(
+            {
+              user_id: userId,
+              movie_id: target.movie.id,
+              comment: reviewComment,
+              updated_at: new Date().toISOString(),
+            },
+            { onConflict: "user_id,movie_id" }
+          );
+        if (reviewError) {
+          console.warn(
+            "[auth/callback] saving pending review failed:",
+            reviewError.message
+          );
+        }
+      }
+    } catch (err) {
+      console.warn("[auth/callback] pending review parse failed:", err);
+    }
+  }
+
   const redirectUrl = new URL("/", origin);
   if (pending) redirectUrl.searchParams.set("checked", pending.movie.id);
   if (saveFailed) redirectUrl.searchParams.set("save", "error");
@@ -161,6 +198,10 @@ export async function GET(request: NextRequest) {
     maxAge: 0,
   });
   redirectResponse.cookies.set(PENDING_RATING_COOKIE, "", {
+    path: "/",
+    maxAge: 0,
+  });
+  redirectResponse.cookies.set(PENDING_REVIEW_COOKIE, "", {
     path: "/",
     maxAge: 0,
   });

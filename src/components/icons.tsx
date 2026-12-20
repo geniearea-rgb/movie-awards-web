@@ -85,6 +85,18 @@ export function CircleIcon({ className }: IconProps) {
   );
 }
 
+/** 연필 — 한줄평 작성 상태 버튼용 (작성 전 흰색 / 작성 후 #15FF00) */
+export function PencilIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+      />
+    </svg>
+  );
+}
+
 /** 별 — 개인 별점 배지·팝오버용 (색은 CSS color 로 지정) */
 export function StarIcon({ className }: IconProps) {
   return (

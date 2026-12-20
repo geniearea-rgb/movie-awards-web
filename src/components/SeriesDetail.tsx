@@ -9,7 +9,9 @@ import {
 } from "@/lib/festival-series";
 import { formatAwards, parseMeta } from "@/lib/meta";
 import type { RatingMap } from "@/lib/ratings";
+import type { ReviewMap } from "@/lib/reviews";
 import { useRatings } from "@/lib/use-ratings";
+import { useReviews } from "@/lib/use-reviews";
 import { useWatched } from "@/lib/use-watched";
 import {
   ArrowLeftIcon,
@@ -21,6 +23,7 @@ import {
 import FloatingBackButton from "./FloatingBackButton";
 import Poster from "./Poster";
 import RatingControl from "./RatingControl";
+import ReviewControl from "./ReviewControl";
 import ScrollToTopButton from "./ScrollToTopButton";
 import SearchModal from "./SearchModal";
 import SignOutButton from "./SignOutButton";
@@ -32,6 +35,8 @@ type Props = {
   initialWatched: string[];
   /** 로그인 사용자의 개인 별점 (movie_id -> 1~5) */
   initialRatings: RatingMap;
+  /** 로그인 사용자의 개인 한줄평 (movie_id -> comment) */
+  initialReviews: ReviewMap;
   /** 로그인 사용자의 전체 고유 영화 중 본 영화 수 (서버 계산) */
   initialOverallDone: number;
   /** 전체 고유 영화 수 */
@@ -50,6 +55,7 @@ export default function SeriesDetail({
   series,
   initialWatched,
   initialRatings,
+  initialReviews,
   initialOverallDone,
   overallTotal,
   isLoggedIn,
@@ -67,7 +73,13 @@ export default function SeriesDetail({
     setRating,
     toast: ratingToast,
   } = useRatings(initialRatings, isLoggedIn);
-  const activeToast = toast ?? ratingToast;
+  const {
+    reviews,
+    pendingIds: reviewPendingIds,
+    setReview,
+    toast: reviewToast,
+  } = useReviews(initialReviews, isLoggedIn);
+  const activeToast = toast ?? ratingToast ?? reviewToast;
 
   // 이 페이지에서 체크를 바꾼 만큼 헤더의 전체 정복률도 함께 움직인다.
   const overallDone = Math.max(
@@ -217,41 +229,55 @@ export default function SeriesDetail({
                           </span>
                         </div>
                         <div className="poster-bottom">
-                          <RatingControl
-                            movieId={m.id}
-                            movieTitle={m.title}
-                            rating={ratings[m.id]}
-                            onRate={setRating}
-                            busy={ratingPendingIds.has(m.id)}
-                          />
-                          <span className="poster-pill poster-pill-awards">
-                            {formatAwards(m.awards)}
-                          </span>
+                          <div className="poster-ctl-group">
+                            <RatingControl
+                              movieId={m.id}
+                              movieTitle={m.title}
+                              rating={ratings[m.id]}
+                              onRate={setRating}
+                              busy={ratingPendingIds.has(m.id)}
+                            />
+                            <ReviewControl
+                              movieId={m.id}
+                              movieTitle={m.title}
+                              review={reviews[m.id]}
+                              onSave={setReview}
+                              busy={reviewPendingIds.has(m.id)}
+                            />
+                          </div>
+                          <button
+                            type="button"
+                            className={`state-btn card-state-btn${
+                              w ? " watched" : ""
+                            }`}
+                            aria-pressed={w}
+                            aria-label={`${m.title} 본 영화 ${
+                              w ? "체크 해제" : "체크"
+                            }`}
+                            disabled={busy}
+                            aria-busy={busy}
+                            onClick={() => toggleWatched(m.id)}
+                          >
+                            {w ? (
+                              <CheckCircleIcon className="state-btn-icon" />
+                            ) : (
+                              <CircleIcon className="state-btn-icon state-btn-icon-off" />
+                            )}
+                            <span>본 영화</span>
+                          </button>
                         </div>
                       </div>
 
                       <div className="poster-info">
-                        <div className="poster-credit">
-                          <p className="poster-director">{director}</p>
-                          {releaseYear && (
-                            <p className="poster-year">{releaseYear}</p>
-                          )}
-                        </div>
-                        <button
-                          type="button"
-                          className={`state-btn${w ? " watched" : ""}`}
-                          aria-pressed={w}
-                          disabled={busy}
-                          aria-busy={busy}
-                          onClick={() => toggleWatched(m.id)}
-                        >
-                          {w ? (
-                            <CheckCircleIcon className="state-btn-icon" />
-                          ) : (
-                            <CircleIcon className="state-btn-icon state-btn-icon-off" />
-                          )}
-                          <span>본 영화</span>
-                        </button>
+                        <p className="poster-director">{director}</p>
+                        {releaseYear && (
+                          <p className="poster-year">{releaseYear}</p>
+                        )}
+                        {formatAwards(m.awards) && (
+                          <p className="poster-awards">
+                            {formatAwards(m.awards)}
+                          </p>
+                        )}
                       </div>
                     </article>
                   );
