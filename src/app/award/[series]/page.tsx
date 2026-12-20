@@ -22,13 +22,13 @@ type PageProps = {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { series: slug } = await params;
   const series = getSeries(slug);
-  if (!series) return { title: "어워드 수상" };
+  if (!series) return { title: "AWARDSEEN" };
   const span =
     series.years.length > 0
       ? `${series.years[series.years.length - 1]}~${series.years[0]} `
       : "";
   return {
-    title: `${series.name} · 어워드 수상`,
+    title: `${series.name} · AWARDSEEN`,
     description: `${span}${series.name} 수상작 ${series.total}편을 연도별로 모아 보고 본 영화를 체크하세요.`,
   };
 }

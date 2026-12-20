@@ -13,6 +13,7 @@ import { FESTIVAL_SERIES, countSeriesWatched } from "@/lib/festival-series";
 import type { RatingMap } from "@/lib/ratings";
 import { useRatings } from "@/lib/use-ratings";
 import { useWatched } from "@/lib/use-watched";
+import HeroBanner from "./HeroBanner";
 import {
   CheckCircleIcon,
   ChevronDownIcon,
@@ -418,9 +419,9 @@ export default function HomeBoard({
     <>
       <header className="topbar">
         <div className="topbar-inner">
-          <Link href="/" className="brand" aria-label="어워드 수상 홈으로">
+          <Link href="/" className="brand" aria-label="AWARDSEEN 홈으로">
             <GoldTrophyIcon className="brand-icon" />
-            <span className="brand-name">어워드 수상</span>
+            <span className="brand-name">AWARDSEEN</span>
           </Link>
 
           <div className="topbar-actions">
@@ -464,36 +465,51 @@ export default function HomeBoard({
         </div>
       </header>
 
-      <main className="wrap home-wrap">
-        {authError && (
-          <div className="banner error" role="alert">
-            {authError}
+      <main className="home-main">
+        {(authError || savedTitle || saveFailed) && (
+          <div className="wrap home-banners">
+            {authError && (
+              <div className="banner error" role="alert">
+                {authError}
+              </div>
+            )}
+
+            {savedTitle && (
+              <div className="banner success" role="status">
+                <span>
+                  방금 누른 <strong>&lsquo;{savedTitle}&rsquo;</strong>를 내
+                  기록에 저장했어요!
+                </span>
+                <Link href="/me">내 기록 보기 →</Link>
+              </div>
+            )}
+
+            {saveFailed && (
+              <div className="banner error" role="alert">
+                로그인은 됐지만 방금 누른 영화를 저장하지 못했어요. Supabase
+                SQL Editor에서 <code>supabase/schema.sql</code>을 실행했는지
+                확인한 뒤 영화제 화면에서 다시 체크해 주세요.
+              </div>
+            )}
           </div>
         )}
 
-        {savedTitle && (
-          <div className="banner success" role="status">
-            <span>
-              방금 누른 <strong>&lsquo;{savedTitle}&rsquo;</strong>를 내 기록에
-              저장했어요!
-            </span>
-            <Link href="/me">내 기록 보기 →</Link>
-          </div>
-        )}
-
-        {saveFailed && (
-          <div className="banner error" role="alert">
-            로그인은 됐지만 방금 누른 영화를 저장하지 못했어요. Supabase SQL
-            Editor에서 <code>supabase/schema.sql</code>을 실행했는지 확인한 뒤
-            영화제 화면에서 다시 체크해 주세요.
-          </div>
-        )}
-
-        <SeriesStrip
+        <HeroBanner
           watched={watched}
-          isLoggedIn={isLoggedIn}
+          pendingIds={pendingIds}
+          toggleWatched={toggleWatched}
+          ratings={ratings}
+          ratingPendingIds={ratingPendingIds}
+          setRating={setRating}
           onOpen={saveHomePosition}
         />
+
+        <div className="wrap home-wrap home-wrap-hero">
+          <SeriesStrip
+            watched={watched}
+            isLoggedIn={isLoggedIn}
+            onOpen={saveHomePosition}
+          />
 
         {shownYears.map((year, index) => {
           const festivals = sortedFestivals.filter((f) => f.year === year);
@@ -550,25 +566,26 @@ export default function HomeBoard({
           );
         })}
 
-        {remainingYears > 0 && (
-          <div className="load-more-wrap">
-            <button
-              type="button"
-              className="load-more-btn"
-              onClick={() =>
-                setVisibleCount((count) =>
-                  Math.min(years.length, Math.max(count, YEARS_PAGE_SIZE) + YEARS_PAGE_SIZE)
-                )
-              }
-              aria-label={`${nextBatch}년 더 보기, 남은 ${remainingYears}년`}
-            >
-              <span className="load-more-label">
-                더 보기 (+{nextBatch}년)
-              </span>
-              <span className="load-more-remaining">남은 {remainingYears}년</span>
-            </button>
-          </div>
-        )}
+          {remainingYears > 0 && (
+            <div className="load-more-wrap">
+              <button
+                type="button"
+                className="load-more-btn"
+                onClick={() =>
+                  setVisibleCount((count) =>
+                    Math.min(years.length, Math.max(count, YEARS_PAGE_SIZE) + YEARS_PAGE_SIZE)
+                  )
+                }
+                aria-label={`${nextBatch}년 더 보기, 남은 ${remainingYears}년`}
+              >
+                <span className="load-more-label">
+                  더 보기 (+{nextBatch}년)
+                </span>
+                <span className="load-more-remaining">남은 {remainingYears}년</span>
+              </button>
+            </div>
+          )}
+        </div>
       </main>
 
       <SearchModal

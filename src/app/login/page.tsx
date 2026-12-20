@@ -7,7 +7,7 @@ import { getCurrentUser } from "@/lib/watched";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "로그인 · 어워드 수상",
+  title: "로그인 · AWARDSEEN",
 };
 
 export default async function Page() {

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { startOAuthLogin } from "@/lib/auth-client";
@@ -63,6 +64,10 @@ export default function LoginPage() {
             <ArrowLeftIcon className="glyph" />
             <span className="back-link-text">로그인</span>
           </button>
+          <Link href="/" className="brand" aria-label="AWARDSEEN 홈으로">
+            <GoldTrophyIcon className="brand-icon" />
+            <span className="brand-name">AWARDSEEN</span>
+          </Link>
         </div>
       </header>
 
