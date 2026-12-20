@@ -13,9 +13,9 @@ type Props = {
 };
 
 /**
- * 상단 바 우측(검색 아이콘 왼쪽)의 로그인 사용자 위젯.
- * - 윗줄: Google 프로필 사진 + "{이름} 님" (오른쪽 정렬)
- * - 아랫줄: 두꺼운 알약 진행률 바(초록 필 안 왼쪽에 본 수 · 트랙 안 오른쪽에 전체 수) + 바 바깥 오른쪽 "{퍼센트}%"
+ * 상단 바 우측(로그아웃/로그인·검색 아이콘 왼쪽)의 로그인 사용자 위젯 — 한 줄 일자.
+ * - 왼쪽: 두꺼운 알약 진행률 바(초록 필 안 왼쪽에 본 수 · 트랙 안 오른쪽에 전체 수) + 바 바깥 오른쪽 "{퍼센트}%"
+ * - 오른쪽: Google 프로필 사진 + "{이름} 님"
  * - 클릭하면 내 기록(/me)으로 이동
  */
 export default function UserProgressWidget({
@@ -70,24 +70,7 @@ export default function UserProgressWidget({
       className="user-progress"
       aria-label={`${name} 님의 수상작 정복률 ${safeDone} / ${safeTotal}편, ${pct}%. 내 기록 보기`}
     >
-      <span className="user-progress-top">
-        <span className="user-avatar" aria-hidden="true">
-          {showAvatar ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={avatarUrl as string}
-              alt=""
-              referrerPolicy="no-referrer"
-              onError={() => setAvatarFailed(true)}
-            />
-          ) : (
-            <span className="user-avatar-fallback">{initial}</span>
-          )}
-        </span>
-        <span className="user-progress-name">{name} 님</span>
-      </span>
-
-      <span className="user-progress-row">
+      <span className="user-progress-meter">
         <span
           className={`user-progress-bar${barTight ? " is-tight" : ""}`}
           ref={barRef}
@@ -113,6 +96,23 @@ export default function UserProgressWidget({
           </span>
         </span>
         <span className="user-progress-pct">{pct}%</span>
+      </span>
+
+      <span className="user-progress-user">
+        <span className="user-avatar" aria-hidden="true">
+          {showAvatar ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={avatarUrl as string}
+              alt=""
+              referrerPolicy="no-referrer"
+              onError={() => setAvatarFailed(true)}
+            />
+          ) : (
+            <span className="user-avatar-fallback">{initial}</span>
+          )}
+        </span>
+        <span className="user-progress-name">{name} 님</span>
       </span>
     </Link>
   );

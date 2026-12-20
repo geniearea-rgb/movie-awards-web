@@ -445,6 +445,14 @@ export default function HomeBoard({
               />
             )}
 
+            {isLoggedIn ? (
+              <SignOutButton />
+            ) : (
+              <Link href="/login" className="login-cta">
+                Login
+              </Link>
+            )}
+
             <button
               type="button"
               className="icon-btn"
@@ -453,14 +461,6 @@ export default function HomeBoard({
             >
               <SearchIcon className="icon-btn-glyph" />
             </button>
-
-            {isLoggedIn ? (
-              <SignOutButton />
-            ) : (
-              <Link href="/login" className="login-cta">
-                로그인
-              </Link>
-            )}
           </div>
         </div>
       </header>

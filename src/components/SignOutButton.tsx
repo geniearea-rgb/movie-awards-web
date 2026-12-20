@@ -35,7 +35,7 @@ export default function SignOutButton() {
       onClick={handleSignOut}
       disabled={busy}
     >
-      {busy ? "로그아웃 중..." : "로그아웃"}
+      {busy ? "Logging out..." : "Logout"}
     </button>
   );
 }

@@ -80,20 +80,25 @@ button {
 }
 
 /* ============================================================
-   상단 헤더 (Figma: 검정 바 · 골드 트로피 + 어워드 수상 · 검색 · 로그인)
+   상단 헤더 (Figma: 50px 슬림 한 줄 — 골드 트로피 + AWARDSEEN ·
+   우측 [정복률 게이지][%] [아바타+이름 님] [Logout/Login] [검색] 한 줄 정렬)
    ============================================================ */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 50;
+  box-sizing: border-box;
+  height: 50px;
+  min-height: 50px;
   background: var(--header);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 .topbar-inner {
   max-width: var(--content);
   margin: 0 auto;
-  min-height: 66px;
-  padding: 8px 24px;
+  height: 100%;
+  min-height: 0;
+  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -108,8 +113,8 @@ button {
   text-decoration: none;
 }
 .brand-icon {
-  width: 27px;
-  height: 27px;
+  width: 26px;
+  height: 26px;
   flex-shrink: 0;
 }
 .brand-name {
@@ -121,8 +126,10 @@ button {
 }
 .topbar-actions {
   display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
 }
 .login-hint {
@@ -152,59 +159,70 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 999px;
-  background: transparent;
+  background: #1d1d1d;
   color: #f5f5f5;
   cursor: pointer;
   transition: background-color 140ms ease-out, transform 120ms ease-out;
 }
 .icon-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: #2b2b2b;
 }
 .icon-btn:active {
   transform: scale(0.94);
 }
 .icon-btn-glyph {
-  width: 22px;
-  height: 22px;
+  width: 16px;
+  height: 16px;
 }
 .login-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
-  padding: 0 22px;
+  flex-shrink: 0;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 999px;
-  background: var(--blue);
-  color: #ffffff;
-  font-size: 14.5px;
-  font-weight: 700;
+  background: #1d1d1d;
+  color: #f0f0f0;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
   letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 120ms ease-out, filter 150ms ease-out;
+  transition: transform 120ms ease-out, background-color 150ms ease-out,
+    color 150ms ease-out;
 }
 .login-cta:hover {
-  filter: brightness(1.1);
+  background: #2b2b2b;
+  color: #ffffff;
 }
 .login-cta:active {
   transform: scale(0.97);
 }
 .logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  min-height: 40px;
-  padding: 0 18px;
-  border: 1px solid #333333;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 999px;
-  background: #171717;
-  color: #e8e8e8;
-  font-size: 13.5px;
+  background: #1d1d1d;
+  color: #f0f0f0;
+  font-size: 12.5px;
   font-weight: 600;
   font-family: inherit;
+  line-height: 1;
   letter-spacing: -0.01em;
   cursor: pointer;
   white-space: nowrap;
@@ -213,23 +231,22 @@ button {
 }
 .logout-btn:hover {
   color: #ffffff;
-  border-color: #555555;
-  background: #202020;
+  background: #2b2b2b;
 }
 .logout-btn:disabled {
   opacity: 0.6;
   cursor: default;
 }
 
-/* 상단 프로필 + 전체 정복률 위젯 (로그인 상태 · 검색 아이콘 왼쪽 · 클릭 시 /me) */
+/* 상단 프로필 + 전체 정복률 위젯 (로그인 상태 · 한 줄: [게이지][%] [아바타][이름 님] · 클릭 시 /me) */
 .user-progress {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
-  width: 236px;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
   min-width: 0;
-  flex: 0 1 236px;
-  padding: 2px;
+  flex: 0 1 auto;
+  padding: 0;
   border-radius: 10px;
   color: inherit;
   text-decoration: none;
@@ -242,16 +259,23 @@ button {
   outline: 2px solid var(--green);
   outline-offset: 2px;
 }
-.user-progress-top {
+.user-progress-meter {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   gap: 7px;
+  flex: 0 0 auto;
   min-width: 0;
 }
+.user-progress-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
 .user-avatar {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -267,7 +291,7 @@ button {
   display: block;
 }
 .user-avatar-fallback {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   line-height: 1;
   color: #e5e5e5;
@@ -283,18 +307,12 @@ button {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.user-progress-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
 /* 두꺼운 알약 진행률 바 — 초록 필(왼쪽에 본 수) + 트랙(오른쪽에 전체 수) */
 .user-progress-bar {
   position: relative;
   display: block;
-  flex: 1 1 auto;
-  min-width: 0;
+  width: 212px;
+  flex: 0 0 212px;
   height: 16px;
   border-radius: 999px;
   background: #444444;
@@ -364,6 +382,7 @@ button {
   align-items: center;
   gap: 4px;
   min-width: 0;
+  flex: 0 1 auto;
 }
 .back-link {
   display: inline-flex;
@@ -379,14 +398,14 @@ button {
   flex-shrink: 0;
 }
 .back-link .glyph {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   color: #ffffff;
   flex-shrink: 0;
 }
 .back-link-icon {
-  width: 40px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   justify-content: center;
   border-radius: 999px;
   transition: background-color 140ms ease-out;
@@ -395,14 +414,14 @@ button {
   background: rgba(255, 255, 255, 0.1);
 }
 .back-link-text {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
 .detail-title {
   margin: 0;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -411,10 +430,12 @@ button {
   text-overflow: ellipsis;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 820px) {
   .topbar-inner {
-    min-height: 58px;
-    padding: 8px 14px;
+    padding: 0 14px;
+  }
+  .brand {
+    gap: 7px;
   }
   .brand-icon {
     width: 22px;
@@ -428,17 +449,59 @@ button {
   }
   .login-hint {
     margin-right: 0;
-    padding: 0 6px;
+    padding: 0 4px;
   }
-  .login-cta {
-    min-height: 36px;
-    padding: 0 16px;
-    font-size: 13.5px;
-  }
+  .login-cta,
   .logout-btn {
-    min-height: 36px;
-    padding: 0 14px;
-    font-size: 13px;
+    height: 27px;
+    min-height: 27px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+  .icon-btn {
+    width: 28px;
+    height: 28px;
+  }
+  .icon-btn-glyph {
+    width: 15px;
+    height: 15px;
+  }
+  .topbar-actions {
+    gap: 7px;
+  }
+  .user-progress {
+    gap: 10px;
+  }
+  .user-progress-meter {
+    gap: 5px;
+  }
+  .user-progress-user {
+    gap: 6px;
+  }
+  .user-progress-bar {
+    width: 150px;
+    flex-basis: 150px;
+    height: 15px;
+    font-size: 11.5px;
+  }
+  .user-progress-done {
+    left: 8px;
+  }
+  .user-progress-total {
+    right: 8px;
+  }
+  .user-progress-pct {
+    font-size: 12px;
+  }
+  .user-avatar {
+    width: 24px;
+    height: 24px;
+  }
+  .user-avatar-fallback {
+    font-size: 11px;
+  }
+  .user-progress-name {
+    font-size: 12.5px;
   }
   .back-link-text,
   .detail-title {
@@ -449,23 +512,119 @@ button {
     height: 22px;
   }
   .back-link-icon {
-    width: 34px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
   }
-  .icon-btn {
-    width: 38px;
-    height: 38px;
+}
+
+/* 좁은 화면: 이름을 숨기고 [게이지][아바타][로그아웃/로그인][검색]만 남긴다 */
+@media (max-width: 600px) {
+  .topbar-detail .user-progress {
+    display: none;
+  }
+  .user-progress-name {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .topbar-inner {
+    gap: 6px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .brand-icon {
+    width: 20px;
+    height: 20px;
+  }
+  .brand-name {
+    font-size: 17px;
   }
   .topbar-actions {
     gap: 6px;
   }
   .user-progress {
-    width: 164px;
-    flex-basis: 164px;
+    gap: 8px;
+  }
+  .user-progress-meter {
     gap: 4px;
   }
-  .user-progress-name {
-    font-size: 12.5px;
+  .user-progress-user {
+    gap: 5px;
+  }
+  .user-progress-bar {
+    width: 110px;
+    flex-basis: 110px;
+    height: 14px;
+    font-size: 10.5px;
+  }
+  .user-progress-done {
+    left: 7px;
+  }
+  .user-progress-total {
+    right: 7px;
+  }
+  .user-progress-pct {
+    font-size: 11px;
+  }
+  .user-avatar {
+    width: 22px;
+    height: 22px;
+  }
+  .logout-btn,
+  .login-cta {
+    height: 26px;
+    min-height: 26px;
+    padding: 0 10px;
+    font-size: 11.5px;
+  }
+  .icon-btn {
+    width: 26px;
+    height: 26px;
+  }
+  .icon-btn-glyph {
+    width: 14px;
+    height: 14px;
+  }
+  .back-link-text,
+  .detail-title {
+    font-size: 16px;
+  }
+  .back-link-icon {
+    width: 30px;
+    height: 30px;
+  }
+}
+@media (max-width: 520px) {
+  .brand-name {
+    font-size: 18px;
+  }
+  .user-progress-bar {
+    width: 132px;
+    flex-basis: 132px;
+  }
+}
+@media (max-width: 430px) {
+  .brand-icon {
+    width: 18px;
+    height: 18px;
+  }
+  .brand-name {
+    font-size: 16px;
+  }
+  .topbar-actions {
+    gap: 5px;
+  }
+  .user-progress {
+    gap: 6px;
+  }
+  .user-progress-bar {
+    width: 88px;
+    flex-basis: 88px;
+    font-size: 10px;
+  }
+  .user-progress-pct {
+    font-size: 10px;
   }
   .user-avatar {
     width: 20px;
@@ -474,76 +633,55 @@ button {
   .user-avatar-fallback {
     font-size: 10px;
   }
-  .user-progress-row {
-    gap: 6px;
-  }
-  .user-progress-bar {
-    height: 14px;
+  .logout-btn,
+  .login-cta {
+    padding: 0 8px;
     font-size: 11px;
   }
-  .user-progress-pct {
-    font-size: 11.5px;
+  .icon-btn {
+    width: 24px;
+    height: 24px;
+  }
+  .icon-btn-glyph {
+    width: 13px;
+    height: 13px;
   }
 }
-
-/* 좁은 휴대폰: 이름은 숨기고 프로필 사진·숫자·바만 남긴다 */
-@media (max-width: 520px) {
-  .topbar-inner {
-    gap: 8px;
+@media (max-width: 370px) {
+  .brand-icon {
+    width: 17px;
+    height: 17px;
   }
   .brand-name {
-    font-size: 17px;
+    font-size: 15px;
   }
   .user-progress {
-    width: 104px;
-    flex-basis: 104px;
-    gap: 3px;
-  }
-  .user-progress-name {
-    display: none;
-  }
-  .user-progress-row {
     gap: 5px;
   }
   .user-progress-bar {
-    height: 13px;
-    font-size: 10px;
+    width: 64px;
+    flex-basis: 64px;
   }
-  .user-progress-done {
-    left: 6px;
-  }
-  .user-progress-total {
-    right: 6px;
+}
+@media (max-width: 350px) {
+  .brand-name {
+    font-size: 14px;
   }
   .user-progress-pct {
+    display: none;
+  }
+  .logout-btn,
+  .login-cta {
+    padding: 0 7px;
     font-size: 10.5px;
   }
-  .logout-btn {
-    padding: 0 12px;
-    font-size: 12.5px;
-  }
   .icon-btn {
-    width: 36px;
-    height: 36px;
+    width: 22px;
+    height: 22px;
   }
-}
-@media (max-width: 380px) {
-  .brand-name {
-    font-size: 16px;
-  }
-  .user-progress {
-    width: 96px;
-    flex-basis: 96px;
-  }
-  .user-progress-pct {
-    font-size: 10px;
-  }
-}
-
-/* 서브페이지 헤더는 영화제 이름을 우선: 좁은 화면에서는 정복률 위젯을 숨긴다 */
-@media (max-width: 600px) {
-  .topbar-detail .user-progress {
-    display: none;
+  .icon-btn-glyph {
+    width: 12px;
+    height: 12px;
   }
 }
 
@@ -2287,7 +2425,7 @@ button {
    로그인 페이지 (/login)
    ============================================================ */
 .login-wrap {
-  min-height: calc(100vh - 66px);
+  min-height: calc(100vh - 50px);
   display: flex;
   align-items: center;
   justify-content: center;
