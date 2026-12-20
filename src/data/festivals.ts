@@ -22359,7 +22359,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "hakgyoganeun_gil_1992",
         "title": "학교가는 길",
-        "meta": "하나 마흐말바프 감독 · 1992",
+        "meta": "최강혁 감독 · 1992",
         "awards": "코닥상",
         "poster": ""
       }
