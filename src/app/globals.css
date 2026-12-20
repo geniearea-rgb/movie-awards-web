@@ -1826,6 +1826,9 @@ button {
 /* 포스터 우측 하단 "본 영화" — 어두운 반투명 pill + 그린 포인트 (체크·미체크 동일 높이) */
 .poster-bottom .state-btn {
   box-sizing: border-box;
+  /* 부모 .poster-bottom 은 빈틈 클릭 통과용 pointer-events: none 이라
+     버튼이 상속받지 않도록 반드시 auto 로 되살린다 (안 그러면 클릭이 포스터 이미지로 빠짐) */
+  pointer-events: auto;
   height: var(--poster-ctl-h);
   min-height: var(--poster-ctl-h);
   padding: 0 11px 0 9px;
