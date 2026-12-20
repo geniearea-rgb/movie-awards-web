@@ -2064,6 +2064,8 @@ button {
 .search-result-poster {
   width: 64px;
   flex-shrink: 0;
+  /* flex 행 stretch 로 세로가 늘어나 비율이 무너지지 않게 자기 비율을 지킨다 */
+  align-self: flex-start;
   aspect-ratio: 7 / 10;
   border-radius: 8px;
   overflow: hidden;
@@ -2446,6 +2448,8 @@ button {
 .me-poster {
   width: 68px;
   flex-shrink: 0;
+  /* flex 행 stretch 로 세로가 늘어나 비율이 무너지지 않게 자기 비율을 지킨다 */
+  align-self: flex-start;
   aspect-ratio: 7 / 10;
   border-radius: 10px;
   overflow: hidden;
@@ -3074,6 +3078,8 @@ button {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 .hero-skel {
   display: block;
@@ -3175,6 +3181,32 @@ button {
   .hero-skel-poster {
     width: clamp(104px, 22vw, 150px);
   }
+  .hero-placeholder {
+    gap: 16px;
+  }
+  .hero-placeholder-left {
+    gap: 14px;
+  }
+  .hero-skel-trophy {
+    width: 48px;
+    height: 56px;
+  }
+  .hero-skel-fest {
+    width: 120px;
+    height: 15px;
+  }
+  .hero-skel-title {
+    width: 180px;
+    max-width: 100%;
+    height: 26px;
+  }
+  .hero-skel-awards {
+    width: 140px;
+    height: 15px;
+  }
+  .hero-skel-actions {
+    margin-top: 10px;
+  }
   .home-wrap-hero {
     margin-top: -70px;
   }
@@ -3226,6 +3258,33 @@ button {
   .hero-skel-poster {
     width: clamp(84px, 27vw, 112px);
     border-radius: 10px;
+  }
+  .hero-placeholder {
+    gap: 10px;
+  }
+  .hero-placeholder-left {
+    gap: 10px;
+  }
+  .hero-skel-trophy {
+    width: 36px;
+    height: 42px;
+  }
+  .hero-skel-fest {
+    width: 96px;
+    height: 13px;
+  }
+  .hero-skel-title {
+    width: 130px;
+    height: 21px;
+  }
+  .hero-skel-awards {
+    width: 104px;
+    height: 13px;
+  }
+  .hero-skel-actions {
+    width: 132px;
+    height: 40px;
+    margin-top: 8px;
   }
 }
 @media (max-width: 480px) {

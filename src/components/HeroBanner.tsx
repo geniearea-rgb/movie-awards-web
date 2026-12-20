@@ -281,6 +281,7 @@ export default function HeroBanner({
               aria-label={`${current.title} 포스터 — ${current.festivalLabel} 수상작 보기`}
             >
               {previous && (
+                // eslint-disable-next-line @next/next/no-img-element
                 <img
                   key={`prev-card-${previous.movieId}`}
                   className="hero-card-img is-out"
