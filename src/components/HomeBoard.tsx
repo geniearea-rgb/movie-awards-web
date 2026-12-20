@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { PointerEvent as ReactPointerEvent } from "react";
 import {
   getAllMovieIds,
   getFestivalYears,
@@ -65,9 +66,11 @@ function readHomeState(): HomeSavedState | null {
 }
 
 /**
- * 헤더 바로 아래 11개 영화제를 한 줄로 나열한 트로피 스트립.
- * - 로그인 전: 영화제별 등록 수상작 수(총 N편)
- * - 로그인 후: 본 영화(연두색) / 전체 영화 수 — 체크하는 즉시 함께 움직인다.
+ * 헤더 바로 아래 17개 영화제를 한 줄로 나열한 트로피 스트립.
+ * - 데스크톱: 12개 온전히 + 13번째 절반이 걸치는 12.5개 peek 가로 스크롤(드래그·휠 지원),
+ *   스크롤 방향 끝에만 은은한 페이드 마스크를 건다.
+ * - 모바일(≤820px): 터치 가로 스크롤(약 5.5개 peek).
+ * - 로그인 전: 영화제별 등록 수상작 수(총 N편) / 로그인 후: 본 영화(연두색) / 전체 영화 수
  * - 누르면 `/award/{slug}` (영화제별 연도 페이지)로 이동한다.
  */
 function SeriesStrip({
@@ -80,9 +83,146 @@ function SeriesStrip({
   /** 시리즈 페이지로 떠나기 직전에 홈 스크롤 위치를 저장한다 */
   onOpen: () => void;
 }) {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const dragRef = useRef<{
+    active: boolean;
+    pointerId: number | null;
+    startX: number;
+    startScroll: number;
+    moved: boolean;
+  }>({ active: false, pointerId: null, startX: 0, startScroll: 0, moved: false });
+  const suppressClickRef = useRef(false);
+  const [dragging, setDragging] = useState(false);
+  const [fade, setFade] = useState({ left: 0, right: 0 });
+
+  // 좌우 끝 페이드: 스크롤할 여지가 있는 쪽에만 은은하게 건다
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const updateFade = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      const left = max > 2 && el.scrollLeft > 3 ? 34 : 0;
+      const right = max > 2 && el.scrollLeft < max - 3 ? 56 : 0;
+      setFade((prev) => (prev.left === left && prev.right === right ? prev : { left, right }));
+    };
+    updateFade();
+    el.addEventListener("scroll", updateFade, { passive: true });
+    window.addEventListener("resize", updateFade);
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateFade) : null;
+    ro?.observe(el);
+    return () => {
+      el.removeEventListener("scroll", updateFade);
+      window.removeEventListener("resize", updateFade);
+      ro?.disconnect();
+    };
+  }, []);
+
+  // 데스크톱 마우스 휠(세로 휠)을 가로 스크롤로 전환 — 더 갈 곳이 있을 때만 가로로 움직인다
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const onWheel = (event: WheelEvent) => {
+      if (el.scrollWidth <= el.clientWidth + 2) return;
+      // 트랙패드 가로 스와이프는 브라우저 기본 동작에 맡긴다
+      if (Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+      const delta = event.deltaY * (event.deltaMode === 1 ? 32 : 1);
+      const max = el.scrollWidth - el.clientWidth;
+      const next = Math.min(max, Math.max(0, el.scrollLeft + delta));
+      // 이미 그 방향 끝이면 페이지 스크롤을 막지 않는다
+      if (Math.abs(next - el.scrollLeft) < 1) return;
+      event.preventDefault();
+      el.scrollLeft = next;
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, []);
+
+  const endDrag = () => {
+    const drag = dragRef.current;
+    if (!drag.active) return;
+    drag.active = false;
+    drag.pointerId = null;
+    setDragging(false);
+  };
+
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    const el = trackRef.current;
+    if (!el || el.scrollWidth <= el.clientWidth + 2) return;
+    dragRef.current = {
+      active: true,
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startScroll: el.scrollLeft,
+      moved: false,
+    };
+    suppressClickRef.current = false;
+    // 주의: 포인터 캡처는 드래그가 확정(5px 이상 이동)된 뒤에만 잡는다.
+    // pointerdown에서 미리 잡으면 캡처 대상이 트랙이 되어 일반 클릭의 <a> 이동이 막힌다.
+  };
+
+  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    const el = trackRef.current;
+    if (!drag.active || !el || drag.pointerId !== event.pointerId) return;
+    const dx = event.clientX - drag.startX;
+    // 5px 이상 움직였을 때만 드래그로 간주해 실수로 링크가 열리는 것을 막는다
+    if (!drag.moved) {
+      if (Math.abs(dx) < 5) return;
+      drag.moved = true;
+      setDragging(true);
+      try {
+        el.setPointerCapture(event.pointerId);
+      } catch {
+        // 일부 브라우저는 캡처를 거부할 수 있다 — 그 경우에도 스크롤은 계속 동작한다
+      }
+    }
+    event.preventDefault();
+    el.scrollLeft = drag.startScroll - dx;
+  };
+
+  const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag.active || drag.pointerId !== event.pointerId) return;
+    if (drag.moved) {
+      suppressClickRef.current = true;
+      // 드래그 직후의 click 이벤트 한 번만 무시하고 플래그를 되돌린다
+      window.setTimeout(() => {
+        suppressClickRef.current = false;
+      }, 0);
+    }
+    try {
+      trackRef.current?.releasePointerCapture(event.pointerId);
+    } catch {
+      // ignore
+    }
+    endDrag();
+  };
+
+  const maskImage =
+    fade.left === 0 && fade.right === 0
+      ? undefined
+      : `linear-gradient(to right, transparent 0px, #000 ${fade.left}px, #000 calc(100% - ${fade.right}px), transparent 100%)`;
+
   return (
     <nav className="series-strip" aria-label="영화제별 수상작 보기">
-      <div className="series-strip-track">
+      <div
+        ref={trackRef}
+        className={`series-strip-track${dragging ? " is-dragging" : ""}`}
+        style={{ maskImage, WebkitMaskImage: maskImage }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        onDragStart={(event) => event.preventDefault()}
+        onClickCapture={(event) => {
+          if (suppressClickRef.current) {
+            event.preventDefault();
+            event.stopPropagation();
+            suppressClickRef.current = false;
+          }
+        }}
+      >
         {FESTIVAL_SERIES.map((series) => {
           const done = isLoggedIn ? countSeriesWatched(series, watched) : 0;
           return (
@@ -91,6 +231,7 @@ function SeriesStrip({
               href={`/award/${series.slug}`}
               className="series-chip"
               onClick={onOpen}
+              draggable={false}
               aria-label={
                 isLoggedIn
                   ? `${series.name}, ${series.total}편 중 ${done}편 봄`
@@ -104,6 +245,7 @@ function SeriesStrip({
                 alt=""
                 aria-hidden="true"
                 loading="lazy"
+                draggable={false}
               />
               <span className="series-chip-name">{series.shortLabel}</span>
               {isLoggedIn ? (

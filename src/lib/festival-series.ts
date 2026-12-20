@@ -10,7 +10,7 @@ import {
  * 영화제 "시리즈"(연도별 회차를 묶은 하나의 영화제) 도우미.
  *
  * `src/data/festivals.ts` 의 FESTIVALS 는 회차 단위(예: "bluedragon-26", "bluedragon-25")라서
- * 홈 상단의 11개 영화제 스트립과 영화제별 연도 페이지(`/award/[series]`)에서는
+ * 홈 상단의 17개 영화제 스트립과 영화제별 연도 페이지(`/award/[series]`)에서는
  * 같은 trophy 키를 쓰는 회차들을 하나의 시리즈로 묶어 보여 준다.
  * 기존 영화·영화제 ID 는 그대로 두고 읽기만 한다.
  */
@@ -22,7 +22,7 @@ export type FestivalSeriesMeta = {
   trophy: TrophyKey;
   /** 상세 페이지 제목·접근성 라벨에 쓰는 이름 */
   name: string;
-  /** 홈 11개 한 줄 스트립에 쓰는 짧은 이름 */
+  /** 홈 17개 한 줄 스트립에 쓰는 짧은 이름 */
   shortLabel: string;
 };
 
@@ -39,6 +39,12 @@ export const FESTIVAL_SERIES_META: FestivalSeriesMeta[] = [
   { slug: "bafta", trophy: "bafta", name: "영국 BAFTA", shortLabel: "BAFTA" },
   { slug: "daejong", trophy: "daejong", name: "대종상영화제", shortLabel: "대종상" },
   { slug: "biff", trophy: "biff", name: "부산국제영화제", shortLabel: "부산국제" },
+  { slug: "sundance", trophy: "sundance", name: "선댄스 영화제", shortLabel: "선댄스" },
+  { slug: "tiff", trophy: "tiff", name: "토론토 국제영화제", shortLabel: "토론토" },
+  { slug: "tokyo", trophy: "tokyo", name: "도쿄 국제영화제", shortLabel: "도쿄" },
+  { slug: "jiff", trophy: "jiff", name: "전주국제영화제", shortLabel: "전주국제" },
+  { slug: "bifan", trophy: "bifan", name: "부천국제판타스틱영화제", shortLabel: "부천국제" },
+  { slug: "siff", trophy: "siff", name: "서울독립영화제", shortLabel: "서울독립" },
 ];
 
 export type FestivalSeries = FestivalSeriesMeta & {
@@ -85,7 +91,7 @@ const SERIES_BY_SLUG = new Map(
   ALL_SERIES.map((series) => [series.slug, series] as const)
 );
 
-/** 홈 스트립용 — 11개 영화제 시리즈 (고정 순서) */
+/** 홈 스트립용 — 17개 영화제 시리즈 (고정 순서) */
 export const FESTIVAL_SERIES: FestivalSeries[] = ALL_SERIES;
 
 /** 슬러그로 시리즈 찾기 (`/award/[series]`) */

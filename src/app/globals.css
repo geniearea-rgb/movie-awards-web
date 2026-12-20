@@ -880,7 +880,8 @@ button {
 }
 
 /* ============================================================
-   홈 — 11개 영화제 트로피 스트립 (헤더 바로 아래 · 로그인 전후 모두 표시)
+   홈 — 17개 영화제 트로피 스트립 (헤더 바로 아래 · 로그인 전후 모두 표시)
+   데스크톱: 12개 온전히 + 13번째 절반(12.5개 peek) 가로 스크롤 + 끝 페이드 + 드래그
    ============================================================ */
 .series-strip {
   margin: 0 0 26px;
@@ -896,7 +897,10 @@ button {
 }
 .series-strip-track {
   display: grid;
-  grid-template-columns: repeat(11, minmax(0, 1fr));
+  /* 17개 영화제를 12.5개 폭으로 흘려보내 13번째가 절반만 걸치게 한다 (칼럼 = 트랙 폭 / 12.5) */
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(100% / 12.5);
   /* 트로피 간격 살짝 축소 (2px → 0) */
   gap: 0;
   overflow-x: auto;
@@ -904,6 +908,18 @@ button {
   -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x proximity;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  /* 데스크톱 드래그 시 텍스트 선택·이미지 고스트 방지 */
+  -webkit-user-drag: none;
+}
+.series-strip-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+.series-strip-track.is-dragging .series-chip {
+  pointer-events: none;
 }
 .series-strip-track::-webkit-scrollbar {
   display: none;
@@ -921,6 +937,7 @@ button {
   color: #ffffff;
   text-decoration: none;
   scroll-snap-align: start;
+  -webkit-user-drag: none;
   transition: background-color 150ms ease-out, transform 140ms ease-out;
 }
 .series-chip:hover {
@@ -975,9 +992,12 @@ button {
     margin-bottom: 22px;
     padding: 6px 5px 5px;
   }
-  /* 좁은 화면에서는 11개를 한 화면에 욱여넣지 않고 가로로 부드럽게 스크롤 */
+  /* 좁은 화면에서는 11개를 한 화면에 욱여넣지 않고 가로로 부드럽게 스크롤 (약 5.5개 peek) */
   .series-strip-track {
-    grid-template-columns: repeat(11, minmax(64px, 1fr));
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(100% / 5.5);
+    cursor: default;
   }
   .series-chip-trophy {
     width: 32px;
