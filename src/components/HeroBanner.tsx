@@ -90,9 +90,10 @@ type Props = {
 
 /**
  * 메인 상단 랜덤 히어로 배너 (로그인·로그아웃 동일 레이아웃).
- * - 우측에 해당 영화의 세로 포스터를 크게 깔고 가장자리를 다중 마스크로 #0f0f0f 에 스며들게 한다.
- * - 좌측: 영화제 트로피 · "{회차}회 {영화제} {연도}" · 영화 제목 · 금색 수상 내역
- * - 액션 줄: 별점 배지(RatingControl 팝오버 재사용) + ○/✔ 본 영화 버튼
+ * - 배경: 세로 포스터를 옅게 블러한 저투명도 레이어로만 깔아 무드를 살린다(얼굴 확대 방지).
+ * - 좌측: 금색 트로피를 텍스트 블록 왼쪽에 가로 배치 + "{회차}회 {영화제} {연도}" · 제목 · 금색 수상 내역
+ *         그 아래 통일된 알약 버튼 줄(별점 배지 + ○/✔ 본 영화)
+ * - 우측: 원본 비율 그대로의 선명한 세로 포스터 카드(100% 잘림 없이) — 클릭 시 `/festival/[id]` 이동
  * - 새로고침 시 직전 작품을 피해 무작위 선택, 10분마다 크로스페이드로 자동 교체
  * - SSR 첫 렌더는 빈 플레이스홀더(고정 높이) → 하이드레이션 불일치 없음
  */
@@ -183,48 +184,24 @@ export default function HeroBanner({
   return (
     <section className="hero" aria-label="오늘의 수상작">
       <div className="hero-bg" aria-hidden="true">
-        <div className="hero-poster-stage">
+        <div className="hero-backdrop-stage">
           {previous && (
-            <div
-              key={`prev-${previous.movieId}`}
-              className="hero-poster-layer is-out"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                className="hero-poster-glow"
-                src={previous.posterSrc}
-                alt=""
-                aria-hidden="true"
-              />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                className="hero-poster"
-                src={previous.posterSrc}
-                alt=""
-                aria-hidden="true"
-              />
-            </div>
+            <img
+              key={`prev-bg-${previous.movieId}`}
+              className="hero-backdrop is-out"
+              src={previous.posterSrc}
+              alt=""
+              aria-hidden="true"
+            />
           )}
           {current && (
-            <div
-              key={`cur-${current.movieId}`}
-              className="hero-poster-layer is-in"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                className="hero-poster-glow"
-                src={current.posterSrc}
-                alt=""
-                aria-hidden="true"
-              />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                className="hero-poster"
-                src={current.posterSrc}
-                alt=""
-                aria-hidden="true"
-              />
-            </div>
+            <img
+              key={`cur-bg-${current.movieId}`}
+              className="hero-backdrop is-in"
+              src={current.posterSrc}
+              alt=""
+              aria-hidden="true"
+            />
           )}
         </div>
         <span className="hero-shade" />
@@ -233,58 +210,106 @@ export default function HeroBanner({
       <div className="hero-inner">
         {current ? (
           <>
+            <div className="hero-left">
+              <Link
+                key={`trophy-${current.movieId}`}
+                href={`/festival/${current.festivalId}`}
+                className="hero-trophy-link"
+                onClick={onOpen}
+                tabIndex={-1}
+                aria-hidden="true"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  className="hero-trophy"
+                  src={current.trophySrc}
+                  alt=""
+                />
+              </Link>
+
+              <div className="hero-col">
+                <Link
+                  key={`info-${current.movieId}`}
+                  href={`/festival/${current.festivalId}`}
+                  className="hero-info"
+                  onClick={onOpen}
+                  aria-label={`${current.festivalLabel}, ${current.title} — ${current.awardsText}. 영화제 상세 보기`}
+                >
+                  <span className="hero-fest">{current.festivalLabel}</span>
+                  <span className="hero-title">{current.title}</span>
+                  <span className="hero-awards">{current.awardsText}</span>
+                </Link>
+
+                <div className="hero-actions">
+                  <RatingControl
+                    movieId={current.movieId}
+                    movieTitle={current.title}
+                    rating={rating}
+                    onRate={setRating}
+                    variant="inline"
+                    busy={ratingBusy}
+                  />
+                  <button
+                    type="button"
+                    className={`state-btn hero-watch-btn${
+                      isWatched ? " watched" : ""
+                    }`}
+                    aria-pressed={isWatched}
+                    aria-label={`${current.title} 본 영화 ${
+                      isWatched ? "체크 해제" : "체크"
+                    }`}
+                    disabled={watchBusy}
+                    aria-busy={watchBusy}
+                    onClick={() => toggleWatched(current.movieId)}
+                  >
+                    {isWatched ? (
+                      <CheckCircleIcon className="state-btn-icon" />
+                    ) : (
+                      <CircleIcon className="state-btn-icon state-btn-icon-off" />
+                    )}
+                    <span>본 영화</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
             <Link
-              key={`info-${current.movieId}`}
+              key={`poster-${current.movieId}`}
               href={`/festival/${current.festivalId}`}
-              className="hero-info"
+              className="hero-poster-card"
               onClick={onOpen}
-              aria-label={`${current.festivalLabel}, ${current.title} — ${current.awardsText}. 영화제 상세 보기`}
+              aria-label={`${current.title} 포스터 — ${current.festivalLabel} 수상작 보기`}
             >
+              {previous && (
+                <img
+                  key={`prev-card-${previous.movieId}`}
+                  className="hero-card-img is-out"
+                  src={previous.posterSrc}
+                  alt=""
+                  aria-hidden="true"
+                />
+              )}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                className="hero-trophy"
-                src={current.trophySrc}
-                alt={current.trophyAlt}
+                key={`cur-card-${current.movieId}`}
+                className="hero-card-img is-in"
+                src={current.posterSrc}
+                alt={`${current.title} 포스터`}
               />
-              <span className="hero-fest">{current.festivalLabel}</span>
-              <span className="hero-title">{current.title}</span>
-              <span className="hero-awards">{current.awardsText}</span>
             </Link>
-
-            <div className="hero-actions">
-              <RatingControl
-                movieId={current.movieId}
-                movieTitle={current.title}
-                rating={rating}
-                onRate={setRating}
-                variant="inline"
-                busy={ratingBusy}
-              />
-              <button
-                type="button"
-                className={`state-btn hero-watch-btn${isWatched ? " watched" : ""}`}
-                aria-pressed={isWatched}
-                aria-label={`${current.title} 본 영화 ${isWatched ? "체크 해제" : "체크"}`}
-                disabled={watchBusy}
-                aria-busy={watchBusy}
-                onClick={() => toggleWatched(current.movieId)}
-              >
-                {isWatched ? (
-                  <CheckCircleIcon className="state-btn-icon" />
-                ) : (
-                  <CircleIcon className="state-btn-icon state-btn-icon-off" />
-                )}
-                <span>본 영화</span>
-              </button>
-            </div>
           </>
         ) : (
           <div className="hero-placeholder" aria-hidden="true">
-            <span className="hero-skel hero-skel-trophy" />
-            <span className="hero-skel hero-skel-fest" />
-            <span className="hero-skel hero-skel-title" />
-            <span className="hero-skel hero-skel-awards" />
-            <span className="hero-skel hero-skel-actions" />
+            <div className="hero-placeholder-left">
+              <span className="hero-skel hero-skel-trophy" />
+              <div className="hero-placeholder-col">
+                <span className="hero-skel hero-skel-fest" />
+                <span className="hero-skel hero-skel-title" />
+                <span className="hero-skel hero-skel-awards" />
+                <span className="hero-skel hero-skel-actions" />
+              </div>
+            </div>
+            <span className="hero-skel hero-skel-poster" />
           </div>
         )}
       </div>
