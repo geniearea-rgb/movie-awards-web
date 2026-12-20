@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ChevronDownIcon } from "./icons";
 
 export type YearEditionItem = {
   id: string;
@@ -21,15 +20,17 @@ export type YearGroupItem = {
 };
 
 /**
- * /me "연도별 영화제 회차 상세" — 기본은 전부 접힘.
- * - 바깥 아코디언(<details>)도 닫힌 상태로 시작한다.
- * - 펼치면 최근 10개 연도만 먼저 보이고 `더 보기` 로 10년씩 더 본다.
- * - 각 연도 줄에는 미니 진행 바 + done / total, 연도를 펼치면 그 해 회차 목록(링크).
+ * /me "연도별 영화제 회차 상세".
+ * - 섹션 헤더 바로 아래에 최근 5개 연도(예: 2026~2022)를 기본으로 보여 준다.
+ *   각 연도 <details> 는 닫힌 상태로 미니 진행 바 + done / total 한 줄만 깔끔하게.
+ * - `더 보기 (+10년)` / `전체 보기` / `접기` 로 연도를 늘리거나 줄인다.
+ *   (37개 연도·579개 회차를 한꺼번에 펼치지 않는다.)
+ * - 연도 줄을 누르면 그 해 회차 목록(/festival/[id] 링크)이 펼쳐진다.
  */
 export default function YearProgressList({
   years,
   totalEditions,
-  initialYears = 10,
+  initialYears = 5,
   step = 10,
 }: {
   years: YearGroupItem[];
@@ -42,14 +43,16 @@ export default function YearProgressList({
   const remaining = years.length - shown.length;
 
   return (
-    <details className="me-accordion">
-      <summary className="me-accordion-summary">
+    <section
+      className="me-accordion me-year-section"
+      aria-label="연도별 영화제 회차 상세"
+    >
+      <div className="me-accordion-summary me-year-head">
         <span className="me-accordion-title">연도별 영화제 회차 상세</span>
         <span className="me-accordion-meta">
           {totalEditions.toLocaleString("ko-KR")}개 회차 · {years.length}개 연도
         </span>
-        <ChevronDownIcon className="me-accordion-chevron" />
-      </summary>
+      </div>
 
       <div className="me-accordion-body">
         <div className="year-progress-list">
@@ -136,6 +139,15 @@ export default function YearProgressList({
                 더 보기 (+{Math.min(step, remaining)}년)
               </button>
             )}
+            {remaining > step && (
+              <button
+                type="button"
+                className="me-more-btn ghost"
+                onClick={() => setVisible(years.length)}
+              >
+                전체 보기 ({years.length}개 연도)
+              </button>
+            )}
             {visible > initialYears && (
               <button
                 type="button"
@@ -148,6 +160,6 @@ export default function YearProgressList({
           </div>
         )}
       </div>
-    </details>
+    </section>
   );
 }

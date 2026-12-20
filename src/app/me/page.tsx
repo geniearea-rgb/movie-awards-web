@@ -71,10 +71,13 @@ export default async function MePage({ searchParams }: MePageProps) {
   }
 
   const displayName = getUserDisplayName(user);
-  const watchedIds = await getWatchedMovieIds(supabase, user.id);
+  // 세 테이블 조회는 서로 독립적이라 한 번에 병렬로 보낸다 (순차 대기 3번 → 1번)
+  const [watchedIds, ratings, reviews] = await Promise.all([
+    getWatchedMovieIds(supabase, user.id),
+    getMovieRatings(supabase, user.id),
+    getMovieReviews(supabase, user.id),
+  ]);
   const watched = new Set(watchedIds);
-  const ratings = await getMovieRatings(supabase, user.id);
-  const reviews = await getMovieReviews(supabase, user.id);
 
   const allMovieIds = getAllMovieIds();
   const doneUnique = allMovieIds.filter((id) => watched.has(id)).length;
@@ -100,7 +103,7 @@ export default async function MePage({ searchParams }: MePageProps) {
     (p) => p.total > 0 && p.done === p.total
   ).length;
 
-  // 연도별 회차 그룹 (기본은 YearProgressList 안에서 모두 접힌 상태로 시작)
+  // 연도별 회차 그룹 (YearProgressList 에서 최근 5개 연도만 표시하고 각 연도는 접힌 상태로 시작)
   const yearGroups: YearGroupItem[] = [];
   for (const item of festivalProgress) {
     const year = item.festival.year;
@@ -128,16 +131,26 @@ export default async function MePage({ searchParams }: MePageProps) {
   }
 
   // 본 영화를 한 번만 나오게 묶고, 어느 영화제에 올랐는지 함께 표시
+  // 영화 ID → 영화제 목록을 한 번만 훑어 미리 만들어 둔다 (본 영화마다 전체 영화제를 다시 훑지 않도록)
+  const festivalsByMovie = new Map<string, Festival[]>();
+  for (const festival of sortedFestivals) {
+    for (const movie of festival.movies) {
+      if (!watched.has(movie.id)) continue;
+      const list = festivalsByMovie.get(movie.id);
+      if (list) list.push(festival);
+      else festivalsByMovie.set(movie.id, [festival]);
+    }
+  }
   const watchedMovies: { movie: Movie; festivals: Festival[] }[] = [];
   const seen = new Set<string>();
   for (const festival of sortedFestivals) {
     for (const movie of festival.movies) {
       if (!watched.has(movie.id) || seen.has(movie.id)) continue;
       seen.add(movie.id);
-      const inFestivals = sortedFestivals.filter((f) =>
-        f.movies.some((m) => m.id === movie.id)
-      );
-      watchedMovies.push({ movie, festivals: inFestivals });
+      watchedMovies.push({
+        movie,
+        festivals: festivalsByMovie.get(movie.id) ?? [festival],
+      });
     }
   }
 

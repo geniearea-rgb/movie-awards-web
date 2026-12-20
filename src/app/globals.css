@@ -3840,19 +3840,65 @@ button {
   width: 15px;
   height: 15px;
 }
-.me-row-actions .uncheck-btn {
-  min-height: 32px;
-  padding: 0 11px;
-  border: 1px solid #2c2c2c;
-  background: #1b1b1b;
-  font-size: 11.5px;
+/* /me 체크 해제("✔ 본 영화") — 다른 페이지 `.state-btn.watched` 와 같은 pill · 초록 체크 원 · 초록 글씨.
+   같은 줄의 별점 배지 · 연필 버튼과 높이(32px)를 픽셀 단위로 맞춘다. */
+.me-row-actions .uncheck-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
 }
-.me-row-actions .uncheck-btn:hover {
-  border-color: #454545;
+.me-row-actions .me-watch-btn {
+  pointer-events: auto;
+  box-sizing: border-box;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 11px 0 9px;
+  gap: 5px;
+  border: 1px solid #2c2c2c;
+  border-radius: 999px;
+  background: #1b1b1b;
+  color: var(--green);
+  font-size: 12.5px;
+  letter-spacing: -0.01em;
+}
+.me-row-actions .me-watch-btn:hover {
+  border-color: rgba(21, 255, 0, 0.4);
   background: #222222;
+  opacity: 0.94;
+}
+.me-row-actions .me-watch-btn:active {
+  transform: scale(0.96);
+}
+.me-row-actions .me-watch-btn:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.me-row-actions .me-watch-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.me-row-actions .me-watch-btn .state-btn-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--green);
+  --check-mark: #0b0b0b;
+}
+.me-row-actions .uncheck-error {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 5;
+  padding: 3px 7px;
+  border: 1px solid var(--danger-border);
+  border-radius: 7px;
+  background: #1a0d0d;
+  color: var(--danger);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-/* ---- 연도별 영화제 회차 상세 아코디언 ---- */
+/* ---- 연도별 영화제 회차 상세 ---- */
 .me-accordion {
   margin-top: 26px;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -3875,6 +3921,12 @@ button {
 }
 .me-accordion-summary:hover {
   background: rgba(255, 255, 255, 0.03);
+}
+/* 연도별 회차 상세는 항상 펼쳐진 섹션(최근 5개 연도 기본 표시)이라 헤더는 클릭 안내를 없다 */
+.me-year-head,
+.me-year-head:hover {
+  cursor: default;
+  background: transparent;
 }
 .me-accordion-title {
   font-size: 15px;
@@ -4107,7 +4159,7 @@ button {
     justify-content: flex-start;
     margin-top: 4px;
   }
-  .me-row-actions .uncheck-btn {
+  .me-row-actions .uncheck-wrap {
     margin-left: auto;
   }
   .me-row-title {
@@ -4966,5 +5018,203 @@ button {
   }
   .hero-skel {
     animation: none;
+  }
+}
+
+/* ============================================================
+   전역 라우트 로딩 — 상단 진행 바 · 스피너 · 스켈레톤
+   ============================================================ */
+.nav-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+.nav-progress.is-running,
+.nav-progress.is-completing {
+  opacity: 1;
+}
+.nav-progress.is-fading {
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+}
+.nav-progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #0fd400 0%, #15ff00 55%, #7dff6f 100%);
+  box-shadow: 0 0 10px rgba(21, 255, 0, 0.85), 0 0 3px rgba(21, 255, 0, 0.95);
+  border-radius: 0 2px 2px 0;
+  will-change: transform;
+}
+.nav-progress.is-completing .nav-progress-bar {
+  transition: transform 190ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 로딩 스피너 (#15FF00 링) */
+.load-spinner {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 2.5px solid rgba(255, 255, 255, 0.12);
+  border-top-color: var(--green);
+  box-shadow: 0 0 16px rgba(21, 255, 0, 0.18);
+  animation: load-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+.load-spinner-sm {
+  width: 20px;
+  height: 20px;
+  border-width: 2px;
+}
+@keyframes load-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 공통 폴백(/) — 미니멀 스피너 + 불러오는 중... + shimmer 줄 */
+.route-loading {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #0d0d0d;
+}
+.route-loading-text {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--quiet);
+}
+.route-loading-shimmer {
+  width: 168px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(21, 255, 0, 0.55) 45%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  background-size: 220% 100%;
+  animation: skel-shimmer 1.3s ease-in-out infinite;
+}
+
+/* 스켈레톤 조각 */
+.skel {
+  display: block;
+  max-width: 100%;
+  border-radius: 8px;
+  background: linear-gradient(100deg, #141414 22%, #1f1f1f 40%, #141414 58%);
+  background-size: 220% 100%;
+  animation: skel-shimmer 1.35s ease-in-out infinite;
+}
+@keyframes skel-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+.skel-radius-full {
+  border-radius: 999px;
+}
+.skel-gap {
+  margin-top: 10px;
+}
+.skel-gap-lg {
+  margin-top: 8px;
+}
+.skel-inline {
+  display: inline-flex;
+  align-items: center;
+}
+.skel-chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 118px;
+  margin-top: 12px;
+}
+.skel-bar {
+  flex: 1;
+  min-width: 0;
+  border-radius: 4px 4px 2px 2px;
+}
+.skel-row-between {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.skel-ring-card {
+  pointer-events: none;
+}
+.skel-ring {
+  width: 72%;
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+}
+.skel-ring-sm {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.skel-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 26px 4px 12px;
+}
+.me-skel-rows .me-row {
+  pointer-events: none;
+}
+.me-skel-rows .me-row-poster {
+  border-radius: 5px;
+}
+.skel-poster {
+  width: 100%;
+  aspect-ratio: 7 / 10;
+  border-radius: 16px;
+}
+.skel-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 0 3px;
+}
+
+/* 움직임 최소화 설정 존중 */
+@media (prefers-reduced-motion: reduce) {
+  .skel,
+  .route-loading-shimmer {
+    animation: none;
+    background-position: 0 0;
+  }
+  .load-spinner {
+    animation-duration: 2.4s;
+  }
+  .nav-progress-bar {
+    box-shadow: none;
+  }
+  .nav-progress.is-completing .nav-progress-bar {
+    transition: none;
   }
 }

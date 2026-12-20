@@ -16,9 +16,11 @@
 - 영화제 화면에서 **뒤로가기(브라우저 뒤로가기 또는 상단 ← 버튼)** 하면 홈의 이전 스크롤 위치, 연도 필터, **펼쳐 둔 연도 수(더 보기 상태)**가 그대로 복원됩니다(영화제 카드 클릭 직전 `sessionStorage["ma_home_state_v1"]`에 `{scrollY, yearFilter, visibleYears}` 저장 → 홈 마운트 후 레이아웃이 잡히면 `requestAnimationFrame`으로 스크롤 복원).
 - `○ 본 영화` 클릭 → 비로그인이면 **`/login` 페이지**로 이동(방금 누른 영화를 기억) → **Google 로그인** → `/auth/callback`에서 방금 누른 영화(`ma_pending_movie`)를 자동 저장하고 `/` **메인**으로 이동(상단 초록 배너로 저장 안내, 헤더 프로필을 누르면 `/me` 내 기록)
 - **개인 별점**: 포스터 좌하단 `★ 0` 배지를 누르면 위로 `★ 5 / 4 / 3 / 2 / 1 / 0` 팝오버가 열리고, 선택하면 즉시 저장·닫힘. 0은 해제. `watched_movies`와 분리된 `movie_ratings` 테이블에 저장되며, SQL 마이그레이션 전에는 이 브라우저(`localStorage`)에 저장됐다가 테이블 생성 후 자동 업로드됩니다. 바깥 클릭·ESC·스크롤로 닫힙니다.
-- **내 기록(`/me`) 대시보드**: 상단 KPI 4칸(본 영화·정복률, 별점 매긴 영화, 한줄평, 100% 완주 회차) → 시각 카드 2열(연도별 본 영화 막대 그래프 / 별점 분포 ★1~★5 + 별점·한줄평 작성률 미니 도넛 2개) → 가로 랭킹 바(많이 본 감독 TOP 10 → `/director/[slug]`, 상위 본 영화제 TOP 6 → `/award/[slug]`) → 17개 영화제 정복률 SVG 원형 링 그리드(처음 12개 + `나머지 5개 더 보기`, 100% 완주는 `#15FF00` 링 + `Complete!`, 진행 중은 `#38BDF8`) → 내가 본 영화 컴팩트 한 줄 리스트(탭 `전체`/`별점 있음`/`한줄평 있음`, 정렬 `최신 개봉순`/`별점 높은순`/`제목순`, 처음 15편 + `더 보기 (+20편)`/`전체 보기`/`접기`) → 기본 닫힘 아코디언 `연도별 영화제 회차 상세 (579개 회차)`(최근 10개 연도 + `더 보기 (+10년)`, 연도별 미니 진행 바 + 펼치면 회차 목록). 모든 수치는 실제 기록(`watched_movies`·`movie_ratings`·`movie_reviews`)과 실제 영화 메타에서만 계산합니다.
+- **내 기록(`/me`) 대시보드**: 상단 KPI 4칸(본 영화·정복률, 별점 매긴 영화, 한줄평, 100% 완주 회차) → 시각 카드 2열(연도별 본 영화 막대 그래프 / 별점 분포 ★1~★5 + 별점·한줄평 작성률 미니 도넛 2개) → 가로 랭킹 바(많이 본 감독 TOP 10 → `/director/[slug]`, 상위 본 영화제 TOP 6 → `/award/[slug]`) → 17개 영화제 정복률 SVG 원형 링 그리드(처음 12개 + `나머지 5개 더 보기`, 100% 완주는 `#15FF00` 링 + `Complete!`, 진행 중은 `#38BDF8`) → 내가 본 영화 컴팩트 한 줄 리스트(탭 `전체`/`별점 있음`/`한줄평 있음`, 정렬 `최신 개봉순`/`별점 높은순`/`제목순`, 처음 15편 + `더 보기 (+20편)`/`전체 보기`/`접기`, 줄마다 별점 배지 · 연필 한줄평 · `✔ 본 영화` pill — 다른 화면의 `✔ 본 영화` 와 같은 다크 pill + `#15FF00` 초록 체크 원·글씨, 높이 32px 로 별점·연필 버튼과 일치, 누르면 체크 해제·호버 시 초록 테두리 안내 + 툴팁 `클릭하면 본 영화에서 해제`) → `연도별 영화제 회차 상세 (579개 회차 · 37개 연도)` 는 헤더 바로 아래에 **최근 5개 연도(2026~2022)** 를 닫힌 상태로 기본 표시(연도별 미니 진행 바 + `done / total`, 연도를 펼치면 회차 목록) + `더 보기 (+10년)` / `전체 보기 (37개 연도)` / `접기`. 모든 수치는 실제 기록(`watched_movies`·`movie_ratings`·`movie_reviews`)과 실제 영화 메타에서만 계산합니다.
 - 로그인 상태: 유저별 체크 기록이 Supabase(`watched_movies`)에 저장되어 새로고침·다른 기기에서도 유지
 - 로그인은 **Google 로그인만** 지원합니다.
+
+- **로딩 피드백**: 어느 페이지로든 이동할 때 화면 최상단(2.5px, `z-index: 9999`)에 `#15FF00` 네온 그린 **전역 진행 바**(`NavigationProgress.tsx`, `layout.tsx` 에서 `<Suspense>` 로 감쌈)가 즉시 차오릅니다. 내부 링크 클릭 · 뒤로가기 · 프로그래매틱 이동을 감지하고 경로/쿼리가 바뀌면 100%까지 채운 뒤 페이드아웃합니다(새 탭·수정키 클릭, 같은 페이지 앵커, 외부·다운로드 링크, 트로피 스트립 드래그로 차단된 클릭은 무시). 서버 응답을 기다리는 동안에는 App Router `loading.tsx` 가 다크 shimmer 스켈레톤을 보여 줍니다 — 공통 폴백(`/`, `#15FF00` 링 스피너 + `불러오는 중...`), `/me`(KPI 4칸 · 막대/도넛 차트 · 링 그리드 · 리스트 스켈레톤), `/festival/[id]` · `/award/[series]` · `/director/[slug]`(50px 상단바 자리 · 툴바 · 포스터 카드 그리드 스켈레톤 + 초록 스피너). `prefers-reduced-motion` 설정 시 shimmer·글로우·가속 애니메이션을 끕니다.
 
 ## 화면과 주소
 
@@ -29,7 +31,7 @@
 | `/festival/[id]` | 영화제 보기 — 수상작 포스터 카드·상태 버튼·별점·전체/✔ 본 영화/○ 본 영화 필터 |
 | `/award/[series]` | 영화제별 연도 페이지 — 한 영화제의 회차를 연도별로 모아 보기 |
 | `/director/[slug]` | 감독별 연도 페이지 — 카드의 감독 이름을 누르면 그 감독의 수상작을 연도별로 보기 (여러 영화제 수상은 1장 카드 + 수상 내역 병합, 공동 감독은 이름마다 링크) |
-| `/me` | 내 기록 — KPI·연도별 막대·별점 분포·작성률 도넛·감독/영화제 랭킹 대시보드, 17개 영화제 정복률 링 그리드(12개 + `더 보기`), 내가 본 영화 컴팩트 리스트(탭·정렬·15편 + `더 보기`), 연도별 영화제 회차 상세 아코디언(기본 닫힘), 로그아웃 (비로그인 시 `/login`으로 이동) |
+| `/me` | 내 기록 — KPI·연도별 막대·별점 분포·작성률 도넛·감독/영화제 랭킹 대시보드, 17개 영화제 정복률 링 그리드(12개 + `더 보기`), 내가 본 영화 컴팩트 리스트(탭·정렬·15편 + `더 보기`, `✔ 본 영화` pill 체크 해제), 연도별 영화제 회차 상세(최근 5개 연도 기본 표시 + `더 보기 (+10년)`/`전체 보기`/`접기`), 로그아웃 (비로그인 시 `/login`으로 이동) |
 | `/auth/callback` | Supabase OAuth 코드 교환 + 눌렀던 영화 자동 저장 콜백 |
 
 ## 프로젝트 구조
@@ -41,13 +43,14 @@ movie-awards-web/
 │  └─ trophies/               # 영화제별 골드 트로피 일러스트 17종 (투명 알파 PNG, 카드에서 screen 블렌드)
 ├─ src/
 │  ├─ app/
-│  │  ├─ layout.tsx / globals.css
+│  │  ├─ layout.tsx / globals.css   # layout 에서 전역 NavigationProgress(<Suspense>) 마운트
+│  │  ├─ loading.tsx            # 공통 로딩 폴백(링 스피너 + 불러오는 중...)
 │  │  ├─ page.tsx              # 어워드 수상 홈 (/)
 │  │  ├─ login/page.tsx        # 로그인 페이지 (/login)
-│  │  ├─ festival/[id]/page.tsx
-│  │  ├─ award/[series]/page.tsx
-│  │  ├─ director/[slug]/page.tsx
-│  │  ├─ me/page.tsx           # 내 기록 (/me) — 대시보드 통계 계산·섹션 구성
+│  │  ├─ festival/[id]/page.tsx + loading.tsx
+│  │  ├─ award/[series]/page.tsx + loading.tsx
+│  │  ├─ director/[slug]/page.tsx + loading.tsx
+│  │  ├─ me/page.tsx + loading.tsx  # 내 기록 (/me) — 대시보드 통계 계산·섹션 구성, 로딩 스켈레톤
 │  │  ├─ auth/callback/route.ts
 │  │  ├─ not-found.tsx / icon.svg
 │  ├─ components/
@@ -58,13 +61,15 @@ movie-awards-web/
 │  │  ├─ MeDashboard.tsx       # /me 상단 대시보드(KPI·연도별 막대·별점 분포·작성률 도넛·감독/영화제 랭킹)
 │  │  ├─ SeriesRingGrid.tsx    # /me 17개 영화제 정복률 SVG 원형 링 그리드(12개 + 더 보기)
 │  │  ├─ MeMovieList.tsx       # /me 내가 본 영화 컴팩트 리스트(탭·정렬·15편 + 더 보기·별점/한줄평/체크 해제)
-│  │  ├─ YearProgressList.tsx  # /me 연도별 영화제 회차 상세 아코디언(기본 닫힘·10개 연도 + 더 보기)
+│  │  ├─ YearProgressList.tsx  # /me 연도별 영화제 회차 상세(최근 5개 연도 기본 표시 + 더 보기/전체 보기/접기)
+│  │  ├─ NavigationProgress.tsx # 전역 상단 진행 바(내부 링크·뒤로가기 감지 → 100% → 페이드아웃)
+│  │  ├─ PageSkeletons.tsx     # loading.tsx 공용 스켈레톤(공통 폴백·/me·상세 포스터 그리드)
 │  │  ├─ DirectorNames.tsx     # 카드 감독명(이름마다 /director/[slug] 링크)
 │  │  ├─ UserProgressWidget.tsx # 상단 프로필 사진 + 이름 + 전체 정복률 바 (클릭 시 /me)
 │  │  ├─ LoginPage.tsx         # /login 화면
 │  │  ├─ SearchModal.tsx       # 돋보기 검색 모달
 │  │  ├─ Poster.tsx            # 포스터 이미지 + 타이포그래피 포스터 폴백(onError 포함)
-│  │  ├─ SignOutButton.tsx / UncheckButton.tsx
+│  │  ├─ SignOutButton.tsx / UncheckButton.tsx  # UncheckButton = /me `✔ 본 영화` 체크 해제 pill
 │  │  └─ icons.tsx
 │  ├─ data/festivals.ts        # 영화제·수상작 데이터 (1990~2026, 579개 영화제·고유 1,837편·수상 항목 2,444개)
 │  ├─ data/hero-pool.ts        # 히어로 후보 영화 ID 748편 (포스터 가로 300px 이상)

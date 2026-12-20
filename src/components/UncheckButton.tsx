@@ -4,12 +4,20 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { removeFromWatchedSnapshot } from "@/lib/watched-sync";
+import { CheckCircleIcon } from "./icons";
 
 type Props = {
   movieId: string;
   movieTitle: string;
 };
 
+/**
+ * /me "내가 본 영화" 리스트의 체크 해제 버튼.
+ * - 다른 페이지의 `✔ 본 영화` 토글 버튼(`.state-btn.watched`)과 같은 디자인
+ *   (다크 pill + #15FF00 초록 체크 원 + 초록 텍스트)으로 표시한다.
+ * - 높이는 같은 줄의 별점 배지 · 연필 한줄평 버튼과 같은 32px 로 맞춘다.
+ * - 누르면 watched_movies 에서 해당 영화를 지우고 router.refresh() 로 /me 를 갱신한다.
+ */
 export default function UncheckButton({ movieId, movieTitle }: Props) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -55,12 +63,16 @@ export default function UncheckButton({ movieId, movieTitle }: Props) {
     <div className="uncheck-wrap">
       <button
         type="button"
-        className="uncheck-btn"
+        className="state-btn watched me-watch-btn"
         onClick={handleUncheck}
         disabled={busy}
-        aria-label={`${movieTitle} 체크 해제`}
+        aria-busy={busy}
+        aria-pressed={true}
+        aria-label={`${movieTitle} 본 영화 체크 해제`}
+        title="클릭하면 본 영화에서 해제"
       >
-        {busy ? "해제 중..." : "체크 해제"}
+        <CheckCircleIcon className="state-btn-icon" />
+        <span>{busy ? "해제 중…" : "본 영화"}</span>
       </button>
       {error && (
         <span className="uncheck-error" role="alert">
