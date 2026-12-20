@@ -36,10 +36,14 @@ type Props = {
 
 /** 영화제 상세로 떠날 때 저장하는 홈 스크롤·연도 필터 상태 */
 const HOME_STATE_KEY = "ma_home_state_v1";
+/** "전체" 보기에서 처음 보여 주는 연도 수와 더 보기 단위 */
+const YEARS_PAGE_SIZE = 5;
 
 type HomeSavedState = {
   scrollY: number;
   yearFilter: string;
+  /** "전체" 보기에서 펼쳐 둔 연도 수 (더 보기 누적) */
+  visibleYears?: number;
   ts: number;
 };
 
@@ -166,6 +170,7 @@ function FestivalCard({
   total,
   isLoggedIn,
   onOpen,
+  eager = false,
 }: {
   festival: Festival;
   done: number;
@@ -173,6 +178,8 @@ function FestivalCard({
   isLoggedIn: boolean;
   /** 상세로 이동하기 직전에 홈 스크롤 위치를 저장한다 */
   onOpen: () => void;
+  /** 첫 화면(접힌 부분)에 보이는 카드의 대표 포스터는 바로 불러온다 */
+  eager?: boolean;
 }) {
   const trophy = TROPHY_IMAGES[festival.trophy];
   const allDone = total > 0 && done === total;
@@ -188,7 +195,7 @@ function FestivalCard({
       >
         <div className="festival-card-bg" aria-hidden="true">
           {representative && (
-            <Poster movie={representative} festival={festival} variant="background" />
+            <Poster movie={representative} festival={festival} variant="background" eager={eager} />
           )}
         </div>
         <span className="festival-card-shade" aria-hidden="true" />
@@ -218,7 +225,7 @@ function FestivalCard({
     >
       <div className="festival-card-bg" aria-hidden="true">
         {representative && (
-          <Poster movie={representative} festival={festival} variant="background" />
+          <Poster movie={representative} festival={festival} variant="background" eager={eager} />
         )}
       </div>
       <span className="festival-card-shade" aria-hidden="true" />
@@ -257,6 +264,8 @@ export default function HomeBoard({
     isLoggedIn
   );
   const [yearFilter, setYearFilter] = useState<string>("all");
+  /** "전체" 보기에서 현재 펼쳐 보여 주는 연도 수 (더 보기 +5년 단위) */
+  const [visibleCount, setVisibleCount] = useState<number>(YEARS_PAGE_SIZE);
   const [searchOpen, setSearchOpen] = useState(false);
   // 상세 페이지에서 돌아왔을 때 복원할 스크롤 위치 (null이면 복원 중 아님)
   const [pendingRestore, setPendingRestore] = useState<number | null>(null);
@@ -268,8 +277,12 @@ export default function HomeBoard({
   );
 
   const activeYear = years.includes(Number(yearFilter)) ? yearFilter : "all";
-  const visibleYears =
-    activeYear === "all" ? years : years.filter((y) => String(y) === activeYear);
+  const shownYears =
+    activeYear === "all"
+      ? years.slice(0, Math.min(Math.max(visibleCount, YEARS_PAGE_SIZE), years.length))
+      : years.filter((y) => String(y) === activeYear);
+  const remainingYears = activeYear === "all" ? years.length - shownYears.length : 0;
+  const nextBatch = Math.min(YEARS_PAGE_SIZE, remainingYears);
 
   // 로그인 직후 저장 안내 배너를 한 번 보여 준 뒤 주소창의 ?checked=… ?save=… 를 지운다.
   useEffect(() => {
@@ -281,13 +294,14 @@ export default function HomeBoard({
     window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
   }, [savedTitle, saveFailed]);
 
-  // 영화제 카드를 누르기 직전, 현재 스크롤 위치와 연도 필터를 sessionStorage에 남긴다.
-  // (뒤로가기로 홈에 돌아왔을 때 정확히 그 위치·연도로 되돌리기 위함)
+  // 영화제 카드를 누르기 직전, 현재 스크롤 위치·연도 필터·펼친 연도 수를 sessionStorage에 남긴다.
+  // (뒤로가기로 홈에 돌아왔을 때 정확히 그 위치·연도·더보기 상태로 되돌리기 위함)
   const saveHomePosition = () => {
     try {
       const payload: HomeSavedState = {
         scrollY: window.scrollY,
         yearFilter: activeYear,
+        visibleYears: activeYear === "all" ? shownYears.length : visibleCount,
         ts: Date.now(),
       };
       sessionStorage.setItem(HOME_STATE_KEY, JSON.stringify(payload));
@@ -296,11 +310,7 @@ export default function HomeBoard({
     }
   };
 
-  // 홈이 새로 마운트될 때(상세에서 뒤로가기 등) 저장된 상태가 있으면 연도 필터를 먼저 되돌리고,
-  // 스크롤 복원은 다음 이펙트에서 레이아웃이 잡힌 뒤에 수행한다.
-  useEffect(() => {
-    const saved = readHomeState();
-    if (!saved) return;
+  const applySavedState = (saved: HomeSavedState) => {
     if (
       saved.yearFilter &&
       saved.yearFilter !== "all" &&
@@ -308,7 +318,23 @@ export default function HomeBoard({
     ) {
       setYearFilter(saved.yearFilter);
     }
+    if (
+      typeof saved.visibleYears === "number" &&
+      Number.isFinite(saved.visibleYears) &&
+      saved.visibleYears > YEARS_PAGE_SIZE
+    ) {
+      setVisibleCount(Math.min(Math.ceil(saved.visibleYears), years.length));
+    }
     setPendingRestore(saved.scrollY);
+  };
+
+  // 홈이 새로 마운트될 때(상세에서 뒤로가기 등) 저장된 상태가 있으면 연도 필터·더보기 수를 먼저 되돌리고,
+  // 스크롤 복원은 다음 이펙트에서 레이아웃이 잡힌 뒤에 수행한다.
+  useEffect(() => {
+    const saved = readHomeState();
+    if (!saved) return;
+    applySavedState(saved);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [years]);
 
   // bfcache(브라우저 뒤로가기 캐시)·popstate(클라이언트 라우터 뒤로가기)로 돌아온 경우에도 같은 복원을 시도한다.
@@ -316,14 +342,7 @@ export default function HomeBoard({
     const restoreFromSaved = () => {
       const saved = readHomeState();
       if (!saved) return;
-      if (
-        saved.yearFilter &&
-        saved.yearFilter !== "all" &&
-        years.includes(Number(saved.yearFilter))
-      ) {
-        setYearFilter(saved.yearFilter);
-      }
-      setPendingRestore(saved.scrollY);
+      applySavedState(saved);
     };
     const onPageShow = (event: PageTransitionEvent) => {
       if (event.persisted) restoreFromSaved();
@@ -334,6 +353,7 @@ export default function HomeBoard({
       window.removeEventListener("pageshow", onPageShow);
       window.removeEventListener("popstate", restoreFromSaved);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [years]);
 
   // 레이아웃(필터 적용·카드 렌더)이 완료되어 문서 높이가 충분해질 때까지 rAF로 기다렸다가 스크롤을 복원한다.
@@ -381,7 +401,7 @@ export default function HomeBoard({
       cancelAnimationFrame(rafA);
       cancelAnimationFrame(rafB);
     };
-  }, [pendingRestore, activeYear]);
+  }, [pendingRestore, activeYear, visibleCount]);
 
   return (
     <>
@@ -464,7 +484,7 @@ export default function HomeBoard({
           onOpen={saveHomePosition}
         />
 
-        {visibleYears.map((year, index) => {
+        {shownYears.map((year, index) => {
           const festivals = sortedFestivals.filter((f) => f.year === year);
           return (
             <section key={year} className="year-section">
@@ -498,7 +518,7 @@ export default function HomeBoard({
               </div>
 
               <div className="festival-grid">
-                {festivals.map((festival) => {
+                {festivals.map((festival, cardIndex) => {
                   const done = festival.movies.filter((m) =>
                     watched.has(m.id)
                   ).length;
@@ -510,6 +530,7 @@ export default function HomeBoard({
                       total={festival.movies.length}
                       isLoggedIn={isLoggedIn}
                       onOpen={saveHomePosition}
+                      eager={index === 0 && cardIndex < 12}
                     />
                   );
                 })}
@@ -517,6 +538,26 @@ export default function HomeBoard({
             </section>
           );
         })}
+
+        {remainingYears > 0 && (
+          <div className="load-more-wrap">
+            <button
+              type="button"
+              className="load-more-btn"
+              onClick={() =>
+                setVisibleCount((count) =>
+                  Math.min(years.length, Math.max(count, YEARS_PAGE_SIZE) + YEARS_PAGE_SIZE)
+                )
+              }
+              aria-label={`${nextBatch}년 더 보기, 남은 ${remainingYears}년`}
+            >
+              <span className="load-more-label">
+                더 보기 (+{nextBatch}년)
+              </span>
+              <span className="load-more-remaining">남은 {remainingYears}년</span>
+            </button>
+          </div>
+        )}
       </main>
 
       <SearchModal
