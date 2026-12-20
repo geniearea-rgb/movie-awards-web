@@ -1,71 +1,265 @@
 "use client";
 
-import type { Festival, Movie } from "@/data/festivals";
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import type { Movie } from "@/data/festivals";
+import { parseMeta } from "@/lib/meta";
 import type { RatingMap } from "@/lib/ratings";
+import type { ReviewMap } from "@/lib/reviews";
 import { useRatings } from "@/lib/use-ratings";
+import { useReviews } from "@/lib/use-reviews";
 import DirectorNames from "./DirectorNames";
-import Poster from "./Poster";
+import Poster, { type PosterFestival } from "./Poster";
 import RatingControl from "./RatingControl";
+import ReviewControl from "./ReviewControl";
 import UncheckButton from "./UncheckButton";
+import { ChevronDownIcon } from "./icons";
 
-type Item = { movie: Movie; festivals: Festival[] };
+export type MeMovieItem = { movie: Movie; festival: PosterFestival };
+
+type TabKey = "all" | "rated" | "reviewed";
+type SortKey = "recent" | "rating" | "title";
+
+const INITIAL_VISIBLE = 15;
+const PAGE_STEP = 20;
+
+const TABS: { key: TabKey; label: string }[] = [
+  { key: "all", label: "전체" },
+  { key: "rated", label: "별점 있음" },
+  { key: "reviewed", label: "한줄평 있음" },
+];
+
+const SORTS: { key: SortKey; label: string }[] = [
+  { key: "recent", label: "최신 개봉순" },
+  { key: "rating", label: "별점 높은순" },
+  { key: "title", label: "제목순" },
+];
+
+function yearOf(movie: Movie): number {
+  const y = Number(parseMeta(movie.meta).year);
+  return Number.isInteger(y) && y > 0 ? y : 0;
+}
 
 /**
- * /me "내가 본 영화" 목록.
- * 영화 카드마다 별점 배지(인라인)와 체크 해제 버튼을 함께 보여 준다.
+ * /me "내가 본 영화" — 컴팩트 한 줄 리스트.
+ * - 탭(전체 / 별점 있음 / 한줄평 있음) + 정렬(최신 개봉순 / 별점 높은순 / 제목순)
+ * - 처음 15편만 보이고 `더 보기 (+20편)` / `전체 보기` / `접기`
+ * - 별점 수정(RatingControl), 한줄평 작성·수정(ReviewControl), 체크 해제(UncheckButton),
+ *   감독 링크(DirectorNames) 모두 기존 Supabase 동기화 훅 그대로 사용한다.
  */
 export default function MeMovieList({
   items,
   initialRatings,
+  initialReviews,
 }: {
-  items: Item[];
+  items: MeMovieItem[];
   initialRatings: RatingMap;
+  initialReviews: ReviewMap;
 }) {
   const { ratings, pendingIds, setRating, toast } = useRatings(
     initialRatings,
     true
   );
+  const {
+    reviews,
+    pendingIds: reviewPendingIds,
+    setReview,
+    toast: reviewToast,
+  } = useReviews(initialReviews, true);
+
+  const [tab, setTab] = useState<TabKey>("all");
+  const [sort, setSort] = useState<SortKey>("recent");
+  const [visible, setVisible] = useState(INITIAL_VISIBLE);
+
+  const counts = useMemo(() => {
+    let rated = 0;
+    let reviewed = 0;
+    for (const { movie } of items) {
+      if ((ratings[movie.id] ?? 0) > 0) rated += 1;
+      if ((reviews[movie.id] ?? "").trim().length > 0) reviewed += 1;
+    }
+    return { all: items.length, rated, reviewed };
+  }, [items, ratings, reviews]);
+
+  const filtered = useMemo(() => {
+    const list = items.filter(({ movie }) => {
+      if (tab === "rated") return (ratings[movie.id] ?? 0) > 0;
+      if (tab === "reviewed") return (reviews[movie.id] ?? "").trim().length > 0;
+      return true;
+    });
+    const sorted = [...list];
+    sorted.sort((a, b) => {
+      const ya = yearOf(a.movie);
+      const yb = yearOf(b.movie);
+      if (sort === "rating") {
+        const ra = ratings[a.movie.id] ?? 0;
+        const rb = ratings[b.movie.id] ?? 0;
+        if (ra !== rb) return rb - ra;
+        if (ya !== yb) return yb - ya;
+        return a.movie.title.localeCompare(b.movie.title, "ko");
+      }
+      if (sort === "title") {
+        return a.movie.title.localeCompare(b.movie.title, "ko");
+      }
+      // recent: 최신 개봉순 → 최신 시상일 → 제목
+      if (ya !== yb) return yb - ya;
+      const da = a.festival.date || "";
+      const db = b.festival.date || "";
+      if (da !== db) return db.localeCompare(da);
+      return a.movie.title.localeCompare(b.movie.title, "ko");
+    });
+    return sorted;
+  }, [items, ratings, reviews, tab, sort]);
+
+  const paged = filtered.slice(0, visible);
+  const remaining = filtered.length - paged.length;
+  const activeToast = toast || reviewToast;
+
+  const changeTab = (next: TabKey) => {
+    setTab(next);
+    setVisible(INITIAL_VISIBLE);
+  };
+  const changeSort = (next: SortKey) => {
+    setSort(next);
+    setVisible(INITIAL_VISIBLE);
+  };
 
   return (
     <>
-      <div className="me-movie-list">
-        {items.map(({ movie, festivals }) => (
-          <div key={movie.id} className="movie-card watched">
-            <div className="me-poster">
-              <Poster movie={movie} festival={festivals[0]} />
-            </div>
-            <div className="movie-body">
-              <div>
-                <h3 className="movie-title">{movie.title}</h3>
-                <p className="movie-meta">
-                  <DirectorNames meta={movie.meta} showYear />
-                </p>
-                <p className="me-fest-tags">
-                  {festivals.map((f) => (
-                    <span key={f.id} className="me-fest-tag">
-                      {f.shortTitle}
-                    </span>
-                  ))}
-                </p>
-              </div>
-              <div className="movie-actions">
-                <RatingControl
-                  variant="inline"
-                  movieId={movie.id}
-                  movieTitle={movie.title}
-                  rating={ratings[movie.id]}
-                  onRate={setRating}
-                  busy={pendingIds.has(movie.id)}
-                />
-                <UncheckButton movieId={movie.id} movieTitle={movie.title} />
-              </div>
-            </div>
-          </div>
-        ))}
+      <div className="me-list-toolbar">
+        <div className="me-tabs" role="group" aria-label="내가 본 영화 필터">
+          {TABS.map(({ key, label }) => (
+            <button
+              key={key}
+              type="button"
+              className={`me-tab${tab === key ? " active" : ""}`}
+              aria-pressed={tab === key}
+              onClick={() => changeTab(key)}
+            >
+              {label}
+              <span className="me-tab-count">{counts[key]}</span>
+            </button>
+          ))}
+        </div>
+        <label className="me-sort">
+          <span className="sr-only">정렬 방식</span>
+          <select
+            className="me-sort-select"
+            value={sort}
+            aria-label="정렬 방식"
+            onChange={(e) => changeSort(e.target.value as SortKey)}
+          >
+            {SORTS.map(({ key, label }) => (
+              <option key={key} value={key}>
+                {label}
+              </option>
+            ))}
+          </select>
+          <ChevronDownIcon className="me-sort-chevron" />
+        </label>
       </div>
-      {toast && (
+
+      {filtered.length === 0 ? (
+        <div className="me-list-empty">
+          {tab === "rated"
+            ? "아직 별점을 매긴 영화가 없어요. 아래 별 아이콘을 눌러 별점을 남겨 보세요."
+            : "아직 한줄평을 남긴 영화가 없어요. 연필 아이콘을 눌러 한 줄 평을 적어 보세요."}
+        </div>
+      ) : (
+        <ul className="me-row-list">
+          {paged.map(({ movie, festival }) => {
+            const year = parseMeta(movie.meta).year;
+            return (
+              <li key={movie.id} className="me-row">
+                <Link
+                  href={`/festival/${festival.id}`}
+                  className="me-row-poster"
+                  aria-label={`${movie.title} — ${festival.shortTitle}에서 보기`}
+                >
+                  <Poster movie={movie} festival={festival} />
+                </Link>
+
+                <div className="me-row-main">
+                  <Link
+                    href={`/festival/${festival.id}`}
+                    className="me-row-title"
+                    title={`${festival.shortTitle}에서 보기`}
+                  >
+                    {movie.title}
+                  </Link>
+                  <p className="me-row-director">
+                    <DirectorNames meta={movie.meta} />
+                  </p>
+                </div>
+
+                <span
+                  className="me-row-year"
+                  aria-label={year ? `${year}년 개봉` : "개봉 연도 정보 없음"}
+                >
+                  {year || "—"}
+                </span>
+
+                <div className="me-row-actions">
+                  <RatingControl
+                    variant="inline"
+                    movieId={movie.id}
+                    movieTitle={movie.title}
+                    rating={ratings[movie.id]}
+                    onRate={setRating}
+                    busy={pendingIds.has(movie.id)}
+                  />
+                  <ReviewControl
+                    movieId={movie.id}
+                    movieTitle={movie.title}
+                    review={reviews[movie.id]}
+                    onSave={setReview}
+                    busy={reviewPendingIds.has(movie.id)}
+                  />
+                  <UncheckButton movieId={movie.id} movieTitle={movie.title} />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      {filtered.length > 0 && (remaining > 0 || visible > INITIAL_VISIBLE) && (
+        <div className="me-more-row">
+          {remaining > 0 && (
+            <button
+              type="button"
+              className="me-more-btn"
+              onClick={() =>
+                setVisible((v) => Math.min(v + PAGE_STEP, filtered.length))
+              }
+            >
+              더 보기 (+{Math.min(PAGE_STEP, remaining)}편)
+            </button>
+          )}
+          {remaining > PAGE_STEP && (
+            <button
+              type="button"
+              className="me-more-btn ghost"
+              onClick={() => setVisible(filtered.length)}
+            >
+              전체 보기 ({filtered.length}편)
+            </button>
+          )}
+          {visible > INITIAL_VISIBLE && (
+            <button
+              type="button"
+              className="me-more-btn ghost"
+              onClick={() => setVisible(INITIAL_VISIBLE)}
+            >
+              접기
+            </button>
+          )}
+        </div>
+      )}
+
+      {activeToast && (
         <div className="toast" role="status">
-          {toast}
+          {activeToast}
         </div>
       )}
     </>
