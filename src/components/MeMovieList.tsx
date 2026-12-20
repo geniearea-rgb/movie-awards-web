@@ -3,6 +3,7 @@
 import type { Festival, Movie } from "@/data/festivals";
 import type { RatingMap } from "@/lib/ratings";
 import { useRatings } from "@/lib/use-ratings";
+import DirectorNames from "./DirectorNames";
 import Poster from "./Poster";
 import RatingControl from "./RatingControl";
 import UncheckButton from "./UncheckButton";
@@ -36,7 +37,9 @@ export default function MeMovieList({
             <div className="movie-body">
               <div>
                 <h3 className="movie-title">{movie.title}</h3>
-                <p className="movie-meta">{movie.meta}</p>
+                <p className="movie-meta">
+                  <DirectorNames meta={movie.meta} showYear />
+                </p>
                 <p className="me-fest-tags">
                   {festivals.map((f) => (
                     <span key={f.id} className="me-fest-tag">

@@ -20,6 +20,7 @@ import {
   CircleIcon,
   SearchIcon,
 } from "./icons";
+import DirectorNames from "./DirectorNames";
 import FloatingBackButton from "./FloatingBackButton";
 import Poster from "./Poster";
 import RatingControl from "./RatingControl";
@@ -215,7 +216,7 @@ export default function SeriesDetail({
                 {entries.map(({ movie: m, festival: edition }) => {
                   const w = watched.has(m.id);
                   const busy = pendingIds.has(m.id);
-                  const { director, year: releaseYear } = parseMeta(m.meta);
+                  const { year: releaseYear } = parseMeta(m.meta);
                   return (
                     <article
                       key={`${edition.id}-${m.id}`}
@@ -269,7 +270,9 @@ export default function SeriesDetail({
                       </div>
 
                       <div className="poster-info">
-                        <p className="poster-director">{director}</p>
+                        <p className="poster-director">
+                          <DirectorNames meta={m.meta} />
+                        </p>
                         {releaseYear && (
                           <p className="poster-year">{releaseYear}</p>
                         )}

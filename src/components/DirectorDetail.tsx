@@ -1,0 +1,430 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Fragment, useMemo, useState, type MouseEvent } from "react";
+import type { Director, DirectorEntry } from "@/lib/directors";
+import type { RatingMap } from "@/lib/ratings";
+import type { ReviewMap } from "@/lib/reviews";
+import { useRatings } from "@/lib/use-ratings";
+import { useReviews } from "@/lib/use-reviews";
+import { useWatched } from "@/lib/use-watched";
+import {
+  ArrowLeftIcon,
+  CheckCircleIcon,
+  ChevronDownIcon,
+  CircleIcon,
+  SearchIcon,
+} from "./icons";
+import DirectorNames from "./DirectorNames";
+import FloatingBackButton from "./FloatingBackButton";
+import Poster from "./Poster";
+import RatingControl from "./RatingControl";
+import ReviewControl from "./ReviewControl";
+import ScrollToTopButton from "./ScrollToTopButton";
+import SearchModal from "./SearchModal";
+import SignOutButton from "./SignOutButton";
+import UserProgressWidget from "./UserProgressWidget";
+
+type Props = {
+  director: Director;
+  /** 로그인 사용자가 체크한 전체 영화 ID (이 감독 작품 밖 영화 포함 — 헤더 정복률 계산·동기화 기준) */
+  initialWatched: string[];
+  /** 로그인 사용자의 개인 별점 (movie_id -> 1~5) */
+  initialRatings: RatingMap;
+  /** 로그인 사용자의 개인 한줄평 (movie_id -> comment) */
+  initialReviews: ReviewMap;
+  /** 로그인 사용자의 전체 고유 영화 중 본 영화 수 (서버 계산) */
+  initialOverallDone: number;
+  /** 전체 고유 영화 수 */
+  overallTotal: number;
+  isLoggedIn: boolean;
+  displayName: string;
+  avatarUrl: string | null;
+};
+
+type Filter = "all" | "watched" | "unwatched";
+
+const FILTERS: {
+  key: Filter;
+  label: string;
+  icon: "check" | "circle" | null;
+  ariaLabel: string;
+}[] = [
+  { key: "all", label: "전체", icon: null, ariaLabel: "전체 작품 보기" },
+  {
+    key: "watched",
+    label: "본 영화",
+    icon: "check",
+    ariaLabel: "본 영화 중 체크한 작품만 보기",
+  },
+  {
+    key: "unwatched",
+    label: "본 영화",
+    icon: "circle",
+    ariaLabel: "본 영화 중 체크하지 않은 작품만 보기",
+  },
+];
+
+/**
+ * 감독별 연도 페이지 (`/director/[slug]`).
+ * 영화제별 연도 페이지(`/award/[series]`)와 같은 헤더·툴바·4열 포스터 카드 그리드를 쓰고,
+ * 이 감독의 수상작을 개봉 연도 최신순 섹션으로 나열한다.
+ * - 같은 영화가 여러 영화제에서 수상해도 카드는 영화 ID 기준 1장만 보여 주고,
+ *   수상 내역 줄에는 모든 영화제 수상 기록을 시상 연도 최신순으로 합쳐 보여 준다.
+ * - 카드 감독명은 이름마다 링크이며, 이 페이지의 감독 이름은 링크 대신 일반 텍스트로 절제한다.
+ */
+export default function DirectorDetail({
+  director,
+  initialWatched,
+  initialRatings,
+  initialReviews,
+  initialOverallDone,
+  overallTotal,
+  isLoggedIn,
+  displayName,
+  avatarUrl,
+}: Props) {
+  const router = useRouter();
+  const { watched, pendingIds, toggleWatched, toast } = useWatched(
+    initialWatched,
+    isLoggedIn
+  );
+  const {
+    ratings,
+    pendingIds: ratingPendingIds,
+    setRating,
+    toast: ratingToast,
+  } = useRatings(initialRatings, isLoggedIn);
+  const {
+    reviews,
+    pendingIds: reviewPendingIds,
+    setReview,
+    toast: reviewToast,
+  } = useReviews(initialReviews, isLoggedIn);
+  const activeToast = toast ?? ratingToast ?? reviewToast;
+
+  // 이 페이지에서 체크를 바꾼 만큼 헤더의 전체 정복률도 함께 움직인다.
+  const overallDone = Math.max(
+    0,
+    Math.min(
+      overallTotal,
+      initialOverallDone + (watched.size - initialWatched.length)
+    )
+  );
+
+  const [filter, setFilter] = useState<Filter>("all");
+  const [yearFilter, setYearFilter] = useState<string>("all");
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  const years = director.years;
+  const activeYear = years.includes(Number(yearFilter)) ? yearFilter : "all";
+  const newestYear = years.length > 0 ? years[0] : 0;
+  const oldestYear = years.length > 0 ? years[years.length - 1] : 0;
+
+  // 이 감독의 수상작 중 본 영화 수 (필터·연도와 무관한 전체 기준 정복률)
+  const watchedCount = useMemo(
+    () =>
+      director.entries.reduce(
+        (count, entry) => count + (watched.has(entry.movie.id) ? 1 : 0),
+        0
+      ),
+    [director.entries, watched]
+  );
+  const watchedPct =
+    director.total > 0
+      ? Math.round((watchedCount / director.total) * 100)
+      : 0;
+
+  const filteredEntries = useMemo(() => {
+    return director.entries.filter((entry) => {
+      if (activeYear !== "all" && String(entry.year) !== activeYear) {
+        return false;
+      }
+      const w = watched.has(entry.movie.id);
+      if (filter === "watched") return w;
+      if (filter === "unwatched") return !w;
+      return true;
+    });
+  }, [director.entries, filter, activeYear, watched]);
+
+  // director.entries 는 연도 내림차순이라 같은 연도끼리 연속으로 묶인다.
+  const yearGroups = useMemo(() => {
+    const groups: { year: number | null; entries: DirectorEntry[] }[] = [];
+    for (const entry of filteredEntries) {
+      const last = groups[groups.length - 1];
+      if (last && last.year === entry.year) last.entries.push(entry);
+      else groups.push({ year: entry.year, entries: [entry] });
+    }
+    return groups;
+  }, [filteredEntries]);
+
+  const emptyMessage =
+    filter === "watched"
+      ? "아직 본 영화로 체크한 작품이 없어요."
+      : filter === "unwatched"
+        ? activeYear === "all"
+          ? "이 감독 수상작을 모두 봤어요!"
+          : "이 연도 수상작을 모두 봤어요!"
+        : "이 연도의 수상작이 없어요.";
+
+  // 어디서 들어왔든(영화제·영화제별 연도·다른 감독·검색) 직전 화면으로 돌아간다.
+  // 직접 주소를 열어 온 기록이 없으면 홈으로 이동한다.
+  const handleBack = (event?: MouseEvent<HTMLAnchorElement>) => {
+    if (event) event.preventDefault();
+    try {
+      if (window.history.length > 1) {
+        router.back();
+        return;
+      }
+    } catch {
+      // history 를 못 쓰면 홈으로 이동
+    }
+    router.push("/");
+  };
+
+  return (
+    <>
+      <header className="topbar topbar-detail">
+        <div className="topbar-inner">
+          <div className="detail-brand">
+            <Link
+              href="/"
+              className="back-link back-link-icon"
+              aria-label="뒤로가기"
+              onClick={handleBack}
+            >
+              <ArrowLeftIcon className="glyph" />
+            </Link>
+            <h1 className="detail-title">{director.name} 감독</h1>
+          </div>
+
+          <div className="topbar-actions">
+            {isLoggedIn && (
+              <UserProgressWidget
+                displayName={displayName}
+                avatarUrl={avatarUrl}
+                done={overallDone}
+                total={overallTotal}
+              />
+            )}
+
+            {isLoggedIn ? (
+              <SignOutButton />
+            ) : (
+              <Link href="/login" className="login-cta">
+                Login
+              </Link>
+            )}
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label="영화 검색"
+              onClick={() => setSearchOpen(true)}
+            >
+              <SearchIcon className="icon-btn-glyph" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="wrap detail-wrap">
+        <div className="filter-row series-toolbar director-toolbar">
+          <div className="filter-chips" role="group" aria-label="영화 필터">
+            {FILTERS.map(({ key, label, icon, ariaLabel }) => (
+              <button
+                key={key}
+                type="button"
+                className={`chip chip-${key}${filter === key ? " active" : ""}`}
+                aria-pressed={filter === key}
+                aria-label={ariaLabel}
+                onClick={() => setFilter(key)}
+              >
+                {icon === "check" && <CheckCircleIcon className="chip-icon" />}
+                {icon === "circle" && <CircleIcon className="chip-icon" />}
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="director-toolbar-right">
+            <span className="director-watch-stat">
+              <strong>{watchedCount}</strong> / {director.total}편 봄
+              {director.total > 0 && (
+                <span className="director-watch-pct"> · {watchedPct}%</span>
+              )}
+            </span>
+            <span className="detail-count">총 {filteredEntries.length}편</span>
+            <div className="year-filter">
+              <select
+                className="year-select"
+                aria-label="연도 선택"
+                value={activeYear}
+                onChange={(event) => setYearFilter(event.target.value)}
+              >
+                <option value="all">전체 연도</option>
+                {years.map((y) => (
+                  <option key={y} value={String(y)}>
+                    {y}
+                  </option>
+                ))}
+              </select>
+              <ChevronDownIcon className="year-select-caret" />
+            </div>
+          </div>
+        </div>
+
+        {filteredEntries.length === 0 ? (
+          <div className="empty-msg">{emptyMessage}</div>
+        ) : (
+          yearGroups.map((group) => {
+            const festivalLabels = Array.from(
+              new Set(
+                group.entries.flatMap((entry) =>
+                  entry.records.map((record) => record.festivalShortTitle)
+                )
+              )
+            );
+            return (
+              <section
+                key={group.year ?? "unknown"}
+                className="series-year"
+                data-year={group.year ?? ""}
+              >
+                <div className="section-head">
+                  <div className="section-head-left">
+                    <h2 className="section-heading">
+                      {group.year ?? "연도 미상"} 수상작
+                    </h2>
+                    {festivalLabels.length > 0 && (
+                      <span className="series-edition-sub">
+                        {festivalLabels.join(" · ")}
+                      </span>
+                    )}
+                  </div>
+                  <span className="series-year-count">
+                    총 {group.entries.length}편
+                  </span>
+                </div>
+
+                <div className="movie-grid">
+                  {group.entries.map((entry) => {
+                    const m = entry.movie;
+                    const w = watched.has(m.id);
+                    const busy = pendingIds.has(m.id);
+                    const awardRecords = entry.records.filter(
+                      (record) => record.awardsText
+                    );
+                    return (
+                      <article
+                        key={m.id}
+                        className={`poster-item${w ? " watched" : ""}`}
+                      >
+                        <div className="poster-media">
+                          <Poster movie={m} festival={entry.primary} />
+                          <div className="poster-pills">
+                            <span className="poster-pill poster-pill-title">
+                              {m.title}
+                            </span>
+                          </div>
+                          <div className="poster-bottom">
+                            <div className="poster-ctl-group">
+                              <RatingControl
+                                movieId={m.id}
+                                movieTitle={m.title}
+                                rating={ratings[m.id]}
+                                onRate={setRating}
+                                busy={ratingPendingIds.has(m.id)}
+                              />
+                              <ReviewControl
+                                movieId={m.id}
+                                movieTitle={m.title}
+                                review={reviews[m.id]}
+                                onSave={setReview}
+                                busy={reviewPendingIds.has(m.id)}
+                              />
+                            </div>
+                            <button
+                              type="button"
+                              className={`state-btn card-state-btn${
+                                w ? " watched" : ""
+                              }`}
+                              aria-pressed={w}
+                              aria-label={`${m.title} 본 영화 ${
+                                w ? "체크 해제" : "체크"
+                              }`}
+                              disabled={busy}
+                              aria-busy={busy}
+                              onClick={() => toggleWatched(m.id)}
+                            >
+                              {w ? (
+                                <CheckCircleIcon className="state-btn-icon" />
+                              ) : (
+                                <CircleIcon className="state-btn-icon state-btn-icon-off" />
+                              )}
+                              <span>본 영화</span>
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="poster-info">
+                          <p className="poster-director">
+                            <DirectorNames
+                              meta={m.meta}
+                              currentName={director.name}
+                            />
+                          </p>
+                          {entry.year && (
+                            <p className="poster-year">{entry.year}</p>
+                          )}
+                          {awardRecords.length > 0 && (
+                            <p className="poster-awards poster-awards-merged">
+                              {awardRecords.map((record, index) => (
+                                <Fragment key={record.festivalId}>
+                                  {index > 0 && (
+                                    <span className="award-sep"> · </span>
+                                  )}
+                                  <span className="award-fest">
+                                    {record.festivalShortTitle}
+                                  </span>{" "}
+                                  <span className="award-name">
+                                    {record.awardsText}
+                                  </span>
+                                </Fragment>
+                              ))}
+                            </p>
+                          )}
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })
+        )}
+      </main>
+
+      <SearchModal
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        watched={watched}
+        pendingIds={pendingIds}
+        onToggle={toggleWatched}
+        ratings={ratings}
+        ratingPendingIds={ratingPendingIds}
+        onRate={setRating}
+        isLoggedIn={isLoggedIn}
+      />
+
+      <ScrollToTopButton />
+      <FloatingBackButton onBack={() => handleBack()} />
+
+      {activeToast && (
+        <div className="toast" role="status">
+          {activeToast}
+        </div>
+      )}
+    </>
+  );
+}

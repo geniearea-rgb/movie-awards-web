@@ -11,6 +11,7 @@ import { useRatings } from "@/lib/use-ratings";
 import { useReviews } from "@/lib/use-reviews";
 import { useWatched } from "@/lib/use-watched";
 import { ArrowLeftIcon, CheckCircleIcon, CircleIcon, SearchIcon } from "./icons";
+import DirectorNames from "./DirectorNames";
 import FloatingBackButton from "./FloatingBackButton";
 import Poster from "./Poster";
 import RatingControl from "./RatingControl";
@@ -201,7 +202,7 @@ export default function FestivalDetail({
             {filteredMovies.map((m) => {
               const w = watched.has(m.id);
               const busy = pendingIds.has(m.id);
-              const { director, year } = parseMeta(m.meta);
+              const { year } = parseMeta(m.meta);
               return (
                 <article
                   key={m.id}
@@ -255,7 +256,9 @@ export default function FestivalDetail({
                   </div>
 
                   <div className="poster-info">
-                    <p className="poster-director">{director}</p>
+                    <p className="poster-director">
+                      <DirectorNames meta={m.meta} />
+                    </p>
                     {year && <p className="poster-year">{year}</p>}
                     {formatAwards(m.awards) && (
                       <p className="poster-awards">

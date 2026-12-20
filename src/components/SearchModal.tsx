@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { RatingMap } from "@/lib/ratings";
 import { searchMovies } from "@/lib/search";
 import { CheckCircleIcon, CircleIcon, CloseIcon, SearchIcon } from "./icons";
+import DirectorNames from "./DirectorNames";
 import Poster from "./Poster";
 import RatingControl from "./RatingControl";
 
@@ -145,7 +146,13 @@ export default function SearchModal({
                       <div className="search-result-head">
                         <div className="search-result-title-wrap">
                           <h3 className="search-result-title">{movie.title}</h3>
-                          <p className="search-result-meta">{movie.meta}</p>
+                          <p className="search-result-meta">
+                            <DirectorNames
+                              meta={movie.meta}
+                              showYear
+                              onNavigate={onClose}
+                            />
+                          </p>
                         </div>
                         <div className="search-result-actions">
                           <RatingControl

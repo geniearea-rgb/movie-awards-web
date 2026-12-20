@@ -2504,6 +2504,78 @@ button {
 }
 
 /* ============================================================
+   감독 이름 링크 (포스터 카드 · 검색 결과 · 내 기록)
+   기본 색·크기는 주변 글씨 그대로 두고, 마우스를 올리면 연두색 밑줄만 은은하게
+   ============================================================ */
+.director-name {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+}
+.director-name-self {
+  color: inherit;
+}
+.director-link {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 140ms ease-out;
+}
+.director-link:hover,
+.director-link:focus-visible {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(21, 255, 0, 0.65);
+  outline: none;
+}
+
+/* ============================================================
+   감독별 연도 페이지 (/director/[slug])
+   ============================================================ */
+.director-toolbar {
+  flex-wrap: wrap;
+  row-gap: 12px;
+  margin-bottom: 24px;
+}
+.director-toolbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-left: auto;
+  min-width: 0;
+}
+.director-watch-stat {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--quiet);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.director-watch-stat strong {
+  font-weight: 800;
+  color: var(--green);
+}
+/* 감독 페이지 카드 수상 내역: 영화제 이름과 수상명을 구분해 여러 영화제 기록을 합쳐 보여 준다 */
+.poster-awards-merged .award-fest {
+  color: #b5b5b5;
+  font-weight: 600;
+}
+@media (max-width: 480px) {
+  .director-toolbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .director-watch-stat {
+    font-size: 12.5px;
+  }
+}
+
+/* ============================================================
    검색 모달
    ============================================================ */
 .search-backdrop {

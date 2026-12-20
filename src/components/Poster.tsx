@@ -4,9 +4,15 @@ import { useState } from "react";
 import type { Festival, Movie } from "@/data/festivals";
 import { parseMeta } from "@/lib/meta";
 
+/** 포스터 폴백(TypoPoster)에 필요한 회차 정보만 요구한다 (감독 페이지는 가벼운 대표 회차를 넘긴다) */
+export type PosterFestival = Pick<
+  Festival,
+  "id" | "shortTitle" | "date" | "trophy"
+>;
+
 type Props = {
   movie: Movie;
-  festival: Festival;
+  festival: PosterFestival;
   className?: string;
   /** 카드 배경처럼 포스터 안의 문구를 줄여야 하는 곳 */
   variant?: "poster" | "background";
@@ -66,7 +72,7 @@ export function TypoPoster({
   variant = "poster",
 }: {
   movie: Movie;
-  festival: Festival;
+  festival: PosterFestival;
   className?: string;
   variant?: "poster" | "background";
 }) {

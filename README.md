@@ -26,6 +26,8 @@
 | `/` | AWARDSEEN 홈 — 랜덤 히어로 배너, 11개 영화제 트로피 스트립, 연도별 카드 그리드, 연도 필터, 돋보기 검색 모달(비로그인도 조회 가능) |
 | `/login` | 로그인 페이지 — `영화제 수상작 도장 깨기 !! 여기부터`, Google 로그인 버튼 (이미 로그인돼 있으면 `/`로 이동) |
 | `/festival/[id]` | 영화제 보기 — 수상작 포스터 카드·상태 버튼·별점·전체/✔ 본 영화/○ 본 영화 필터 |
+| `/award/[series]` | 영화제별 연도 페이지 — 한 영화제의 회차를 연도별로 모아 보기 |
+| `/director/[slug]` | 감독별 연도 페이지 — 카드의 감독 이름을 누르면 그 감독의 수상작을 연도별로 보기 (여러 영화제 수상은 1장 카드 + 수상 내역 병합, 공동 감독은 이름마다 링크) |
 | `/me` | 내 기록 — 전체 진행률, 내가 본 영화 목록, 연도별 영화제 진행률, 로그아웃 (비로그인 시 `/login`으로 이동) |
 | `/auth/callback` | Supabase OAuth 코드 교환 + 눌렀던 영화 자동 저장 콜백 |
 
@@ -42,6 +44,8 @@ movie-awards-web/
 │  │  ├─ page.tsx              # 어워드 수상 홈 (/)
 │  │  ├─ login/page.tsx        # 로그인 페이지 (/login)
 │  │  ├─ festival/[id]/page.tsx
+│  │  ├─ award/[series]/page.tsx
+│  │  ├─ director/[slug]/page.tsx
 │  │  ├─ me/page.tsx           # 내 기록 (/me)
 │  │  ├─ auth/callback/route.ts
 │  │  ├─ not-found.tsx / icon.svg
@@ -49,6 +53,8 @@ movie-awards-web/
 │  │  ├─ HomeBoard.tsx         # 헤더·랜덤 히어로·연도 필터·카드 그리드(로그아웃/로그인 카드)·검색 모달
 │  │  ├─ HeroBanner.tsx        # 메인 상단 랜덤 히어로 배너(10분 자동 교체·별점·본 영화)
 │  │  ├─ FestivalDetail.tsx    # 필터·포스터 카드·상태 버튼
+│  │  ├─ SeriesDetail.tsx / DirectorDetail.tsx # 영화제별·감독별 연도 페이지
+│  │  ├─ DirectorNames.tsx     # 카드 감독명(이름마다 /director/[slug] 링크)
 │  │  ├─ UserProgressWidget.tsx # 상단 프로필 사진 + 이름 + 전체 정복률 바 (클릭 시 /me)
 │  │  ├─ LoginPage.tsx         # /login 화면
 │  │  ├─ SearchModal.tsx       # 돋보기 검색 모달
@@ -59,7 +65,8 @@ movie-awards-web/
 │  ├─ data/hero-pool.ts        # 히어로 후보 영화 ID 748편 (포스터 가로 300px 이상)
 │  └─ lib/
 │     ├─ search.ts             # 제목·감독·수상·영화제 이름 검색
-│     ├─ meta.ts               # "감독 · 연도" 파싱
+│     ├─ meta.ts               # "감독 · 연도" 파싱, 감독 이름 분리·슬러그
+│     ├─ directors.ts          # 감독별 수상작 집계(영화 ID 병합·수상 내역 합치기)
 │     ├─ use-watched.ts        # 본 영화 체크 상태 + Supabase 저장 훅
 │     ├─ auth-client.ts        # Google 로그인 시작, 눌렀던 영화 기억
 │     ├─ watched.ts            # 서버에서 내 체크 목록 읽기
