@@ -21,7 +21,8 @@
   --danger: #f87171;
   --danger-soft: rgba(248, 113, 113, 0.12);
   --danger-border: rgba(248, 113, 113, 0.35);
-  --content: 1000px;
+  /* 전체 레이아웃 폭 — 좌우 패딩 24px×2를 뺀 실제 콘텐츠 영역이 1280px가 되도록 1328px */
+  --content: 1328px;
 }
 
 * {
@@ -1167,6 +1168,13 @@ button {
     gap: 12px;
   }
 }
+/* 와이드 데스크톱(1280px 이상): 한 줄에 8개 영화제 카드 */
+@media (min-width: 1280px) {
+  .festival-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
 .festival-card {
   position: relative;
   display: block;
@@ -1700,6 +1708,13 @@ button {
 @media (min-width: 1024px) {
   .movie-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+}
+/* 와이드 데스크톱(1280px 이상): 한 줄에 5개 카드 */
+@media (min-width: 1280px) {
+  .movie-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 28px 16px;
   }
 }
