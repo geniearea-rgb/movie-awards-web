@@ -5588,31 +5588,29 @@ button {
   inset: 0;
   z-index: 4;
   overflow: hidden;
-  background: #000000;
+  background: transparent;
   pointer-events: none;
-  animation: trailer-preview-in 160ms ease-out;
 }
 /* 16:9 YouTube iframe 을 7:10 세로 포스터 안에 cover 로 꽉 채운다
-   — width 255%(≈16/9÷0.7) · height 100% + scale(1.06) 중앙 크롭으로 검은 레터박스·상하단 잔여물 제거 */
+   — width 255%(≈16/9÷0.7) · height 100% + scale(1.62) 중앙 크롭
+   → 상·하 각 19.1%를 잘라내 제목(`| 메인 예고편`)·`동영상 더보기`·추천 썸네일·검은 띠를 모두 제거 */
 .trailer-preview-iframe {
   position: absolute;
   top: 50%;
   left: 50%;
   width: 255%;
   height: 100%;
-  transform: translate(-50%, -50%) scale(1.06);
+  transform: translate(-50%, -50%) scale(1.62);
   border: 0;
   display: block;
   background: #000000;
   pointer-events: none;
+  /* 로딩·중앙 ⏸ 플래시를 감추려면 opacity 0 으로 마운트 → onLoad+1.2초 뒤 .is-ready 로 페이드인 */
+  opacity: 0;
+  transition: opacity 420ms ease;
 }
-@keyframes trailer-preview-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.trailer-preview-iframe.is-ready {
+  opacity: 1;
 }
 @media (max-width: 640px) {
   .director-list {
@@ -5674,7 +5672,7 @@ button {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .trailer-preview {
-    animation: none;
+  .trailer-preview-iframe {
+    transition: none;
   }
 }

@@ -14,6 +14,10 @@ const HOVER_DELAY_MS = 800;
 /** 미리보기는 최대 30초까지 재생하고 스스로 내려 포스터를 복원한다 (마우스를 떼면 그 전에 즉시 종료) */
 const PREVIEW_DURATION_MS = 30_000;
 const PREVIEW_START_SECONDS = 10;
+/** iframe onLoad 뒤 이만큼 기다렸다가 페이드인 — 초기 검은 로딩·가운데 ⏸ 플래시를 감춘다 */
+const FADE_IN_DELAY_MS = 1_200;
+/** onLoad 이벤트가 끝내 오지 않아도 마운트 후 이 시간이 지나면 페이드인 (안전 타이머) */
+const FADE_IN_FALLBACK_MS = 4_000;
 
 /**
  * 공식 YouTube 예고편 미리보기 주소 (youtube-nocookie 로만 임베드 — 우리 서버 트래픽·용량 0).
@@ -50,6 +54,8 @@ type TrailerHoverAreaProps = {
  * - `@media (hover: hover) and (pointer: fine)` 환경 + pointerType==="mouse" 일 때만 동작
  * - 미리보기는 포스터 7:10 프레임을 cover 로 꽉 채우고(레터박스 없음), `pointer-events: none` 이라
  *   별점·한줄평·본 영화 클릭을 가리지 않는다
+ * - iframe 은 opacity 0 으로 마운트해 백그라운드로 로딩·자동재생을 시작하고,
+ *   onLoad 뒤 1.2초(또는 마운트 후 4초)에 `.is-ready` 를 붙여 부드럽게 페이드인한다
  * - 마우스가 떠나거나 안쪽 버튼을 누르는 순간 타이머를 지우고 iframe 을 즉시 제거한다
  * - 30초가 지나면 자동으로 내려 포스터를 복원한다
  */
@@ -59,8 +65,11 @@ export function TrailerHoverArea({
   children,
 }: TrailerHoverAreaProps) {
   const [previewing, setPreviewing] = useState(false);
+  const [ready, setReady] = useState(false);
   const delayRef = useRef<number | null>(null);
   const stopRef = useRef<number | null>(null);
+  const fadeRef = useRef<number | null>(null);
+  const fallbackRef = useRef<number | null>(null);
 
   const clearTimers = useCallback(() => {
     if (delayRef.current !== null) {
@@ -71,12 +80,34 @@ export function TrailerHoverArea({
       window.clearTimeout(stopRef.current);
       stopRef.current = null;
     }
+    if (fadeRef.current !== null) {
+      window.clearTimeout(fadeRef.current);
+      fadeRef.current = null;
+    }
+    if (fallbackRef.current !== null) {
+      window.clearTimeout(fallbackRef.current);
+      fallbackRef.current = null;
+    }
   }, []);
 
   const stop = useCallback(() => {
     clearTimers();
     setPreviewing(false);
+    setReady(false);
   }, [clearTimers]);
+
+  /** iframe onLoad → 1.2초 뒤 페이드인 (이미 예약됐거나 안전 타이머로 준비되면 무시) */
+  const handleIframeLoad = useCallback(() => {
+    if (fadeRef.current !== null) return;
+    fadeRef.current = window.setTimeout(() => {
+      fadeRef.current = null;
+      if (fallbackRef.current !== null) {
+        window.clearTimeout(fallbackRef.current);
+        fallbackRef.current = null;
+      }
+      setReady(true);
+    }, FADE_IN_DELAY_MS);
+  }, []);
 
   useEffect(() => stop, [stop, videoId]);
 
@@ -90,12 +121,19 @@ export function TrailerHoverArea({
     }
     clearTimers();
     setPreviewing(false);
+    setReady(false);
     delayRef.current = window.setTimeout(() => {
       delayRef.current = null;
+      setReady(false);
       setPreviewing(true);
+      fallbackRef.current = window.setTimeout(() => {
+        fallbackRef.current = null;
+        setReady(true);
+      }, FADE_IN_FALLBACK_MS);
       stopRef.current = window.setTimeout(() => {
         stopRef.current = null;
         setPreviewing(false);
+        setReady(false);
       }, PREVIEW_DURATION_MS);
     }, HOVER_DELAY_MS);
   };
@@ -112,11 +150,12 @@ export function TrailerHoverArea({
         <div className="trailer-preview" aria-hidden="true">
           <iframe
             key={videoId}
-            className="trailer-preview-iframe"
+            className={`trailer-preview-iframe${ready ? " is-ready" : ""}`}
             src={trailerPreviewUrl(videoId)}
             title=""
             tabIndex={-1}
             allow="autoplay; encrypted-media"
+            onLoad={handleIframeLoad}
           />
         </div>
       )}
