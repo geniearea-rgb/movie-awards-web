@@ -191,21 +191,21 @@ button {
   height: 23px;
   min-height: 23px;
   padding: 0 10px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  /* 원래 파란 Login 버튼 색 복원 (2b757af 이전: --blue #2d5afe · border 없음 · 흰 글자) */
+  border: none;
   border-radius: 999px;
-  background: #1d1d1d;
-  color: #f0f0f0;
+  background: var(--blue);
+  color: #ffffff;
   font-size: 10px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 120ms ease-out, background-color 150ms ease-out,
-    color 150ms ease-out;
+  transition: transform 120ms ease-out, filter 150ms ease-out;
 }
 .login-cta:hover {
-  background: #2b2b2b;
+  filter: brightness(1.1);
   color: #ffffff;
 }
 .login-cta:active {

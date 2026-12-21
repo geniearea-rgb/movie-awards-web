@@ -23587,10 +23587,16 @@ export function findMovie(movieId: string): { movie: Movie; festival: Festival }
   return undefined;
 }
 
-/** 연도 내림차순(같은 연도면 최신 수상일 순)으로 정렬한 영화제 목록 */
+/**
+ * 연도 내림차순(같은 연도면 최신 수상일 순)으로 정렬한 영화제 목록.
+ * 단, 서울독립영화제(siff)는 각 연도 안에서 항상 맨 마지막에 둔다(나머지 영화제 순서는 그대로).
+ */
 export function getFestivalsSorted(): Festival[] {
   return [...FESTIVALS].sort((a, b) => {
     if (b.year !== a.year) return b.year - a.year;
+    const aSiff = a.trophy === "siff";
+    const bSiff = b.trophy === "siff";
+    if (aSiff !== bSiff) return aSiff ? 1 : -1;
     return b.date.localeCompare(a.date);
   });
 }
