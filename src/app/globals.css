@@ -4878,6 +4878,30 @@ button {
   }
 }
 
+/* 데스크톱(>1024px) 히어로 미세 조정 (2026-12-21 윤 요청)
+   - 좌측 그룹(트로피 + 회차/제목/수상내역 + ★ 별점·본 영화 버튼 전체): 오른쪽 +50px
+   - 우측 4장 포스터 스택(.hero-stack): 왼쪽 -50px (margin-right 48px → 98px)
+   - 헤더 하단(50px) ~ 트로피 스트립 상단의 "보이는 뒷배경(BG) 영역" 290px → 350px
+     = 히어로 높이 372px → 432px (스트립이 82px 겹쳐 올라오므로 432 - 82 = 350px).
+       350px는 히어로 전체가 아니라 스트립을 뺀 순수 BG 영역의 높이다.
+   - 상단 패딩 20px → 0: 좌측 그룹·우측 스택을 그 350px BG 영역의 수직 중앙에 맞춘다
+     (패딩 하단 82px은 그대로 두어 스트립 오버랩·하단 페이드 위치를 유지)
+   1024px 이하(≤1024·820·640·480 모바일)에는 적용하지 않는다 */
+@media (min-width: 1025px) {
+  .hero {
+    height: 432px;
+  }
+  .hero-inner {
+    padding-top: 0;
+  }
+  .hero-left,
+  .hero-placeholder-left {
+    margin-left: 50px;
+  }
+  .hero-stack {
+    margin-right: 98px;
+  }
+}
 @media (max-width: 1024px) {
   .hero {
     /* 424px의 80% + 상단 여유 20px */
