@@ -5592,15 +5592,15 @@ button {
   pointer-events: none;
 }
 /* 16:9 YouTube iframe 을 7:10 세로 포스터 안에 cover 로 꽉 채운다
-   — width 255%(≈16/9÷0.7) · height 100% + scale(1.62) 중앙 크롭
-   → 상·하 각 19.1%를 잘라내 제목(`| 메인 예고편`)·`동영상 더보기`·추천 썸네일·검은 띠를 모두 제거 */
+   — width 255%(≈16/9÷0.7) · height 100% + scale(1.78) 중앙 크롭
+   → 상·하 각 21.9%를 잘라내 제목(`| 메인 예고편`)·`동영상 더보기`·추천 썸네일·검은 띠를 모두 제거 */
 .trailer-preview-iframe {
   position: absolute;
   top: 50%;
   left: 50%;
   width: 255%;
   height: 100%;
-  transform: translate(-50%, -50%) scale(1.62);
+  transform: translate(-50%, -50%) scale(1.78);
   border: 0;
   display: block;
   background: #000000;
