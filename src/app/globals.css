@@ -140,7 +140,7 @@ button {
   gap: 6px;
   margin-right: 4px;
   color: var(--hint);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -197,7 +197,7 @@ button {
   border-radius: 999px;
   background: var(--blue);
   color: #ffffff;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -225,7 +225,7 @@ button {
   border-radius: 999px;
   background: #1d1d1d;
   color: #f0f0f0;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   font-family: inherit;
   line-height: 1;
@@ -305,7 +305,7 @@ button {
 }
 .user-progress-name {
   min-width: 0;
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -325,7 +325,7 @@ button {
   border-radius: 999px;
   background: #444444;
   /* 안쪽 숫자 크기 기준으로 필 최소 너비(ch·em)가 계산된다 */
-  font-size: 10px;
+  font-size: 11px;
   overflow: hidden;
 }
 .user-progress-fill {
@@ -375,7 +375,7 @@ button {
 }
 .user-progress-pct {
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: -0.01em;
   line-height: 1;
@@ -464,7 +464,7 @@ button {
     height: 22px;
     min-height: 22px;
     padding: 0 9px;
-    font-size: 10px;
+    font-size: 11px;
   }
   .icon-btn {
     width: 23px;
@@ -490,7 +490,7 @@ button {
     width: 120px;
     flex-basis: 120px;
     height: 12px;
-    font-size: 9.5px;
+    font-size: 10.5px;
   }
   .user-progress-done {
     left: 6px;
@@ -499,7 +499,7 @@ button {
     right: 6px;
   }
   .user-progress-pct {
-    font-size: 10px;
+    font-size: 11px;
   }
   .user-avatar {
     width: 19px;
@@ -509,7 +509,7 @@ button {
     font-size: 9px;
   }
   .user-progress-name {
-    font-size: 10px;
+    font-size: 11px;
   }
   .back-link-text,
   .detail-title {
@@ -564,7 +564,7 @@ button {
     width: 88px;
     flex-basis: 88px;
     height: 11px;
-    font-size: 9px;
+    font-size: 10px;
   }
   .user-progress-done {
     left: 6px;
@@ -573,7 +573,7 @@ button {
     right: 6px;
   }
   .user-progress-pct {
-    font-size: 9px;
+    font-size: 10px;
   }
   .user-avatar {
     width: 18px;
@@ -584,7 +584,7 @@ button {
     height: 21px;
     min-height: 21px;
     padding: 0 8px;
-    font-size: 9.5px;
+    font-size: 10.5px;
   }
   .icon-btn {
     width: 21px;
@@ -629,10 +629,10 @@ button {
   .user-progress-bar {
     width: 70px;
     flex-basis: 70px;
-    font-size: 8.5px;
+    font-size: 9.5px;
   }
   .user-progress-pct {
-    font-size: 8.5px;
+    font-size: 9.5px;
   }
   .user-avatar {
     width: 16px;
@@ -644,7 +644,7 @@ button {
   .logout-btn,
   .login-cta {
     padding: 0 6px;
-    font-size: 9px;
+    font-size: 10px;
   }
   .icon-btn {
     width: 19px;
@@ -681,7 +681,7 @@ button {
   .logout-btn,
   .login-cta {
     padding: 0 5px;
-    font-size: 8.5px;
+    font-size: 9.5px;
   }
   .icon-btn {
     width: 18px;
@@ -968,14 +968,14 @@ button {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.25;
   color: #f1f1f1;
 }
 .series-chip-count {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.2;
   color: var(--quiet);
@@ -1006,10 +1006,10 @@ button {
     height: 32px;
   }
   .series-chip-name {
-    font-size: 11px;
+    font-size: 12px;
   }
   .series-chip-count {
-    font-size: 10.5px;
+    font-size: 11.5px;
   }
 }
 
@@ -2663,7 +2663,7 @@ button {
   background: transparent;
   color: #ffffff;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   outline: none;
 }
@@ -2696,7 +2696,7 @@ button {
   background: transparent;
   color: #9a9a9a;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -2843,7 +2843,7 @@ button {
 }
 .search-empty-text {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 14.5px;
   line-height: 1.55;
   color: var(--quiet);
 }
@@ -2860,7 +2860,7 @@ button {
   background: #131313;
   color: #e5e5e5;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -2869,7 +2869,7 @@ button {
 }
 .search-empty-note {
   margin: 14px 0 0;
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--faint);
 }
 @media (max-width: 480px) {
