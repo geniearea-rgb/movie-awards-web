@@ -4775,12 +4775,12 @@ button {
 .hero-stack-card[data-slot="0"],
 .hero-stack-card[data-slot="4"] {
   z-index: 3;
-  filter: brightness(0.55) saturate(0.88);
+  filter: brightness(0.30) saturate(0.88);
 }
 .hero-stack-card[data-slot="1"],
 .hero-stack-card[data-slot="3"] {
   z-index: 4;
-  filter: brightness(0.76) saturate(0.95);
+  filter: brightness(0.56) saturate(0.9);
 }
 /* 중앙(현재): 가장 크고 선명, 정면 rotateY(0deg) */
 .hero-stack-card[data-slot="2"] {
@@ -4790,11 +4790,11 @@ button {
 /* 좌우 카드 hover: 위치·기울기는 그대로 두고 밝기만 살짝 올라간다 */
 .hero-stack-card[data-slot="0"]:hover,
 .hero-stack-card[data-slot="4"]:hover {
-  filter: brightness(0.74) saturate(1);
+  filter: brightness(0.62) saturate(1);
 }
 .hero-stack-card[data-slot="1"]:hover,
 .hero-stack-card[data-slot="3"]:hover {
-  filter: brightness(0.95) saturate(1);
+  filter: brightness(0.85) saturate(1);
 }
 .hero-stack-card[data-slot="2"]:hover {
   transform: translate(-50%, -50%) scale(1.015);
