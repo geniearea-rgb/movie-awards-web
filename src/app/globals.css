@@ -143,7 +143,7 @@ button {
   gap: 6px;
   margin-right: 4px;
   color: var(--hint);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -154,8 +154,8 @@ button {
   color: #dfe5ff;
 }
 .login-hint-icon {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   flex-shrink: 0;
   color: var(--blue-bright);
   --check-mark: #ffffff;
@@ -164,9 +164,9 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  /* 검색 원형 버튼 80% 축소(30px → 24px)에서 +4px 확대 (28px) */
-  width: 28px;
-  height: 28px;
+  /* 검색 원형 버튼 80% 축소(30px → 24px)에서 +2px 확대 (26px) */
+  width: 26px;
+  height: 26px;
   padding: 0;
   flex-shrink: 0;
   border: 1px solid rgba(255, 255, 255, 0.06);
@@ -183,24 +183,24 @@ button {
   transform: scale(0.94);
 }
 .icon-btn-glyph {
-  width: 17px;
-  height: 17px;
+  width: 15px;
+  height: 15px;
 }
 .login-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  /* Login/Logout 버튼 80% 축소(28px → 23px)에서 +2px 글자·높이 보정 (27px) */
-  height: 27px;
-  min-height: 27px;
-  padding: 0 12px;
+  /* Login/Logout 버튼 80% 축소(28px → 23px)에서 글자·높이 보정 (25px) */
+  height: 25px;
+  min-height: 25px;
+  padding: 0 11px;
   /* 원래 파란 Login 버튼 색 복원 (2b757af 이전: --blue #2d5afe · border 없음 · 흰 글자) */
   border: none;
   border-radius: 999px;
   background: var(--blue);
   color: #ffffff;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -220,15 +220,15 @@ button {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  /* Login/Logout 버튼 80% 축소(28px → 23px)에서 +2px 글자·높이 보정 (27px) */
-  height: 27px;
-  min-height: 27px;
-  padding: 0 12px;
+  /* Login/Logout 버튼 80% 축소(28px → 23px)에서 글자·높이 보정 (25px) */
+  height: 25px;
+  min-height: 25px;
+  padding: 0 11px;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 999px;
   background: #1d1d1d;
   color: #f0f0f0;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   font-family: inherit;
   line-height: 1;
@@ -308,7 +308,7 @@ button {
 }
 .user-progress-name {
   min-width: 0;
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -321,14 +321,14 @@ button {
 .user-progress-bar {
   position: relative;
   display: block;
-  /* 게이지 바 80% (212×16 → 170px) — 안쪽 숫자 +2px에 맞춰 높이 13→16px */
+  /* 게이지 바 80% (212×16 → 170px) — 안쪽 숫자 크기에 맞춰 높이 15px */
   width: 170px;
   flex: 0 0 170px;
-  height: 16px;
+  height: 15px;
   border-radius: 999px;
   background: #444444;
   /* 안쪽 숫자 크기 기준으로 필 최소 너비(ch·em)가 계산된다 */
-  font-size: 13px;
+  font-size: 12px;
   overflow: hidden;
 }
 .user-progress-fill {
@@ -378,7 +378,7 @@ button {
 }
 .user-progress-pct {
   flex-shrink: 0;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: -0.01em;
   line-height: 1;
@@ -464,18 +464,18 @@ button {
   }
   .login-cta,
   .logout-btn {
-    height: 26px;
-    min-height: 26px;
-    padding: 0 11px;
-    font-size: 13px;
+    height: 24px;
+    min-height: 24px;
+    padding: 0 10px;
+    font-size: 12px;
   }
   .icon-btn {
-    width: 27px;
-    height: 27px;
+    width: 25px;
+    height: 25px;
   }
   .icon-btn-glyph {
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
   }
   .topbar-actions {
     gap: 6px;
@@ -492,8 +492,8 @@ button {
   .user-progress-bar {
     width: 120px;
     flex-basis: 120px;
-    height: 15px;
-    font-size: 12.5px;
+    height: 14px;
+    font-size: 11.5px;
   }
   .user-progress-done {
     left: 6px;
@@ -502,7 +502,7 @@ button {
     right: 6px;
   }
   .user-progress-pct {
-    font-size: 13px;
+    font-size: 12px;
   }
   .user-avatar {
     width: 19px;
@@ -512,7 +512,7 @@ button {
     font-size: 9px;
   }
   .user-progress-name {
-    font-size: 13px;
+    font-size: 12px;
   }
   .back-link-text,
   .detail-title {
@@ -566,8 +566,8 @@ button {
   .user-progress-bar {
     width: 88px;
     flex-basis: 88px;
-    height: 13px;
-    font-size: 12px;
+    height: 12px;
+    font-size: 11px;
   }
   .user-progress-done {
     left: 6px;
@@ -576,7 +576,7 @@ button {
     right: 6px;
   }
   .user-progress-pct {
-    font-size: 12px;
+    font-size: 11px;
   }
   .user-avatar {
     width: 18px;
@@ -584,18 +584,18 @@ button {
   }
   .logout-btn,
   .login-cta {
-    height: 25px;
-    min-height: 25px;
-    padding: 0 10px;
-    font-size: 12.5px;
+    height: 23px;
+    min-height: 23px;
+    padding: 0 9px;
+    font-size: 11.5px;
   }
   .icon-btn {
-    width: 25px;
-    height: 25px;
+    width: 23px;
+    height: 23px;
   }
   .icon-btn-glyph {
-    width: 15px;
-    height: 15px;
+    width: 13px;
+    height: 13px;
   }
   .back-link-text,
   .detail-title {
@@ -632,10 +632,10 @@ button {
   .user-progress-bar {
     width: 70px;
     flex-basis: 70px;
-    font-size: 11.5px;
+    font-size: 10.5px;
   }
   .user-progress-pct {
-    font-size: 11.5px;
+    font-size: 10.5px;
   }
   .user-avatar {
     width: 16px;
@@ -646,16 +646,16 @@ button {
   }
   .logout-btn,
   .login-cta {
-    padding: 0 8px;
-    font-size: 12px;
+    padding: 0 7px;
+    font-size: 11px;
   }
   .icon-btn {
-    width: 23px;
-    height: 23px;
+    width: 21px;
+    height: 21px;
   }
   .icon-btn-glyph {
-    width: 14px;
-    height: 14px;
+    width: 12px;
+    height: 12px;
   }
 }
 @media (max-width: 370px) {
@@ -683,16 +683,16 @@ button {
   }
   .logout-btn,
   .login-cta {
-    padding: 0 6px;
-    font-size: 11.5px;
+    padding: 0 5px;
+    font-size: 10.5px;
   }
   .icon-btn {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
   }
   .icon-btn-glyph {
-    width: 12px;
-    height: 12px;
+    width: 10px;
+    height: 10px;
   }
 }
 
