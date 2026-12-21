@@ -34,7 +34,7 @@ const useIsomorphicLayoutEffect =
  *
  * - 로그인 상태: Supabase 저장이 기본. 테이블이 없어도(missing_table) 실패 처리하지 않고
  *   localStorage 캐시에 저장하며, 테이블이 생기면 pending 값을 자동 업로드한다.
- * - 비로그인 상태: 본 영화 버튼과 같은 흐름 — 별점을 이 브라우저에 기억해 두고 /login 이동.
+ * - 비로그인 상태: 저장하지 않고 /login 으로 이동만 한다 (컨트롤에서 먼저 막지만 이중 방어).
  * - 뒤로가기 캐시/동기화: localStorage 캐시 + CustomEvent + pageshow/popstate/visibilitychange.
  * - 본 영화 체크(watched_movies)와는 분리 저장되어 기존 체크 데이터를 건드리지 않는다.
  */
@@ -147,7 +147,9 @@ export function useRatings(initialRatings: RatingMap, isLoggedIn: boolean) {
 
   // 마운트 · 뒤로가기(popstate) · bfcache(pageshow) · 탭 복귀(visibilitychange) 때 최신 별점으로 맞춘다.
   useIsomorphicLayoutEffect(() => {
-    // 로그인 전(또는 로그인 직후)에도 이 브라우저에 캐시된 별점을 먼저 보여 준다.
+    // 비로그인 화면에는 저장된 별점을 보여 주지 않는다 (서버가 내려준 빈 상태 유지).
+    if (!isLoggedIn) return;
+    // 로그인 직후 동기화 전에 이 브라우저에 캐시된 별점을 먼저 보여 준다.
     const cached = readCachedRatings();
     if (
       pendingRef.current.size === 0 &&
@@ -156,7 +158,6 @@ export function useRatings(initialRatings: RatingMap, isLoggedIn: boolean) {
     ) {
       replaceRatings(cached);
     }
-    if (!isLoggedIn) return;
 
     void syncRatings(false);
 
@@ -209,11 +210,7 @@ export function useRatings(initialRatings: RatingMap, isLoggedIn: boolean) {
       const value = Math.max(0, Math.min(5, Math.trunc(rating)));
 
       if (!isLoggedInRef.current) {
-        // 비로그인: 이 브라우저에 먼저 보관하고, 본 영화 버튼과 같은 흐름으로 로그인 페이지로 이동
-        setCachedRating(movieId, value);
-        setPendingRating(movieId, value);
-        if (value > 0) rememberPendingRating(movieId, value);
-        replaceRatings(readCachedRatings());
+        // 비로그인: 아무것도 저장·표시하지 않고 로그인 페이지로 이동한다.
         router.push("/login");
         return;
       }

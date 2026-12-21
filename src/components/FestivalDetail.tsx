@@ -235,6 +235,7 @@ export default function FestivalDetail({
                           movieTitle={m.title}
                           rating={ratings[m.id]}
                           onRate={setRating}
+                          isLoggedIn={isLoggedIn}
                           busy={ratingPendingIds.has(m.id)}
                         />
                         <ReviewControl
@@ -242,6 +243,7 @@ export default function FestivalDetail({
                           movieTitle={m.title}
                           review={reviews[m.id]}
                           onSave={setReview}
+                          isLoggedIn={isLoggedIn}
                           busy={reviewPendingIds.has(m.id)}
                         />
                       </div>

@@ -128,6 +128,7 @@ type Props = {
   ratings: RatingMap;
   ratingPendingIds: Set<string>;
   setRating: (movieId: string, rating: number) => void;
+  isLoggedIn: boolean;
   /** 영화제 상세로 이동하기 직전에 홈 스크롤 위치를 저장한다 */
   onOpen: () => void;
 };
@@ -155,6 +156,7 @@ export default function HeroBanner({
   ratings,
   ratingPendingIds,
   setRating,
+  isLoggedIn,
   onOpen,
 }: Props) {
   const pool = useMemo(buildHeroPool, []);
@@ -405,6 +407,7 @@ export default function HeroBanner({
                     rating={rating}
                     onRate={setRating}
                     variant="inline"
+                    isLoggedIn={isLoggedIn}
                     busy={ratingBusy}
                   />
                   <button

@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { StarIcon } from "./icons";
@@ -12,6 +13,8 @@ type Props = {
   onRate: (movieId: string, rating: number) => void;
   /** poster: 포스터 좌하단 배지 / inline: 목록 카드 안 알약 배지 */
   variant?: "poster" | "inline";
+  /** 비로그인 상태면 팝오버를 열지 않고 /login 으로 이동한다 (본 영화 버튼과 같은 규칙) */
+  isLoggedIn: boolean;
   busy?: boolean;
 };
 
@@ -27,6 +30,7 @@ function tier(value: number): "high" | "mid" | "zero" {
 
 /**
  * 개인 별점 컨트롤.
+ * - 비로그인 상태에서 배지를 누르면 팝오버를 열지 않고 즉시 /login 으로 이동한다.
  * - 배지를 누르면 바로 위(공간이 없으면 아래)에 어두운 반투명 세로 팝오버가 열린다.
  * - 5, 4, 3, 2, 1, 0(해제) 중 선택하면 저장하고 팝오버를 닫는다.
  * - 바깥 영역 클릭 · ESC · 스크롤로 닫힌다.
@@ -38,8 +42,10 @@ export default function RatingControl({
   rating = 0,
   onRate,
   variant = "poster",
+  isLoggedIn,
   busy = false,
 }: Props) {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<{
     left: number;
@@ -69,6 +75,11 @@ export default function RatingControl({
   }, []);
 
   const toggle = () => {
+    if (!isLoggedIn) {
+      // 비로그인: 팝오버를 열지 않고 본 영화 버튼과 같은 흐름으로 로그인 페이지로 이동
+      router.push("/login");
+      return;
+    }
     if (!open) {
       place();
       setOpen(true);

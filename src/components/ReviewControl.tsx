@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { REVIEW_MAX_LENGTH } from "@/lib/reviews";
@@ -12,11 +13,14 @@ type Props = {
   review?: string;
   /** 한줄평 저장 (빈 문자열이면 삭제) */
   onSave: (movieId: string, comment: string) => void;
+  /** 비로그인 상태면 입력 모달을 열지 않고 /login 으로 이동한다 (본 영화 버튼과 같은 규칙) */
+  isLoggedIn: boolean;
   busy?: boolean;
 };
 
 /**
  * 개인 한줄평 컨트롤.
+ * - 비로그인 상태에서 연필 버튼을 누르면 모달을 열지 않고 즉시 /login 으로 이동한다.
  * - 포스터 좌하단 별점 옆의 원형 연필 버튼: 작성 전 흰색 연필 / 작성 후 #15FF00 초록 연필
  * - 누르면 어두운 모달이 열려 짧은 한줄평(최대 120자)을 입력·수정·삭제한다.
  * - 모달은 body 포털로 그려 포스터 overflow 에 잘리지 않는다.
@@ -27,8 +31,10 @@ export default function ReviewControl({
   movieTitle,
   review = "",
   onSave,
+  isLoggedIn,
   busy = false,
 }: Props) {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -36,6 +42,11 @@ export default function ReviewControl({
   const close = useCallback(() => setOpen(false), []);
 
   const toggle = () => {
+    if (!isLoggedIn) {
+      // 비로그인: 입력 모달을 열지 않고 본 영화 버튼과 같은 흐름으로 로그인 페이지로 이동
+      router.push("/login");
+      return;
+    }
     if (!open) {
       setDraft(review);
       setOpen(true);
@@ -71,12 +82,22 @@ export default function ReviewControl({
 
   const submit = () => {
     if (!canSave || busy) return;
+    if (!isLoggedIn) {
+      close();
+      router.push("/login");
+      return;
+    }
     close();
     onSave(movieId, trimmed);
   };
 
   const remove = () => {
     if (busy) return;
+    if (!isLoggedIn) {
+      close();
+      router.push("/login");
+      return;
+    }
     close();
     onSave(movieId, "");
   };

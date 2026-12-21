@@ -206,6 +206,7 @@ export default function MeMovieList({
                     movieTitle={movie.title}
                     rating={ratings[movie.id]}
                     onRate={setRating}
+                    isLoggedIn
                     busy={pendingIds.has(movie.id)}
                   />
                   <ReviewControl
@@ -213,6 +214,7 @@ export default function MeMovieList({
                     movieTitle={movie.title}
                     review={reviews[movie.id]}
                     onSave={setReview}
+                    isLoggedIn
                     busy={reviewPendingIds.has(movie.id)}
                   />
                   <UncheckButton movieId={movie.id} movieTitle={movie.title} />

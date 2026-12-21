@@ -643,6 +643,7 @@ export default function HomeBoard({
           ratings={ratings}
           ratingPendingIds={ratingPendingIds}
           setRating={setRating}
+          isLoggedIn={isLoggedIn}
           onOpen={saveHomePosition}
         />
 

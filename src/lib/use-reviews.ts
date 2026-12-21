@@ -35,7 +35,7 @@ const useIsomorphicLayoutEffect =
  *
  * - 로그인 상태: Supabase 저장이 기본. 테이블이 없어도(missing_table) 실패 처리하지 않고
  *   localStorage 캐시에 저장하며, 테이블이 생기면 pending 값을 자동 업로드한다.
- * - 비로그인 상태: 별점과 같은 흐름 — 한줄평을 이 브라우저(ma_pending_review)에 기억해 두고 /login 이동.
+ * - 비로그인 상태: 저장하지 않고 /login 으로 이동만 한다 (컨트롤에서 먼저 막지만 이중 방어).
  * - 뒤로가기 캐시/동기화: localStorage 캐시 + CustomEvent + pageshow/popstate/visibilitychange.
  * - 본 영화 체크(watched_movies) · 별점(movie_ratings)과 분리 저장되어 기존 데이터를 건드리지 않는다.
  */
@@ -158,7 +158,9 @@ export function useReviews(initialReviews: ReviewMap, isLoggedIn: boolean) {
 
   // 마운트 · 뒤로가기(popstate) · bfcache(pageshow) · 탭 복귀(visibilitychange) 때 최신 한줄평으로 맞춘다.
   useIsomorphicLayoutEffect(() => {
-    // 로그인 전(또는 로그인 직후)에도 이 브라우저에 캐시된 한줄평을 먼저 보여 준다.
+    // 비로그인 화면에는 저장된 한줄평을 보여 주지 않는다 (서버가 내려준 빈 상태 유지).
+    if (!isLoggedIn) return;
+    // 로그인 직후 동기화 전에 이 브라우저에 캐시된 한줄평을 먼저 보여 준다.
     const cached = readCachedReviews();
     if (
       pendingRef.current.size === 0 &&
@@ -167,7 +169,6 @@ export function useReviews(initialReviews: ReviewMap, isLoggedIn: boolean) {
     ) {
       replaceReviews(cached);
     }
-    if (!isLoggedIn) return;
 
     void syncReviews(false);
 
@@ -220,11 +221,7 @@ export function useReviews(initialReviews: ReviewMap, isLoggedIn: boolean) {
       const value = normalizeReview(comment);
 
       if (!isLoggedInRef.current) {
-        // 비로그인: 이 브라우저에 먼저 보관하고, 별점과 같은 흐름으로 로그인 페이지로 이동
-        setCachedReview(movieId, value);
-        setPendingReview(movieId, value);
-        if (value) rememberPendingReview(movieId, value);
-        replaceReviews(readCachedReviews());
+        // 비로그인: 아무것도 저장·표시하지 않고 로그인 페이지로 이동한다.
         router.push("/login");
         return;
       }

@@ -161,6 +161,7 @@ export default function SearchModal({
                             movieTitle={movie.title}
                             rating={ratings[movie.id]}
                             onRate={onRate}
+                            isLoggedIn={isLoggedIn}
                             busy={ratingPendingIds.has(movie.id)}
                           />
                           <button
