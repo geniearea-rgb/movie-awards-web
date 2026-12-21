@@ -52,9 +52,10 @@ function fmt(n: number): string {
 /**
  * /me — 「내 기록」 페이지 (개편).
  * 스크롤을 줄이고 개인 기록(별점 · 한줄평 · 찜)에만 집중한다.
- * 1) 별점 기록 — 별점 분포 · 별점 작성률 · 별점 기록 TOP 10(더 보기 +10) · 별점 매긴 영화 목록
- * 2) 한줄평 — 한줄평 작성률 · 한줄평 목록 최초 10편(더 보기 +10)
- * 3) 찜
+ * 데스크톱(≥1200px)에서는 2행 × 3열 가로 보드로 배치한다.
+ * 1행: 별점 기록 TOP 10(더 보기 +10) | 별점 분포 | 별점 작성률
+ * 2행: 한줄평 목록(더 보기 +10) | 한줄평 작성률 | 찜
+ * 좁은 화면에서는 1열로 차례로 쌓인다.
  * 본 영화 통계(연도별·감독·영화제 정복률·회차 상세)는 /watched 로 옮겼다.
  */
 export default async function MePage({ searchParams }: MePageProps) {
@@ -212,83 +213,94 @@ export default async function MePage({ searchParams }: MePageProps) {
           </div>
         )}
 
-        {/* 1) 별점 기록 */}
-        <section className="me-section" aria-labelledby="me-ratings-title">
-          <h2 className="section-title" id="me-ratings-title">
-            별점 기록
-            <span className="section-count">
-              별점 매긴 영화 {fmt(ratedCount)}편 · 본 영화의 {ratedPct}%
-            </span>
-          </h2>
-
-          <div className="me-chart-grid me-rating-grid">
-            <RatingDistPanel
-              ratingBars={ratingBars}
-              ratedCount={ratedCount}
-              avgRating={avgRating}
+        <div className="me-board">
+          {/* 1행 1열 — 별점 기록 TOP 10 */}
+          <section
+            className="me-panel me-card-list me-col-top10"
+            aria-labelledby="me-top10-title"
+          >
+            <div className="me-panel-head">
+              <h2 className="me-panel-title" id="me-top10-title">
+                별점 기록 TOP 10
+              </h2>
+              <span className="me-panel-sub">
+                별점 매긴 영화 {fmt(ratedCount)}편 · 높은 별점순
+              </span>
+            </div>
+            <MeMovieList
+              mode="rated"
+              initialVisible={10}
+              pageStep={10}
+              items={listItems}
+              initialRatings={ratings}
+              initialReviews={reviews}
             />
+          </section>
 
-            <section
-              className="me-panel me-rate-panel"
-              aria-label="별점 작성률"
-            >
-              <div className="me-panel-head">
-                <h3 className="me-panel-title">별점 작성률</h3>
-                <span className="me-panel-sub">
-                  본 영화 {fmt(watchedCount)}편 중 {fmt(ratedCount)}편
-                </span>
-              </div>
-              <div className="me-rate-body">
-                <DonutRing
-                  value={ratedCount}
-                  total={watchedCount}
-                  color="#15FF00"
-                />
-                <div className="me-rate-info">
-                  <p className="me-rate-line">
-                    별점 매긴 영화 <b>{fmt(ratedCount)}편</b> · 본 영화의{" "}
-                    <b>{ratedPct}%</b>
-                  </p>
-                  <p className="me-rate-sub">
-                    작성 {fmt(ratedCount)}편 · 미작성{" "}
-                    {fmt(Math.max(0, watchedCount - ratedCount))}편
-                  </p>
-                </div>
-              </div>
-            </section>
-          </div>
-
-          <h3 className="me-sub-title">
-            별점 기록 TOP 10
-            <span className="me-sub-count">
-              별점 매긴 영화 {fmt(ratedCount)}편 · 높은 별점순
-            </span>
-          </h3>
-          <MeMovieList
-            mode="rated"
-            initialVisible={10}
-            pageStep={10}
-            items={listItems}
-            initialRatings={ratings}
-            initialReviews={reviews}
+          {/* 1행 2열 — 별점 분포 */}
+          <RatingDistPanel
+            ratingBars={ratingBars}
+            ratedCount={ratedCount}
+            avgRating={avgRating}
           />
-        </section>
 
-        {/* 2) 한줄평 */}
-        <section className="me-section" aria-labelledby="me-reviews-title">
-          <h2 className="section-title" id="me-reviews-title">
-            한줄평
-            <span className="section-count">
-              한줄평 {fmt(reviewedCount)}편 · 본 영화의 {reviewedPct}%
-            </span>
-          </h2>
+          {/* 1행 3열 — 별점 작성률 */}
+          <section className="me-panel me-rate-panel" aria-label="별점 작성률">
+            <div className="me-panel-head">
+              <h2 className="me-panel-title">별점 작성률</h2>
+              <span className="me-panel-sub">
+                본 영화 {fmt(watchedCount)}편 중 {fmt(ratedCount)}편
+              </span>
+            </div>
+            <div className="me-rate-body">
+              <DonutRing
+                value={ratedCount}
+                total={watchedCount}
+                color="#15FF00"
+              />
+              <div className="me-rate-info">
+                <p className="me-rate-line">
+                  별점 매긴 영화 <b>{fmt(ratedCount)}편</b> · 본 영화의{" "}
+                  <b>{ratedPct}%</b>
+                </p>
+                <p className="me-rate-sub">
+                  작성 {fmt(ratedCount)}편 · 미작성{" "}
+                  {fmt(Math.max(0, watchedCount - ratedCount))}편
+                </p>
+              </div>
+            </div>
+          </section>
 
+          {/* 2행 1열 — 한줄평 목록 */}
+          <section
+            className="me-panel me-card-list me-col-reviews"
+            aria-labelledby="me-reviews-title"
+          >
+            <div className="me-panel-head">
+              <h2 className="me-panel-title" id="me-reviews-title">
+                한줄평 목록
+              </h2>
+              <span className="me-panel-sub">
+                한줄평 {fmt(reviewedCount)}편 · 최신 개봉순
+              </span>
+            </div>
+            <MeMovieList
+              mode="reviewed"
+              initialVisible={10}
+              pageStep={10}
+              items={listItems}
+              initialRatings={ratings}
+              initialReviews={reviews}
+            />
+          </section>
+
+          {/* 2행 2열 — 한줄평 작성률 */}
           <section
             className="me-panel me-rate-panel me-rate-wide"
             aria-label="한줄평 작성률"
           >
             <div className="me-panel-head">
-              <h3 className="me-panel-title">한줄평 작성률</h3>
+              <h2 className="me-panel-title">한줄평 작성률</h2>
               <span className="me-panel-sub">
                 본 영화 {fmt(watchedCount)}편 중 {fmt(reviewedCount)}편
               </span>
@@ -312,34 +324,24 @@ export default async function MePage({ searchParams }: MePageProps) {
             </div>
           </section>
 
-          <h3 className="me-sub-title">
-            한줄평 목록
-            <span className="me-sub-count">
-              한줄평 {fmt(reviewedCount)}편 · 최신 개봉순
-            </span>
-          </h3>
-          <MeMovieList
-            mode="reviewed"
-            initialVisible={10}
-            pageStep={10}
-            items={listItems}
-            initialRatings={ratings}
-            initialReviews={reviews}
-          />
-        </section>
-
-        {/* 3) 찜 */}
-        <section className="me-section" aria-labelledby="me-watchlist-title">
-          <h2 className="section-title" id="me-watchlist-title">
-            찜
-            <span className="section-count">{fmt(watchlistCount)}편</span>
-          </h2>
-          <MeWatchlist
-            items={watchlistItems}
-            initialWatchlist={validWatchlistIds}
-            initialWatched={watchedIds}
-          />
-        </section>
+          {/* 2행 3열 — 찜 */}
+          <section
+            className="me-panel me-card-list me-col-watchlist"
+            aria-labelledby="me-watchlist-title"
+          >
+            <div className="me-panel-head">
+              <h2 className="me-panel-title" id="me-watchlist-title">
+                찜
+              </h2>
+              <span className="me-panel-sub">{fmt(watchlistCount)}편</span>
+            </div>
+            <MeWatchlist
+              items={watchlistItems}
+              initialWatchlist={validWatchlistIds}
+              initialWatched={watchedIds}
+            />
+          </section>
+        </div>
       </main>
 
       <ScrollToTopButton />

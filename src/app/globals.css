@@ -6340,3 +6340,117 @@ button {
     font-size: 11.5px;
   }
 }
+
+/* ============================================================
+   2026-12-21 /me 2행×3열 보드 · /watched 맨 위 1행 3열 가로 배치
+   - 데스크톱(≥1200px)에서만 3열, 그 아래는 1열로 차례로 쌓인다.
+   ============================================================ */
+/* ---- /me 「내 기록」 — 2행 × 3열 보드 ----
+   1행: 별점 기록 TOP 10 | 별점 분포 | 별점 작성률
+   2행: 한줄평 목록 | 한줄평 작성률 | 찜 */
+.me-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.me-board > .me-panel {
+  min-width: 0;
+}
+
+/* 리스트 카드(TOP 10 · 한줄평 목록 · 찜) — 패널 안에 행이 자연스럽게 들어가도록 내부 리스트 테두리 제거 */
+.me-card-list .me-panel-head {
+  margin-bottom: 8px;
+}
+.me-card-list .me-row-list {
+  margin: 0 -10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+.me-card-list .me-row {
+  padding: 8px 10px;
+}
+.me-card-list .me-list-empty {
+  border: 0;
+  background: transparent;
+  padding: 22px 8px;
+}
+.me-card-list .me-more-row {
+  margin-top: 10px;
+}
+
+@media (min-width: 1200px) {
+  .me-board {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.95fr) minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  /* 3열에서는 작성률 패널이 1fr 폭(≈330px)이라 도넛·글자를 한 단계 작게 맞춘다 */
+  .me-board .me-rate-body {
+    gap: 12px;
+  }
+  .me-board .me-rate-body .me-donut-chart {
+    width: 70px;
+    height: 70px;
+  }
+  .me-board .me-rate-body .me-donut-pct {
+    font-size: 15.5px;
+  }
+  .me-board .me-rate-line {
+    font-size: 12px;
+  }
+  .me-board .me-rate-line-lg {
+    font-size: 14px;
+  }
+
+  /* 2행 3열 찜 — 3열 폭이 좁아 두 줄 배치: [포스터] 제목·연도 / 본 영화 · 찜 해제 */
+  .me-board .me-col-watchlist .me-row {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "poster main year"
+      "poster actions actions";
+    gap: 3px 10px;
+    padding: 9px 10px;
+  }
+  .me-board .me-col-watchlist .me-row-poster {
+    grid-area: poster;
+    align-self: start;
+  }
+  .me-board .me-col-watchlist .me-row-main {
+    grid-area: main;
+    align-self: end;
+  }
+  .me-board .me-col-watchlist .me-row-year {
+    grid-area: year;
+    align-self: end;
+    font-size: 11.5px;
+  }
+  .me-board .me-col-watchlist .me-row-actions {
+    grid-area: actions;
+    justify-content: flex-start;
+    margin-top: 5px;
+  }
+}
+
+/* ---- /watched 「본 영화」 — 맨 위 1행 3열: 본 영화 | 100% 완주 회차 | 연도별 본 영화 ---- */
+.watched-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+@media (min-width: 1200px) {
+  .watched-top-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.8fr) minmax(0, 1.75fr);
+  }
+  /* KPI 2칸을 3열 그리드의 첫 두 칸으로 바로 꺼내 쓴다 */
+  .watched-top-grid > .me-kpi-strip.is-watched {
+    display: contents;
+  }
+  /* 세 카드의 첫 글자(라벨·제목)가 같은 높이에서 시작하도록 KPI 내용을 위로 정렬한다 */
+  .watched-top-grid .me-kpi {
+    justify-content: flex-start;
+  }
+}

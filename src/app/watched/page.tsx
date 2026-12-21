@@ -58,12 +58,11 @@ function releaseYear(meta: string): number | null {
 /**
  * /watched — 「본 영화」 페이지.
  * /me 에서 시청·통계 섹션만 분리해 아래 순서로 보여 준다.
- * 1) 본 영화 요약(총 본 영화 수 · 정복률 · 100% 완주 회차)
- * 2) 연도별 본 영화
- * 3) 많이 본 감독
- * 4) 상위 본 영화제
- * 5) 영화제별 정복률 (SeriesRingGrid)
- * 6) 연도별 영화제 회차 상세 (YearProgressList)
+ * 1) 맨 위 1행 3열(데스크톱 ≥1200px): 본 영화(총 본 영화 수 · 정복률) | 100% 완주 회차 | 연도별 본 영화
+ * 2) 많이 본 감독
+ * 3) 상위 본 영화제
+ * 4) 영화제별 정복률 (SeriesRingGrid)
+ * 5) 연도별 영화제 회차 상세 (YearProgressList)
  * 비로그인 접근은 기존 /me 와 같은 정책으로 /login 으로 보낸다.
  */
 export default async function WatchedPage() {
@@ -236,20 +235,21 @@ export default async function WatchedPage() {
         <h1 className="sr-only">본 영화</h1>
 
         <div className="me-dash">
-          {/* 1) 상단 본 영화 요약 — 총 본 영화 수 · 정복률 · 100% 완주 회차 */}
-          <WatchedKpiStrip
-            displayName={displayName}
-            doneUnique={doneUnique}
-            totalUnique={totalUnique}
-            totalPct={totalPct}
-            completeEditions={completeEditions}
-            totalEditions={FESTIVALS.length}
-          />
+          {/* 1) 맨 위 1행 3열 — 본 영화 · 100% 완주 회차 · 연도별 본 영화 */}
+          <div className="watched-top-grid">
+            <WatchedKpiStrip
+              displayName={displayName}
+              doneUnique={doneUnique}
+              totalUnique={totalUnique}
+              totalPct={totalPct}
+              completeEditions={completeEditions}
+              totalEditions={FESTIVALS.length}
+            />
 
-          {/* 2) 연도별 본 영화 */}
-          <MeYearPanel yearBars={yearBars} watchedCount={watchedCount} />
+            <MeYearPanel yearBars={yearBars} watchedCount={watchedCount} />
+          </div>
 
-          {/* 3) 많이 본 감독 · 4) 상위 본 영화제 */}
+          {/* 2) 많이 본 감독 · 3) 상위 본 영화제 */}
           <MeRankPanels topDirectors={topDirectors} topSeries={topSeries} />
         </div>
 

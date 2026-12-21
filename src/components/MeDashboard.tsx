@@ -82,7 +82,7 @@ export function RatingDistPanel({
   return (
     <section className="me-panel me-rating-panel" aria-label="별점 분포">
       <div className="me-panel-head">
-        <h3 className="me-panel-title">별점 분포</h3>
+        <h2 className="me-panel-title">별점 분포</h2>
         <span className="me-panel-sub">
           {avgRating !== null
             ? `평균 ★ ${avgRating.toFixed(1)} · ${fmt(ratedCount)}편`
