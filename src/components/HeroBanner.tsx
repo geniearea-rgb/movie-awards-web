@@ -26,8 +26,18 @@ const HERO_LAST_KEY = "ma_hero_last_v1";
 export const HERO_ROTATE_MS = 3 * 60 * 1000;
 /** 크로스페이드 길이(ms) — CSS 애니메이션과 맞춘다 */
 const HERO_FADE_MS = 900;
-/** 우측 포스터 스택 장수 — 1번(맨 앞·현재) + 2·3·4번(대기 미리보기) */
-export const HERO_STACK_SIZE = 4;
+/**
+ * 우측 3D 커버플로우 장수 — 지나간 2장(슬롯 0·1) + 현재(정중앙) 1장(슬롯 2)
+ * + 다가올 2장(슬롯 3·4)
+ */
+export const HERO_STACK_SIZE = 5;
+/** 현재 열려 있는(정중앙) 슬롯 인덱스 */
+export const HERO_CENTER_SLOT = 2;
+/** 현재가 처음 설 자리 — 앞에 지나간 2장이 이미 채워진 인덱스 */
+const HERO_START_POS = HERO_CENTER_SLOT;
+/** 슬롯 5장이 차지하는 인덱스 범위 반경(현재 기준 앞 2 · 뒤 2) */
+const HERO_PAST = HERO_CENTER_SLOT;
+const HERO_FUTURE = HERO_STACK_SIZE - 1 - HERO_CENTER_SLOT;
 
 export type HeroEntry = {
   movieId: string;
@@ -43,9 +53,9 @@ export type HeroEntry = {
 };
 
 type HeroOrder = {
-  /** 무작위로 섞은 전체 순서 — 끝에 가까워지면 새 셔플을 이어 붙인다 */
+  /** 무작위로 섞은 전체 순서 — 끝·앞에 가까워지면 새 셔플을 이어 붙이거나 앞에 붙인다 */
   order: HeroEntry[];
-  /** 지금 맨 앞(queue[0])이 되는 인덱스 */
+  /** 지금 정중앙(slot 2)인 인덱스 */
   pos: number;
 };
 
@@ -88,6 +98,12 @@ function shuffleEntries(list: HeroEntry[]): HeroEntry[] {
   return arr;
 }
 
+/** 현재(pos)를 정중앙으로 한 5장 창 [pos-2 .. pos+2] */
+function windowAt(order: HeroEntry[], pos: number): HeroEntry[] {
+  if (pos - HERO_PAST < 0 || pos + HERO_FUTURE >= order.length) return [];
+  return order.slice(pos - HERO_PAST, pos + HERO_FUTURE + 1);
+}
+
 /** 맞춤 변경(새 탭 열기 등)은 그대로 브라우저에 맡기고, 일반 클릭만 대기열 이동으로 쓴다 */
 function isModifiedClick(event: {
   metaKey: boolean;
@@ -118,16 +134,19 @@ type Props = {
 
 /**
  * 메인 상단 랜덤 히어로 배너 (로그인·로그아웃 동일 레이아웃).
- * - 배경: 지금 맨 앞(queue[0]) 포스터를 옅게 블러한 저투명도 레이어로만 깔아 무드를 살린다(얼굴 확대 방지).
- *   대기열이 전진하면 이전 맨 앞 포스터에서 새 맨 앞 포스터로 부드럽게 크로스페이드된다.
+ * - 배경: 지금 정중앙(slot 2) 포스터를 옅게 블러한 저투명도 레이어로만 깔아 무드를 살린다(얼굴 확대 방지).
+ *   대기열이 전진하면 이전 중앙 포스터에서 새 중앙 포스터로 부드럽게 크로스페이드된다.
  * - 좌측: 금색 트로피를 텍스트 블록 왼쪽에 가로 배치 + "{회차}회 {영화제} {연도}" · 제목 · 금색 수상 내역
  *         그 아래 통일된 알약 버튼 줄(별점 배지 + ○/✔ 본 영화)
- * - 우측: 4장 포스터 스택 — 1번(맨 앞)이 가장 크고 선명하게, 2·3·4번은 뒤로 갈수록 살짝 작고 어둡게
- *         오른쪽으로 계단식으로 겹쳐 다음에 나올 작품을 미리 보여 준다. 2·3·4번을 누르면 그 작품이
- *         바로 맨 앞으로 올라오고 3분 타이머도 다시 시작한다. 1번은 클릭 시 `/festival/[id]` 이동.
- * - 후보 풀(가로 300px 이상 포스터 전체)을 중복 없이 섞은 큐에서 항상 4장 슬라이드 윈도우를 보여 주고,
- *   3분마다 큐가 한 칸 앞으로 전진한다(2→1, 3→2, 4→3, 새 랜덤 영화가 4번으로 합류).
- * - 새로고침 시 직전 작품을 피해 무작위 시작, SSR 첫 렌더는 빈 플레이스홀더(고정 높이) → 하이드레이션 불일치 없음
+ * - 우측: 첨부 시안 스타일의 5장 3D 커버플로우 —
+ *   [0·1] 지나간 포스터(왼쪽으로 갈수록 작고 어둡고 크게 기울어짐)
+ *   [2]   지금 열려 있는 메인 포스터(정중앙·정면·가장 큼 — 뒷배경·제목·트로피·버튼과 같은 작품)
+ *   [3·4] 다가올 예정 포스터(오른쪽으로 갈수록 작고 어둡고 크게 기울어짐)
+ *   좌우 4장을 누르면 그 작품이 정중앙으로 오면서 뒷배경·제목이 함께 바뀌고 3분 타이머도
+ *   다시 시작한다. 중앙 카드는 클릭 시 `/festival/[id]` 이동.
+ * - 후보 풀(가로 300px 이상 포스터 전체)을 중복 없이 섞은 큐에서 항상 5장 윈도우를 보여 주고,
+ *   3분마다 큐가 한 칸 앞으로 전진한다(1→0, 2→1, 3→2, 4→3, 새 랜덤 영화가 4번으로 합류).
+ * - 새로고침 시 직전 중앙 작품을 피해 무작위 시작, SSR 첫 렌더는 빈 플레이스홀더(고정 높이) → 하이드레이션 불일치 없음
  */
 export default function HeroBanner({
   watched,
@@ -139,73 +158,100 @@ export default function HeroBanner({
   onOpen,
 }: Props) {
   const pool = useMemo(buildHeroPool, []);
+  /** 현재 5장 창 — queue[0..1]=지나간, queue[2]=현재, queue[3..4]=예정 */
   const [queue, setQueue] = useState<HeroEntry[]>([]);
-  /** 크로스페이드 중인 이전 맨 앞 포스터(뒷배경) */
+  /** 크로스페이드 중인 이전 중앙 포스터(뒷배경) */
   const [previous, setPrevious] = useState<HeroEntry | null>(null);
-  /** 전진하며 스택에서 빠진 포스터들 — 같은 자리에서 잠깐 사라지는 페이드용 */
+  /** 전진하며 창 밖으로 밀려난 포스터들 — 같은 자리에서 잠깐 사라지는 페이드용 */
   const [leaving, setLeaving] = useState<{ entry: HeroEntry; slot: number }[]>(
     []
   );
-  /** 2·3·4번 클릭으로 수동 전환하면 3분 타이머를 새로 시작한다 */
+  /** 좌우 포스터 클릭으로 수동 전환하면 3분 타이머를 새로 시작한다 */
   const [rotationNonce, setRotationNonce] = useState(0);
   const orderRef = useRef<HeroOrder | null>(null);
   const fadeTimerRef = useRef<number | null>(null);
   const startedRef = useRef(false);
 
-  /** 큐를 steps칸 앞으로 전진 — 모자라면 보이는 4장과 겹치지 않는 새 셔플을 이어 붙인다 */
+  /**
+   * 큐의 현재 위치를 steps칸 이동(양수=앞으로, 음수=뒤로) —
+   * 창이 모자라면 보이는 5장·경계와 겹치지 않는 새 셔플을 이어 붙이거나 앞에 붙인다.
+   */
   const advance = useCallback(
     (steps: number) => {
       const state = orderRef.current;
-      if (!state || steps < 1) return;
+      if (!state || steps === 0) return;
 
-      let guard = 0;
-      while (
-        state.order.length < state.pos + steps + HERO_STACK_SIZE &&
-        guard < 16
-      ) {
-        guard += 1;
-        const visible = new Set(
-          state.order
-            .slice(state.pos, state.pos + HERO_STACK_SIZE)
+      let order = state.order;
+      let pos = state.pos;
+      let target = pos + steps;
+
+      // 과거로 이동해 창 앞쪽이 모자라면(인덱스 0 미만) 앞에 새 셔플을 붙인다
+      let prependGuard = 0;
+      while (target - HERO_PAST < 0 && prependGuard < 8) {
+        prependGuard += 1;
+        const near = new Set(
+          order
+            .slice(0, Math.min(order.length, HERO_STACK_SIZE + 8))
             .map((entry) => entry.movieId)
         );
         const fresh = shuffleEntries(pool).filter(
-          (entry) => !visible.has(entry.movieId)
+          (entry) => !near.has(entry.movieId)
         );
         if (fresh.length === 0) break;
-        state.order = state.order.concat(fresh);
+        const need = HERO_PAST - target;
+        const take = fresh.slice(0, Math.max(need, HERO_STACK_SIZE));
+        order = take.concat(order);
+        pos += take.length;
+        target += take.length;
       }
+      if (target - HERO_PAST < 0) return;
 
-      const target = state.pos + steps;
-      if (target >= state.order.length) return;
+      // 끝에 가까워져 창 뒤쪽이 모자라면(남은 장수 부족) 겹치지 않는 새 셔플을 이어 붙인다
+      let appendGuard = 0;
+      while (target + HERO_FUTURE >= order.length && appendGuard < 16) {
+        appendGuard += 1;
+        const visible = new Set(
+          windowAt(order, pos).map((entry) => entry.movieId)
+        );
+        const tail = new Set(
+          order
+            .slice(Math.max(0, order.length - HERO_STACK_SIZE))
+            .map((entry) => entry.movieId)
+        );
+        const fresh = shuffleEntries(pool).filter(
+          (entry) => !visible.has(entry.movieId) && !tail.has(entry.movieId)
+        );
+        if (fresh.length === 0) break;
+        order = order.concat(fresh);
+      }
+      if (target + HERO_FUTURE >= order.length) return;
 
-      const oldQueue = state.order.slice(
-        state.pos,
-        state.pos + HERO_STACK_SIZE
-      );
-      state.pos = target;
-      const nextQueue = state.order.slice(
-        state.pos,
-        state.pos + HERO_STACK_SIZE
-      );
-      if (nextQueue.length === 0) return;
+      const oldWindow = windowAt(order, pos);
+      const newWindow = windowAt(order, target);
+      if (newWindow.length !== HERO_STACK_SIZE) return;
 
       // 오래 열어 둔 탭에서 순서 배열이 끝없이 커지지 않도록 지나간 앞부분을 정리한다
-      if (state.pos > 240) {
-        state.order = state.order.slice(state.pos);
-        state.pos = 0;
+      if (target > 240) {
+        order = order.slice(target - HERO_PAST);
+        target = HERO_PAST;
       }
+      orderRef.current = { order, pos: target };
 
-      const prevFront = oldQueue[0];
-      const nextFront = nextQueue[0];
-      setQueue(nextQueue);
+      const prevCurrent = oldWindow[HERO_CENTER_SLOT];
+      const nextCurrent = newWindow[HERO_CENTER_SLOT];
+      setQueue(newWindow);
 
-      if (prevFront && nextFront.movieId !== prevFront.movieId) {
-        setPrevious(prevFront);
+      if (
+        prevCurrent &&
+        nextCurrent &&
+        prevCurrent.movieId !== nextCurrent.movieId
+      ) {
+        setPrevious(prevCurrent);
+        const nextIds = new Set(newWindow.map((entry) => entry.movieId));
         setLeaving(
-          oldQueue
-            .slice(0, Math.min(steps, oldQueue.length))
+          oldWindow
             .map((entry, slot) => ({ entry, slot }))
+            .filter(({ entry }) => !nextIds.has(entry.movieId))
         );
         if (fadeTimerRef.current !== null) {
           window.clearTimeout(fadeTimerRef.current);
@@ -217,10 +263,12 @@ export default function HeroBanner({
         }, HERO_FADE_MS + 60);
       }
 
-      try {
-        sessionStorage.setItem(HERO_LAST_KEY, nextFront.movieId);
-      } catch {
-        // sessionStorage 를 못 쓰는 환경이면 그냥 진행한다.
+      if (nextCurrent) {
+        try {
+          sessionStorage.setItem(HERO_LAST_KEY, nextCurrent.movieId);
+        } catch {
+          // sessionStorage 를 못 쓰는 환경이면 그냥 진행한다.
+        }
       }
     },
     [pool]
@@ -240,18 +288,24 @@ export default function HeroBanner({
     }
 
     const order = shuffleEntries(pool);
-    // 직전 작품이 맨 앞에 오면 앞쪽 몇 칸 안의 다른 작품과 자리를 바꾼다
-    if (last && order.length > 1 && order[0].movieId === last) {
-      const span = Math.min(order.length - 1, 5);
-      const j = 1 + Math.floor(Math.random() * span);
-      [order[0], order[j]] = [order[j], order[0]];
+    // 직전 중앙 작품이 다시 중앙(인덱스 2)에 오면 창(0..4) 밖의 다른 작품과 자리를 바꾼다
+    if (
+      last &&
+      order.length > HERO_STACK_SIZE &&
+      order[HERO_START_POS]?.movieId === last
+    ) {
+      const j =
+        HERO_STACK_SIZE +
+        Math.floor(Math.random() * Math.min(order.length - HERO_STACK_SIZE, 8));
+      [order[HERO_START_POS], order[j]] = [order[j], order[HERO_START_POS]];
     }
 
-    orderRef.current = { order, pos: 0 };
-    setQueue(order.slice(0, HERO_STACK_SIZE));
+    // 앞선 2편(0·1)을 지나간 포스터 자리에 채우고 인덱스 2에서 시작한다
+    orderRef.current = { order, pos: HERO_START_POS };
+    setQueue(windowAt(order, HERO_START_POS));
   }, [pool]);
 
-  // 3분마다 큐를 한 칸 앞으로 전진 (2→1, 3→2, 4→3, 새 랜덤 영화가 4번으로 합류)
+  // 3분마다 큐를 한 칸 앞으로 전진 (1→0, 2→1, 3→2, 4→3, 새 랜덤 영화가 4번으로 합류)
   useEffect(() => {
     if (pool.length < 2) return;
     const timer = window.setInterval(() => advance(1), HERO_ROTATE_MS);
@@ -268,17 +322,18 @@ export default function HeroBanner({
     };
   }, []);
 
-  /** 대기 중인 2·3·4번 포스터 클릭 — 그 포스터가 맨 앞으로 올라오고 3분 타이머가 다시 시작된다 */
+  /** 좌우(지나간·예정) 포스터 클릭 — 그 포스터가 정중앙으로 오고 3분 타이머가 다시 시작된다 */
   const jumpTo = useCallback(
     (slot: number) => {
-      if (slot < 1) return;
-      advance(slot);
+      const steps = slot - HERO_CENTER_SLOT;
+      if (steps === 0) return;
+      advance(steps);
       setRotationNonce((nonce) => nonce + 1);
     },
     [advance]
   );
 
-  const current = queue[0] ?? null;
+  const current = queue[HERO_CENTER_SLOT] ?? null;
   const isWatched = current ? watched.has(current.movieId) : false;
   const watchBusy = current ? pendingIds.has(current.movieId) : false;
   const rating = current ? ratings[current.movieId] : undefined;
@@ -376,9 +431,13 @@ export default function HeroBanner({
               </div>
             </div>
 
-            <div className="hero-stack" aria-label="다음에 보여 줄 수상작 미리보기">
+            <div
+              className="hero-stack"
+              aria-label="지나간 수상작과 다음에 보여 줄 수상작 미리보기"
+            >
               {queue.map((entry, slot) => {
-                const isFront = slot === 0;
+                const isCenter = slot === HERO_CENTER_SLOT;
+                const distance = slot - HERO_CENTER_SLOT;
                 return (
                   <Link
                     key={entry.movieId}
@@ -387,7 +446,7 @@ export default function HeroBanner({
                     data-slot={slot}
                     draggable={false}
                     onClick={(event) => {
-                      if (isFront) {
+                      if (isCenter) {
                         onOpen();
                         return;
                       }
@@ -399,14 +458,18 @@ export default function HeroBanner({
                       jumpTo(slot);
                     }}
                     title={
-                      isFront
+                      isCenter
                         ? undefined
                         : `${entry.title} — 누르면 이 작품으로 바로 전환`
                     }
                     aria-label={
-                      isFront
+                      isCenter
                         ? `${entry.title} 포스터 — ${entry.festivalLabel} 수상작 보기`
-                        : `대기 중 ${slot + 1}번째 포스터: ${entry.title} (${
+                        : distance < 0
+                        ? `지나간 포스터 ${-distance}번째: ${entry.title} (${
+                            entry.festivalLabel
+                          }) — 누르면 이 작품으로 전환`
+                        : `곧 열릴 포스터 ${distance}번째: ${entry.title} (${
                             entry.festivalLabel
                           }) — 누르면 이 작품으로 전환`
                     }
@@ -415,8 +478,8 @@ export default function HeroBanner({
                     <img
                       className="hero-card-img"
                       src={entry.posterSrc}
-                      alt={isFront ? `${entry.title} 포스터` : ""}
-                      aria-hidden={isFront ? undefined : true}
+                      alt={isCenter ? `${entry.title} 포스터` : ""}
+                      aria-hidden={isCenter ? undefined : true}
                       draggable={false}
                     />
                   </Link>
@@ -451,7 +514,13 @@ export default function HeroBanner({
               </div>
             </div>
             <div className="hero-stack">
-              <span className="hero-skel hero-skel-poster" />
+              {Array.from({ length: HERO_STACK_SIZE }, (_, slot) => (
+                <span
+                  key={`skel-${slot}`}
+                  className="hero-skel hero-skel-poster"
+                  data-slot={slot}
+                />
+              ))}
             </div>
           </div>
         )}
