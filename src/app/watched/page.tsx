@@ -10,9 +10,6 @@ import {
   type MeTopSeries,
   type MeYearBar,
 } from "@/components/MeDashboard";
-import type { MeMovieItem } from "@/components/MeMovieList";
-import MeWatchlist from "@/components/MeWatchlist";
-import type { PosterFestival } from "@/components/Poster";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
 import SeriesRingGrid, {
   type SeriesRingItem,
@@ -36,7 +33,6 @@ import {
 } from "@/lib/festival-series";
 import { directorHref, parseDirectors, parseMeta } from "@/lib/meta";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
-import { getWatchlistMovieIds } from "@/lib/watchlist";
 import {
   getCurrentUser,
   getUserDisplayName,
@@ -67,7 +63,6 @@ function releaseYear(meta: string): number | null {
  * 3) 상위 본 영화제
  * 4) 영화제별 정복률 (SeriesRingGrid)
  * 5) 연도별 영화제 회차 상세 (YearProgressList)
- * 6) 찜 — /me 에서 옮겨 온 나중에 볼 영화 목록 (MeWatchlist)
  * 비로그인 접근은 기존 /me 와 같은 정책으로 /login 으로 보낸다.
  */
 export default async function WatchedPage() {
@@ -79,10 +74,7 @@ export default async function WatchedPage() {
   }
 
   const displayName = getUserDisplayName(user);
-  const [watchedIds, watchlistIds] = await Promise.all([
-    getWatchedMovieIds(supabase, user.id),
-    getWatchlistMovieIds(supabase, user.id),
-  ]);
+  const watchedIds = await getWatchedMovieIds(supabase, user.id);
   const watched = new Set(watchedIds);
 
   const allMovieIds = getAllMovieIds();
@@ -161,30 +153,6 @@ export default async function WatchedPage() {
   }
 
   const watchedCount = watchedMovies.length;
-
-  // 찜하기(나중에 볼 영화) — /me 에서 옮겨 온 섹션.
-  // 실제 watchlist 테이블에 저장된 영화만, 영화제 카드에 실린 순서대로 1편씩
-  const allMovieIdSet = new Set(allMovieIds);
-  const validWatchlistIds = watchlistIds.filter((id) => allMovieIdSet.has(id));
-  const watchlistIdSet = new Set(validWatchlistIds);
-  const seenWatchlist = new Set<string>();
-  const watchlistItems: MeMovieItem[] = [];
-  if (watchlistIdSet.size > 0) {
-    for (const festival of sortedFestivals) {
-      for (const movie of festival.movies) {
-        if (!watchlistIdSet.has(movie.id) || seenWatchlist.has(movie.id)) continue;
-        seenWatchlist.add(movie.id);
-        const lightFestival: PosterFestival = {
-          id: festival.id,
-          shortTitle: festival.shortTitle,
-          date: festival.date,
-          trophy: festival.trophy,
-        };
-        watchlistItems.push({ movie, festival: lightFestival });
-      }
-    }
-  }
-  const watchlistCount = watchlistItems.length;
 
   // 연도별 본 영화
   const yearCount = new Map<number, number>();
@@ -298,24 +266,6 @@ export default async function WatchedPage() {
           years={yearGroups}
           totalEditions={FESTIVALS.length}
         />
-
-        {/* 7) 찜 — /me 에서 옮겨 온 나중에 볼 영화 목록 */}
-        <section
-          className="me-panel me-card-list me-col-watchlist watched-watchlist"
-          aria-labelledby="watched-watchlist-title"
-        >
-          <div className="me-panel-head">
-            <h2 className="me-panel-title" id="watched-watchlist-title">
-              찜
-            </h2>
-            <span className="me-panel-sub">{fmt(watchlistCount)}편</span>
-          </div>
-          <MeWatchlist
-            items={watchlistItems}
-            initialWatchlist={validWatchlistIds}
-            initialWatched={watchedIds}
-          />
-        </section>
       </main>
 
       <ScrollToTopButton />

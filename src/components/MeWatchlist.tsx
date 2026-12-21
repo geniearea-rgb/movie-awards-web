@@ -120,7 +120,7 @@ export default function MeWatchlist({
                   ) : (
                     <CircleIcon className="state-btn-icon state-btn-icon-off" />
                   )}
-                  <span>본 영화</span>
+                  <span>{w ? "본 영화" : "안 본 영화"}</span>
                 </button>
                 <WatchlistButton
                   variant="pill"

@@ -2,7 +2,9 @@
 
 import { getAllMovieIds } from "@/data/festivals";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
-import { WATCHLIST_TABLE } from "@/lib/watchlist";
+import { WATCHLIST_TABLE, isMissingWatchlistTableError } from "@/lib/watchlist";
+
+export { isMissingWatchlistTableError };
 
 /**
  * 찜하기(watchlist) 클라이언트 동기화 유틸 — 본 영화(watched-sync)와 같은 결.
@@ -68,26 +70,8 @@ export function clearWatchlistSnapshot(): void {
 
 /**
  * watchlist 테이블이 아직 없는지 판별 (SQL 마이그레이션 전).
- * PostgREST: PGRST205(테이블 없음), PostgreSQL: 42P01(relation does not exist).
+ * 서버(watchlist.ts)와 같은 판별 규칙을 클라이언트에서도 쓰도록 재노출한다.
  */
-export function isMissingWatchlistTableError(error: unknown): boolean {
-  if (!error || typeof error !== "object") return false;
-  const e = error as {
-    code?: unknown;
-    message?: unknown;
-    details?: unknown;
-    hint?: unknown;
-  };
-  const code = typeof e.code === "string" ? e.code : "";
-  if (code === "42P01" || code === "PGRST205") return true;
-  const msg = `${e.message ?? ""} ${e.details ?? ""} ${e.hint ?? ""}`.toLowerCase();
-  return (
-    msg.includes(WATCHLIST_TABLE) &&
-    (msg.includes("does not exist") ||
-      msg.includes("schema cache") ||
-      msg.includes("could not find"))
-  );
-}
 
 export type FetchWatchlistResult =
   | { status: "ok"; ids: string[] }

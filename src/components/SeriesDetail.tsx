@@ -54,6 +54,29 @@ type Props = {
   avatarUrl: string | null;
 };
 
+type Filter = "all" | "watched" | "unwatched";
+
+const FILTERS: {
+  key: Filter;
+  label: string;
+  icon: "check" | "circle" | null;
+  ariaLabel: string;
+}[] = [
+  { key: "all", label: "전체", icon: null, ariaLabel: "전체 작품 보기" },
+  {
+    key: "watched",
+    label: "본 영화",
+    icon: "check",
+    ariaLabel: "본 영화 중 체크한 작품만 보기",
+  },
+  {
+    key: "unwatched",
+    label: "안 본 영화",
+    icon: "circle",
+    ariaLabel: "안 본 영화 중 체크하지 않은 작품만 보기",
+  },
+];
+
 /**
  * 영화제별 연도 페이지 (`/award/[series]`).
  * 홈의 연도별 섹션과 같은 스타일로, 이 영화제의 회차를 최신 연도부터 나열하고
@@ -105,6 +128,7 @@ export default function SeriesDetail({
     )
   );
 
+  const [filter, setFilter] = useState<Filter>("all");
   const [yearFilter, setYearFilter] = useState<string>("all");
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -114,6 +138,33 @@ export default function SeriesDetail({
     activeYear === "all" ? years : years.filter((y) => String(y) === activeYear);
   const oldestYear = years.length > 0 ? years[years.length - 1] : 0;
   const newestYear = years.length > 0 ? years[0] : 0;
+
+  // 필터(전체 / 본 영화 / 안 본 영화)를 적용한 연도별 수상작 섹션
+  const yearSections = visibleYears
+    .map((year) => {
+      const entries = getSeriesYearEntries(series, year).filter(
+        ({ movie }) => {
+          const w = watched.has(movie.id);
+          if (filter === "watched") return w;
+          if (filter === "unwatched") return !w;
+          return true;
+        }
+      );
+      return { year, entries };
+    })
+    .filter((section) => section.entries.length > 0);
+  const filteredTotal = yearSections.reduce(
+    (sum, section) => sum + section.entries.length,
+    0
+  );
+  const emptyMessage =
+    filter === "watched"
+      ? "아직 본 영화로 체크한 작품이 없어요."
+      : filter === "unwatched"
+        ? activeYear === "all"
+          ? "이 영화제 수상작을 모두 봤어요!"
+          : "이 연도 수상작을 모두 봤어요!"
+        : "이 연도의 수상작이 없어요.";
 
   // 홈에서 넘어온 경우(저장된 스크롤 상태가 있음) 브라우저 뒤로가기로 돌아가
   // 홈의 이전 스크롤 위치를 다시 복원한다. 그렇지 않으면 기본 링크("/")로 이동한다.
@@ -177,38 +228,59 @@ export default function SeriesDetail({
       </header>
 
       <main className="wrap detail-wrap">
-        <div className="filter-row series-toolbar">
-          <div className="series-toolbar-meta">
-            <span className="detail-count">총 {series.total}편</span>
-            {years.length > 0 && (
-              <span className="series-toolbar-sub">
-                {oldestYear === newestYear
-                  ? `${newestYear}년`
-                  : `${oldestYear}~${newestYear}`}{" "}
-                · {series.editions.length}개 회차
-              </span>
-            )}
+        <div className="filter-row series-toolbar director-toolbar">
+          <div className="filter-chips" role="group" aria-label="영화 필터">
+            {FILTERS.map(({ key, label, icon, ariaLabel }) => (
+              <button
+                key={key}
+                type="button"
+                className={`chip chip-${key}${filter === key ? " active" : ""}`}
+                aria-pressed={filter === key}
+                aria-label={ariaLabel}
+                onClick={() => setFilter(key)}
+              >
+                {icon === "check" && <CheckCircleIcon className="chip-icon" />}
+                {icon === "circle" && <CircleIcon className="chip-icon" />}
+                <span>{label}</span>
+              </button>
+            ))}
           </div>
-          <div className="year-filter">
-            <select
-              className="year-select"
-              aria-label="연도 선택"
-              value={activeYear}
-              onChange={(event) => setYearFilter(event.target.value)}
-            >
-              <option value="all">전체</option>
-              {years.map((y) => (
-                <option key={y} value={String(y)}>
-                  {y}
-                </option>
-              ))}
-            </select>
-            <ChevronDownIcon className="year-select-caret" />
+
+          <div className="director-toolbar-right">
+            <div className="series-toolbar-meta">
+              <span className="detail-count">총 {filteredTotal}편</span>
+              {years.length > 0 && (
+                <span className="series-toolbar-sub">
+                  {oldestYear === newestYear
+                    ? `${newestYear}년`
+                    : `${oldestYear}~${newestYear}`}{" "}
+                  · {series.editions.length}개 회차
+                </span>
+              )}
+            </div>
+            <div className="year-filter">
+              <select
+                className="year-select"
+                aria-label="연도 선택"
+                value={activeYear}
+                onChange={(event) => setYearFilter(event.target.value)}
+              >
+                <option value="all">전체</option>
+                {years.map((y) => (
+                  <option key={y} value={String(y)}>
+                    {y}
+                  </option>
+                ))}
+              </select>
+              <ChevronDownIcon className="year-select-caret" />
+            </div>
           </div>
         </div>
 
-        {visibleYears.map((year) => {
-          const entries = getSeriesYearEntries(series, year);
+        {yearSections.length === 0 ? (
+          <div className="empty-msg">{emptyMessage}</div>
+        ) : (
+          yearSections.map(({ year, entries }) => {
           const editions = series.editions.filter((e) => e.year === year);
           const editionLabel = editions
             .map((e) => e.subtitle.split(" · ")[0])
@@ -295,8 +367,8 @@ export default function SeriesDetail({
                             ) : (
                               <CircleIcon className="state-btn-icon state-btn-icon-off" />
                             )}
-                            <span>본 영화</span>
-                          </button>
+                              <span>{w ? "본 영화" : "안 본 영화"}</span>
+                            </button>
                         </div>
                       </TrailerHoverArea>
 
@@ -327,7 +399,8 @@ export default function SeriesDetail({
               </div>
             </section>
           );
-        })}
+          })
+        )}
       </main>
 
       <SearchModal

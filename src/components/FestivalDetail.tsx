@@ -62,9 +62,9 @@ const FILTERS: {
   },
   {
     key: "unwatched",
-    label: "본 영화",
+    label: "안 본 영화",
     icon: "circle",
-    ariaLabel: "본 영화 중 체크하지 않은 작품만 보기",
+    ariaLabel: "안 본 영화 중 체크하지 않은 작품만 보기",
   },
 ];
 
@@ -279,7 +279,7 @@ export default function FestivalDetail({
                         ) : (
                           <CircleIcon className="state-btn-icon state-btn-icon-off" />
                         )}
-                        <span>본 영화</span>
+                        <span>{w ? "본 영화" : "안 본 영화"}</span>
                       </button>
                     </div>
                   </TrailerHoverArea>

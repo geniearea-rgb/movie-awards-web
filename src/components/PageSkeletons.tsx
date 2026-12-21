@@ -24,6 +24,7 @@ function TopbarSkeleton() {
           <span className="skel skel-radius-full" style={lineStyle(48, 30)} />
           <span className="skel skel-radius-full" style={lineStyle(72, 30)} />
           <span className="skel skel-radius-full" style={lineStyle(72, 30)} />
+          <span className="skel skel-radius-full" style={lineStyle(104, 30)} />
         </nav>
         <div className="topbar-actions">
           <span className="skel skel-radius-full" style={lineStyle(54, 24)} />
@@ -221,20 +222,6 @@ export function WatchedLoadingSkeleton() {
               <span className="skel skel-ring" />
             </div>
           ))}
-        </div>
-
-        {/* 찜 — /me 에서 옮겨 온 섹션 */}
-        <div
-          className="me-panel me-card-list watched-watchlist"
-          aria-hidden="true"
-        >
-          <div className="me-panel-head">
-            <span className="skel" style={lineStyle(40, 14)} />
-            <span className="skel" style={lineStyle(36, 11)} />
-          </div>
-          <ul className="me-row-list me-skel-rows">
-            {Array.from({ length: 2 }).map((_, i) => skelRow(i + 8))}
-          </ul>
         </div>
       </main>
     </>

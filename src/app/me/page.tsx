@@ -53,7 +53,7 @@ function fmt(n: number): string {
  * - 왼쪽 열(별점): 상단 [별점 분포 | 별점 작성률] (합친 너비 = 아래 폭) / 하단 별점 기록 TOP 10(더 보기 +10)
  * - 오른쪽 열(한줄평): 상단 한줄평 작성률(왼쪽 상단 행과 높이 일치) / 하단 한줄평 목록(더 보기 +10)
  * 좁은 화면에서는 별점 상단 → TOP 10 → 한줄평 작성률 → 한줄평 목록 순으로 1열로 쌓인다.
- * 찜(나중에 볼 영화)은 /watched 「본 영화」 페이지로 옮겼다.
+ * 찜(보고싶은 영화)은 `/watchlist` 페이지로 옮겼다.
  * 본 영화 통계(연도별·감독·영화제 정복률·회차 상세)도 /watched 에 있다.
  */
 export default async function MePage({ searchParams }: MePageProps) {

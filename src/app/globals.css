@@ -129,7 +129,7 @@ button {
   white-space: nowrap;
 }
 
-/* 상단바 대메뉴 3개 — 홈 / 본 영화 / 내 기록 (로고 오른쪽 · 활성 메뉴는 #262626 둥근 알약) */
+/* 상단바 대메뉴 4개 — 홈 / 본 영화 / 내 기록 / 보고싶은 영화 (로고 오른쪽 · 활성 메뉴는 #262626 둥근 알약) */
 .topnav {
   display: flex;
   align-items: center;
@@ -764,7 +764,7 @@ button {
   }
 }
 
-/* 모바일(≤760px): 상단바 1줄은 [로고 … 우측 요소], 대메뉴 3개는 아래 깔끔한 서브 내비 줄로 내린다 */
+/* 모바일(≤760px): 상단바 1줄은 [로고 … 우측 요소], 대메뉴 4개는 아래 깔끔한 서브 내비 줄로 내린다 */
 @media (max-width: 760px) {
   .topbar {
     height: auto;
@@ -803,6 +803,16 @@ button {
     height: 30px;
     padding: 0 12px;
     font-size: 13.5px;
+  }
+}
+/* 모바일(≤420px): 대메뉴 4개(홈·본 영화·내 기록·보고싶은 영화)가 한 줄에 겹침·잘림 없이 들어가게 */
+@media (max-width: 420px) {
+  .topbar .topnav {
+    gap: 2px;
+  }
+  .topbar .topnav-link {
+    padding: 0 9px;
+    font-size: 13px;
   }
 }
 
@@ -1757,27 +1767,31 @@ button {
   border: none;
   color: #111214;
 }
-/* ✔ 본 영화 — 어두운 검정 pill · #15FF00 초록 체크 원 · #15FF00 초록 글씨 */
+/* ✔ 본 영화 — 네온 그린(#15FF00) 바탕 · 검은 체크 원(원 검정, 체크 초록) · 검은 글씨 */
 .chip-watched {
-  background: #0f0f0f;
-  border-color: #1f1f1f;
-  color: var(--green);
+  background: var(--green-fill);
+  border-color: transparent;
+  color: #000000;
 }
 .chip-watched:hover {
-  border-color: rgba(21, 255, 0, 0.4);
+  border-color: transparent;
+  filter: brightness(1.06);
 }
 .chip-watched .chip-icon {
-  color: var(--green);
-  --check-mark: #0f0f0f;
+  color: #000000;
+  --check-mark: var(--green-fill);
 }
-/* ○ 본 영화 (체크 안 됨) — 검정 바탕 · 회색 빈 원 · 밝은 글씨 */
+/* ○ 안 본 영화 (체크 안 됨) — 어두운 바탕 · 회색 테두리 · 흰 글씨 · 회색 빈 원 */
 .chip-unwatched {
   background: #0f0f0f;
-  border-color: #1f1f1f;
+  border-color: #2e2e2e;
   color: #f5f5f5;
 }
+.chip-unwatched:hover {
+  border-color: #4a4a4a;
+}
 .chip-unwatched .chip-icon {
-  color: #6f6f6f;
+  color: #9a9a9a;
 }
 /* 선택된 필터 표시: 같은 계열의 바깥 링 */
 .chip.active {
@@ -1972,7 +1986,8 @@ button {
 .review-btn.has-review {
   color: var(--green);
 }
-/* 포스터 우측 하단 "본 영화" — 어두운 반투명 pill + 그린 포인트 (체크·미체크 동일 높이) */
+/* 포스터 우측 하단 "안 본 영화/본 영화" — 어두운 반투명 pill + 얇은 회색 테두리 (체크 시 #15FF00 채움)
+   체크 여부와 상관없이 같은 높이를 유지한다 */
 .poster-bottom .state-btn {
   box-sizing: border-box;
   /* 부모 .poster-bottom 은 빈틈 클릭 통과용 pointer-events: none 이라
@@ -1982,7 +1997,7 @@ button {
   min-height: var(--poster-ctl-h);
   padding: 0 11px 0 9px;
   gap: 5px;
-  border: 1px solid transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 999px;
   background: rgba(8, 8, 8, 0.72);
   -webkit-backdrop-filter: blur(4px);
@@ -1994,26 +2009,27 @@ button {
 }
 .poster-bottom .state-btn:hover {
   background: rgba(8, 8, 8, 0.84);
-  border-color: transparent;
+  border-color: rgba(255, 255, 255, 0.34);
 }
 .poster-bottom .state-btn .state-btn-icon {
   width: 17px;
   height: 17px;
 }
 .poster-bottom .state-btn .state-btn-icon-off {
-  color: #8a8a8a;
+  color: #a3a3a3;
 }
 .poster-bottom .state-btn.watched {
   border-color: transparent;
-  background: rgba(8, 8, 8, 0.72);
-  color: var(--green);
+  background: var(--green-fill);
+  color: #000000;
 }
 .poster-bottom .state-btn.watched:hover {
-  background: rgba(8, 8, 8, 0.84);
+  background: #12e600;
+  border-color: transparent;
 }
 .poster-bottom .state-btn.watched .state-btn-icon {
-  color: var(--green);
-  --check-mark: rgba(8, 8, 8, 0.95);
+  color: #000000;
+  --check-mark: var(--green-fill);
 }
 .poster-pill {
   display: block;
@@ -2145,7 +2161,7 @@ button {
   height: 36px;
   min-height: 36px;
   padding: 0 15px;
-  border: 1px solid #1e1e1e;
+  border: 1px solid #2e2e2e;
   border-radius: 999px;
   background: #0a0a0a;
   color: #f5f5f5;
@@ -2171,23 +2187,24 @@ button {
   height: 18px;
   flex-shrink: 0;
 }
-/* 체크 안 된 "○ 본 영화" — 회색 빈 원 */
+/* 체크 안 된 "○ 안 본 영화" — 회색 빈 원 */
 .state-btn .state-btn-icon-off {
-  color: #6f6f6f;
+  color: #a3a3a3;
 }
-/* 체크된 "✔ 본 영화" — 어두운 pill + #15FF00 초록 체크 원·글씨 (공용)
+/* 체크된 "✔ 본 영화" — #15FF00 초록 바탕 · 검은 체크 원(원 검정, 체크 초록) · 검은 글씨 (공용)
    테두리 두께도 미체크 버튼과 같은 1px 로 유지해 높이가 정확히 일치한다 */
 .state-btn.watched {
   border: 1px solid transparent;
-  background: #0f0f0f;
-  color: var(--green);
+  background: var(--green-fill);
+  color: #000000;
 }
 .state-btn.watched .state-btn-icon {
-  color: var(--green);
-  --check-mark: #0a0a0a;
+  color: #000000;
+  --check-mark: var(--green-fill);
 }
 .state-btn.watched:hover {
-  background: #161616;
+  background: #12e600;
+  border-color: transparent;
 }
 .state-btn:disabled {
   opacity: 0.6;
@@ -2408,7 +2425,7 @@ button {
     left: 8px;
     right: 8px;
     bottom: 8px;
-    gap: 4px;
+    gap: 3px;
   }
   .poster-pills {
     top: 8px;
@@ -2420,29 +2437,30 @@ button {
     font-size: 12.5px;
   }
   .poster-ctl-group {
-    gap: 4px;
+    gap: 3px;
   }
   .poster-bottom .rating-badge {
-    padding: 0 8px;
-    gap: 3px;
-    font-size: 12.5px;
+    padding: 0 6px;
+    gap: 2px;
+    font-size: 12px;
   }
   .poster-bottom .rating-badge-star {
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
   }
   .review-btn-icon {
     width: 14px;
     height: 14px;
   }
   .poster-bottom .state-btn {
-    padding: 0 9px 0 7px;
-    gap: 3px;
-    font-size: 11.5px;
+    padding: 0 7px 0 5px;
+    gap: 2px;
+    font-size: 11px;
+    letter-spacing: -0.03em;
   }
   .poster-bottom .state-btn .state-btn-icon {
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
   }
 }
 @container (max-width: 152px) {
@@ -4035,7 +4053,7 @@ button {
   width: 15px;
   height: 15px;
 }
-/* /me 체크 해제("✔ 본 영화") — 다른 페이지 `.state-btn.watched` 와 같은 pill · 초록 체크 원 · 초록 글씨.
+/* /me 체크 해제("✔ 본 영화") — 다른 페이지 `.state-btn.watched` 와 같은 pill · #15FF00 초록 바탕 · 검은 체크 원 · 검은 글씨.
    같은 줄의 별점 배지 · 연필 버튼과 높이(32px)를 픽셀 단위로 맞춘다. */
 .me-row-actions .uncheck-wrap {
   position: relative;
@@ -4049,17 +4067,16 @@ button {
   min-height: 32px;
   padding: 0 11px 0 9px;
   gap: 5px;
-  border: 1px solid #2c2c2c;
+  border: 1px solid #2e2e2e;
   border-radius: 999px;
   background: #1b1b1b;
-  color: var(--green);
+  color: #f5f5f5;
   font-size: 12.5px;
   letter-spacing: -0.01em;
 }
 .me-row-actions .me-watch-btn:hover {
-  border-color: rgba(21, 255, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.32);
   background: #222222;
-  opacity: 0.94;
 }
 .me-row-actions .me-watch-btn:active {
   transform: scale(0.96);
@@ -4075,8 +4092,21 @@ button {
 .me-row-actions .me-watch-btn .state-btn-icon {
   width: 16px;
   height: 16px;
-  color: var(--green);
-  --check-mark: #0b0b0b;
+  color: #a3a3a3;
+}
+.me-row-actions .me-watch-btn.watched {
+  border-color: transparent;
+  background: var(--green-fill);
+  color: #000000;
+}
+.me-row-actions .me-watch-btn.watched:hover {
+  border-color: transparent;
+  background: #12e600;
+  opacity: 1;
+}
+.me-row-actions .me-watch-btn.watched .state-btn-icon {
+  color: #000000;
+  --check-mark: var(--green-fill);
 }
 .me-row-actions .uncheck-error {
   position: absolute;
@@ -4092,15 +4122,15 @@ button {
   font-weight: 600;
   white-space: nowrap;
 }
-/* /me 찜하기 리스트 — `본 영화` 토글(미체크 = 흰 글자·회색 빈 원 / 체크 = #15FF00) */
+/* /me — `안 본 영화` 토글(미체크 = 흰 글자·회색 빈 원 / 체크 = #15FF00 채움·검은 글씨) */
 .me-row-actions .me-watch-btn:not(.watched) {
   color: #f5f5f5;
 }
 .me-row-actions .me-watch-btn:not(.watched) .state-btn-icon {
-  color: #8a8a8a;
+  color: #a3a3a3;
 }
 .me-row-actions .me-watch-btn:not(.watched):hover {
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.32);
   background: #222222;
   opacity: 1;
 }
@@ -4877,7 +4907,7 @@ button {
   min-height: 44px;
   padding: 0 18px;
   gap: 7px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 999px;
   background: rgba(6, 6, 6, 0.82);
   color: #f5f5f5;
@@ -4912,16 +4942,17 @@ button {
   height: 19px;
 }
 .hero-actions .hero-watch-btn.watched {
-  border-color: rgba(255, 255, 255, 0.08);
-  background: rgba(6, 6, 6, 0.82);
-  color: var(--green);
+  border-color: transparent;
+  background: var(--green-fill);
+  color: #000000;
 }
 .hero-actions .hero-watch-btn.watched .state-btn-icon {
-  color: var(--green);
-  --check-mark: rgba(6, 6, 6, 0.95);
+  color: #000000;
+  --check-mark: var(--green-fill);
 }
 .hero-actions .hero-watch-btn.watched:hover {
-  border-color: rgba(21, 255, 0, 0.45);
+  border-color: transparent;
+  background: #12e600;
 }
 
 /* 우측 5장 3D 커버플로우 (2026-12-21 첨부 시안 스타일)
@@ -5777,19 +5808,19 @@ button {
   width: 15px;
   height: 15px;
 }
-/* ✔/○ 본 영화 — 카드에서는 같은 높이의 pill 로 */
+/* ✔/○ 본 영화 — 카드에서는 같은 높이의 pill 로 (체크 시 #15FF00 채움 · 검은 글씨) */
 .director-card-controls .state-btn {
   height: var(--poster-ctl-h);
   min-height: var(--poster-ctl-h);
   padding: 0 13px 0 11px;
   gap: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   background: #0b0b0b;
   color: #ffffff;
   font-size: 13px;
 }
 .director-card-controls .state-btn:hover {
-  border-color: rgba(255, 255, 255, 0.32);
+  border-color: rgba(255, 255, 255, 0.34);
   background: #161616;
 }
 .director-card-controls .state-btn .state-btn-icon {
@@ -5797,20 +5828,20 @@ button {
   height: 17px;
 }
 .director-card-controls .state-btn .state-btn-icon-off {
-  color: #8a8a8a;
+  color: #a3a3a3;
 }
 .director-card-controls .state-btn.watched {
-  border-color: rgba(255, 255, 255, 0.14);
-  background: #0b0b0b;
-  color: var(--green);
+  border-color: transparent;
+  background: var(--green-fill);
+  color: #000000;
 }
 .director-card-controls .state-btn.watched:hover {
-  border-color: rgba(21, 255, 0, 0.4);
-  background: #101a0e;
+  border-color: transparent;
+  background: #12e600;
 }
 .director-card-controls .state-btn.watched .state-btn-icon {
-  color: var(--green);
-  --check-mark: #0b0b0b;
+  color: #000000;
+  --check-mark: var(--green-fill);
 }
 /* 찜하기 — 별점·연필·본 영화와 같은 높이의 원형 버튼 (찜 완료 시 노란 액센트 채움) */
 .director-card-controls .watchlist-btn-round {
