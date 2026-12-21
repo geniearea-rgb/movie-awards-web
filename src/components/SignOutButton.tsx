@@ -6,6 +6,7 @@ import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { clearPendingRatingCookie, clearRatingsCache } from "@/lib/ratings-sync";
 import { clearPendingReviewCookie, clearReviewsCache } from "@/lib/reviews-sync";
 import { clearWatchedSnapshot } from "@/lib/watched-sync";
+import { clearWatchlistSnapshot } from "@/lib/watchlist-sync";
 
 export default function SignOutButton() {
   const router = useRouter();
@@ -26,6 +27,7 @@ export default function SignOutButton() {
     clearPendingRatingCookie();
     clearReviewsCache();
     clearPendingReviewCookie();
+    clearWatchlistSnapshot();
     setBusy(false);
     router.push("/");
     router.refresh();

@@ -11,6 +11,7 @@ import type { ReviewMap } from "@/lib/reviews";
 import { useRatings } from "@/lib/use-ratings";
 import { useReviews } from "@/lib/use-reviews";
 import { useWatched } from "@/lib/use-watched";
+import { useWatchlist } from "@/lib/use-watchlist";
 import { ArrowLeftIcon, CheckCircleIcon, CircleIcon, SearchIcon } from "./icons";
 import DirectorNames from "./DirectorNames";
 import FloatingBackButton from "./FloatingBackButton";
@@ -22,6 +23,7 @@ import { TrailerButton, TrailerHoverArea } from "./TrailerPlayer";
 import SearchModal from "./SearchModal";
 import SignOutButton from "./SignOutButton";
 import UserProgressWidget from "./UserProgressWidget";
+import WatchlistButton from "./WatchlistButton";
 
 type Props = {
   festival: Festival;
@@ -31,6 +33,8 @@ type Props = {
   initialRatings: RatingMap;
   /** 로그인 사용자의 개인 한줄평 (movie_id -> comment) */
   initialReviews: ReviewMap;
+  /** 로그인 사용자가 찜한(나중에 볼) 영화 ID */
+  initialWatchlist: string[];
   /** 로그인 사용자의 전체 고유 영화 중 본 영화 수 (서버 계산) */
   initialOverallDone: number;
   /** 전체 고유 영화 수 */
@@ -68,6 +72,7 @@ export default function FestivalDetail({
   initialWatched,
   initialRatings,
   initialReviews,
+  initialWatchlist,
   initialOverallDone,
   overallTotal,
   isLoggedIn,
@@ -91,7 +96,13 @@ export default function FestivalDetail({
     setReview,
     toast: reviewToast,
   } = useReviews(initialReviews, isLoggedIn);
-  const activeToast = toast ?? ratingToast ?? reviewToast;
+  const {
+    watchlist,
+    pendingIds: watchlistPendingIds,
+    toggleWatchlist,
+    toast: watchlistToast,
+  } = useWatchlist(initialWatchlist, isLoggedIn);
+  const activeToast = toast ?? ratingToast ?? reviewToast ?? watchlistToast;
 
   // 이 영화제에서 체크를 바꾼 만큼 헤더의 전체 정복률도 함께 움직인다.
   const overallDone = Math.max(
@@ -271,15 +282,23 @@ export default function FestivalDetail({
                   </TrailerHoverArea>
 
                   <div className="poster-info">
-                    <p className="poster-director">
-                      <DirectorNames meta={m.meta} />
-                    </p>
-                    {year && <p className="poster-year">{year}</p>}
-                    {formatAwards(m.awards) && (
-                      <p className="poster-awards">
-                        {formatAwards(m.awards)}
+                    <div className="poster-info-text">
+                      <p className="poster-director">
+                        <DirectorNames meta={m.meta} />
                       </p>
-                    )}
+                      {year && <p className="poster-year">{year}</p>}
+                      {formatAwards(m.awards) && (
+                        <p className="poster-awards">
+                          {formatAwards(m.awards)}
+                        </p>
+                      )}
+                    </div>
+                    <WatchlistButton
+                      movieTitle={m.title}
+                      active={watchlist.has(m.id)}
+                      busy={watchlistPendingIds.has(m.id)}
+                      onToggle={() => toggleWatchlist(m.id)}
+                    />
                   </div>
                 </article>
               );

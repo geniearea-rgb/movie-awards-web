@@ -12,6 +12,9 @@
   --green-fill: #15ff00;
   --green-soft: rgba(21, 255, 0, 0.12);
   --green-border: rgba(21, 255, 0, 0.45);
+  /* 찜하기(나중에 볼 영화) — 별·트로피 골드와 어울리는 노란 액센트 */
+  --watch: #ffbe0b;
+  --watch-bright: #ffd34d;
   /* 도넛 게이지: 체크 전 트랙 #111111 70% · 본 영화 호 #15FF00 (Figma 52.27×52.27) */
   --gauge-track: rgba(17, 17, 17, 0.7);
   --blue: #2d5afe;
@@ -140,7 +143,7 @@ button {
   gap: 6px;
   margin-right: 4px;
   color: var(--hint);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -151,8 +154,8 @@ button {
   color: #dfe5ff;
 }
 .login-hint-icon {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
   color: var(--blue-bright);
   --check-mark: #ffffff;
@@ -161,9 +164,9 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  /* 검색 원형 버튼 80% (30px → 24px) */
-  width: 24px;
-  height: 24px;
+  /* 검색 원형 버튼 80% 축소(30px → 24px)에서 +4px 확대 (28px) */
+  width: 28px;
+  height: 28px;
   padding: 0;
   flex-shrink: 0;
   border: 1px solid rgba(255, 255, 255, 0.06);
@@ -180,24 +183,24 @@ button {
   transform: scale(0.94);
 }
 .icon-btn-glyph {
-  width: 13px;
-  height: 13px;
+  width: 17px;
+  height: 17px;
 }
 .login-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  /* Login/Logout 버튼 80% (28px → 23px) */
-  height: 23px;
-  min-height: 23px;
-  padding: 0 10px;
+  /* Login/Logout 버튼 80% 축소(28px → 23px)에서 +2px 글자·높이 보정 (27px) */
+  height: 27px;
+  min-height: 27px;
+  padding: 0 12px;
   /* 원래 파란 Login 버튼 색 복원 (2b757af 이전: --blue #2d5afe · border 없음 · 흰 글자) */
   border: none;
   border-radius: 999px;
   background: var(--blue);
   color: #ffffff;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -217,15 +220,15 @@ button {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  /* Login/Logout 버튼 80% (28px → 23px) */
-  height: 23px;
-  min-height: 23px;
-  padding: 0 10px;
+  /* Login/Logout 버튼 80% 축소(28px → 23px)에서 +2px 글자·높이 보정 (27px) */
+  height: 27px;
+  min-height: 27px;
+  padding: 0 12px;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 999px;
   background: #1d1d1d;
   color: #f0f0f0;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   font-family: inherit;
   line-height: 1;
@@ -305,7 +308,7 @@ button {
 }
 .user-progress-name {
   min-width: 0;
-  font-size: 12.5px;
+  font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -318,14 +321,14 @@ button {
 .user-progress-bar {
   position: relative;
   display: block;
-  /* 게이지 바 80% (212×16 → 170×13) */
+  /* 게이지 바 80% (212×16 → 170px) — 안쪽 숫자 +2px에 맞춰 높이 13→16px */
   width: 170px;
   flex: 0 0 170px;
-  height: 13px;
+  height: 16px;
   border-radius: 999px;
   background: #444444;
   /* 안쪽 숫자 크기 기준으로 필 최소 너비(ch·em)가 계산된다 */
-  font-size: 11px;
+  font-size: 13px;
   overflow: hidden;
 }
 .user-progress-fill {
@@ -375,7 +378,7 @@ button {
 }
 .user-progress-pct {
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: -0.01em;
   line-height: 1;
@@ -461,18 +464,18 @@ button {
   }
   .login-cta,
   .logout-btn {
-    height: 22px;
-    min-height: 22px;
-    padding: 0 9px;
-    font-size: 11px;
+    height: 26px;
+    min-height: 26px;
+    padding: 0 11px;
+    font-size: 13px;
   }
   .icon-btn {
-    width: 23px;
-    height: 23px;
+    width: 27px;
+    height: 27px;
   }
   .icon-btn-glyph {
-    width: 12px;
-    height: 12px;
+    width: 16px;
+    height: 16px;
   }
   .topbar-actions {
     gap: 6px;
@@ -489,8 +492,8 @@ button {
   .user-progress-bar {
     width: 120px;
     flex-basis: 120px;
-    height: 12px;
-    font-size: 10.5px;
+    height: 15px;
+    font-size: 12.5px;
   }
   .user-progress-done {
     left: 6px;
@@ -499,7 +502,7 @@ button {
     right: 6px;
   }
   .user-progress-pct {
-    font-size: 11px;
+    font-size: 13px;
   }
   .user-avatar {
     width: 19px;
@@ -509,7 +512,7 @@ button {
     font-size: 9px;
   }
   .user-progress-name {
-    font-size: 11px;
+    font-size: 13px;
   }
   .back-link-text,
   .detail-title {
@@ -563,8 +566,8 @@ button {
   .user-progress-bar {
     width: 88px;
     flex-basis: 88px;
-    height: 11px;
-    font-size: 10px;
+    height: 13px;
+    font-size: 12px;
   }
   .user-progress-done {
     left: 6px;
@@ -573,7 +576,7 @@ button {
     right: 6px;
   }
   .user-progress-pct {
-    font-size: 10px;
+    font-size: 12px;
   }
   .user-avatar {
     width: 18px;
@@ -581,18 +584,18 @@ button {
   }
   .logout-btn,
   .login-cta {
-    height: 21px;
-    min-height: 21px;
-    padding: 0 8px;
-    font-size: 10.5px;
+    height: 25px;
+    min-height: 25px;
+    padding: 0 10px;
+    font-size: 12.5px;
   }
   .icon-btn {
-    width: 21px;
-    height: 21px;
+    width: 25px;
+    height: 25px;
   }
   .icon-btn-glyph {
-    width: 11px;
-    height: 11px;
+    width: 15px;
+    height: 15px;
   }
   .back-link-text,
   .detail-title {
@@ -629,10 +632,10 @@ button {
   .user-progress-bar {
     width: 70px;
     flex-basis: 70px;
-    font-size: 9.5px;
+    font-size: 11.5px;
   }
   .user-progress-pct {
-    font-size: 9.5px;
+    font-size: 11.5px;
   }
   .user-avatar {
     width: 16px;
@@ -643,16 +646,16 @@ button {
   }
   .logout-btn,
   .login-cta {
-    padding: 0 6px;
-    font-size: 10px;
+    padding: 0 8px;
+    font-size: 12px;
   }
   .icon-btn {
-    width: 19px;
-    height: 19px;
+    width: 23px;
+    height: 23px;
   }
   .icon-btn-glyph {
-    width: 10px;
-    height: 10px;
+    width: 14px;
+    height: 14px;
   }
 }
 @media (max-width: 370px) {
@@ -680,16 +683,16 @@ button {
   }
   .logout-btn,
   .login-cta {
-    padding: 0 5px;
-    font-size: 9.5px;
+    padding: 0 6px;
+    font-size: 11.5px;
   }
   .icon-btn {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
   }
   .icon-btn-glyph {
-    width: 10px;
-    height: 10px;
+    width: 12px;
+    height: 12px;
   }
 }
 
@@ -1919,15 +1922,25 @@ button {
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
-/* 포스터 아래 메타 3줄: 감독명 / 연도 / 수상내역 (긴 수상명도 자연스럽게 줄바꿈) */
+/* 포스터 아래 메타 3줄 + 오른쪽 끝 찜하기 아이콘 (감독명 / 연도 / 수상내역) */
 .poster-info {
   --poster-credit-size: 13.5px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  margin-top: 10px;
+  padding: 0 3px;
+}
+.poster-info-text {
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0;
-  margin-top: 10px;
-  padding: 0 3px;
 }
 .poster-director {
   margin: 0;
@@ -1956,6 +1969,60 @@ button {
   color: #8f8f8f;
   white-space: normal;
   overflow-wrap: anywhere;
+}
+/* ---- 찜하기(나중에 볼 영화) — 책갈피 + 우하단 시계 아이콘 버튼 ---- */
+.watchlist-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f5f5f5;
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 150ms ease-out, background-color 150ms ease-out,
+    border-color 150ms ease-out, transform 120ms ease-out;
+}
+.watchlist-glyph {
+  display: block;
+  width: 26px;
+  height: 26px;
+  --watch-hand: #0f0f0f;
+}
+.watchlist-btn:hover {
+  color: var(--watch-bright);
+}
+.watchlist-btn:active {
+  transform: scale(0.92);
+}
+.watchlist-btn:focus-visible {
+  outline: 2px solid var(--watch);
+  outline-offset: 2px;
+}
+.watchlist-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+/* 찜 완료 — 책갈피·시계를 #ffbe0b 노란 액센트로 채운다 (호버 시 살짝 밝아짐) */
+.watchlist-btn.active {
+  color: var(--watch);
+  --watch-fill: currentColor;
+}
+.watchlist-btn.active:hover {
+  color: var(--watch-bright);
+}
+/* 포스터 카드 메타 영역 오른쪽 끝 — 세로 중앙 정렬, 투명 배경 아이콘 */
+.watchlist-btn-poster {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+}
+.watchlist-btn-poster .watchlist-glyph {
+  width: 28px;
+  height: 28px;
 }
 .state-btn {
   display: inline-flex;
@@ -3758,12 +3825,14 @@ button {
   padding: 7px 14px 7px 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   transition: background-color 120ms ease-out;
+  --watch-ring: #0d0d0d;
 }
 .me-row:first-child {
   border-top: 0;
 }
 .me-row:hover {
   background: rgba(255, 255, 255, 0.025);
+  --watch-ring: #131313;
 }
 .me-row-poster {
   display: block;
@@ -3912,6 +3981,56 @@ button {
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
+}
+/* /me 찜하기 리스트 — `본 영화` 토글(미체크 = 흰 글자·회색 빈 원 / 체크 = #15FF00) */
+.me-row-actions .me-watch-btn:not(.watched) {
+  color: #f5f5f5;
+}
+.me-row-actions .me-watch-btn:not(.watched) .state-btn-icon {
+  color: #8a8a8a;
+}
+.me-row-actions .me-watch-btn:not(.watched):hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: #222222;
+  opacity: 1;
+}
+/* /me 찜하기 리스트 — `찜 해제` pill (노란 책갈피·시계 + 글자) */
+.me-row-actions .watchlist-btn-pill {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 11px 0 9px;
+  gap: 5px;
+  border: 1px solid #2c2c2c;
+  border-radius: 999px;
+  background: #1b1b1b;
+  color: var(--watch);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  --watch-ring: #1b1b1b;
+  --watch-hand: #1b1b1b;
+}
+.me-row-actions .watchlist-btn-pill .watchlist-glyph {
+  width: 17px;
+  height: 17px;
+}
+.me-row-actions .watchlist-btn-pill:hover {
+  border-color: rgba(255, 190, 11, 0.42);
+  background: #222222;
+  color: var(--watch-bright);
+  --watch-ring: #222222;
+  --watch-hand: #222222;
+}
+.me-row-actions .watchlist-btn-pill:active {
+  transform: scale(0.96);
+}
+.me-row-actions .watchlist-btn-pill:focus-visible {
+  outline: 2px solid var(--watch);
+  outline-offset: 2px;
+}
+.me-row-actions .watchlist-btn-pill:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 /* ---- 연도별 영화제 회차 상세 ---- */
@@ -4176,6 +4295,9 @@ button {
     margin-top: 4px;
   }
   .me-row-actions .uncheck-wrap {
+    margin-left: auto;
+  }
+  .me-row-actions .watchlist-btn-pill {
     margin-left: auto;
   }
   .me-row-title {
@@ -5382,6 +5504,7 @@ button {
 }
 .director-card {
   --poster-ctl-h: 34px;
+  --watch-ring: #121212;
   display: flex;
   align-items: stretch;
   gap: 18px;
@@ -5394,6 +5517,7 @@ button {
     box-shadow 180ms ease-out;
 }
 .director-card:hover {
+  --watch-ring: #151515;
   border-color: rgba(255, 255, 255, 0.22);
   background: #151515;
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
@@ -5577,6 +5701,39 @@ button {
 .director-card-controls .state-btn.watched .state-btn-icon {
   color: var(--green);
   --check-mark: #0b0b0b;
+}
+/* 찜하기 — 별점·연필·본 영화와 같은 높이의 원형 버튼 (찜 완료 시 노란 액센트 채움) */
+.director-card-controls .watchlist-btn-round {
+  width: var(--poster-ctl-h);
+  height: var(--poster-ctl-h);
+  min-height: var(--poster-ctl-h);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: #0b0b0b;
+  color: #ffffff;
+  --watch-ring: #0b0b0b;
+  --watch-hand: #0b0b0b;
+}
+.director-card-controls .watchlist-btn-round .watchlist-glyph {
+  width: 19px;
+  height: 19px;
+}
+.director-card-controls .watchlist-btn-round:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: #161616;
+  color: var(--watch-bright);
+  --watch-ring: #161616;
+  --watch-hand: #161616;
+}
+.director-card-controls .watchlist-btn-round.active {
+  color: var(--watch);
+}
+.director-card-controls .watchlist-btn-round.active:hover {
+  border-color: rgba(255, 190, 11, 0.45);
+  background: #1a1508;
+  color: var(--watch-bright);
+  --watch-ring: #1a1508;
+  --watch-hand: #1a1508;
 }
 
 /* ============================================================
@@ -5872,6 +6029,10 @@ button {
   .director-card-controls .review-btn-icon {
     width: 14px;
     height: 14px;
+  }
+  .director-card-controls .watchlist-btn-round .watchlist-glyph {
+    width: 17px;
+    height: 17px;
   }
   .trailer-btn-row {
     padding: 0 11px 0 10px;

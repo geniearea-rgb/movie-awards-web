@@ -9,6 +9,7 @@ import MeDashboard, {
   type MeYearBar,
 } from "@/components/MeDashboard";
 import MeMovieList, { type MeMovieItem } from "@/components/MeMovieList";
+import MeWatchlist from "@/components/MeWatchlist";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
 import SeriesRingGrid, {
   type SeriesRingItem,
@@ -34,6 +35,7 @@ import {
 import { directorHref, parseDirectors, parseMeta } from "@/lib/meta";
 import { getMovieRatings } from "@/lib/ratings";
 import { getMovieReviews } from "@/lib/reviews";
+import { getWatchlistMovieIds } from "@/lib/watchlist";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import {
   getCurrentUser,
@@ -71,11 +73,12 @@ export default async function MePage({ searchParams }: MePageProps) {
   }
 
   const displayName = getUserDisplayName(user);
-  // 세 테이블 조회는 서로 독립적이라 한 번에 병렬로 보낸다 (순차 대기 3번 → 1번)
-  const [watchedIds, ratings, reviews] = await Promise.all([
+  // 테이블 조회는 서로 독립적이라 한 번에 병렬로 보낸다 (순차 대기 → 1번)
+  const [watchedIds, ratings, reviews, watchlistIds] = await Promise.all([
     getWatchedMovieIds(supabase, user.id),
     getMovieRatings(supabase, user.id),
     getMovieReviews(supabase, user.id),
+    getWatchlistMovieIds(supabase, user.id),
   ]);
   const watched = new Set(watchedIds);
 
@@ -166,6 +169,29 @@ export default async function MePage({ searchParams }: MePageProps) {
   });
 
   const watchedCount = watchedMovies.length;
+
+  // 찜하기(나중에 볼 영화) — 실제 watchlist 테이블에 저장된 영화만, 영화제 카드에 실린 순서대로 1편씩
+  const allMovieIdSet = new Set(allMovieIds);
+  const validWatchlistIds = watchlistIds.filter((id) => allMovieIdSet.has(id));
+  const watchlistIdSet = new Set(validWatchlistIds);
+  const seenWatchlist = new Set<string>();
+  const watchlistItems: MeMovieItem[] = [];
+  if (watchlistIdSet.size > 0) {
+    for (const festival of sortedFestivals) {
+      for (const movie of festival.movies) {
+        if (!watchlistIdSet.has(movie.id) || seenWatchlist.has(movie.id)) continue;
+        seenWatchlist.add(movie.id);
+        const lightFestival: PosterFestival = {
+          id: festival.id,
+          shortTitle: festival.shortTitle,
+          date: festival.date,
+          trophy: festival.trophy,
+        };
+        watchlistItems.push({ movie, festival: lightFestival });
+      }
+    }
+  }
+  const watchlistCount = watchlistItems.length;
 
   // ---- 대시보드 통계: 모두 실제 기록·실제 영화 메타에서만 계산 ----
   const ratedCount = watchedMovies.filter(
@@ -341,6 +367,16 @@ export default async function MePage({ searchParams }: MePageProps) {
             initialReviews={reviews}
           />
         )}
+
+        <h2 className="section-title">
+          찜하기
+          <span className="section-count">{watchlistCount}편</span>
+        </h2>
+        <MeWatchlist
+          items={watchlistItems}
+          initialWatchlist={validWatchlistIds}
+          initialWatched={watchedIds}
+        />
 
         <YearProgressList
           years={yearGroups}

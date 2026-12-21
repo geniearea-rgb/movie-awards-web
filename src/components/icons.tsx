@@ -109,6 +109,38 @@ export function StarIcon({ className }: IconProps) {
   );
 }
 
+/**
+ * 찜하기(나중에 볼 영화) — 책갈피 + 우하단 작은 시계.
+ * - 미찜: 빨간 포인트 없이 현재 글자색(currentColor) 라인 책갈피 + 채운 시계
+ * - 찜 완료(.watchlist-btn.active): --watch-fill: currentColor 로 책갈피·시계를
+ *   노란 액센트(#ffbe0b)로 꽉 채운다. 시계 바늘은 어두운 색(--watch-hand)으로 파냄.
+ */
+export function BookmarkClockIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M16.2 12.5V5.6a2.4 2.4 0 0 0-2.4-2.4H6.8a2.2 2.2 0 0 0-2.2 2.2v15l4.6-4.8 3.1 2.2"
+        fill="var(--watch-fill, none)"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* 시계 주변을 배경색으로 살짝 파내 책갈피 선과 겹치지 않게 한다 */}
+      <circle cx="17.7" cy="17.3" r="4.9" fill="var(--watch-ring, #0f0f0f)" />
+      <circle cx="17.7" cy="17.3" r="3.9" fill="currentColor" />
+      <path
+        d="M17.7 15.1v2.4h1.7"
+        fill="none"
+        stroke="var(--watch-hand, #0f0f0f)"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function ArrowLeftIcon({ className }: IconProps) {
   return (
     <svg

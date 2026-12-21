@@ -5,6 +5,7 @@ import { getAllMovieIds } from "@/data/festivals";
 import { getSeries } from "@/lib/festival-series";
 import { getMovieRatings } from "@/lib/ratings";
 import { getMovieReviews } from "@/lib/reviews";
+import { getWatchlistMovieIds } from "@/lib/watchlist";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import {
   getCurrentUser,
@@ -44,11 +45,15 @@ export default async function AwardSeriesPage({ params }: PageProps) {
   const watchedIds = await getWatchedMovieIds(supabase, user?.id ?? null);
   const ratings = await getMovieRatings(supabase, user?.id ?? null);
   const reviews = await getMovieReviews(supabase, user?.id ?? null);
+  const watchlistIds = await getWatchlistMovieIds(supabase, user?.id ?? null);
 
   // 헤더 정복률과 클라이언트 동기화가 영화제 상세와 같은 기준을 쓰도록
   // 이 영화제뿐 아니라 로그인 사용자가 체크한 전체 유효 영화 ID 를 넘긴다.
   const allMovieIds = new Set(getAllMovieIds());
   const validWatched = watchedIds.filter((movieId) =>
+    allMovieIds.has(movieId)
+  );
+  const validWatchlist = watchlistIds.filter((movieId) =>
     allMovieIds.has(movieId)
   );
 
@@ -58,6 +63,7 @@ export default async function AwardSeriesPage({ params }: PageProps) {
       initialWatched={validWatched}
       initialRatings={ratings}
       initialReviews={reviews}
+      initialWatchlist={validWatchlist}
       initialOverallDone={validWatched.length}
       overallTotal={allMovieIds.size}
       isLoggedIn={user !== null}
