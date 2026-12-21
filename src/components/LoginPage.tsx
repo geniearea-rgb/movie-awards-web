@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { startOAuthLogin } from "@/lib/auth-client";
 import { SUPABASE_CONFIG_HELP } from "@/lib/supabase/config";
 import { ArrowLeftIcon, GoldTrophyIcon, GoogleIcon } from "./icons";
+import TopNav from "./TopNav";
 
 type Notice = { kind: "config" } | { kind: "error"; text: string } | null;
 
@@ -64,10 +65,13 @@ export default function LoginPage() {
             <ArrowLeftIcon className="glyph" />
             <span className="back-link-text">로그인</span>
           </button>
-          <Link href="/" className="brand" aria-label="AWARDSEEN 홈으로">
-            <GoldTrophyIcon className="brand-icon" />
-            <span className="brand-name">AWARDSEEN</span>
-          </Link>
+          <div className="topnav-right">
+            <Link href="/" className="brand" aria-label="AWARDSEEN 홈으로">
+              <GoldTrophyIcon className="brand-icon" />
+              <span className="brand-name">AWARDSEEN</span>
+            </Link>
+            <TopNav isLoggedIn={false} />
+          </div>
         </div>
       </header>
 

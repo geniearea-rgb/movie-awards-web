@@ -1,0 +1,276 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import FloatingBackButton from "@/components/FloatingBackButton";
+import {
+  MeRankPanels,
+  MeYearPanel,
+  WatchedKpiStrip,
+  type MeTopDirector,
+  type MeTopSeries,
+  type MeYearBar,
+} from "@/components/MeDashboard";
+import ScrollToTopButton from "@/components/ScrollToTopButton";
+import SeriesRingGrid, {
+  type SeriesRingItem,
+} from "@/components/SeriesRingGrid";
+import SignOutButton from "@/components/SignOutButton";
+import TopNav from "@/components/TopNav";
+import YearProgressList, {
+  type YearGroupItem,
+} from "@/components/YearProgressList";
+import { GoldTrophyIcon } from "@/components/icons";
+import {
+  FESTIVALS,
+  getAllMovieIds,
+  getFestivalsSorted,
+  type Festival,
+  type Movie,
+} from "@/data/festivals";
+import {
+  FESTIVAL_SERIES,
+  countSeriesWatched,
+} from "@/lib/festival-series";
+import { directorHref, parseDirectors, parseMeta } from "@/lib/meta";
+import { getSupabaseServerClient } from "@/lib/supabase/server";
+import {
+  getCurrentUser,
+  getUserDisplayName,
+  getWatchedMovieIds,
+} from "@/lib/watched";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+export const metadata: Metadata = {
+  title: "본 영화 · AWARDSEEN",
+};
+
+function fmt(n: number): string {
+  return n.toLocaleString("ko-KR");
+}
+
+function releaseYear(meta: string): number | null {
+  const y = Number(parseMeta(meta).year);
+  return Number.isInteger(y) && y > 0 ? y : null;
+}
+
+/**
+ * /watched — 「본 영화」 페이지.
+ * /me 에서 시청·통계 섹션만 분리해 아래 순서로 보여 준다.
+ * 1) 본 영화 요약(총 본 영화 수 · 정복률 · 100% 완주 회차)
+ * 2) 연도별 본 영화
+ * 3) 많이 본 감독
+ * 4) 상위 본 영화제
+ * 5) 영화제별 정복률 (SeriesRingGrid)
+ * 6) 연도별 영화제 회차 상세 (YearProgressList)
+ * 비로그인 접근은 기존 /me 와 같은 정책으로 /login 으로 보낸다.
+ */
+export default async function WatchedPage() {
+  const supabase = await getSupabaseServerClient();
+  const user = await getCurrentUser(supabase);
+
+  if (!user) {
+    redirect("/login");
+  }
+
+  const displayName = getUserDisplayName(user);
+  const watchedIds = await getWatchedMovieIds(supabase, user.id);
+  const watched = new Set(watchedIds);
+
+  const allMovieIds = getAllMovieIds();
+  const doneUnique = allMovieIds.filter((id) => watched.has(id)).length;
+  const totalUnique = allMovieIds.length;
+  const totalPct =
+    totalUnique > 0 ? Math.round((doneUnique / totalUnique) * 100) : 0;
+
+  const sortedFestivals = getFestivalsSorted();
+
+  const festivalProgress = sortedFestivals.map((festival) => {
+    const done = festival.movies.filter((m) => watched.has(m.id)).length;
+    const total = festival.movies.length;
+    return {
+      festival,
+      done,
+      total,
+      pct: total > 0 ? Math.round((done / total) * 100) : 0,
+    };
+  });
+
+  // 100% 완주한 영화제 회차 수 (실제 회차 단위 — 상단 KPI)
+  const completeEditions = festivalProgress.filter(
+    (p) => p.total > 0 && p.done === p.total
+  ).length;
+
+  // 연도별 회차 그룹 (YearProgressList 에서 최근 5개 연도만 표시하고 각 연도는 접힌 상태로 시작)
+  const yearGroups: YearGroupItem[] = [];
+  for (const item of festivalProgress) {
+    const year = item.festival.year;
+    const entry = {
+      id: item.festival.id,
+      shortTitle: item.festival.shortTitle,
+      subtitle: item.festival.subtitle,
+      done: item.done,
+      total: item.total,
+      pct: item.pct,
+    };
+    const existing = yearGroups.find((g) => g.year === year);
+    if (existing) {
+      existing.done += item.done;
+      existing.total += item.total;
+      existing.items.push(entry);
+    } else {
+      yearGroups.push({
+        year,
+        done: item.done,
+        total: item.total,
+        items: [entry],
+      });
+    }
+  }
+
+  // 본 영화를 한 번만 나오게 묶고, 어느 영화제에 올랐는지 함께 표시
+  // 영화 ID → 영화제 목록을 한 번만 훑어 미리 만들어 둔다 (본 영화마다 전체 영화제를 다시 훑지 않도록)
+  const festivalsByMovie = new Map<string, Festival[]>();
+  for (const festival of sortedFestivals) {
+    for (const movie of festival.movies) {
+      if (!watched.has(movie.id)) continue;
+      const list = festivalsByMovie.get(movie.id);
+      if (list) list.push(festival);
+      else festivalsByMovie.set(movie.id, [festival]);
+    }
+  }
+  const watchedMovies: { movie: Movie; festivals: Festival[] }[] = [];
+  const seen = new Set<string>();
+  for (const festival of sortedFestivals) {
+    for (const movie of festival.movies) {
+      if (!watched.has(movie.id) || seen.has(movie.id)) continue;
+      seen.add(movie.id);
+      watchedMovies.push({
+        movie,
+        festivals: festivalsByMovie.get(movie.id) ?? [festival],
+      });
+    }
+  }
+
+  const watchedCount = watchedMovies.length;
+
+  // 연도별 본 영화
+  const yearCount = new Map<number, number>();
+  for (const { movie } of watchedMovies) {
+    const y = releaseYear(movie.meta);
+    if (y === null) continue;
+    yearCount.set(y, (yearCount.get(y) ?? 0) + 1);
+  }
+  const yearBars: MeYearBar[] = [];
+  if (yearCount.size > 0) {
+    const years = [...yearCount.keys()];
+    const minYear = Math.min(...years);
+    const maxYear = Math.max(...years);
+    for (let y = minYear; y <= maxYear; y += 1) {
+      yearBars.push({ year: y, count: yearCount.get(y) ?? 0 });
+    }
+  }
+
+  // 많이 본 감독 TOP 10 (감독 이름 → /director/[slug] 링크)
+  const directorCount = new Map<string, number>();
+  for (const { movie } of watchedMovies) {
+    for (const name of parseDirectors(movie.meta).names) {
+      directorCount.set(name, (directorCount.get(name) ?? 0) + 1);
+    }
+  }
+  const topDirectors: MeTopDirector[] = [...directorCount.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko"))
+    .slice(0, 10)
+    .map(([name, count]) => ({ name, count, href: directorHref(name) }));
+
+  // 영화제 시리즈별 정복률 (17개 — SVG 원형 링 그리드)
+  const seriesProgress: SeriesRingItem[] = FESTIVAL_SERIES.map((series) => {
+    const done = countSeriesWatched(series, watched);
+    const total = series.total;
+    return {
+      slug: series.slug,
+      name: series.name,
+      shortLabel: series.shortLabel,
+      done,
+      total,
+      pct: total > 0 ? Math.round((done / total) * 100) : 0,
+    };
+  });
+
+  // 상위 본 영화제 TOP 6 (본 영화가 있는 영화제만, 많이 본 순)
+  const topSeries: MeTopSeries[] = seriesProgress
+    .filter((s) => s.done > 0)
+    .sort(
+      (a, b) =>
+        b.done - a.done || b.pct - a.pct || a.name.localeCompare(b.name, "ko")
+    )
+    .slice(0, 6)
+    .map(({ slug, name, done, total, pct }) => ({
+      slug,
+      name,
+      done,
+      total,
+      pct,
+    }));
+
+  // PosterFestival 타입은 MeMovieItem 등 기존 목록 컴포넌트와의 호환을 위해 유지 (여기서는 미사용)
+  return (
+    <>
+      <header className="topbar">
+        <div className="topbar-inner">
+          <Link href="/" className="brand" aria-label="AWARDSEEN 홈으로">
+            <GoldTrophyIcon className="brand-icon" />
+            <span className="brand-name">AWARDSEEN</span>
+          </Link>
+
+          <TopNav isLoggedIn />
+
+          <div className="topbar-actions">
+            <SignOutButton />
+          </div>
+        </div>
+      </header>
+
+      <main className="wrap me-wrap watched-wrap">
+        <h1 className="sr-only">본 영화</h1>
+
+        <div className="me-dash">
+          {/* 1) 상단 본 영화 요약 — 총 본 영화 수 · 정복률 · 100% 완주 회차 */}
+          <WatchedKpiStrip
+            displayName={displayName}
+            doneUnique={doneUnique}
+            totalUnique={totalUnique}
+            totalPct={totalPct}
+            completeEditions={completeEditions}
+            totalEditions={FESTIVALS.length}
+          />
+
+          {/* 2) 연도별 본 영화 */}
+          <MeYearPanel yearBars={yearBars} watchedCount={watchedCount} />
+
+          {/* 3) 많이 본 감독 · 4) 상위 본 영화제 */}
+          <MeRankPanels topDirectors={topDirectors} topSeries={topSeries} />
+        </div>
+
+        {/* 5) 영화제별 정복률 */}
+        <h2 className="section-title">
+          영화제별 정복률
+          <span className="section-count">
+            {FESTIVAL_SERIES.length}개 영화제 · {fmt(watchedCount)}편 기준
+          </span>
+        </h2>
+        <SeriesRingGrid items={seriesProgress} />
+
+        {/* 6) 연도별 영화제 회차 상세 */}
+        <YearProgressList
+          years={yearGroups}
+          totalEditions={FESTIVALS.length}
+        />
+      </main>
+
+      <ScrollToTopButton />
+      <FloatingBackButton />
+    </>
+  );
+}

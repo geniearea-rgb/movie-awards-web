@@ -22,6 +22,7 @@ import ScrollToTopButton from "./ScrollToTopButton";
 import { TrailerButton, TrailerHoverArea } from "./TrailerPlayer";
 import SearchModal from "./SearchModal";
 import SignOutButton from "./SignOutButton";
+import TopNav from "./TopNav";
 import UserProgressWidget from "./UserProgressWidget";
 import WatchlistButton from "./WatchlistButton";
 
@@ -153,6 +154,8 @@ export default function FestivalDetail({
             </Link>
             <h1 className="detail-title">{festival.shortTitle}</h1>
           </div>
+
+          <TopNav isLoggedIn={isLoggedIn} />
 
           <div className="topbar-actions">
             {isLoggedIn && (

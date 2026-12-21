@@ -20,8 +20,13 @@ export type MeMovieItem = { movie: Movie; festival: PosterFestival };
 type TabKey = "all" | "rated" | "reviewed";
 type SortKey = "recent" | "rating" | "title";
 
-const INITIAL_VISIBLE = 15;
-const PAGE_STEP = 20;
+/** 기본(all 탭·정렬 도구) 목록의 펼침 단위 — 처음 15편 + 더 보기 +20편 */
+const DEFAULT_INITIAL_VISIBLE = 15;
+const DEFAULT_PAGE_STEP = 20;
+
+/** /me 「내 기록」 고정 목록(별점 기록 TOP 10 · 한줄평 목록)의 기본 펼침 단위 — 10편 + 더 보기 +10편 */
+const FIXED_INITIAL_VISIBLE = 10;
+const FIXED_PAGE_STEP = 10;
 
 const TABS: { key: TabKey; label: string }[] = [
   { key: "all", label: "전체" },
@@ -41,9 +46,12 @@ function yearOf(movie: Movie): number {
 }
 
 /**
- * /me "내가 본 영화" — 컴팩트 한 줄 리스트.
- * - 탭(전체 / 별점 있음 / 한줄평 있음) + 정렬(최신 개봉순 / 별점 높은순 / 제목순)
- * - 처음 15편만 보이고 `더 보기 (+20편)` / `전체 보기` / `접기`
+ * /me 「내 기록」 영화 한 줄 리스트 (별점 · 한줄평 · 체크 관리).
+ * - mode="all": 탭(전체 / 별점 있음 / 한줄평 있음) + 정렬(최신 개봉순 / 별점 높은순 / 제목순),
+ *   처음 15편 + `더 보기 (+20편)` / `전체 보기` / `접기`
+ * - mode="rated": 별점을 매긴 영화만 높은 별점순. 처음 10편 + `더 보기 (+10편)` 으로 10편씩 확장
+ *   (헤더의 「별점 기록 TOP 10」)
+ * - mode="reviewed": 한줄평을 남긴 영화만 최신순. 처음 10편 + `더 보기 (+10편)` 으로 10편씩 확장
  * - 별점 수정(RatingControl), 한줄평 작성·수정(ReviewControl), 체크 해제(UncheckButton),
  *   감독 링크(DirectorNames) 모두 기존 Supabase 동기화 훅 그대로 사용한다.
  */
@@ -51,11 +59,24 @@ export default function MeMovieList({
   items,
   initialRatings,
   initialReviews,
+  mode = "all",
+  initialVisible,
+  pageStep,
 }: {
   items: MeMovieItem[];
   initialRatings: RatingMap;
   initialReviews: ReviewMap;
+  /** all: 탭·정렬 도구 포함 / rated: 별점 매긴 영화만 / reviewed: 한줄평 있는 영화만 */
+  mode?: "all" | "rated" | "reviewed";
+  initialVisible?: number;
+  pageStep?: number;
 }) {
+  const fixed = mode !== "all";
+  const INITIAL_VISIBLE =
+    initialVisible ??
+    (fixed ? FIXED_INITIAL_VISIBLE : DEFAULT_INITIAL_VISIBLE);
+  const PAGE_STEP =
+    pageStep ?? (fixed ? FIXED_PAGE_STEP : DEFAULT_PAGE_STEP);
   const { ratings, pendingIds, setRating, toast } = useRatings(
     initialRatings,
     true
@@ -67,8 +88,12 @@ export default function MeMovieList({
     toast: reviewToast,
   } = useReviews(initialReviews, true);
 
-  const [tab, setTab] = useState<TabKey>("all");
-  const [sort, setSort] = useState<SortKey>("recent");
+  const [tab, setTab] = useState<TabKey>(
+    mode === "rated" ? "rated" : mode === "reviewed" ? "reviewed" : "all"
+  );
+  const [sort, setSort] = useState<SortKey>(
+    mode === "rated" ? "rating" : "recent"
+  );
   const [visible, setVisible] = useState(INITIAL_VISIBLE);
 
   const counts = useMemo(() => {
@@ -126,44 +151,48 @@ export default function MeMovieList({
 
   return (
     <>
-      <div className="me-list-toolbar">
-        <div className="me-tabs" role="group" aria-label="내가 본 영화 필터">
-          {TABS.map(({ key, label }) => (
-            <button
-              key={key}
-              type="button"
-              className={`me-tab${tab === key ? " active" : ""}`}
-              aria-pressed={tab === key}
-              onClick={() => changeTab(key)}
-            >
-              {label}
-              <span className="me-tab-count">{counts[key]}</span>
-            </button>
-          ))}
-        </div>
-        <label className="me-sort">
-          <span className="sr-only">정렬 방식</span>
-          <select
-            className="me-sort-select"
-            value={sort}
-            aria-label="정렬 방식"
-            onChange={(e) => changeSort(e.target.value as SortKey)}
-          >
-            {SORTS.map(({ key, label }) => (
-              <option key={key} value={key}>
+      {!fixed && (
+        <div className="me-list-toolbar">
+          <div className="me-tabs" role="group" aria-label="내가 본 영화 필터">
+            {TABS.map(({ key, label }) => (
+              <button
+                key={key}
+                type="button"
+                className={`me-tab${tab === key ? " active" : ""}`}
+                aria-pressed={tab === key}
+                onClick={() => changeTab(key)}
+              >
                 {label}
-              </option>
+                <span className="me-tab-count">{counts[key]}</span>
+              </button>
             ))}
-          </select>
-          <ChevronDownIcon className="me-sort-chevron" />
-        </label>
-      </div>
+          </div>
+          <label className="me-sort">
+            <span className="sr-only">정렬 방식</span>
+            <select
+              className="me-sort-select"
+              value={sort}
+              aria-label="정렬 방식"
+              onChange={(e) => changeSort(e.target.value as SortKey)}
+            >
+              {SORTS.map(({ key, label }) => (
+                <option key={key} value={key}>
+                  {label}
+                </option>
+              ))}
+            </select>
+            <ChevronDownIcon className="me-sort-chevron" />
+          </label>
+        </div>
+      )}
 
       {filtered.length === 0 ? (
         <div className="me-list-empty">
           {tab === "rated"
-            ? "아직 별점을 매긴 영화가 없어요. 아래 별 아이콘을 눌러 별점을 남겨 보세요."
-            : "아직 한줄평을 남긴 영화가 없어요. 연필 아이콘을 눌러 한 줄 평을 적어 보세요."}
+            ? "아직 별점을 매긴 영화가 없어요. 별 아이콘을 눌러 별점을 남겨 보세요."
+            : tab === "reviewed"
+            ? "아직 한줄평을 남긴 영화가 없어요. 연필 아이콘을 눌러 한 줄 평을 적어 보세요."
+            : "아직 본 영화가 없어요. 영화제에서 본 영화를 체크해 보세요."}
         </div>
       ) : (
         <ul className="me-row-list">
@@ -190,6 +219,11 @@ export default function MeMovieList({
                   <p className="me-row-director">
                     <DirectorNames meta={movie.meta} />
                   </p>
+                  {mode === "reviewed" && (
+                    <p className="me-row-review">
+                      {(reviews[movie.id] ?? "").trim()}
+                    </p>
+                  )}
                 </div>
 
                 <span
@@ -238,7 +272,7 @@ export default function MeMovieList({
               더 보기 (+{Math.min(PAGE_STEP, remaining)}편)
             </button>
           )}
-          {remaining > PAGE_STEP && (
+          {!fixed && remaining > PAGE_STEP && (
             <button
               type="button"
               className="me-more-btn ghost"

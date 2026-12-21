@@ -25,6 +25,7 @@ import Poster from "./Poster";
 import ScrollToTopButton from "./ScrollToTopButton";
 import SearchModal from "./SearchModal";
 import SignOutButton from "./SignOutButton";
+import TopNav from "./TopNav";
 import UserProgressWidget from "./UserProgressWidget";
 
 type Props = {
@@ -565,6 +566,8 @@ export default function HomeBoard({
             <GoldTrophyIcon className="brand-icon" />
             <span className="brand-name">AWARDSEEN</span>
           </Link>
+
+          <TopNav isLoggedIn={isLoggedIn} />
 
           <div className="topbar-actions">
             {!isLoggedIn && (

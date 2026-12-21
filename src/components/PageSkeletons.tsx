@@ -20,6 +20,11 @@ function TopbarSkeleton() {
           <span className="skel skel-radius-full" style={lineStyle(20, 20)} />
           <span className="skel" style={lineStyle(112, 18)} />
         </div>
+        <nav className="topnav">
+          <span className="skel skel-radius-full" style={lineStyle(48, 30)} />
+          <span className="skel skel-radius-full" style={lineStyle(72, 30)} />
+          <span className="skel skel-radius-full" style={lineStyle(72, 30)} />
+        </nav>
         <div className="topbar-actions">
           <span className="skel skel-radius-full" style={lineStyle(54, 24)} />
         </div>
@@ -39,7 +44,39 @@ export function RouteLoadingSkeleton() {
   );
 }
 
-/** /me — KPI 4칸 + 도넛 링 그리드 + 리스트 스켈레톤 */
+const skelRow = (i: number) => (
+  <li key={i} className="me-row">
+    <span className="skel me-row-poster" />
+    <div className="me-row-main">
+      <span className="skel" style={lineStyle(`${52 + ((i * 13) % 26)}%`, 14)} />
+      <span className="skel" style={lineStyle(`${30 + ((i * 7) % 14)}%`, 10)} />
+    </div>
+    <span className="skel" style={lineStyle(34, 11)} />
+    <div className="me-row-actions">
+      <span className="skel skel-radius-full" style={lineStyle(46, 32)} />
+      <span className="skel skel-radius-full" style={lineStyle(32, 32)} />
+      <span className="skel skel-radius-full" style={lineStyle(82, 32)} />
+    </div>
+  </li>
+);
+
+const skelRatePanel = (wide: boolean) => (
+  <div className={`me-panel me-rate-panel${wide ? " me-rate-wide" : ""}`}>
+    <div className="me-panel-head">
+      <span className="skel" style={lineStyle(88, 14)} />
+      <span className="skel" style={lineStyle(96, 11)} />
+    </div>
+    <div className="me-rate-body">
+      <span className="skel skel-ring-sm" />
+      <div className="me-rate-info">
+        <span className="skel" style={lineStyle(wide ? 170 : 150, 12)} />
+        <span className="skel" style={lineStyle(110, 10)} />
+      </div>
+    </div>
+  </div>
+);
+
+/** /me — 내 기록: 별점 기록(분포·작성률) · 별점 TOP 10 · 한줄평 작성률·목록 · 찜 스켈레톤 */
 export function MeLoadingSkeleton() {
   return (
     <>
@@ -49,9 +86,76 @@ export function MeLoadingSkeleton() {
           내 기록을 불러오는 중...
         </span>
 
+        {/* 별점 기록 */}
+        <div className="skel-section-title" aria-hidden="true">
+          <span className="skel" style={lineStyle(84, 16)} />
+          <span className="skel" style={lineStyle(160, 11)} />
+        </div>
+        <div className="me-chart-grid" aria-hidden="true">
+          <div className="me-panel me-rating-panel">
+            <div className="me-panel-head">
+              <span className="skel" style={lineStyle(76, 14)} />
+              <span className="skel" style={lineStyle(104, 11)} />
+            </div>
+            <div className="skel-chart-bars">
+              {[30, 52, 70, 88, 62].map((h, i) => (
+                <span
+                  key={i}
+                  className="skel skel-bar"
+                  style={{ height: `${h}%` }}
+                />
+              ))}
+            </div>
+          </div>
+          {skelRatePanel(false)}
+        </div>
+        <div className="skel-section-title" aria-hidden="true">
+          <span className="skel" style={lineStyle(112, 14)} />
+          <span className="skel" style={lineStyle(120, 11)} />
+        </div>
+        <ul className="me-row-list me-skel-rows" aria-hidden="true">
+          {Array.from({ length: 4 }).map((_, i) => skelRow(i))}
+        </ul>
+
+        {/* 한줄평 */}
+        <div className="skel-section-title" aria-hidden="true">
+          <span className="skel" style={lineStyle(60, 16)} />
+          <span className="skel" style={lineStyle(150, 11)} />
+        </div>
+        <div aria-hidden="true">{skelRatePanel(true)}</div>
+        <div className="skel-section-title" aria-hidden="true">
+          <span className="skel" style={lineStyle(96, 14)} />
+          <span className="skel" style={lineStyle(100, 11)} />
+        </div>
+        <ul className="me-row-list me-skel-rows" aria-hidden="true">
+          {Array.from({ length: 3 }).map((_, i) => skelRow(i + 4))}
+        </ul>
+
+        {/* 찜 */}
+        <div className="skel-section-title" aria-hidden="true">
+          <span className="skel" style={lineStyle(40, 16)} />
+          <span className="skel" style={lineStyle(40, 11)} />
+        </div>
+        <ul className="me-row-list me-skel-rows" aria-hidden="true">
+          {Array.from({ length: 2 }).map((_, i) => skelRow(i + 7))}
+        </ul>
+      </main>
+    </>
+  );
+}
+
+/** /watched — 본 영화: KPI 2칸 · 연도별 막대 · 랭킹 2열 · 정복률 링 그리드 스켈레톤 */
+export function WatchedLoadingSkeleton() {
+  return (
+    <>
+      <TopbarSkeleton />
+      <main className="wrap me-wrap" aria-busy="true">
+        <span className="sr-only" role="status" aria-live="polite">
+          본 영화를 불러오는 중...
+        </span>
+
         <div className="me-dash" aria-hidden="true">
-          {/* KPI 4칸 */}
-          <div className="me-kpi-strip">
+          <div className="me-kpi-strip is-watched">
             <div className="me-kpi me-kpi-main">
               <span className="skel" style={lineStyle(48, 11)} />
               <span
@@ -64,70 +168,55 @@ export function MeLoadingSkeleton() {
                 style={lineStyle("100%", 6)}
               />
             </div>
-            {[0, 1, 2].map((i) => (
-              <div key={i} className="me-kpi">
-                <span className="skel" style={lineStyle(i === 1 ? 58 : 84, 11)} />
-                <span className="skel skel-gap-lg" style={lineStyle(72, 24)} />
-                <span className="skel" style={lineStyle("66%", 11)} />
-              </div>
-            ))}
+            <div className="me-kpi">
+              <span className="skel" style={lineStyle(84, 11)} />
+              <span className="skel skel-gap-lg" style={lineStyle(72, 24)} />
+              <span className="skel" style={lineStyle("66%", 11)} />
+            </div>
           </div>
 
-          {/* 시각 카드 2열 */}
-          <div className="me-chart-grid">
-            <div className="me-panel me-year-panel">
-              <div className="me-panel-head">
-                <span className="skel" style={lineStyle(92, 14)} />
-                <span className="skel" style={lineStyle(110, 11)} />
-              </div>
-              <div className="skel-chart-bars">
-                {[38, 64, 46, 82, 58, 94, 70, 52, 78, 44, 86, 60].map((h, i) => (
-                  <span
-                    key={i}
-                    className="skel skel-bar"
-                    style={{ height: `${h}%` }}
-                  />
-                ))}
-              </div>
-              <div className="skel-row-between" style={{ marginTop: 12 }}>
-                <span className="skel" style={lineStyle(120, 11)} />
-                <span className="skel" style={lineStyle(96, 11)} />
-              </div>
+          <div className="me-panel me-year-panel">
+            <div className="me-panel-head">
+              <span className="skel" style={lineStyle(92, 14)} />
+              <span className="skel" style={lineStyle(110, 11)} />
             </div>
+            <div className="skel-chart-bars">
+              {[38, 64, 46, 82, 58, 94, 70, 52, 78, 44, 86, 60].map((h, i) => (
+                <span
+                  key={i}
+                  className="skel skel-bar"
+                  style={{ height: `${h}%` }}
+                />
+              ))}
+            </div>
+          </div>
 
-            <div className="me-panel me-rating-panel">
-              <div className="me-panel-head">
-                <span className="skel" style={lineStyle(76, 14)} />
-                <span className="skel" style={lineStyle(104, 11)} />
-              </div>
-              <div className="skel-chart-bars">
-                {[30, 52, 70, 88, 62].map((h, i) => (
-                  <span
-                    key={i}
-                    className="skel skel-bar"
-                    style={{ height: `${h}%` }}
-                  />
-                ))}
-              </div>
-              <div className="me-donuts" style={{ marginTop: 14 }}>
-                {[0, 1].map((i) => (
-                  <div key={i} className="me-donut">
-                    <span className="skel skel-ring-sm" />
-                    <div className="me-donut-info">
-                      <span className="skel" style={lineStyle(64, 11)} />
-                      <span className="skel" style={lineStyle(110, 10)} />
-                    </div>
+          <div className="me-rank-grid">
+            {[0, 1].map((col) => (
+              <div key={col} className="me-panel">
+                <div className="me-panel-head">
+                  <span className="skel" style={lineStyle(84, 14)} />
+                  <span className="skel" style={lineStyle(42, 11)} />
+                </div>
+                {[0, 1, 2, 3].map((row) => (
+                  <div key={row} className="me-rank-row">
+                    <span className="skel" style={lineStyle(12, 11)} />
+                    <span className="skel" style={lineStyle(78, 12)} />
+                    <span
+                      className="skel skel-radius-full"
+                      style={lineStyle(`${48 + row * 14}%`, 8)}
+                    />
+                    <span className="skel" style={lineStyle(26, 11)} />
                   </div>
                 ))}
               </div>
-            </div>
+            ))}
           </div>
         </div>
 
-        {/* 섹션 제목 + 영화제 정복률 도넛 링 그리드 */}
         <div className="skel-section-title" aria-hidden="true">
           <span className="skel" style={lineStyle(104, 16)} />
-          <span className="skel" style={lineStyle(62, 11)} />
+          <span className="skel" style={lineStyle(92, 11)} />
         </div>
         <div className="ring-grid" aria-hidden="true">
           {Array.from({ length: 8 }).map((_, i) => (
@@ -136,33 +225,6 @@ export function MeLoadingSkeleton() {
             </div>
           ))}
         </div>
-
-        {/* 내가 본 영화 리스트 */}
-        <div className="skel-section-title" aria-hidden="true">
-          <span className="skel" style={lineStyle(92, 16)} />
-          <span className="skel" style={lineStyle(40, 11)} />
-        </div>
-        <div className="me-list-toolbar" aria-hidden="true">
-          <span className="skel skel-radius-full" style={lineStyle(236, 34)} />
-          <span className="skel skel-radius-full" style={lineStyle(104, 34)} />
-        </div>
-        <ul className="me-row-list me-skel-rows" aria-hidden="true">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <li key={i} className="me-row">
-              <span className="skel me-row-poster" />
-              <div className="me-row-main">
-                <span className="skel" style={lineStyle(`${52 + ((i * 13) % 26)}%`, 14)} />
-                <span className="skel" style={lineStyle(`${30 + ((i * 7) % 14)}%`, 10)} />
-              </div>
-              <span className="skel" style={lineStyle(34, 11)} />
-              <div className="me-row-actions">
-                <span className="skel skel-radius-full" style={lineStyle(46, 32)} />
-                <span className="skel skel-radius-full" style={lineStyle(32, 32)} />
-                <span className="skel skel-radius-full" style={lineStyle(82, 32)} />
-              </div>
-            </li>
-          ))}
-        </ul>
       </main>
     </>
   );
