@@ -27,7 +27,7 @@ import Poster from "./Poster";
 import RatingControl from "./RatingControl";
 import ReviewControl from "./ReviewControl";
 import ScrollToTopButton from "./ScrollToTopButton";
-import { TrailerButton, TrailerHoverArea } from "./TrailerPlayer";
+import { TrailerHoverArea } from "./TrailerPlayer";
 import SearchModal from "./SearchModal";
 import SignOutButton from "./SignOutButton";
 import UserProgressWidget from "./UserProgressWidget";
@@ -225,24 +225,12 @@ export default function SeriesDetail({
                       key={`${edition.id}-${m.id}`}
                       className={`poster-item${w ? " watched" : ""}`}
                     >
-                      <TrailerHoverArea
-                        videoId={trailerId}
-                        className={`poster-media${
-                          trailerId ? " has-trailer" : ""
-                        }`}
-                      >
+                      <TrailerHoverArea videoId={trailerId} className="poster-media">
                         <Poster movie={m} festival={edition} />
                         <div className="poster-pills">
                           <span className="poster-pill poster-pill-title">
                             {m.title}
                           </span>
-                          {trailerId && (
-                            <TrailerButton
-                              videoId={trailerId}
-                              movieTitle={m.title}
-                              place="poster"
-                            />
-                          )}
                         </div>
                         <div className="poster-bottom">
                           <div className="poster-ctl-group">

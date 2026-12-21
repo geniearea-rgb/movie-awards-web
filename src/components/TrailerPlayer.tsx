@@ -8,33 +8,17 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { createPortal } from "react-dom";
-import { CloseIcon, PlayIcon } from "./icons";
 
 /** 0.8초 이상 머물렀을 때만 미리보기 iframe 을 띄운다 (스쳐 지나가는 호버는 iframe 0개) */
 const HOVER_DELAY_MS = 800;
-/** 미리보기는 5초 뒤 스스로 내려 포스터를 복원한다 */
-const PREVIEW_DURATION_MS = 5000;
+/** 미리보기는 최대 30초까지 재생하고 스스로 내려 포스터를 복원한다 (마우스를 떼면 그 전에 즉시 종료) */
+const PREVIEW_DURATION_MS = 30_000;
 const PREVIEW_START_SECONDS = 10;
 
 /**
- * 공식 YouTube 예고편 주소 (youtube-nocookie 로만 임베드 — 우리 서버 트래픽·용량 0).
- * - 모달: 소리 켜고 정상 재생 (버튼 클릭이라는 사용자 제스처 뒤에 iframe 이 붙는다)
- * - 미리보기: 음소거·자동재생·컨트롤 없음, 10초 지점부터
+ * 공식 YouTube 예고편 미리보기 주소 (youtube-nocookie 로만 임베드 — 우리 서버 트래픽·용량 0).
+ * - 기본 음소거·자동재생·컨트롤 없음·10초 지점부터·루프. 소리는 절대 나지 않는다.
  */
-export function trailerModalUrl(videoId: string): string {
-  const params = new URLSearchParams({
-    autoplay: "1",
-    rel: "0",
-    modestbranding: "1",
-    playsinline: "1",
-    iv_load_policy: "3",
-  });
-  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
-    videoId
-  )}?${params.toString()}`;
-}
-
 export function trailerPreviewUrl(videoId: string): string {
   const params = new URLSearchParams({
     autoplay: "1",
@@ -55,123 +39,6 @@ export function trailerPreviewUrl(videoId: string): string {
   )}?${params.toString()}`;
 }
 
-type TrailerModalProps = {
-  videoId: string;
-  title: string;
-  onClose: () => void;
-};
-
-/** 예고편 모달 플레이어 — 닫으면 iframe 을 즉시 언마운트해 소리까지 끊는다 */
-export function TrailerModal({ videoId, title, onClose }: TrailerModalProps) {
-  const closeRef = useRef<HTMLButtonElement | null>(null);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKeyDown);
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const focusTimer = window.setTimeout(() => closeRef.current?.focus(), 30);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previousOverflow;
-      window.clearTimeout(focusTimer);
-    };
-  }, [onClose]);
-
-  if (typeof document === "undefined") return null;
-
-  return createPortal(
-    <div
-      className="trailer-backdrop"
-      role="presentation"
-      onPointerDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    >
-      <div
-        className="trailer-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-label={`${title} 공식 예고편`}
-      >
-        <div className="trailer-modal-head">
-          <div className="trailer-modal-heading">
-            <span className="trailer-modal-eyebrow">
-              <PlayIcon className="trailer-modal-eyebrow-icon" />
-              공식 예고편
-            </span>
-            <h3 className="trailer-modal-title">{title}</h3>
-          </div>
-          <button
-            ref={closeRef}
-            type="button"
-            className="trailer-modal-close"
-            aria-label="예고편 닫기"
-            onClick={onClose}
-          >
-            <CloseIcon className="trailer-modal-close-icon" />
-          </button>
-        </div>
-        <div className="trailer-modal-frame">
-          <iframe
-            key={videoId}
-            className="trailer-modal-iframe"
-            src={trailerModalUrl(videoId)}
-            title={`${title} 공식 예고편`}
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowFullScreen
-          />
-        </div>
-      </div>
-    </div>,
-    document.body
-  );
-}
-
-type TrailerButtonProps = {
-  videoId: string;
-  movieTitle: string;
-  /** poster: 포스터 위 작은 알약 / row: 감독 카드 하단 컨트롤 줄 */
-  place?: "poster" | "row";
-};
-
-/** `▶ 예고편` 버튼 — 누르면 body 포털 모달을 열고, 닫으면 iframe 을 제거한다 */
-export function TrailerButton({
-  videoId,
-  movieTitle,
-  place = "row",
-}: TrailerButtonProps) {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <button
-        type="button"
-        className={`trailer-btn trailer-btn-${place}`}
-        aria-label={`${movieTitle} 공식 예고편 보기`}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        onClick={(event) => {
-          event.preventDefault();
-          event.stopPropagation();
-          setOpen(true);
-        }}
-      >
-        <PlayIcon className="trailer-btn-icon" />
-        <span>예고편</span>
-      </button>
-      {open && (
-        <TrailerModal
-          videoId={videoId}
-          title={movieTitle}
-          onClose={() => setOpen(false)}
-        />
-      )}
-    </>
-  );
-}
-
 type TrailerHoverAreaProps = {
   videoId?: string;
   className?: string;
@@ -179,10 +46,12 @@ type TrailerHoverAreaProps = {
 };
 
 /**
- * 포스터 영역을 감싸 데스크톱(마우스)에서만 0.8초 호버 → 5초 음소거 미리보기를 띄운다.
+ * 포스터 영역을 감싸 데스크톱(마우스)에서만 0.8초 호버 → 최대 30초 음소거 미리보기를 띄운다.
  * - `@media (hover: hover) and (pointer: fine)` 환경 + pointerType==="mouse" 일 때만 동작
- * - 미리보기 iframe 은 `pointer-events: none` 이라 별점·한줄평·본 영화·예고편 클릭을 가리지 않는다
+ * - 미리보기는 포스터 7:10 프레임을 cover 로 꽉 채우고(레터박스 없음), `pointer-events: none` 이라
+ *   별점·한줄평·본 영화 클릭을 가리지 않는다
  * - 마우스가 떠나거나 안쪽 버튼을 누르는 순간 타이머를 지우고 iframe 을 즉시 제거한다
+ * - 30초가 지나면 자동으로 내려 포스터를 복원한다
  */
 export function TrailerHoverArea({
   videoId,
@@ -249,11 +118,6 @@ export function TrailerHoverArea({
             tabIndex={-1}
             allow="autoplay; encrypted-media"
           />
-          <span className="trailer-preview-badge">
-            <span className="trailer-preview-dot" />
-            음소거 · 5초 미리보기
-          </span>
-          <span className="trailer-preview-progress" />
         </div>
       )}
     </div>
