@@ -8,6 +8,8 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
+import { CloseIcon, PlayIcon } from "./icons";
 
 /** 0.8초 이상 머물렀을 때만 미리보기 iframe 을 띄운다 (스쳐 지나가는 호버는 iframe 0개) */
 const HOVER_DELAY_MS = 800;
@@ -18,6 +20,24 @@ const PREVIEW_START_SECONDS = 10;
 const FADE_IN_DELAY_MS = 1_200;
 /** onLoad 이벤트가 끝내 오지 않아도 마운트 후 이 시간이 지나면 페이드인 (안전 타이머) */
 const FADE_IN_FALLBACK_MS = 4_000;
+
+/**
+ * 공식 YouTube 예고편 주소 (youtube-nocookie 로만 임베드 — 우리 서버 트래픽·용량 0).
+ * - 모달: 소리 켜고 정상 재생 (버튼 클릭이라는 사용자 제스처 뒤에 iframe 이 붙는다)
+ * - 미리보기: 음소거·자동재생·컨트롤 없음, 10초 지점부터
+ */
+export function trailerModalUrl(videoId: string): string {
+  const params = new URLSearchParams({
+    autoplay: "1",
+    rel: "0",
+    modestbranding: "1",
+    playsinline: "1",
+    iv_load_policy: "3",
+  });
+  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
+    videoId
+  )}?${params.toString()}`;
+}
 
 /**
  * 공식 YouTube 예고편 미리보기 주소 (youtube-nocookie 로만 임베드 — 우리 서버 트래픽·용량 0).
@@ -41,6 +61,123 @@ export function trailerPreviewUrl(videoId: string): string {
   return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
     videoId
   )}?${params.toString()}`;
+}
+
+type TrailerModalProps = {
+  videoId: string;
+  title: string;
+  onClose: () => void;
+};
+
+/** 예고편 모달 플레이어 — 닫으면 iframe 을 즉시 언마운트해 소리까지 끊는다 */
+export function TrailerModal({ videoId, title, onClose }: TrailerModalProps) {
+  const closeRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const focusTimer = window.setTimeout(() => closeRef.current?.focus(), 30);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      window.clearTimeout(focusTimer);
+    };
+  }, [onClose]);
+
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
+    <div
+      className="trailer-backdrop"
+      role="presentation"
+      onPointerDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div
+        className="trailer-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${title} 공식 예고편`}
+      >
+        <div className="trailer-modal-head">
+          <div className="trailer-modal-heading">
+            <span className="trailer-modal-eyebrow">
+              <PlayIcon className="trailer-modal-eyebrow-icon" />
+              공식 예고편
+            </span>
+            <h3 className="trailer-modal-title">{title}</h3>
+          </div>
+          <button
+            ref={closeRef}
+            type="button"
+            className="trailer-modal-close"
+            aria-label="예고편 닫기"
+            onClick={onClose}
+          >
+            <CloseIcon className="trailer-modal-close-icon" />
+          </button>
+        </div>
+        <div className="trailer-modal-frame">
+          <iframe
+            key={videoId}
+            className="trailer-modal-iframe"
+            src={trailerModalUrl(videoId)}
+            title={`${title} 공식 예고편`}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+          />
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
+}
+
+type TrailerButtonProps = {
+  videoId: string;
+  movieTitle: string;
+  /** poster: 포스터 위 작은 알약 / row: 감독 카드 하단 컨트롤 줄 */
+  place?: "poster" | "row";
+};
+
+/** `▶ 예고편` 버튼 — 누르면 body 포털 모달을 열고, 닫으면 iframe 을 제거한다 */
+export function TrailerButton({
+  videoId,
+  movieTitle,
+  place = "row",
+}: TrailerButtonProps) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        className={`trailer-btn trailer-btn-${place}`}
+        aria-label={`${movieTitle} 공식 예고편 보기`}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={(event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          setOpen(true);
+        }}
+      >
+        <PlayIcon className="trailer-btn-icon" />
+        <span>예고편</span>
+      </button>
+      {open && (
+        <TrailerModal
+          videoId={videoId}
+          title={movieTitle}
+          onClose={() => setOpen(false)}
+        />
+      )}
+    </>
+  );
 }
 
 type TrailerHoverAreaProps = {

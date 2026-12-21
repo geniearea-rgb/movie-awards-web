@@ -18,7 +18,7 @@ import Poster from "./Poster";
 import RatingControl from "./RatingControl";
 import ReviewControl from "./ReviewControl";
 import ScrollToTopButton from "./ScrollToTopButton";
-import { TrailerHoverArea } from "./TrailerPlayer";
+import { TrailerButton, TrailerHoverArea } from "./TrailerPlayer";
 import SearchModal from "./SearchModal";
 import SignOutButton from "./SignOutButton";
 import UserProgressWidget from "./UserProgressWidget";
@@ -211,12 +211,22 @@ export default function FestivalDetail({
                   key={m.id}
                   className={`poster-item${w ? " watched" : ""}`}
                 >
-                  <TrailerHoverArea videoId={trailerId} className="poster-media">
+                  <TrailerHoverArea
+                    videoId={trailerId}
+                    className={`poster-media${trailerId ? " has-trailer" : ""}`}
+                  >
                     <Poster movie={m} festival={festival} />
                     <div className="poster-pills">
                       <span className="poster-pill poster-pill-title">
                         {m.title}
                       </span>
+                      {trailerId && (
+                        <TrailerButton
+                          videoId={trailerId}
+                          movieTitle={m.title}
+                          place="poster"
+                        />
+                      )}
                     </div>
                     <div className="poster-bottom">
                       <div className="poster-ctl-group">

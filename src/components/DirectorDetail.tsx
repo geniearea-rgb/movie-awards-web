@@ -23,7 +23,7 @@ import Poster from "./Poster";
 import RatingControl from "./RatingControl";
 import ReviewControl from "./ReviewControl";
 import ScrollToTopButton from "./ScrollToTopButton";
-import { TrailerHoverArea } from "./TrailerPlayer";
+import { TrailerButton, TrailerHoverArea } from "./TrailerPlayer";
 import SearchModal from "./SearchModal";
 import SignOutButton from "./SignOutButton";
 import UserProgressWidget from "./UserProgressWidget";
@@ -325,7 +325,9 @@ export default function DirectorDetail({
                       >
                         <TrailerHoverArea
                           videoId={trailerId}
-                          className="director-card-media"
+                          className={`director-card-media${
+                            trailerId ? " has-trailer" : ""
+                          }`}
                         >
                           <Poster movie={m} festival={entry.primary} />
                         </TrailerHoverArea>
@@ -401,6 +403,13 @@ export default function DirectorDetail({
                               )}
                               <span>본 영화</span>
                             </button>
+                            {trailerId && (
+                              <TrailerButton
+                                videoId={trailerId}
+                                movieTitle={m.title}
+                                place="row"
+                              />
+                            )}
                           </div>
                         </div>
                       </article>
