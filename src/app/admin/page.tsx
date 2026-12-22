@@ -18,6 +18,7 @@ export const revalidate = 0;
 export const metadata: Metadata = {
   title: "관리자 회원 현황 · AWARDSEEN",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/admin" },
 };
 
 /** KST(Asia/Seoul) 기준 "YYYY-MM-DD HH:MM" — 서버 SSR HTML 이라 하이드레이션 불일치가 없다. */

@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "로그인 · AWARDSEEN",
+  alternates: { canonical: "/login" },
 };
 
 export default async function Page() {

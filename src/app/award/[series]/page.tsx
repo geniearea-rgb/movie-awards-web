@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${series.name} · AWARDSEEN`,
     description: `${span}${series.name} 수상작 ${series.total}편을 연도별로 모아 보고 본 영화를 체크하세요.`,
+    alternates: { canonical: `/award/${encodeURIComponent(series.slug)}` },
   };
 }
 

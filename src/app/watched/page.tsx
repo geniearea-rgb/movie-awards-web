@@ -45,6 +45,7 @@ export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: "본 영화 · AWARDSEEN",
+  alternates: { canonical: "/watched" },
 };
 
 function fmt(n: number): string {

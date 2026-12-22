@@ -3,10 +3,40 @@ import { Suspense } from "react";
 import NavigationProgress from "@/components/NavigationProgress";
 import "./globals.css";
 
+const SITE_URL = "https://www.awardseen.com";
+const SITE_TITLE = "AWARDSEEN — 영화제 수상작 기록";
+const SITE_DESCRIPTION =
+  "AWARDSEEN(어워드 수상) — 1990~2026년 청룡·백상·부일·칸·베니스·베를린·골든글로브·아카데미·BAFTA·대종상·부산국제영화제 수상작을 골드 트로피 카드로 모아 보고, 영화 검색과 연도별 정렬로 찾아 본 영화와 별점을 Google 로그인 후 남기는 도장 깨기.";
+// SNS·카카오톡 공유 카드 (public/og-image.png · 1200×630)
+const OG_IMAGE = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: "AWARDSEEN — 세계 17대 영화제 수상작, 내가 몇 편 봤을까?",
+};
+
 export const metadata: Metadata = {
-  title: "AWARDSEEN — 영화제 수상작 기록",
-  description:
-    "AWARDSEEN(어워드 수상) — 1990~2026년 청룡·백상·부일·칸·베니스·베를린·골든글로브·아카데미·BAFTA·대종상·부산국제영화제 수상작을 골드 트로피 카드로 모아 보고, 영화 검색과 연도별 정렬로 찾아 본 영화와 별점을 Google 로그인 후 남기는 도장 깨기.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: SITE_URL,
+  },
+  openGraph: {
+    type: "website",
+    locale: "ko_KR",
+    siteName: "AWARDSEEN",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
 };
 
 export const viewport: Viewport = {

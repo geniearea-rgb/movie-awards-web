@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${festival.shortTitle} · AWARDSEEN`,
     description: `${festival.subtitle} 수상작 ${festival.movies.length}편을 포스터로 모아 보고 본 영화를 체크하세요.`,
+    alternates: { canonical: `/festival/${encodeURIComponent(festival.id)}` },
   };
 }
 

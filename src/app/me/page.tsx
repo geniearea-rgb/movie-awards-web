@@ -34,6 +34,7 @@ export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: "내 기록 · AWARDSEEN",
+  alternates: { canonical: "/me" },
 };
 
 type MePageProps = {

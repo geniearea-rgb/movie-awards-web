@@ -20,6 +20,7 @@ export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: "보고싶은 영화 · AWARDSEEN",
+  alternates: { canonical: "/watchlist" },
 };
 
 /**

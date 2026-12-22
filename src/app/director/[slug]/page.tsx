@@ -35,6 +35,9 @@ export async function generateMetadata({
   return {
     title: `${director.name} 감독 · AWARDSEEN`,
     description: `${span}${director.name} 감독의 수상작 ${director.total}편을 연도별로 모아 보고 본 영화를 체크하세요.`,
+    alternates: {
+      canonical: `/director/${encodeURIComponent(director.slug)}`,
+    },
   };
 }
 
