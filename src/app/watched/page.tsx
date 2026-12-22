@@ -27,6 +27,7 @@ import {
   type Festival,
   type Movie,
 } from "@/data/festivals";
+import { isAdminEmail } from "@/lib/admin";
 import {
   FESTIVAL_SERIES,
   countSeriesWatched,
@@ -222,7 +223,7 @@ export default async function WatchedPage() {
             <span className="brand-name">AWARDSEEN</span>
           </Link>
 
-          <TopNav isLoggedIn />
+          <TopNav isLoggedIn isAdmin={isAdminEmail(user.email)} />
 
           <div className="topbar-actions">
             <SignOutButton />

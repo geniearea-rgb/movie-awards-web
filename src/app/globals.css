@@ -6633,3 +6633,433 @@ button {
     margin-top: 22px;
   }
 }
+
+/* ============================================================
+   관리자(geniearea@gmail.com) 전용 — 상단바 `관리` 링크 + /admin
+   ============================================================ */
+
+/* 상단바 대메뉴 4개 옆에 붙는 작은 관리 링크(관리자 로그인일 때만 DOM 에 존재).
+   대메뉴(16px 알약)와 달리 11.5px 테두리 알약이라 4개 메뉴의 크기·간격은 그대로다. */
+.topnav-admin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  margin-left: 8px;
+  padding: 0 9px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: var(--quiet);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 140ms ease-out, border-color 140ms ease-out,
+    background-color 140ms ease-out;
+}
+.topnav-admin:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+}
+.topnav-admin:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.topnav-admin.active {
+  color: var(--green);
+  border-color: var(--green-border);
+  background: var(--green-soft);
+}
+
+/* /admin — 회원·활동 현황 */
+.admin-wrap {
+  padding-top: 24px;
+}
+.admin-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.admin-head-text {
+  min-width: 0;
+}
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  border: 1px solid var(--green-border);
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+.admin-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #ffffff;
+}
+.admin-sub {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--quiet);
+  line-height: 1.45;
+}
+.admin-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 14px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #1a1a1a;
+  color: #e5e5e5;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out;
+}
+.admin-refresh:hover {
+  background: #242424;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.admin-refresh:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.admin-banner {
+  margin-bottom: 12px;
+}
+.admin-banner.warn {
+  background: rgba(255, 190, 11, 0.1);
+  border: 1px solid rgba(255, 190, 11, 0.4);
+  color: var(--watch-bright);
+}
+.admin-banner code,
+.admin-setup code,
+.admin-error-code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.35);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.admin-dash {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.admin-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.admin-kpi {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 16px 18px 15px;
+  border-radius: 18px;
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.admin-kpi-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--quiet);
+  letter-spacing: -0.01em;
+}
+.admin-kpi-value {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 6px;
+  line-height: 1.05;
+}
+.admin-kpi-num {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.admin-kpi-num.acc-green {
+  color: var(--green);
+}
+.admin-kpi-num.acc-sky {
+  color: #38bdf8;
+}
+.admin-kpi-unit {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--quiet);
+}
+.admin-kpi-sub {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--quiet);
+  line-height: 1.35;
+}
+.admin-kpi-missing {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  height: 26px;
+  margin-top: 8px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(255, 190, 11, 0.1);
+  border: 1px solid rgba(255, 190, 11, 0.35);
+  color: var(--watch-bright);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.admin-panel {
+  min-width: 0;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.admin-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.admin-panel-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+.admin-panel-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--quiet);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.admin-panel-empty {
+  margin: 0;
+  padding: 28px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--faint);
+}
+
+.admin-signup-table {
+  display: flex;
+  flex-direction: column;
+}
+.admin-signup-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 11px 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.admin-signup-row.head {
+  padding-top: 2px;
+  padding-bottom: 9px;
+  border-top: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--faint);
+  letter-spacing: 0.02em;
+}
+.admin-signup-email {
+  min-width: 0;
+  color: #f5f5f5;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.admin-signup-date {
+  color: var(--quiet);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.admin-setup-steps {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: #d4d4d4;
+  line-height: 1.55;
+}
+.admin-setup-note {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--quiet);
+  line-height: 1.5;
+}
+
+/* 일반 사용자 접근 차단 */
+.admin-denied {
+  max-width: 520px;
+  margin: 48px auto 0;
+  padding: 32px 24px;
+  text-align: center;
+  border-radius: 20px;
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.admin-denied-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 800;
+}
+.admin-denied-title {
+  margin: 14px 0 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+.admin-denied-text {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.6;
+}
+.admin-denied-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 140ms ease-out;
+}
+.admin-denied-home:hover {
+  background: #242424;
+}
+.admin-denied-home:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .admin-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 모바일: 대메뉴 줄 오른쪽 끝에 관리 링크를 붙인다(한 줄에 4개 메뉴 + 관리) */
+@media (max-width: 760px) {
+  .topbar .topnav-admin {
+    margin-left: auto;
+    height: 24px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-wrap {
+    padding-top: 18px;
+  }
+  .admin-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .admin-title {
+    font-size: 22px;
+  }
+  .admin-kpi {
+    padding: 13px 14px 12px;
+    border-radius: 16px;
+  }
+  .admin-kpi-num {
+    font-size: 25px;
+  }
+  .admin-kpi-label {
+    font-size: 11.5px;
+  }
+  .admin-kpi-sub {
+    font-size: 11px;
+  }
+  .admin-panel {
+    padding: 14px;
+    border-radius: 16px;
+  }
+  .admin-signup-row.head {
+    display: none;
+  }
+  .admin-signup-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 3px;
+    padding: 11px 2px;
+  }
+  .admin-signup-row:first-of-type {
+    border-top: 0;
+  }
+  .admin-signup-email {
+    grid-column: 1 / -1;
+    font-size: 13px;
+  }
+  .admin-signup-date {
+    font-size: 11.5px;
+  }
+  .admin-signup-date::before {
+    content: attr(data-label) " ";
+    color: var(--faint);
+    font-weight: 700;
+  }
+  .admin-denied {
+    margin-top: 28px;
+    padding: 26px 18px;
+  }
+}

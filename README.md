@@ -16,6 +16,7 @@
   - **영화제별**: 17개 영화제 시리즈의 **위아래 순서를 새로고침마다 랜덤 셔플**하고, 섹션 제목은 `/award/[series]` 링크, 섹션 안은 **최신 연도순** 회차 카드(클릭 → `/festival/[id]`). 5개 영화제 먼저 + `더 보기 (+5개 영화제)`. 상단 트로피 바의 순서(청룡 → 부일 → 베니스 → … → 서울독립)는 그대로 고정입니다.
   - 좁은 화면(≤760px)에서는 탭 + 필터가 섹션 제목 아래 한 줄로 내려가고, 가로 오버플로·겹침이 없습니다.
 - **상단바 대메뉴 4개(2026-12-22)**: 모든 상단바의 `🏆 AWARDSEEN` 로고(서브페이지는 `← 제목`) 오른쪽에 **홈(`/`) · 본 영화(`/watched`) · 내 기록(`/me`) · 보고싶은 영화(`/watchlist`)** 메뉴가 있고, 현재 페이지에 맞는 메뉴가 둥근 어두운 회색 알약(`#262626`, `border-radius: 999px`) + 흰 글씨로 활성 표시됩니다(`TopNav.tsx`, 현재 경로 기준). 비로그인 상태에서 `본 영화`·`내 기록`·`보고싶은 영화`를 누르면 기존 `/me`와 같은 정책으로 `/login`으로 이동하며 메뉴 4개는 그대로 보입니다. 데스크톱(≥761px)은 50px 한 줄에 `로고 | 메뉴 | 우측 위젯/검색/버튼`, 모바일(≤760px)은 로고·우측 요소는 1줄(50px) 그대로 두고 메뉴 4개가 상단바 아래 한 줄 서브 내비로 내려가 겹침·잘림·가로 오버플로가 없습니다(≤420px 간격·패딩 미세 조정). 로고·기존 텍스트 크기는 그대로(23px 워드마크·26px 트로피)입니다.
+- **관리자 전용 회원 현황(`/admin`, 2026-12-22)**: 관리자 계정 **`geniearea@gmail.com`**(`src/lib/admin.ts` 한 곳에서 관리, 대소문자 무시)으로 로그인했을 때만 상단바 대메뉴 4개 오른쪽에 작은 테두리 알약 **`관리`** 링크(`/admin`, 모바일 ≤760px에서는 서브 내비 줄 오른쪽 끝)가 DOM 에 렌더링됩니다(비로그인·일반 유저 화면에는 DOM 자체가 없음 — `TopNav isAdmin`). `/admin` 서버 가드는 비로그인 → `/login`, 일반 유저 → `403 접근 권한이 없어요` 차단 안내(관리자 통계 RPC 를 아예 호출하지 않음), 관리자 → KPI 8칸(**총 가입자 수 · 오늘 신규 가입(KST) · 최근 7일 신규 가입 · 활성 유저(본 영화 1편 이상) · 누적 본 영화 체크 · 별점 · 한줄평 · 찜하기**) + **최근 가입자 10명**(이메일 · 가입일 KST · 최근 접속 KST) 표. 찜(`total_watchlist`) 등 테이블이 없어 `null` 이면 카드에 `SQL 실행 필요` 배지를 표시합니다. 통계는 `SECURITY DEFINER` RPC **`public.get_admin_stats()`**(`supabase/add-admin-stats.sql`)가 `auth.jwt() ->> 'email'` 을 다시 검사(다르면 `42501 forbidden`)하고 `PUBLIC`·`anon` 권한을 회수해 이중 잠금이며, SQL 을 아직 실행하지 않아 함수가 없으면(PGRST202) 페이지가 죽지 않고 `Supabase SQL Editor에서 supabase/add-admin-stats.sql을 실행해 주세요` 안내 배너와 3단계 실행 안내를 보여 줍니다. `/admin` 은 `noindex` 이며 AdSense 는 루트 `<head>` 한 곳 그대로입니다.
 - 첫 화면(로그인): 상단 헤더(로고 오른쪽 대메뉴 4개 + 프로필 사진 + `{이름} 님` + 전체 정복률 `{본 수} / {전체}편`·`{퍼센트}%` 진행률 바 → 누르면 `/me` 내 기록, 돋보기 검색, `로그아웃`), 카드도 **로그아웃과 같은 대표 수상작 포스터 배경 + 어두운 그라데이션**, 좌하단 **초록 원형 도넛 게이지**(`{본 영화}/{전체}`, 안쪽 반투명 검정 원판), 우하단 골드 트로피
 - 상단 돋보기 클릭 → **검색 모달**: 영화 제목·감독·영화제·수상명으로 검색하면 연도·영화제·수상 내역이 표시되고, 결과에서 바로 **본 영화 체크** 또는 **영화제 화면으로 이동**
 - 영화제 화면(서브페이지): 상단 `< {회차}회 {영화제명}`, 필터(`전체` 흰 바탕 / `✓ 본 영화` **#15FF00 초록 채움·검은 글씨** / `○ 안 본 영화` 어두운 바탕·회색 테두리·흰 글씨) + `총 {N}편`, 포스터 카드(좌상단 제목·수상명 알약 · 좌하단 개인 별점 배지 `★ 0~5` · 아래 감독/연도 · `○ 안 본 영화`(어두운 배경+회색 테두리)/`✓ 본 영화`(초록 채움·검은 글씨) 버튼 · 메타 영역 오른쪽 끝 책갈피+시계 `찜하기` 아이콘). 공식 예고편이 매칭된 영화에는 제목 알약 아래 작은 `▶ 예고편` 알약이 붙고, 데스크톱에서 포스터에 0.8초 이상 호버하면 포스터를 꽉 채우는 음소거 미리보기가 최대 30초 재생된다.
@@ -47,6 +48,7 @@
 | `/watched` | 본 영화 — 상단 요약(본 영화 정복률·100% 완주 회차), 연도별 본 영화, 많이 본 감독, 상위 본 영화제, 영화제별 정복률 링 그리드, 연도별 영화제 회차 상세 (비로그인 시 `/login`으로 이동) |
 | `/watchlist` | 보고싶은 영화 — 찜한 영화를 일반 영화 서브페이지와 같은 5열 포스터 그리드로 표시(필터 전체/본 영화/안 본 영화, 별점·한줄평·예고편·찜 해제) (비로그인 시 `/login`으로 이동) |
 | `/me` | 내 기록 — 별점 기록(별점 분포·별점 작성률·별점 기록 TOP 10 더 보기 +10), 한줄평(작성률·목록 10편 + 더 보기 +10) (비로그인 시 `/login`으로 이동) |
+| `/admin` | 관리자 전용 회원·활동 현황 — KPI 8칸(총 가입자·오늘/7일 신규·활성 유저·본 영화 체크·별점·한줄평·찜) + 최근 가입자 10명 표. `geniearea@gmail.com` 만 접근(비로그인 `/login`, 일반 유저 차단 안내, `supabase/add-admin-stats.sql` 미실행 시 안내 배너) |
 | `/auth/callback` | Supabase OAuth 코드 교환 + 눌렀던 영화 자동 저장 콜백 |
 
 ## 프로젝트 구조
@@ -68,6 +70,7 @@ movie-awards-web/
 │  │  ├─ watched/page.tsx + loading.tsx # 본 영화 (/watched) — 본 영화 통계·랭킹·정복률·회차 상세, 로딩 스켈레톤
 │  │  ├─ watchlist/page.tsx + loading.tsx # 보고싶은 영화 (/watchlist) — 찜한 영화 5열 포스터 그리드
 │  │  ├─ me/page.tsx + loading.tsx  # 내 기록 (/me) — 별점 기록·한줄평 섹션 구성, 로딩 스켈레톤
+│  │  ├─ admin/page.tsx         # 관리자 전용 회원·활동 현황 (/admin) — 서버 가드 + get_admin_stats RPC + SQL 미실행 안내
 │  │  ├─ auth/callback/route.ts
 │  │  ├─ not-found.tsx / icon.svg
 │  ├─ components/
@@ -75,7 +78,7 @@ movie-awards-web/
 │  │  ├─ HeroBanner.tsx        # 메인 상단 랜덤 히어로 배너(5장 3D 커버플로우·3분 자동 전진·별점·본 영화)
 │  │  ├─ FestivalDetail.tsx    # 필터·포스터 카드·상태 버튼
 │  │  ├─ SeriesDetail.tsx / DirectorDetail.tsx # 영화제별·감독별 연도 페이지
-│  │  ├─ TopNav.tsx            # 상단바 대메뉴 4개(홈·본 영화·내 기록·보고싶은 영화) — 현재 경로 알약 활성, 비로그인 시 /login
+│  │  ├─ TopNav.tsx            # 상단바 대메뉴 4개(홈·본 영화·내 기록·보고싶은 영화) — 현재 경로 알약 활성, 비로그인 시 /login · isAdmin 일 때만 `관리` 링크
 │  │  ├─ MeDashboard.tsx       # 대시보드 조각 — WatchedKpiStrip·MeYearPanel·MeRankPanels(/watched), RatingDistPanel·DonutRing(/me)
 │  │  ├─ SeriesRingGrid.tsx    # /me 17개 영화제 정복률 SVG 원형 링 그리드(12개 + 더 보기)
 │  │  ├─ MeMovieList.tsx       # /me 영화 컴팩트 리스트(mode=rated: 별점 기록 TOP 10 / reviewed: 한줄평 목록+본문 — 10편 + 더 보기 +10)
@@ -105,12 +108,15 @@ movie-awards-web/
 │     ├─ watchlist-sync.ts     # 찜하기 클라이언트 동기화(DB 실패 시 되돌림 · 가짜 저장 없음)
 │     ├─ watchlist.ts          # 서버에서 내 찜 목록 읽기
 │     ├─ auth-client.ts        # Google 로그인 시작, 눌렀던 영화 기억
+│     ├─ admin.ts              # 관리자 이메일 상수(ADMIN_EMAIL) · isAdminEmail() 대소문자 무시 판별
+│     ├─ admin-stats.ts        # get_admin_stats RPC 호출·응답 정규화(PGRST202 → not_installed)
 │     ├─ watched.ts            # 서버에서 내 체크 목록 읽기
 │     └─ supabase/ (config.ts, client.ts, server.ts)
 ├─ supabase/schema.sql         # watched_movies + movie_ratings 테이블 + RLS 정책
 ├─ supabase/add-ratings.sql    # 기존 프로젝트에 개인 별점 테이블만 추가하는 SQL
 ├─ supabase/add-reviews.sql    # 기존 프로젝트에 개인 한줄평 테이블만 추가하는 SQL
 ├─ supabase/add-watchlist.sql  # 기존 프로젝트에 찜하기(나중에 볼 영화) 테이블만 추가하는 SQL
+├─ supabase/add-admin-stats.sql # 관리자 전용 get_admin_stats() RPC (SECURITY DEFINER · geniearea@gmail.com 이메일 이중 잠금)
 ├─ .env.local.example
 └─ package.json
 ```
@@ -166,6 +172,7 @@ movie-awards-web/
    - **Authentication → Policies**(또는 테이블의 RLS 표시)에 본인만 조회/추가/수정/삭제하는 정책이 잡혀 있으면 정상입니다.
    - 이미 예전에 `schema.sql`을 실행한 프로젝트라면 **`supabase/add-ratings.sql`** 내용만 SQL Editor에 붙여넣고 Run 하면 됩니다(기존 본 영화 체크는 그대로 유지).
    - 같은 요령으로 개인 한줄평은 **`supabase/add-reviews.sql`**, 찜하기(나중에 볼 영화)는 **`supabase/add-watchlist.sql`** 내용을 한 번씩 실행하면 기존 테이블·데이터는 그대로 유지한 채 새 테이블(`movie_reviews`·`watchlist`)이 추가됩니다.
+   - 관리자 회원 현황(`/admin`) 통계는 **`supabase/add-admin-stats.sql`** 내용을 한 번 실행하면 켜집니다(기존 테이블·데이터는 그대로, 여러 번 실행해도 안전). 실행 전에는 `/admin` 에 `SQL 실행 필요` 배지와 실행 안내 배너가 뜹니다.
 
 ### 3단계. Supabase 주소·키 복사해서 환경변수 넣기
 

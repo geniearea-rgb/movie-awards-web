@@ -5,6 +5,7 @@ import WatchlistDetail, {
 } from "@/components/WatchlistDetail";
 import type { PosterFestival } from "@/components/Poster";
 import { getAllMovieIds, getFestivalsSorted } from "@/data/festivals";
+import { isAdminEmail } from "@/lib/admin";
 import { getMovieRatings } from "@/lib/ratings";
 import { getMovieReviews } from "@/lib/reviews";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
@@ -76,6 +77,7 @@ export default async function WatchlistPage() {
       initialRatings={ratings}
       initialReviews={reviews}
       missingTable={watchlistState.missingTable}
+      isAdmin={isAdminEmail(user.email)}
     />
   );
 }

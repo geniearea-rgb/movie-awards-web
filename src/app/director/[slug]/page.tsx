@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import DirectorDetail from "@/components/DirectorDetail";
 import { getAllMovieIds } from "@/data/festivals";
+import { isAdminEmail } from "@/lib/admin";
 import { DIRECTORS, getDirectorBySlug } from "@/lib/directors";
 import { getMovieRatings } from "@/lib/ratings";
 import { getMovieReviews } from "@/lib/reviews";
@@ -73,6 +74,7 @@ export default async function DirectorPage({ params }: PageProps) {
       initialOverallDone={validWatched.length}
       overallTotal={allMovieIds.size}
       isLoggedIn={user !== null}
+      isAdmin={isAdminEmail(user?.email)}
       displayName={user ? getUserDisplayName(user) : ""}
       avatarUrl={user ? getUserAvatarUrl(user) : null}
     />

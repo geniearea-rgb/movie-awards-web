@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import FestivalDetail from "@/components/FestivalDetail";
 import { FESTIVALS, getAllMovieIds, getFestival } from "@/data/festivals";
+import { isAdminEmail } from "@/lib/admin";
 import { getMovieRatings } from "@/lib/ratings";
 import { getMovieReviews } from "@/lib/reviews";
 import { getWatchlistMovieIds } from "@/lib/watchlist";
@@ -67,6 +68,7 @@ export default async function FestivalPage({ params }: PageProps) {
       initialOverallDone={validWatched.length}
       overallTotal={allMovieIds.size}
       isLoggedIn={user !== null}
+      isAdmin={isAdminEmail(user?.email)}
       displayName={user ? getUserDisplayName(user) : ""}
       avatarUrl={user ? getUserAvatarUrl(user) : null}
     />

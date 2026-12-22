@@ -19,6 +19,7 @@ import {
   type Festival,
   type Movie,
 } from "@/data/festivals";
+import { isAdminEmail } from "@/lib/admin";
 import { parseMeta } from "@/lib/meta";
 import { getMovieRatings } from "@/lib/ratings";
 import { getMovieReviews } from "@/lib/reviews";
@@ -155,7 +156,7 @@ export default async function MePage({ searchParams }: MePageProps) {
             <span className="brand-name">AWARDSEEN</span>
           </Link>
 
-          <TopNav isLoggedIn />
+          <TopNav isLoggedIn isAdmin={isAdminEmail(user.email)} />
 
           <div className="topbar-actions">
             <SignOutButton />

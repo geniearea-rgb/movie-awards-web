@@ -12,8 +12,16 @@ type NavKey = "home" | "watched" | "me" | "watchlist";
  * - 데스크톱에서는 로고 오른쪽 같은 줄, 좁은 화면(≤760px)에서는 상단바 아래 서브 내비 줄로
  *   내려간다 (globals.css 의 .topnav 반응형 규칙).
  */
-export default function TopNav({ isLoggedIn }: { isLoggedIn: boolean }) {
+export default function TopNav({
+  isLoggedIn,
+  isAdmin = false,
+}: {
+  isLoggedIn: boolean;
+  /** 관리자(geniearea@gmail.com) 로그인일 때만 true — 그때만 작은 `관리` 링크를 DOM 에 렌더링한다 */
+  isAdmin?: boolean;
+}) {
   const pathname = usePathname() ?? "/";
+  const adminActive = pathname === "/admin" || pathname.startsWith("/admin/");
 
   const items: {
     key: NavKey;
@@ -60,6 +68,16 @@ export default function TopNav({ isLoggedIn }: { isLoggedIn: boolean }) {
           {item.label}
         </Link>
       ))}
+      {isAdmin && (
+        <Link
+          href="/admin"
+          className={`topnav-admin${adminActive ? " active" : ""}`}
+          aria-current={adminActive ? "page" : undefined}
+          aria-label="관리자 회원 현황"
+        >
+          관리
+        </Link>
+      )}
     </nav>
   );
 }

@@ -46,6 +46,8 @@ type Props = {
   /** 전체 고유 영화 수 */
   overallTotal: number;
   isLoggedIn: boolean;
+  /** 관리자(geniearea@gmail.com) 로그인일 때만 true — 상단바에 `관리` 링크를 보여 준다 */
+  isAdmin?: boolean;
   displayName: string;
   avatarUrl: string | null;
 };
@@ -90,6 +92,7 @@ export default function DirectorDetail({
   initialOverallDone,
   overallTotal,
   isLoggedIn,
+  isAdmin = false,
   displayName,
   avatarUrl,
 }: Props) {
@@ -213,7 +216,7 @@ export default function DirectorDetail({
             <h1 className="detail-title">{director.name} 감독</h1>
           </div>
 
-          <TopNav isLoggedIn={isLoggedIn} />
+          <TopNav isLoggedIn={isLoggedIn} isAdmin={isAdmin} />
 
           <div className="topbar-actions">
             {isLoggedIn && (

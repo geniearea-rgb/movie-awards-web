@@ -61,6 +61,8 @@ type Props = {
   initialReviews: ReviewMap;
   /** watchlist 테이블이 아직 없을 때(404) 안내 문구 표시 */
   missingTable: boolean;
+  /** 관리자(geniearea@gmail.com) 로그인일 때만 true — 상단바에 `관리` 링크를 보여 준다 */
+  isAdmin?: boolean;
 };
 
 /**
@@ -79,6 +81,7 @@ export default function WatchlistDetail({
   initialRatings,
   initialReviews,
   missingTable,
+  isAdmin = false,
 }: Props) {
   const { watched, pendingIds, toggleWatched, toast } = useWatched(
     initialWatched,
@@ -132,7 +135,7 @@ export default function WatchlistDetail({
             <span className="brand-name">AWARDSEEN</span>
           </Link>
 
-          <TopNav isLoggedIn />
+          <TopNav isLoggedIn isAdmin={isAdmin} />
 
           <div className="topbar-actions">
             <SignOutButton />

@@ -43,6 +43,8 @@ type Props = {
   initialWatched: string[];
   initialRatings: RatingMap;
   isLoggedIn: boolean;
+  /** 관리자(geniearea@gmail.com) 로그인일 때만 true — 상단바에 `관리` 링크를 보여 준다 */
+  isAdmin?: boolean;
   displayName: string;
   avatarUrl: string | null;
   authError?: string | null;
@@ -424,6 +426,7 @@ export default function HomeBoard({
   initialWatched,
   initialRatings,
   isLoggedIn,
+  isAdmin = false,
   displayName,
   avatarUrl,
   authError,
@@ -725,7 +728,7 @@ export default function HomeBoard({
             <span className="brand-name">AWARDSEEN</span>
           </Link>
 
-          <TopNav isLoggedIn={isLoggedIn} />
+          <TopNav isLoggedIn={isLoggedIn} isAdmin={isAdmin} />
 
           <div className="topbar-actions">
             {!isLoggedIn && (

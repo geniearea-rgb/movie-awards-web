@@ -1,5 +1,6 @@
 import HomeBoard from "@/components/HomeBoard";
 import { findMovie } from "@/data/festivals";
+import { isAdminEmail } from "@/lib/admin";
 import { pickRandomHomeViewMode, pickRandomShuffleSeed } from "@/lib/home-view";
 import { getMovieRatings } from "@/lib/ratings";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
@@ -62,6 +63,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       initialWatched={watchedIds}
       initialRatings={ratings}
       isLoggedIn={user !== null}
+      isAdmin={isAdminEmail(user?.email)}
       displayName={user ? getUserDisplayName(user) : ""}
       avatarUrl={user ? getUserAvatarUrl(user) : null}
       authError={auth_error ? authErrorText(auth_error) : null}

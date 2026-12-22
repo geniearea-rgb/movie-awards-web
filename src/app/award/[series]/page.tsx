@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import SeriesDetail from "@/components/SeriesDetail";
 import { getAllMovieIds } from "@/data/festivals";
+import { isAdminEmail } from "@/lib/admin";
 import { getSeries } from "@/lib/festival-series";
 import { getMovieRatings } from "@/lib/ratings";
 import { getMovieReviews } from "@/lib/reviews";
@@ -67,6 +68,7 @@ export default async function AwardSeriesPage({ params }: PageProps) {
       initialOverallDone={validWatched.length}
       overallTotal={allMovieIds.size}
       isLoggedIn={user !== null}
+      isAdmin={isAdminEmail(user?.email)}
       displayName={user ? getUserDisplayName(user) : ""}
       avatarUrl={user ? getUserAvatarUrl(user) : null}
     />
