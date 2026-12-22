@@ -9,6 +9,7 @@ import {
   getFestivalsSorted,
   TROPHY_IMAGES,
   type Festival,
+  type Movie,
 } from "@/data/festivals";
 import { FESTIVAL_SERIES, countSeriesWatched } from "@/lib/festival-series";
 import type { RatingMap } from "@/lib/ratings";
@@ -40,6 +41,12 @@ type Props = {
   /** 로그인 직후 방금 누른 영화가 저장된 경우 그 제목 */
   savedTitle?: string | null;
   saveFailed?: boolean;
+  /**
+   * 홈(연도별 뷰) 랜덤 셔플 시드 — `page.tsx` 서버가 요청마다 새로 만들어 넘긴다.
+   * SSR HTML 과 클라이언트 하이드레이션이 같은 순서·같은 대표 포스터를 그리도록
+   * `Math.random()` 대신 이 시드 기반 PRNG 만 사용한다.
+   */
+  shuffleSeed: number;
 };
 
 /** 영화제 상세로 떠날 때 저장하는 홈 스크롤·연도 필터 상태 */
@@ -68,6 +75,49 @@ function readHomeState(): HomeSavedState | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * 시드 기반 PRNG(mulberry32) — 0 이상 1 미만.
+ * 서버 렌더와 클라이언트 하이드레이션이 완전히 같은 값을 내도록 `Math.random()` 을 쓰지 않는다.
+ */
+function createSeededRng(seed: number): () => number {
+  let t = seed >>> 0;
+  return () => {
+    t = (t + 0x6d2b79f5) >>> 0;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Fisher–Yates 셔플(원본은 건드리지 않음) */
+function shuffleWithRng<T>(items: T[], rng: () => number): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+/**
+ * 영화제 카드 대표 포스터로 쓸 영화를 고른다.
+ * - 포스터 경로(`poster`)가 실제로 있는 영화만 후보로 삼는다 → 첫 영화가 포스터 없이
+ *   타이포그래피 플레이스홀더(예: 52회 서울독립영화제의 `공고`)라도 회차에 실제 포스터가 있는
+ *   다른 영화가 있으면 그중에서 뽑아 진짜 포스터가 보이게 한다.
+ * - 회차의 모든 영화에 포스터가 없으면 그 회차 영화 전체에서 뽑는다.
+ */
+function pickRepresentativeMovie(
+  festival: Festival,
+  rng: () => number
+): Movie | undefined {
+  if (festival.movies.length === 0) return undefined;
+  const withPoster = festival.movies.filter(
+    (m) => (m.poster || "").trim().length > 0
+  );
+  const pool = withPoster.length > 0 ? withPoster : festival.movies;
+  return pool[Math.floor(rng() * pool.length)];
 }
 
 /**
@@ -317,6 +367,7 @@ function DonutGauge({ done, total }: { done: number; total: number }) {
 
 function FestivalCard({
   festival,
+  representative,
   done,
   total,
   isLoggedIn,
@@ -324,6 +375,8 @@ function FestivalCard({
   eager = false,
 }: {
   festival: Festival;
+  /** 카드 배경 대표 포스터 — 회차 영화 중 포스터가 있는 영화에서 시드로 뽑은 1편 */
+  representative: Movie | undefined;
   done: number;
   total: number;
   isLoggedIn: boolean;
@@ -334,7 +387,6 @@ function FestivalCard({
 }) {
   const trophy = TROPHY_IMAGES[festival.trophy];
   const allDone = total > 0 && done === total;
-  const representative = festival.movies[0];
 
   if (!isLoggedIn) {
     return (
@@ -407,10 +459,38 @@ export default function HomeBoard({
   authError,
   savedTitle,
   saveFailed = false,
+  shuffleSeed,
 }: Props) {
   const sortedFestivals = useMemo(() => getFestivalsSorted(), []);
   const years = useMemo(() => getFestivalYears(), []);
   const allMovieIds = useMemo(() => getAllMovieIds(), []);
+
+  // 연도 섹션 순서(years: 2026 → 2025 → …)는 그대로 두고, 각 연도 안의 영화제 카드 순서와
+  // 카드 배경 대표 포스터만 요청 시드(shuffleSeed)로 랜덤하게 정한다.
+  // 시드가 같으면 항상 같은 결과라 SSR HTML 과 클라이언트 하이드레이션이 일치하고,
+  // 한 번 연 화면 안에서는 연도 필터·더 보기를 눌러도 카드가 바뀌지 않는다.
+  const { festivalsByYear, representativeByFestival } = useMemo(() => {
+    const rng = createSeededRng(shuffleSeed);
+    const byYear = new Map<number, Festival[]>();
+    for (const year of years) {
+      byYear.set(
+        year,
+        shuffleWithRng(
+          sortedFestivals.filter((f) => f.year === year),
+          rng
+        )
+      );
+    }
+    const representatives = new Map<string, Movie>();
+    for (const festival of sortedFestivals) {
+      const picked = pickRepresentativeMovie(festival, rng);
+      if (picked) representatives.set(festival.id, picked);
+    }
+    return {
+      festivalsByYear: byYear,
+      representativeByFestival: representatives,
+    };
+  }, [sortedFestivals, years, shuffleSeed]);
 
   const { watched, pendingIds, toggleWatched, toast } = useWatched(
     initialWatched,
@@ -667,7 +747,7 @@ export default function HomeBoard({
           />
 
         {shownYears.map((year, index) => {
-          const festivals = sortedFestivals.filter((f) => f.year === year);
+          const festivals = festivalsByYear.get(year) ?? [];
           return (
             <section key={year} className="year-section">
               <div className="section-head">
@@ -708,6 +788,7 @@ export default function HomeBoard({
                     <FestivalCard
                       key={festival.id}
                       festival={festival}
+                      representative={representativeByFestival.get(festival.id)}
                       done={done}
                       total={festival.movies.length}
                       isLoggedIn={isLoggedIn}

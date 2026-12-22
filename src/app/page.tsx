@@ -47,6 +47,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       ? savedMovie.movie.title
       : null;
 
+  // 홈(연도별 뷰) 랜덤 셔플 시드 — 이 페이지는 force-dynamic 이라 요청(새로고침)마다 서버에서
+  // 새로 만든다. HomeBoard 는 이 시드로만 섞기 때문에 SSR HTML 과 하이드레이션 결과가 100% 같다.
+  const homeShuffleSeed = Math.floor(Math.random() * 0x100000000) >>> 0;
+
   return (
     <HomeBoard
       initialWatched={watchedIds}
@@ -58,6 +62,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       authError={auth_error ? authErrorText(auth_error) : null}
       savedTitle={savedTitle}
       saveFailed={saveFailed}
+      shuffleSeed={homeShuffleSeed}
     />
   );
 }
