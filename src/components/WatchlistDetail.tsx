@@ -14,7 +14,6 @@ import { useWatchlist } from "@/lib/use-watchlist";
 import { CheckCircleIcon, CircleIcon, GoldTrophyIcon } from "./icons";
 import DirectorNames from "./DirectorNames";
 import FloatingBackButton from "./FloatingBackButton";
-import GuestNotice from "./GuestNotice";
 import Poster, { type PosterFestival } from "./Poster";
 import RatingControl from "./RatingControl";
 import ReviewControl from "./ReviewControl";
@@ -156,10 +155,6 @@ export default function WatchlistDetail({
       <main className="wrap detail-wrap watchlist-wrap">
         <h1 className="sr-only">보고싶은 영화</h1>
 
-        {!isLoggedIn && (
-          <GuestNotice message="로그인하면 보고싶은 영화를 모아 둘 수 있어요" />
-        )}
-
         <div className="filter-row">
           <div className="filter-chips" role="group" aria-label="영화 필터">
             {FILTERS.map(({ key, label, icon, ariaLabel }) => (
@@ -191,9 +186,7 @@ export default function WatchlistDetail({
           <div className="empty-msg">
             아직 보고싶은 영화가 없어요.
             <br />
-            {isLoggedIn
-              ? "영화 카드 아래 책갈피 아이콘을 눌러 나중에 볼 영화를 모아 보세요."
-              : "로그인하면 영화 카드 아래 책갈피 아이콘으로 나중에 볼 영화를 모아 볼 수 있어요."}
+            영화 카드 아래 책갈피 아이콘을 눌러 나중에 볼 영화를 모아 보세요.
           </div>
         ) : filteredItems.length === 0 ? (
           <div className="empty-msg">

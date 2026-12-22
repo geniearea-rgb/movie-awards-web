@@ -161,7 +161,7 @@ export function WatchedKpiStrip({
         <div className="me-kpi-sub">
           {isGuest ? (
             <>
-              로그인 전 미리보기 · <b>{totalPct}%</b>
+              수상작 정복률 · <b>{totalPct}%</b>
             </>
           ) : (
             <>

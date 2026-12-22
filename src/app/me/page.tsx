@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import FloatingBackButton from "@/components/FloatingBackButton";
-import GuestNotice from "@/components/GuestNotice";
 import {
   DonutRing,
   RatingDistPanel,
@@ -173,10 +172,6 @@ export default async function MePage({ searchParams }: MePageProps) {
 
       <main className="wrap me-wrap me-record-wrap">
         <h1 className="sr-only">내 기록</h1>
-
-        {!isLoggedIn && (
-          <GuestNotice message="로그인하면 나만의 별점과 한줄평이 여기에 저장돼요" />
-        )}
 
         {savedOk && savedMovie && (
           <div className="banner success" role="status">

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import FloatingBackButton from "@/components/FloatingBackButton";
-import GuestNotice from "@/components/GuestNotice";
 import {
   MeRankPanels,
   MeYearPanel,
@@ -238,10 +237,6 @@ export default async function WatchedPage() {
 
       <main className="wrap me-wrap watched-wrap">
         <h1 className="sr-only">본 영화</h1>
-
-        {!isLoggedIn && (
-          <GuestNotice message="로그인하면 본 영화를 체크하고 나만의 정복률이 쌓여요" />
-        )}
 
         <div className="me-dash">
           {/* 1) 맨 위 1행 3열 — 본 영화 · 100% 완주 회차 · 연도별 본 영화 */}
