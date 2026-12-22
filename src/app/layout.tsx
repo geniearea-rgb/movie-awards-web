@@ -25,6 +25,10 @@ export const metadata: Metadata = {
   verification: {
     // Google Search Console 소유권 확인 메타태그
     google: "k0WKD47uFJ0x7TuyFRPFRupzn6IJ-LMzlxpk7s4ZKAA",
+    // 네이버 서치어드바이저 소유권 확인 메타태그
+    other: {
+      "naver-site-verification": "37289751c614c98f9473b1eabe2b0751b5dd897d",
+    },
   },
   openGraph: {
     type: "website",
