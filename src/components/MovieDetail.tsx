@@ -95,8 +95,9 @@ function CreditAvatar({ person }: { person: CreditPerson }) {
  *   인터랙션 바(본 영화 · 별점 · 한줄평 · 찜하기 · 공식 예고편 보기 — 기존 컨트롤 재사용).
  * - 영화 상세: 영화제 회차별 카드(트로피 · 회차 · 날짜 · 수상 부문 알약) → 누르면 `/festival/{festivalId}`.
  * - 같은 감독의 다른 수상작: 포스터 카드 그리드(최대 10편) → 누르면 `/movie/{otherId}`.
- *   이 카드들은 `replace` 로 이동해 히스토리를 쌓지 않는다 → `A → B → C` 로 이어 눌러도
- *   브라우저 뒤로가기 한 번에 처음 들어왔던 원점 페이지로 돌아간다.
+ *   감독 이름·원형 아바타 링크(`/director/{slug}`)와 함께 모두 `replace` 로 이동해
+ *   히스토리를 쌓지 않는다 → `영화 A → 감독 → 영화 B → …` 로 이어 눌러도
+ *   `[` 버튼·브라우저 뒤로가기 한 번에 처음 들어왔던 원점 페이지로 돌아간다.
  * - 비로그인: 화면은 그대로 보여 주고 쓰기(본 영화·별점·한줄평·찜)·예고편은 기존 규칙 그대로.
  *   (본 영화·별점·한줄평·찜은 훅/컨트롤이 /login 으로 보낸다 — GuestNotice 배너 없음)
  */
@@ -155,18 +156,26 @@ export default function MovieDetail({
   const directorNames = movie.directors.map((director) => director.name).join(" · ");
 
   // 어디서 들어왔든(홈 히어로·영화제·시상식·감독·검색·내 기록·보고싶은 영화) 영화 상세에 처음
-  // 들어오기 직전 페이지(원점)로 한 번에 돌아간다. 같은 감독의 다른 수상작 카드는 replace 로
-  // 이동하므로 어느 영화 상세에서 눌러도 원점은 그대로다.
-  // 원점 기록(저장값·같은 사이트 리퍼러)이 없는 직접 접속이면 안전하게 홈으로 이동한다.
+  // 들어오기 직전 페이지(원점)로 한 번에 돌아간다.
+  // 같은 감독의 다른 수상작 카드·감독 링크는 replace 로 이동해 히스토리를 쌓지 않으므로,
+  // 영화 ↔ 감독을 오가도 히스토리에는 "원점 바로 위의 엔트리 한 칸"만 남는다.
+  // 그래서 `[` 도 브라우저 뒤로가기와 똑같이 router.back() 으로 그 한 칸을 되돌린다.
+  // (router.replace(origin) 로 가면 원점 엔트리가 겹쳐 다음 뒤로가기가 같은 페이지만 다시 보였다.)
+  // 원점 없이 직접 접속한 경우에만 영화 엔트리를 홈으로 대체한다(replace).
   const handleBack = (event?: MouseEvent<HTMLAnchorElement>) => {
     if (event) event.preventDefault();
-    const origin = getMovieOrigin();
-    if (origin) {
-      // 영화 상세 히스토리를 남기지 않고 원점으로 바로 이동 (replace)
-      router.replace(origin);
+    const state = getMovieOrigin();
+    if (state && state.canBack && window.history.length > 1) {
+      router.back();
       return;
     }
-    router.push("/");
+    if (state?.origin) {
+      // 새 탭에서 링크로 처음 연 경우 등: 뒤로 갈 엔트리가 없으니 영화 엔트리를 원점으로 대체
+      router.replace(state.origin);
+      return;
+    }
+    // 직접 주소로 연 경우: 영화 엔트리를 홈으로 대체해 뒤로가기로 영화에 재진입하지 않게 한다
+    router.replace("/");
   };
 
   return (
@@ -246,7 +255,7 @@ export default function MovieDetail({
               </h1>
 
               <p className="movie-meta">
-                <DirectorNames meta={movie.meta} />
+                <DirectorNames meta={movie.meta} replace />
                 {movie.year !== null && (
                   <>
                     <span className="movie-meta-sep" aria-hidden="true">
@@ -339,6 +348,7 @@ export default function MovieDetail({
                       >
                         <Link
                           href={directorHref(director.name)}
+                          replace
                           className="movie-cast-link"
                           aria-label={`${director.name} 감독`}
                         >

@@ -186,8 +186,10 @@ export default function DirectorDetail({
           : "이 연도 수상작을 모두 봤어요!"
         : "이 연도의 수상작이 없어요.";
 
-  // 어디서 들어왔든(영화제·영화제별 연도·다른 감독·검색) 직전 화면으로 돌아간다.
-  // 직접 주소를 열어 온 기록이 없으면 홈으로 이동한다.
+  // 어디서 들어왔든(영화제·영화제별 연도·영화 상세·다른 감독·검색) 직전 화면으로 돌아간다.
+  // 영화 상세 ↔ 감독 페이지 사이 이동은 모두 replace 라 히스토리 엔트리가 한 칸만 유지되므로,
+  // `<` 는 브라우저 뒤로가기와 똑같이 router.back() 한 번으로 원점(영화제·홈 등)에 도착한다.
+  // 직접 주소를 열어 온 기록이 없으면 홈으로 이동한다(replace).
   const handleBack = (event?: MouseEvent<HTMLAnchorElement>) => {
     if (event) event.preventDefault();
     try {
@@ -198,7 +200,7 @@ export default function DirectorDetail({
     } catch {
       // history 를 못 쓰면 홈으로 이동
     }
-    router.push("/");
+    router.replace("/");
   };
 
   return (
@@ -349,6 +351,7 @@ export default function DirectorDetail({
                         >
                           <Link
                             href={movieHref(m.id)}
+                            replace
                             className="director-card-link"
                             aria-label={`${m.title} 상세 보기`}
                           >
@@ -361,6 +364,7 @@ export default function DirectorDetail({
                             <h3 className="director-card-title">
                               <Link
                                 href={movieHref(m.id)}
+                                replace
                                 className="director-card-title-link"
                               >
                                 {m.title}
@@ -377,6 +381,7 @@ export default function DirectorDetail({
                             <DirectorNames
                               meta={m.meta}
                               currentName={director.name}
+                              replace
                             />
                           </p>
 

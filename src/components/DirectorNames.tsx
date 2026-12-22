@@ -11,6 +11,8 @@ type Props = {
   showYear?: boolean;
   /** 감독 링크를 눌렀을 때 (검색 모달 닫기 등) */
   onNavigate?: () => void;
+  /** 탐색 그룹(영화 ↔ 감독) 안에서 이동할 때 히스토리를 쌓지 않는다 (replace) */
+  replace?: boolean;
 };
 
 /**
@@ -24,6 +26,7 @@ export default function DirectorNames({
   currentName,
   showYear = false,
   onNavigate,
+  replace = false,
 }: Props) {
   const { names, display, year, unknown } = parseDirectors(meta);
   if (unknown || names.length === 0) {
@@ -45,6 +48,7 @@ export default function DirectorNames({
           ) : (
             <Link
               href={directorHref(name)}
+              replace={replace}
               className="director-name director-link"
               onClick={onNavigate}
             >
