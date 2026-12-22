@@ -137,6 +137,7 @@ export function WatchedKpiStrip({
   totalPct,
   completeEditions,
   totalEditions,
+  isGuest = false,
 }: {
   displayName: string;
   /** 본 영화(고유 영화) 수 / 전체 수상작(고유 영화) 수 */
@@ -146,6 +147,8 @@ export function WatchedKpiStrip({
   /** 100% 완주한 영화제 회차 수 / 전체 회차 수 */
   completeEditions: number;
   totalEditions: number;
+  /** 비로그인 빈 상태(미리보기) 여부 */
+  isGuest?: boolean;
 }) {
   return (
     <div className="me-kpi-strip is-watched">
@@ -156,7 +159,15 @@ export function WatchedKpiStrip({
           <span className="me-kpi-total">/ {fmt(totalUnique)}편</span>
         </div>
         <div className="me-kpi-sub">
-          {displayName} 님의 수상작 정복률 · <b>{totalPct}%</b>
+          {isGuest ? (
+            <>
+              로그인 전 미리보기 · <b>{totalPct}%</b>
+            </>
+          ) : (
+            <>
+              {displayName} 님의 수상작 정복률 · <b>{totalPct}%</b>
+            </>
+          )}
         </div>
         <div
           className="progress-track"

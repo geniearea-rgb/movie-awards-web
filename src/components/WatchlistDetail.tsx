@@ -14,6 +14,7 @@ import { useWatchlist } from "@/lib/use-watchlist";
 import { CheckCircleIcon, CircleIcon, GoldTrophyIcon } from "./icons";
 import DirectorNames from "./DirectorNames";
 import FloatingBackButton from "./FloatingBackButton";
+import GuestNotice from "./GuestNotice";
 import Poster, { type PosterFestival } from "./Poster";
 import RatingControl from "./RatingControl";
 import ReviewControl from "./ReviewControl";
@@ -63,6 +64,8 @@ type Props = {
   missingTable: boolean;
   /** 관리자(geniearea@gmail.com) 로그인일 때만 true — 상단바에 `관리` 링크를 보여 준다 */
   isAdmin?: boolean;
+  /** 로그인 여부 — 비로그인은 빈 상태 미리보기만 보여 주고 쓰기는 /login 으로 보낸다 */
+  isLoggedIn?: boolean;
 };
 
 /**
@@ -82,29 +85,30 @@ export default function WatchlistDetail({
   initialReviews,
   missingTable,
   isAdmin = false,
+  isLoggedIn = true,
 }: Props) {
   const { watched, pendingIds, toggleWatched, toast } = useWatched(
     initialWatched,
-    true
+    isLoggedIn
   );
   const {
     ratings,
     pendingIds: ratingPendingIds,
     setRating,
     toast: ratingToast,
-  } = useRatings(initialRatings, true);
+  } = useRatings(initialRatings, isLoggedIn);
   const {
     reviews,
     pendingIds: reviewPendingIds,
     setReview,
     toast: reviewToast,
-  } = useReviews(initialReviews, true);
+  } = useReviews(initialReviews, isLoggedIn);
   const {
     watchlist,
     pendingIds: watchlistPendingIds,
     toggleWatchlist,
     toast: watchlistToast,
-  } = useWatchlist(initialWatchlist, true);
+  } = useWatchlist(initialWatchlist, isLoggedIn);
   const activeToast = toast ?? ratingToast ?? reviewToast ?? watchlistToast;
 
   const [filter, setFilter] = useState<Filter>("all");
@@ -135,16 +139,26 @@ export default function WatchlistDetail({
             <span className="brand-name">AWARDSEEN</span>
           </Link>
 
-          <TopNav isLoggedIn isAdmin={isAdmin} />
+          <TopNav isLoggedIn={isLoggedIn} isAdmin={isAdmin} />
 
           <div className="topbar-actions">
-            <SignOutButton />
+            {isLoggedIn ? (
+              <SignOutButton />
+            ) : (
+              <Link href="/login" className="login-cta">
+                Login
+              </Link>
+            )}
           </div>
         </div>
       </header>
 
       <main className="wrap detail-wrap watchlist-wrap">
         <h1 className="sr-only">보고싶은 영화</h1>
+
+        {!isLoggedIn && (
+          <GuestNotice message="로그인하면 보고싶은 영화를 모아 둘 수 있어요" />
+        )}
 
         <div className="filter-row">
           <div className="filter-chips" role="group" aria-label="영화 필터">
@@ -177,7 +191,9 @@ export default function WatchlistDetail({
           <div className="empty-msg">
             아직 보고싶은 영화가 없어요.
             <br />
-            영화 카드 아래 책갈피 아이콘을 눌러 나중에 볼 영화를 모아 보세요.
+            {isLoggedIn
+              ? "영화 카드 아래 책갈피 아이콘을 눌러 나중에 볼 영화를 모아 보세요."
+              : "로그인하면 영화 카드 아래 책갈피 아이콘으로 나중에 볼 영화를 모아 볼 수 있어요."}
           </div>
         ) : filteredItems.length === 0 ? (
           <div className="empty-msg">
@@ -221,7 +237,7 @@ export default function WatchlistDetail({
                           movieTitle={m.title}
                           rating={ratings[m.id]}
                           onRate={setRating}
-                          isLoggedIn
+                          isLoggedIn={isLoggedIn}
                           busy={ratingPendingIds.has(m.id)}
                         />
                         <ReviewControl
@@ -229,7 +245,7 @@ export default function WatchlistDetail({
                           movieTitle={m.title}
                           review={reviews[m.id]}
                           onSave={setReview}
-                          isLoggedIn
+                          isLoggedIn={isLoggedIn}
                           busy={reviewPendingIds.has(m.id)}
                         />
                       </div>

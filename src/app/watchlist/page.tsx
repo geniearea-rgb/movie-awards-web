@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import WatchlistDetail, {
   type WatchlistItem,
 } from "@/components/WatchlistDetail";
 import type { PosterFestival } from "@/components/Poster";
 import { getAllMovieIds, getFestivalsSorted } from "@/data/festivals";
 import { isAdminEmail } from "@/lib/admin";
-import { getMovieRatings } from "@/lib/ratings";
-import { getMovieReviews } from "@/lib/reviews";
+import { getMovieRatings, type RatingMap } from "@/lib/ratings";
+import { getMovieReviews, type ReviewMap } from "@/lib/reviews";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import {
   getCurrentUser,
   getWatchedMovieIds,
 } from "@/lib/watched";
-import { getWatchlistState } from "@/lib/watchlist";
+import { getWatchlistState, type WatchlistState } from "@/lib/watchlist";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -26,23 +25,29 @@ export const metadata: Metadata = {
 /**
  * /watchlist — 「보고싶은 영화」 페이지.
  * 로그인 사용자가 찜하기(bookmark) 해 둔 영화를 /festival/[id] 와 같은 5열 포스터 그리드로 보여 준다.
- * - 비로그인 접근은 /login 으로 보낸다.
+ * - 비로그인 접근은 /login 으로 보내지 않고 빈 상태(총 0편) 미리보기를 그대로 보여 준다.
+ *   이때 DB·로컬 캐시는 읽지 않으며 쓰기(찜·별점·한줄평·본 영화)는 훅/컨트롤이 /login 으로 보낸다.
  * - watchlist 테이블이 아직 없으면(SQL 미실행) 안내 문구 폴백을 보여 준다.
  */
 export default async function WatchlistPage() {
   const supabase = await getSupabaseServerClient();
   const user = await getCurrentUser(supabase);
+  const isLoggedIn = user !== null;
 
-  if (!user) {
-    redirect("/login");
-  }
-
-  const [watchlistState, watchedIds, ratings, reviews] = await Promise.all([
-    getWatchlistState(supabase, user.id),
-    getWatchedMovieIds(supabase, user.id),
-    getMovieRatings(supabase, user.id),
-    getMovieReviews(supabase, user.id),
-  ]);
+  // 비로그인: 어떤 사용자의 기록도 조회하지 않고 모두 빈 값으로 내린다.
+  const [watchlistState, watchedIds, ratings, reviews]: [
+    WatchlistState,
+    string[],
+    RatingMap,
+    ReviewMap
+  ] = user
+    ? await Promise.all([
+        getWatchlistState(supabase, user.id),
+        getWatchedMovieIds(supabase, user.id),
+        getMovieRatings(supabase, user.id),
+        getMovieReviews(supabase, user.id),
+      ])
+    : [{ ids: [], missingTable: false, error: false }, [], {}, {}];
 
   const allMovieIds = new Set(getAllMovieIds());
   const validWatchlist = watchlistState.ids.filter((id) => allMovieIds.has(id));
@@ -78,7 +83,8 @@ export default async function WatchlistPage() {
       initialRatings={ratings}
       initialReviews={reviews}
       missingTable={watchlistState.missingTable}
-      isAdmin={isAdminEmail(user.email)}
+      isAdmin={isAdminEmail(user?.email)}
+      isLoggedIn={isLoggedIn}
     />
   );
 }

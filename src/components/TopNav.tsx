@@ -8,15 +8,16 @@ type NavKey = "home" | "watched" | "me" | "watchlist";
 /**
  * 상단바 대메뉴 4개 — 홈(/) · 본 영화(/watched) · 내 기록(/me) · 보고싶은 영화(/watchlist).
  * - 현재 경로에 맞는 메뉴에 둥근 어두운 회색 알약(#262626) 활성 스타일을 입힌다.
- * - 비로그인 상태에서 `본 영화` · `내 기록` · `보고싶은 영화` 는 기존 /me 와 같은 정책으로 /login 으로 보낸다.
+ * - 비로그인 상태에서도 `본 영화` · `내 기록` · `보고싶은 영화` 는 /login 으로 보내지 않고
+ *   각 페이지의 비로그인 빈 상태(0% / 0편 미리보기)로 이동한다. (쓰기 액션만 /login 으로 보낸다)
  * - 데스크톱에서는 로고 오른쪽 같은 줄, 좁은 화면(≤760px)에서는 상단바 아래 서브 내비 줄로
  *   내려간다 (globals.css 의 .topnav 반응형 규칙).
  */
 export default function TopNav({
-  isLoggedIn,
   isAdmin = false,
 }: {
-  isLoggedIn: boolean;
+  /** 호환용 — 메뉴 링크는 로그인 여부와 관계없이 각 페이지로 이동한다 */
+  isLoggedIn?: boolean;
   /** 관리자(geniearea@gmail.com) 로그인일 때만 true — 그때만 작은 `관리` 링크를 DOM 에 렌더링한다 */
   isAdmin?: boolean;
 }) {
@@ -38,19 +39,19 @@ export default function TopNav({
     {
       key: "watched",
       label: "본 영화",
-      href: isLoggedIn ? "/watched" : "/login",
+      href: "/watched",
       active: pathname === "/watched" || pathname.startsWith("/watched/"),
     },
     {
       key: "me",
       label: "내 기록",
-      href: isLoggedIn ? "/me" : "/login",
+      href: "/me",
       active: pathname === "/me" || pathname.startsWith("/me/"),
     },
     {
       key: "watchlist",
       label: "보고싶은 영화",
-      href: isLoggedIn ? "/watchlist" : "/login",
+      href: "/watchlist",
       active:
         pathname === "/watchlist" || pathname.startsWith("/watchlist/"),
     },

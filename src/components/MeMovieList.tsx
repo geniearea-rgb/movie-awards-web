@@ -62,6 +62,7 @@ export default function MeMovieList({
   mode = "all",
   initialVisible,
   pageStep,
+  isLoggedIn = true,
 }: {
   items: MeMovieItem[];
   initialRatings: RatingMap;
@@ -70,6 +71,8 @@ export default function MeMovieList({
   mode?: "all" | "rated" | "reviewed";
   initialVisible?: number;
   pageStep?: number;
+  /** 비로그인(빈 미리보기)이면 로컬 캐시를 읽지 않고 쓰기는 /login 으로 보낸다 */
+  isLoggedIn?: boolean;
 }) {
   const fixed = mode !== "all";
   const INITIAL_VISIBLE =
@@ -79,14 +82,14 @@ export default function MeMovieList({
     pageStep ?? (fixed ? FIXED_PAGE_STEP : DEFAULT_PAGE_STEP);
   const { ratings, pendingIds, setRating, toast } = useRatings(
     initialRatings,
-    true
+    isLoggedIn
   );
   const {
     reviews,
     pendingIds: reviewPendingIds,
     setReview,
     toast: reviewToast,
-  } = useReviews(initialReviews, true);
+  } = useReviews(initialReviews, isLoggedIn);
 
   const [tab, setTab] = useState<TabKey>(
     mode === "rated" ? "rated" : mode === "reviewed" ? "reviewed" : "all"
@@ -188,7 +191,13 @@ export default function MeMovieList({
 
       {filtered.length === 0 ? (
         <div className="me-list-empty">
-          {tab === "rated"
+          {!isLoggedIn
+            ? tab === "rated"
+              ? "아직 별점을 매긴 영화가 없어요. 로그인하면 본 영화에 별점을 남길 수 있어요."
+              : tab === "reviewed"
+              ? "아직 한줄평을 남긴 영화가 없어요. 로그인하면 한 줄 평을 적을 수 있어요."
+              : "아직 본 영화가 없어요. 영화제에서 본 영화를 체크해 보세요."
+            : tab === "rated"
             ? "아직 별점을 매긴 영화가 없어요. 별 아이콘을 눌러 별점을 남겨 보세요."
             : tab === "reviewed"
             ? "아직 한줄평을 남긴 영화가 없어요. 연필 아이콘을 눌러 한 줄 평을 적어 보세요."
@@ -240,7 +249,7 @@ export default function MeMovieList({
                     movieTitle={movie.title}
                     rating={ratings[movie.id]}
                     onRate={setRating}
-                    isLoggedIn
+                    isLoggedIn={isLoggedIn}
                     busy={pendingIds.has(movie.id)}
                   />
                   <ReviewControl
@@ -248,7 +257,7 @@ export default function MeMovieList({
                     movieTitle={movie.title}
                     review={reviews[movie.id]}
                     onSave={setReview}
-                    isLoggedIn
+                    isLoggedIn={isLoggedIn}
                     busy={reviewPendingIds.has(movie.id)}
                   />
                   <UncheckButton movieId={movie.id} movieTitle={movie.title} />

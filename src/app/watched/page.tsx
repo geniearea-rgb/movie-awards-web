@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import FloatingBackButton from "@/components/FloatingBackButton";
+import GuestNotice from "@/components/GuestNotice";
 import {
   MeRankPanels,
   MeYearPanel,
@@ -65,18 +65,16 @@ function releaseYear(meta: string): number | null {
  * 3) 상위 본 영화제
  * 4) 영화제별 정복률 (SeriesRingGrid)
  * 5) 연도별 영화제 회차 상세 (YearProgressList)
- * 비로그인 접근은 기존 /me 와 같은 정책으로 /login 으로 보낸다.
+ * 비로그인 접근은 /login 으로 보내지 않고 빈 대시보드(0편 / 0%) 미리보기를 그대로 보여 준다.
+ * 이때 DB·로컬 캐시는 읽지 않는다 (다른 사용자의 기록이 새지 않도록).
  */
 export default async function WatchedPage() {
   const supabase = await getSupabaseServerClient();
   const user = await getCurrentUser(supabase);
+  const isLoggedIn = user !== null;
 
-  if (!user) {
-    redirect("/login");
-  }
-
-  const displayName = getUserDisplayName(user);
-  const watchedIds = await getWatchedMovieIds(supabase, user.id);
+  const displayName = user ? getUserDisplayName(user) : "";
+  const watchedIds = user ? await getWatchedMovieIds(supabase, user.id) : [];
   const watched = new Set(watchedIds);
 
   const allMovieIds = getAllMovieIds();
@@ -224,16 +222,26 @@ export default async function WatchedPage() {
             <span className="brand-name">AWARDSEEN</span>
           </Link>
 
-          <TopNav isLoggedIn isAdmin={isAdminEmail(user.email)} />
+          <TopNav isLoggedIn={isLoggedIn} isAdmin={isAdminEmail(user?.email)} />
 
           <div className="topbar-actions">
-            <SignOutButton />
+            {isLoggedIn ? (
+              <SignOutButton />
+            ) : (
+              <Link href="/login" className="login-cta">
+                Login
+              </Link>
+            )}
           </div>
         </div>
       </header>
 
       <main className="wrap me-wrap watched-wrap">
         <h1 className="sr-only">본 영화</h1>
+
+        {!isLoggedIn && (
+          <GuestNotice message="로그인하면 본 영화를 체크하고 나만의 정복률이 쌓여요" />
+        )}
 
         <div className="me-dash">
           {/* 1) 맨 위 1행 3열 — 본 영화 · 100% 완주 회차 · 연도별 본 영화 */}
@@ -245,6 +253,7 @@ export default async function WatchedPage() {
               totalPct={totalPct}
               completeEditions={completeEditions}
               totalEditions={FESTIVALS.length}
+              isGuest={!isLoggedIn}
             />
 
             <MeYearPanel yearBars={yearBars} watchedCount={watchedCount} />

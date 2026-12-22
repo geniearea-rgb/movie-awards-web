@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import FloatingBackButton from "@/components/FloatingBackButton";
+import GuestNotice from "@/components/GuestNotice";
 import {
   DonutRing,
   RatingDistPanel,
@@ -21,8 +21,8 @@ import {
 } from "@/data/festivals";
 import { isAdminEmail } from "@/lib/admin";
 import { parseMeta } from "@/lib/meta";
-import { getMovieRatings } from "@/lib/ratings";
-import { getMovieReviews } from "@/lib/reviews";
+import { getMovieRatings, type RatingMap } from "@/lib/ratings";
+import { getMovieReviews, type ReviewMap } from "@/lib/reviews";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import {
   getCurrentUser,
@@ -63,17 +63,17 @@ export default async function MePage({ searchParams }: MePageProps) {
 
   const supabase = await getSupabaseServerClient();
   const user = await getCurrentUser(supabase);
+  const isLoggedIn = user !== null;
 
-  if (!user) {
-    redirect("/login");
-  }
-
-  // 테이블 조회는 서로 독립적이라 한 번에 병렬로 보낸다 (순차 대기 → 1번)
-  const [watchedIds, ratings, reviews] = await Promise.all([
-    getWatchedMovieIds(supabase, user.id),
-    getMovieRatings(supabase, user.id),
-    getMovieReviews(supabase, user.id),
-  ]);
+  // 비로그인: 로그인 창으로 보내지 않고 빈 대시보드(0% / 0편)를 그대로 보여 준다.
+  // 다른 사용자의 기록·캐시가 새지 않도록 DB 조회와 캐시 읽기를 모두 건너뛰고 빈 값으로 계산한다.
+  const [watchedIds, ratings, reviews]: [string[], RatingMap, ReviewMap] = user
+    ? await Promise.all([
+        getWatchedMovieIds(supabase, user.id),
+        getMovieRatings(supabase, user.id),
+        getMovieReviews(supabase, user.id),
+      ])
+    : [[], {}, {}];
   const watched = new Set(watchedIds);
 
   const sortedFestivals = getFestivalsSorted();
@@ -157,16 +157,26 @@ export default async function MePage({ searchParams }: MePageProps) {
             <span className="brand-name">AWARDSEEN</span>
           </Link>
 
-          <TopNav isLoggedIn isAdmin={isAdminEmail(user.email)} />
+          <TopNav isLoggedIn={isLoggedIn} isAdmin={isAdminEmail(user?.email)} />
 
           <div className="topbar-actions">
-            <SignOutButton />
+            {isLoggedIn ? (
+              <SignOutButton />
+            ) : (
+              <Link href="/login" className="login-cta">
+                Login
+              </Link>
+            )}
           </div>
         </div>
       </header>
 
       <main className="wrap me-wrap me-record-wrap">
         <h1 className="sr-only">내 기록</h1>
+
+        {!isLoggedIn && (
+          <GuestNotice message="로그인하면 나만의 별점과 한줄평이 여기에 저장돼요" />
+        )}
 
         {savedOk && savedMovie && (
           <div className="banner success" role="status">
@@ -251,6 +261,7 @@ export default async function MePage({ searchParams }: MePageProps) {
               items={listItems}
               initialRatings={ratings}
               initialReviews={reviews}
+              isLoggedIn={isLoggedIn}
             />
           </section>
 
@@ -308,6 +319,7 @@ export default async function MePage({ searchParams }: MePageProps) {
               items={listItems}
               initialRatings={ratings}
               initialReviews={reviews}
+              isLoggedIn={isLoggedIn}
             />
           </section>
         </div>
