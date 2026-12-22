@@ -267,14 +267,14 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "the_first_taste_of_loneliness_2026",
         "title": "The First Taste of Loneliness",
-        "meta": "감독 정보 없음 감독 · 2026",
+        "meta": "구유 감독 · 2026",
         "awards": "남우주연상(저우쉰)",
         "poster": "posters/the_first_taste_of_loneliness_2026.jpg"
       },
       {
         "id": "satoko_always_2026",
         "title": "Satoko Always",
-        "meta": "감독 정보 없음 감독 · 2026",
+        "meta": "오키타 슈이치 감독 · 2026",
         "awards": "남우주연상(Kashun Himeno)",
         "poster": "posters/satoko_always_2026.jpg"
       }
@@ -769,7 +769,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "baka_s_identity_2025",
         "title": "어리석은 자는 누구인가",
-        "meta": "감독 정보 없음 감독 · 2025",
+        "meta": "나가타 고토 감독 · 2025",
         "awards": "남우주연상(Takumi Kitamura, Ayano Go, Hayashi Yuta)",
         "poster": "posters/baka_s_identity_2025.jpg"
       }
@@ -1256,7 +1256,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "q130598181",
         "title": "드라이브 (2024)",
-        "meta": "감독 정보 없음 감독 · 2024",
+        "meta": "박동희 감독 · 2024",
         "awards": "신인여우상(박주현)",
         "poster": "posters/q130598181.jpg"
       }
@@ -1416,7 +1416,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "q10296691",
         "title": "괴인",
-        "meta": "감독 정보 없음 감독",
+        "meta": "이정홍 감독 · 2022",
         "awards": "신인감독상",
         "poster": "posters/q10296691.jpg"
       },
@@ -2209,7 +2209,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "q130597766",
         "title": "좋은 사람",
-        "meta": "감독 정보 없음 감독 · 2021",
+        "meta": "정욱 감독 · 2021",
         "awards": "각본상 · 신인남우상(이효제)",
         "poster": "posters/q130597766.jpg"
       },
@@ -6832,7 +6832,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "broken_arrow_2012",
         "title": "부러진 화살",
-        "meta": "정지영 감독 · 2011",
+        "meta": "정지영 감독 · 2012",
         "awards": "작품상 · 남자최우수연기상(안성기)",
         "poster": "posters/broken_arrow_2012.jpg"
       },
@@ -9800,7 +9800,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "hypnotized_2005",
         "title": "얼굴없는 미녀",
-        "meta": "감독 정보 없음 감독 · 2005",
+        "meta": "김인식 감독 · 2005",
         "awards": "여우주연상(김혜수)",
         "poster": "posters/hypnotized_2005.jpg"
       },
@@ -11381,7 +11381,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "kilimanjaro_2001",
         "title": "킬리만자로",
-        "meta": "감독 정보 없음 감독 · 2001",
+        "meta": "오승욱 감독 · 2001",
         "awards": "남우조연상(정은표)",
         "poster": "posters/kilimanjaro_2001.jpg"
       },
@@ -16749,7 +16749,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "smoke_signals_1998",
         "title": "Smoke Signals",
-        "meta": "감독 정보 없음 감독 · 1998",
+        "meta": "Chris Eyre 감독 · 1998",
         "awards": "관객상",
         "poster": "posters/smoke_signals_1998.jpg"
       }
@@ -17526,7 +17526,7 @@ export const FESTIVALS: Festival[] = [
     "movies": [
       {
         "id": "coda_2021_2",
-        "title": "CODA",
+        "title": "코다",
         "meta": "샨 헤이더 감독 · 2021",
         "awards": "U.S. 드라마틱 그랑프리상 · 감독상 · 관객상",
         "poster": "posters/coda_2021_2.jpg"
@@ -18851,7 +18851,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "the_silent_touch_1992",
         "title": "The Silent Touch",
-        "meta": "감독 정보 없음 감독 · 1992",
+        "meta": "크시슈토프 자누시 감독 · 1992",
         "awards": "남우주연상(Max Von Sydow)",
         "poster": ""
       },
@@ -18897,7 +18897,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "last_song_1993",
         "title": "Last Song",
-        "meta": "감독 정보 없음 감독 · 1993",
+        "meta": "스기타 시게미치 감독 · 1993",
         "awards": "남우주연상(Masahiro Motoki)",
         "poster": "posters/last_song_1993.jpg"
       },
@@ -18936,7 +18936,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "back_to_back_face_to_face_1994",
         "title": "Back to Back, Face to Face",
-        "meta": "감독 정보 없음 감독 · 1994",
+        "meta": "Huang Jianxin · Yang Yazhou 감독 · 1994",
         "awards": "남우주연상(Niu Zhenhua)",
         "poster": "posters/back_to_back_face_to_face_1994.jpg"
       },
@@ -19184,7 +19184,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "mondialito_2000",
         "title": "Mondialito",
-        "meta": "감독 정보 없음 감독 · 2000",
+        "meta": "Nicolas Wadimoff 감독 · 2000",
         "awards": "남우주연상(Moussa Maaskri)",
         "poster": ""
       },
@@ -19347,7 +19347,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "schizo_2004",
         "title": "Schizo",
-        "meta": "감독 정보 없음 감독 · 2004",
+        "meta": "Guka Omarova 감독 · 2004",
         "awards": "남우주연상(Olzhas Nusuppaev)",
         "poster": "posters/schizo_2004.jpg"
       }
@@ -19535,7 +19535,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "eight_times_up_2009",
         "title": "Eight Times Up",
-        "meta": "감독 정보 없음 감독 · 2009",
+        "meta": "Xabi Molia 감독 · 2009",
         "awards": "여우주연상(Julie Gayet)",
         "poster": "posters/eight_times_up_2009.jpg"
       }
@@ -19652,7 +19652,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "araf_2012",
         "title": "Araf",
-        "meta": "감독 정보 없음 감독 · 2012",
+        "meta": "Yeşim Ustaoğlu 감독 · 2012",
         "awards": "여우주연상(Neslihan Atagül)",
         "poster": "posters/araf_2012.jpg"
       }
@@ -19691,7 +19691,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "to_live_and_die_in_ordos_2013",
         "title": "To Live and Die in Ordos",
-        "meta": "감독 정보 없음 감독 · 2013",
+        "meta": "Ning Ying 감독 · 2013",
         "awards": "남우주연상(Wang Jingchun)",
         "poster": "posters/to_live_and_die_in_ordos_2013.jpg"
       },
@@ -19854,14 +19854,14 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "the_looming_storm_2017",
         "title": "The Looming Storm",
-        "meta": "감독 정보 없음 감독 · 2017",
+        "meta": "Dong Yue 감독 · 2017",
         "awards": "남우주연상(Duan Yihong)",
         "poster": "posters/the_looming_storm_2017.jpg"
       },
       {
         "id": "maryline_2017",
         "title": "Maryline",
-        "meta": "감독 정보 없음 감독 · 2017",
+        "meta": "Guillaume Gallienne 감독 · 2017",
         "awards": "여우주연상(Adeline D'Hermy)",
         "poster": ""
       }
@@ -19971,7 +19971,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "the_four_walls_2021",
         "title": "The Four Walls",
-        "meta": "감독 정보 없음 감독 · 2021",
+        "meta": "Bahman Ghobadi 감독 · 2021",
         "awards": "남우주연상(Amir Aghaei, Fatih Al, Bariş Yildiz,, Onur Buldu)",
         "poster": "posters/the_four_walls_2021.jpg"
       },
@@ -20049,7 +20049,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "roxana_2023",
         "title": "Roxana",
-        "meta": "감독 정보 없음 감독 · 2023",
+        "meta": "파르비즈 샤흐바지 감독 · 2023",
         "awards": "남우주연상(Yasna Mirtahmasb)",
         "poster": "posters/roxana_2023.jpg"
       }
@@ -20145,7 +20145,7 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "sister_brother_manhole_cover_2026",
         "title": "Sister Brother Manhole Cover",
-        "meta": "감독 정보 없음 감독 · 2026",
+        "meta": "밀초 만체프스키 감독 · 2026",
         "awards": "도쿄 그랑프리",
         "poster": "posters/sister_brother_manhole_cover_2026.jpg"
       },
@@ -20166,14 +20166,14 @@ export const FESTIVALS: Festival[] = [
       {
         "id": "two_cigarettes_three_nights_2026",
         "title": "Two Cigarettes, Three Nights",
-        "meta": "감독 정보 없음 감독 · 2026",
+        "meta": "Mishima Yukiko 감독 · 2026",
         "awards": "남우주연상(Ryo Narita)",
         "poster": "posters/two_cigarettes_three_nights_2026.jpg"
       },
       {
         "id": "the_night_that_binds_us_2026",
         "title": "The Night That Binds Us",
-        "meta": "감독 정보 없음 감독 · 2026",
+        "meta": "Wang Jiangyong 감독 · 2026",
         "awards": "여우주연상(Hu Ling)",
         "poster": "posters/the_night_that_binds_us_2026.jpg"
       }

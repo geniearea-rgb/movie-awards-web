@@ -1,3 +1,6 @@
+/** 데이터에 감독 이름이 없을 때 meta에 들어 있는 값 */
+export const UNKNOWN_DIRECTOR = "감독 정보 없음";
+
 /**
  * 영화 meta 문자열("나홍진 감독 · 2026", "매기 강 · 크리스 애펠한스 · 2025")을
  * 감독 표시용 이름과 개봉 연도로 나눈다.
@@ -15,7 +18,11 @@ export function parseMeta(meta: string): { director: string; year: string } {
   }
 
   let director = parts.join(" · ");
-  if (director && !director.endsWith("감독")) {
+  // 예전 데이터에 남아 있던 "감독 정보 없음 감독" 표기도 "감독 정보 없음"으로 정리
+  if (director === `${UNKNOWN_DIRECTOR} 감독`) {
+    director = UNKNOWN_DIRECTOR;
+  }
+  if (director && director !== UNKNOWN_DIRECTOR && !director.endsWith("감독")) {
     director = `${director} 감독`;
   }
   return { director, year };
@@ -29,9 +36,6 @@ export function formatAwards(awards: string): string {
     .filter(Boolean)
     .join(", ");
 }
-
-/** 데이터에 감독 이름이 없을 때 meta에 들어 있는 값 */
-export const UNKNOWN_DIRECTOR = "감독 정보 없음";
 
 export type ParsedDirectors = {
   /** 개별 감독 이름 (공동 감독이면 2명 이상). 감독 정보가 없으면 빈 배열 */

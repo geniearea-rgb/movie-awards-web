@@ -3,7 +3,7 @@
 //   YouTube oEmbed 200(임베드 허용) 응답을 통과한 항목만 수록했습니다.
 // - 영상 파일은 저장하지 않고 youtube-nocookie 임베드로만 재생합니다 (서버 트래픽·용량 0).
 // - 공식 예고편이 확인되지 않은 영화는 키가 없어 버튼이 표시되지 않습니다.
-// - 총 513편 매칭 (전체 1,837편 중 2000~2026년 수상작 검증분)
+// - 총 514편 매칭 (전체 1,837편 중 2000~2026년 수상작 검증분)
 
 export const TRAILERS: Record<string, string> = {
   "12_12_the_day_2023": "-AZ7cnwn2YI",
@@ -88,6 +88,7 @@ export const TRAILERS: Record<string, string> = {
   "close_2022": "DwxdiNmFKHc",
   "cobweb_2023": "nZF0thXhKvk",
   "coco_2017": "LmS5KMJTWlA",
+  "coda_2021": "0pmfrE1YL4I",
   "coda_2021_2": "0pmfrE1YL4I",
   "coin_locker_girl_2015": "8hVvbpOYpeM",
   "cold_eyes_2013": "aHhLSFxvfKk",
