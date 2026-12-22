@@ -98,11 +98,6 @@ export default function LoginPage({
               평균 평점도, 다른 사람의 평가도 없습니다.
             </p>
             <p className="login-copy-text">
-              남들이 명작이라고 해서 높게 줄 필요도 없고, 혹평이 많다고 해서 낮게
-              줄 필요도 없습니다.
-              <br />
-              그날 내가 느낀 그대로, 솔직하게 기록하면 됩니다.
-              <br />
               이 기록은 오롯이 내 영화 취향의 역사입니다.
             </p>
           </div>
