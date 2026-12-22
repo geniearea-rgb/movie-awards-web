@@ -25,6 +25,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko">
+      <head>
+        {/* Google AdSense 게시자 스크립트 — 서버 HTML <head> 에 그대로 출력되어야 AdSense 크롤러가 찾는다 */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5732386144373112"
+          crossOrigin="anonymous"
+        ></script>
+      </head>
       <body>
         <Suspense fallback={null}>
           <NavigationProgress />
