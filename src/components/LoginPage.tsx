@@ -10,7 +10,11 @@ import TopNav from "./TopNav";
 
 type Notice = { kind: "config" } | { kind: "error"; text: string } | null;
 
-export default function LoginPage() {
+export default function LoginPage({
+  useCustomGoogleOAuth = false,
+}: {
+  useCustomGoogleOAuth?: boolean;
+}) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
@@ -35,6 +39,14 @@ export default function LoginPage() {
     setNotice(null);
     setBusy(true);
 
+    if (useCustomGoogleOAuth) {
+      // 자체 Google OAuth: Google 동의 화면에 www.awardseen.com 이 표시된다.
+      // /api/auth/google → Google 로그인 → /api/auth/google/callback → / (메인) 흐름.
+      window.location.assign("/api/auth/google");
+      return;
+    }
+
+    // 환경변수가 아직 없으면 기존 Supabase OAuth로 폴백.
     const result = await startOAuthLogin("google");
     if (result.ok) {
       // 브라우저가 Google 로그인 화면으로 이동한다. 성공 후 /auth/callback → / (메인) 흐름.

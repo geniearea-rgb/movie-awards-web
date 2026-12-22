@@ -52,6 +52,8 @@
 | `/me` | 내 기록 — 별점 기록(별점 분포·별점 작성률·별점 기록 TOP 10 더 보기 +10), 한줄평(작성률·목록 10편 + 더 보기 +10) (비로그인 시 `0% / 0편` 빈 상태 미리보기) |
 | `/admin` | 관리자 전용 회원·활동 현황 — KPI 8칸(총 가입자·오늘/7일 신규·활성 유저·본 영화 체크·별점·한줄평·찜) + 최근 가입자 10명 표. `geniearea@gmail.com` 만 접근(비로그인 `/login`, 일반 유저 차단 안내, `supabase/add-admin-stats.sql` 미실행 시 안내 배너) |
 | `/auth/callback` | Supabase OAuth 코드 교환 + 눌렀던 영화 자동 저장 콜백 |
+| `/api/auth/google` | 자체 Google OAuth 시작 — `GOOGLE_CLIENT_ID`·`GOOGLE_CLIENT_SECRET` 이 있을 때만 Google 동의 화면(도메인 `www.awardseen.com`)으로 리다이렉트. 없으면 로그인 버튼이 기존 Supabase OAuth로 자동 폴백 |
+| `/api/auth/google/callback` | 자체 Google OAuth 콜백 — Google `code` → `id_token` → Supabase `signInWithIdToken`(nonce 검증) + 눌렀던 영화·별점·한줄평 자동 저장 |
 
 ## 프로젝트 구조
 
@@ -216,6 +218,21 @@ https://<Supabase 프로젝트 ref>.supabase.co/auth/v1/callback
    - 생성된 **Client ID**와 **Client secret** 복사
 4. Supabase **Authentication → Sign In / Providers → Google**
    - **Enable** 켜기 → Client ID / Client Secret 붙여넣기 → **Save**
+
+#### (선택) 자체 Google OAuth로 도메인 표시 바꾸기
+
+Google 동의 화면에 `zcqgaxpyznlsvvvkuvj.supabase.co` 대신 `www.awardseen.com` 을 띄우려면,
+같은 Google Cloud 프로젝트의 **클라이언트(웹 애플리케이션)** 에 아래를 추가합니다.
+
+- **승인된 리디렉션 URI**: `https://www.awardseen.com/api/auth/google/callback`
+- **승인된 JavaScript 원본**: 기존 값 유지
+- Vercel 프로젝트 **Settings → Environment Variables** 에 추가(또는 기존 Google 클라이언트와 같은 값 재사용):
+  - `GOOGLE_CLIENT_ID`
+  - `GOOGLE_CLIENT_SECRET` (값은 저장소·문서에 적지 않는다)
+- 추가한 뒤 **Redeploy**.
+
+두 환경변수가 **둘 다** 있을 때만 로그인 버튼이 `/api/auth/google` → 자체 콜백 흐름을 쓰고,
+하나라도 없으면 기존 Supabase OAuth(`/auth/callback`)로 자동 폴백합니다(무중단).
 
 ### 5단계. Supabase에 우리 사이트 주소 허용하기
 
