@@ -22,6 +22,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: SITE_URL,
   },
+  verification: {
+    // Google Search Console 소유권 확인 메타태그
+    google: "k0WKD47uFJ0x7TuyFRPFRupzn6IJ-LMzlxpk7s4ZKAA",
+  },
   openGraph: {
     type: "website",
     locale: "ko_KR",
