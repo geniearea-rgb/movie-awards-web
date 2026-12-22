@@ -89,13 +89,26 @@ export default function LoginPage({
 
       <main className="login-wrap">
         <div className="login-center">
-          <div className="login-title-row">
-            <GoldTrophyIcon className="login-trophy" />
-            <h1 className="login-title">영화제 수상작 도장 깨기 !! 여기부터</h1>
+          <GoldTrophyIcon className="login-trophy" />
+
+          <div className="login-copy">
+            <p className="login-copy-text">
+              AWARDSEEN의 별점과 감상평은 다른 사람에게 공개되지 않습니다.
+              <br />
+              평균 평점도, 다른 사람의 평가도 없습니다.
+            </p>
+            <p className="login-copy-text">
+              남들이 명작이라고 해서 높게 줄 필요도 없고, 혹평이 많다고 해서 낮게
+              줄 필요도 없습니다.
+              <br />
+              그날 내가 느낀 그대로, 솔직하게 기록하면 됩니다.
+              <br />
+              이 기록은 오롯이 내 영화 취향의 역사입니다.
+            </p>
           </div>
-          <p className="login-sub">
-            한 번 로그인하면 수상작 정복률이 차곡차곡 쌓여요.
-          </p>
+          <h1 className="login-tagline">
+            타인의 평가에 휘둘리지 않는, 나만의 영화 기록.
+          </h1>
 
           <button
             type="button"
