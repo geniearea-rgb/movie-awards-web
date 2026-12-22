@@ -89,8 +89,6 @@ export default function LoginPage({
 
       <main className="login-wrap">
         <div className="login-center">
-          <GoldTrophyIcon className="login-trophy" />
-
           <div className="login-copy">
             <p className="login-copy-text">
               AWARDSEEN의 별점과 감상평은 다른 사람에게 공개되지 않습니다.

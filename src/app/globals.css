@@ -3213,13 +3213,6 @@ button {
   width: 100%;
   max-width: 520px;
 }
-.login-trophy {
-  width: 28px;
-  height: 28px;
-  flex-shrink: 0;
-  margin-bottom: 24px;
-  opacity: 0.9;
-}
 .login-copy {
   display: flex;
   flex-direction: column;
@@ -3320,11 +3313,6 @@ button {
 @media (max-width: 480px) {
   .login-wrap {
     padding: 24px 16px 100px;
-  }
-  .login-trophy {
-    width: 24px;
-    height: 24px;
-    margin-bottom: 20px;
   }
   .login-copy {
     gap: 16px;
