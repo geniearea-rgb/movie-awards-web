@@ -7300,6 +7300,111 @@ button {
   padding: 0 15px 0 13px;
   font-size: 13.5px;
 }
+
+/* ---- 감독·주연 배우 원형 프로필 줄 (액션 버튼 바로 아래) ---- */
+.movie-cast {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: 22px;
+}
+.movie-cast-list {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+.movie-cast-list::-webkit-scrollbar {
+  display: none;
+}
+.movie-cast-item {
+  flex: 0 0 auto;
+  width: 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.movie-cast-link {
+  display: block;
+  border-radius: 50%;
+  text-decoration: none;
+  outline: none;
+}
+.movie-cast-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #222222;
+  color: #d4d4d4;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  transition: border-color 140ms ease-out, transform 140ms ease-out;
+}
+.movie-cast-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+.movie-cast-initial {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  color: #d4d4d4;
+  letter-spacing: -0.02em;
+}
+.movie-cast-link:hover .movie-cast-avatar,
+.movie-cast-link:focus-visible .movie-cast-avatar {
+  border-color: rgba(255, 255, 255, 0.42);
+  transform: translateY(-1px);
+}
+.movie-cast-link:focus-visible .movie-cast-avatar {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.movie-cast-name {
+  margin-top: 8px;
+  max-width: 100%;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: #e5e5e5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.movie-cast-role {
+  margin-top: 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #8a8a8a;
+}
+.movie-credit-note {
+  margin: 28px 0 0;
+  padding-bottom: 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #6b6b6b;
+  text-align: center;
+  letter-spacing: -0.01em;
+}
 .movie-my-review {
   display: flex;
   align-items: baseline;
@@ -7556,6 +7661,22 @@ button {
   }
   .movie-actions {
     margin-top: 18px;
+  }
+  .movie-cast {
+    margin-top: 18px;
+  }
+  .movie-cast-list {
+    gap: 12px 14px;
+  }
+  .movie-cast-item {
+    width: 60px;
+  }
+  .movie-cast-avatar {
+    width: 48px;
+    height: 48px;
+  }
+  .movie-cast-initial {
+    font-size: 17px;
   }
   .movie-section {
     margin-top: 34px;

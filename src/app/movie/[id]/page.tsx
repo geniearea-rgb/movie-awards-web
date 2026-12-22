@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import MovieDetail from "@/components/MovieDetail";
 import { getAllMovieIds as getAllDataMovieIds } from "@/data/festivals";
 import { isAdminEmail } from "@/lib/admin";
+import { getMovieCredits } from "@/lib/credits";
 import { getAllMovieIds, getMovieById, type MovieEntry } from "@/lib/movies";
 import { getMovieRatings } from "@/lib/ratings";
 import { getMovieReviews } from "@/lib/reviews";
@@ -112,9 +113,12 @@ export default async function MoviePage({ params }: PageProps) {
     allMovieIds.has(movieId)
   );
 
+  const credits = getMovieCredits(movie.id);
+
   return (
     <MovieDetail
       movie={movie}
+      credits={credits}
       initialWatched={validWatched}
       initialRatings={ratings}
       initialReviews={reviews}

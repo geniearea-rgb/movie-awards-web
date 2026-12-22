@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type MouseEvent } from "react";
 import { TROPHY_IMAGES } from "@/data/festivals";
+import type { CreditPerson, MovieCredits } from "@/lib/credits";
+import { directorHref } from "@/lib/meta";
 import type { MovieEntry } from "@/lib/movies";
 import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
@@ -34,6 +36,8 @@ import WatchlistButton from "./WatchlistButton";
 
 type Props = {
   movie: MovieEntry;
+  /** 감독·주연 배우 원형 프로필 (Wikidata / Wikimedia Commons) — 없으면 null */
+  credits: MovieCredits | null;
   /** 로그인 사용자가 체크한 전체 영화 ID (헤더 정복률 계산·동기화 기준) */
   initialWatched: string[];
   /** 로그인 사용자의 개인 별점 (movie_id -> 1~5) */
@@ -60,6 +64,30 @@ function posterSrcOf(poster: string): string {
   return /^(https?:)?\/\//.test(raw) || raw.startsWith("/") ? raw : `/${raw}`;
 }
 
+/** 원형 프로필 아바타 — 사진이 없거나 로드 실패하면 이니셜 아바타로 대체 */
+function CreditAvatar({ person }: { person: CreditPerson }) {
+  const initial = Array.from(person.name.trim())[0]?.toUpperCase() ?? "?";
+  const [broken, setBroken] = useState(false);
+  const photo = !broken ? person.photo : undefined;
+  return (
+    <span className="movie-cast-avatar">
+      {photo ? (
+        /* eslint-disable-next-line @next/next/no-img-element */
+        <img
+          src={photo}
+          alt={`${person.name} 프로필`}
+          loading="lazy"
+          onError={() => setBroken(true)}
+        />
+      ) : (
+        <span className="movie-cast-initial" aria-label={`${person.name} 프로필 사진 없음`}>
+          {initial}
+        </span>
+      )}
+    </span>
+  );
+}
+
 /**
  * 영화 상세 페이지 (`/movie/[id]`).
  * - 히어로: 왼쪽 2:3 큰 포스터 + 은은한 다크 배경 블러 / 오른쪽 제목·감독 링크·연도·수상 요약 배지·
@@ -71,6 +99,7 @@ function posterSrcOf(poster: string): string {
  */
 export default function MovieDetail({
   movie,
+  credits,
   initialWatched,
   initialRatings,
   initialReviews,
@@ -300,6 +329,35 @@ export default function MovieDetail({
                 )}
               </div>
 
+              {credits && (credits.directors.length > 0 || credits.cast.length > 0) && (
+                <div className="movie-cast" role="group" aria-label="감독 및 주연 배우">
+                  <ul className="movie-cast-list">
+                    {credits.directors.map((director, index) => (
+                      <li
+                        key={`dir-${director.name}-${index}`}
+                        className="movie-cast-item movie-cast-item-director"
+                      >
+                        <Link
+                          href={directorHref(director.name)}
+                          className="movie-cast-link"
+                          aria-label={`${director.name} 감독`}
+                        >
+                          <CreditAvatar person={director} />
+                        </Link>
+                        <span className="movie-cast-name">{director.name}</span>
+                        <span className="movie-cast-role">감독</span>
+                      </li>
+                    ))}
+                    {credits.cast.map((person, index) => (
+                      <li key={`cast-${person.name}-${index}`} className="movie-cast-item">
+                        <CreditAvatar person={person} />
+                        <span className="movie-cast-name">{person.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               {review.trim().length > 0 && (
                 <p className="movie-my-review">
                   <span className="movie-my-review-label">내 한줄평</span>
@@ -398,6 +456,12 @@ export default function MovieDetail({
               ))}
             </div>
           </section>
+        )}
+
+        {credits && (
+          <p className="movie-credit-note">
+            인물 정보·이미지: Wikidata / Wikimedia Commons
+          </p>
         )}
       </main>
 
