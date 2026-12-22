@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
+import MovieOriginTracker from "@/components/MovieOriginTracker";
 import NavigationProgress from "@/components/NavigationProgress";
 import "./globals.css";
 
@@ -75,6 +76,7 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <NavigationProgress />
         </Suspense>
+        <MovieOriginTracker />
         {children}
       </body>
     </html>

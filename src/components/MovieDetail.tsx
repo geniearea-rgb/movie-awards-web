@@ -6,6 +6,7 @@ import { useState, type MouseEvent } from "react";
 import { TROPHY_IMAGES } from "@/data/festivals";
 import type { CreditPerson, MovieCredits } from "@/lib/credits";
 import { directorHref } from "@/lib/meta";
+import { getMovieOrigin } from "@/lib/movie-origin";
 import type { MovieEntry } from "@/lib/movies";
 import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
@@ -92,8 +93,10 @@ function CreditAvatar({ person }: { person: CreditPerson }) {
  * 영화 상세 페이지 (`/movie/[id]`).
  * - 히어로: 왼쪽 2:3 큰 포스터 + 은은한 다크 배경 블러 / 오른쪽 제목·감독 링크·연도·수상 요약 배지·
  *   인터랙션 바(본 영화 · 별점 · 한줄평 · 찜하기 · 공식 예고편 보기 — 기존 컨트롤 재사용).
- * - 수상 내역: 영화제 회차별 카드(트로피 · 회차 · 날짜 · 수상 부문 알약) → 누르면 `/festival/{festivalId}`.
+ * - 영화 상세: 영화제 회차별 카드(트로피 · 회차 · 날짜 · 수상 부문 알약) → 누르면 `/festival/{festivalId}`.
  * - 같은 감독의 다른 수상작: 포스터 카드 그리드(최대 10편) → 누르면 `/movie/{otherId}`.
+ *   이 카드들은 `replace` 로 이동해 히스토리를 쌓지 않는다 → `A → B → C` 로 이어 눌러도
+ *   브라우저 뒤로가기 한 번에 처음 들어왔던 원점 페이지로 돌아간다.
  * - 비로그인: 화면은 그대로 보여 주고 쓰기(본 영화·별점·한줄평·찜)·예고편은 기존 규칙 그대로.
  *   (본 영화·별점·한줄평·찜은 훅/컨트롤이 /login 으로 보낸다 — GuestNotice 배너 없음)
  */
@@ -151,26 +154,26 @@ export default function MovieDetail({
   const sameDirectorCount = movie.sameDirectorMovies.length;
   const directorNames = movie.directors.map((director) => director.name).join(" · ");
 
-  // 어디서 들어왔든(홈 히어로·영화제·시리즈·감독·검색·내 기록) 직전 화면으로 돌아간다.
-  // 직접 주소를 열어 온 기록이 없으면 홈으로 이동한다.
+  // 어디서 들어왔든(홈 히어로·영화제·시상식·감독·검색·내 기록·보고싶은 영화) 영화 상세에 처음
+  // 들어오기 직전 페이지(원점)로 한 번에 돌아간다. 같은 감독의 다른 수상작 카드는 replace 로
+  // 이동하므로 어느 영화 상세에서 눌러도 원점은 그대로다.
+  // 원점 기록(저장값·같은 사이트 리퍼러)이 없는 직접 접속이면 안전하게 홈으로 이동한다.
   const handleBack = (event?: MouseEvent<HTMLAnchorElement>) => {
     if (event) event.preventDefault();
-    try {
-      if (window.history.length > 1) {
-        router.back();
-        return;
-      }
-    } catch {
-      // history 를 못 쓰면 홈으로 이동
+    const origin = getMovieOrigin();
+    if (origin) {
+      // 영화 상세 히스토리를 남기지 않고 원점으로 바로 이동 (replace)
+      router.replace(origin);
+      return;
     }
     router.push("/");
   };
 
   return (
     <>
-      <header className="topbar topbar-detail">
+      <header className="topbar topbar-detail topbar-movie">
         <div className="topbar-inner">
-          <div className="detail-brand">
+          <div className="detail-brand movie-detail-brand">
             <Link
               href="/"
               className="back-link back-link-icon"
@@ -179,17 +182,14 @@ export default function MovieDetail({
             >
               <ArrowLeftIcon className="glyph" />
             </Link>
-            <nav className="movie-crumb" aria-label="현재 위치">
-              <Link href="/" className="movie-crumb-link" onClick={handleBack}>
-                홈
-              </Link>
-              <span className="movie-crumb-sep" aria-hidden="true">
-                ›
-              </span>
-              <span className="movie-crumb-current" aria-current="page">
-                영화
-              </span>
-            </nav>
+            {/* 좌측 상단바: < 뒤로가기 + 현재 영화 제목 (긴 제목은 말줄임) */}
+            <span
+              className="detail-title movie-topbar-title"
+              aria-current="page"
+              title={movie.title}
+            >
+              {movie.title}
+            </span>
           </div>
 
           <TopNav isLoggedIn={isLoggedIn} isAdmin={isAdmin} />
@@ -441,6 +441,7 @@ export default function MovieDetail({
                 <Link
                   key={item.id}
                   href={movieHref(item.id)}
+                  replace
                   className="movie-same-card"
                   aria-label={`${item.title} 상세 보기`}
                 >

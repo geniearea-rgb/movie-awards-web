@@ -7037,37 +7037,23 @@ button {
   outline: none;
 }
 
-/* 상단 브레드크럼: 홈 › 영화 */
-.movie-crumb {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+/* 상단바 좌측: < 뒤로가기 + 현재 영화 제목.
+   긴 제목은 말줄임(…)으로 잘라 대메뉴·우측 게이지와 겹치거나 줄바꿈되지 않게 한다. */
+.movie-detail-brand {
+  flex: 0 1 auto;
   min-width: 0;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  white-space: nowrap;
+  max-width: 420px;
+  overflow: hidden;
 }
-.movie-crumb-link {
-  color: var(--quiet);
-  text-decoration: none;
-  transition: color 140ms ease-out;
+.movie-topbar-title {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
 }
-.movie-crumb-link:hover,
-.movie-crumb-link:focus-visible {
-  color: #ffffff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  outline: none;
-}
-.movie-crumb-sep {
-  color: var(--faint);
-  font-weight: 600;
-}
-.movie-crumb-current {
-  color: #ffffff;
-  font-weight: 800;
+/* 영화 상세 상단바: 제목이 먼저 줄어들도록 우측 클러스터는 줄이지 않는다 */
+.topbar-movie .topbar-actions {
+  flex-shrink: 0;
 }
 
 .movie-wrap {
@@ -7634,8 +7620,8 @@ button {
   }
 }
 @media (max-width: 820px) {
-  .movie-crumb {
-    font-size: 14px;
+  .movie-detail-brand {
+    max-width: 300px;
   }
   .movie-hero-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -7702,6 +7688,9 @@ button {
   }
 }
 @media (max-width: 480px) {
+  .movie-detail-brand {
+    max-width: calc(100vw - 128px);
+  }
   .movie-poster-frame {
     width: min(190px, 58vw);
   }
