@@ -2,12 +2,13 @@ import type { MetadataRoute } from "next";
 import { FESTIVALS } from "@/data/festivals";
 import { DIRECTORS } from "@/lib/directors";
 import { FESTIVAL_SERIES } from "@/lib/festival-series";
+import { getAllMovieIds } from "@/lib/movies";
 
 /**
  * sitemap.xml — 검색엔진에 알리는 공개 페이지 목록.
  *
  * 정적 핵심 페이지(홈·본 영화·보고싶은 영화) + 데이터 기반 동적 페이지
- * (영화제 시리즈 17 · 영화제 회차 579 · 감독 1,383) = 약 1,982 URL.
+ * (영화제 시리즈 17 · 영화제 회차 579 · 감독 1,383 · 영화 상세 1,837) = 약 3,819 URL.
  * `/admin`, `/login`, `/me` 등 개인/비공개 페이지는 넣지 않는다.
  */
 const BASE_URL = "https://www.awardseen.com";
@@ -58,5 +59,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  return [...staticPages, ...seriesPages, ...festivalPages, ...directorPages];
+  // 영화 상세 페이지 1,837편 — 기존 movie.id 를 그대로 경로에 쓴다.
+  const moviePages: MetadataRoute.Sitemap = getAllMovieIds().map((id) => ({
+    url: `${BASE_URL}/movie/${encodeURIComponent(id)}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [
+    ...staticPages,
+    ...seriesPages,
+    ...festivalPages,
+    ...directorPages,
+    ...moviePages,
+  ];
 }

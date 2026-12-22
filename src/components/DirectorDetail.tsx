@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState, type MouseEvent } from "react";
 import { getTrailerId } from "@/data/trailers";
 import type { Director, DirectorEntry } from "@/lib/directors";
+import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
 import type { ReviewMap } from "@/lib/reviews";
 import { useRatings } from "@/lib/use-ratings";
@@ -346,12 +347,25 @@ export default function DirectorDetail({
                             trailerId ? " has-trailer" : ""
                           }`}
                         >
-                          <Poster movie={m} festival={entry.primary} />
+                          <Link
+                            href={movieHref(m.id)}
+                            className="director-card-link"
+                            aria-label={`${m.title} 상세 보기`}
+                          >
+                            <Poster movie={m} festival={entry.primary} />
+                          </Link>
                         </TrailerHoverArea>
 
                         <div className="director-card-body">
                           <div className="director-card-head">
-                            <h3 className="director-card-title">{m.title}</h3>
+                            <h3 className="director-card-title">
+                              <Link
+                                href={movieHref(m.id)}
+                                className="director-card-title-link"
+                              >
+                                {m.title}
+                              </Link>
+                            </h3>
                             {entry.year && (
                               <span className="director-card-year">
                                 {entry.year}

@@ -143,6 +143,8 @@ type TrailerButtonProps = {
   movieTitle: string;
   /** poster: 포스터 위 작은 알약 / row: 감독 카드 하단 컨트롤 줄 */
   place?: "poster" | "row";
+  /** 버튼 글자 (기본 "예고편") — 영화 상세에서는 "공식 예고편 보기" */
+  label?: string;
 };
 
 /** `▶ 예고편` 버튼 — 누르면 body 포털 모달을 열고, 닫으면 iframe 을 제거한다 */
@@ -150,6 +152,7 @@ export function TrailerButton({
   videoId,
   movieTitle,
   place = "row",
+  label = "예고편",
 }: TrailerButtonProps) {
   const [open, setOpen] = useState(false);
   return (
@@ -167,7 +170,7 @@ export function TrailerButton({
         }}
       >
         <PlayIcon className="trailer-btn-icon" />
-        <span>예고편</span>
+        <span>{label}</span>
       </button>
       {open && (
         <TrailerModal

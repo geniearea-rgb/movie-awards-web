@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Movie } from "@/data/festivals";
 import { parseMeta } from "@/lib/meta";
+import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
 import type { ReviewMap } from "@/lib/reviews";
 import { useRatings } from "@/lib/use-ratings";
@@ -204,18 +205,18 @@ export default function MeMovieList({
             return (
               <li key={movie.id} className="me-row">
                 <Link
-                  href={`/festival/${festival.id}`}
+                  href={movieHref(movie.id)}
                   className="me-row-poster"
-                  aria-label={`${movie.title} — ${festival.shortTitle}에서 보기`}
+                  aria-label={`${movie.title} 상세 보기`}
                 >
                   <Poster movie={movie} festival={festival} />
                 </Link>
 
                 <div className="me-row-main">
                   <Link
-                    href={`/festival/${festival.id}`}
+                    href={movieHref(movie.id)}
                     className="me-row-title"
-                    title={`${festival.shortTitle}에서 보기`}
+                    title={`${movie.title} 상세 보기`}
                   >
                     {movie.title}
                   </Link>

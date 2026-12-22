@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { parseMeta } from "@/lib/meta";
+import { movieHref } from "@/lib/movies";
 import { useWatched } from "@/lib/use-watched";
 import { useWatchlist } from "@/lib/use-watchlist";
 import DirectorNames from "./DirectorNames";
@@ -78,18 +79,18 @@ export default function MeWatchlist({
           return (
             <li key={movie.id} className="me-row">
               <Link
-                href={`/festival/${festival.id}`}
+                href={movieHref(movie.id)}
                 className="me-row-poster"
-                aria-label={`${movie.title} — ${festival.shortTitle}에서 보기`}
+                aria-label={`${movie.title} 상세 보기`}
               >
                 <Poster movie={movie} festival={festival} />
               </Link>
 
               <div className="me-row-main">
                 <Link
-                  href={`/festival/${festival.id}`}
+                  href={movieHref(movie.id)}
                   className="me-row-title"
-                  title={`${festival.shortTitle}에서 보기`}
+                  title={`${movie.title} 상세 보기`}
                 >
                   {movie.title}
                 </Link>

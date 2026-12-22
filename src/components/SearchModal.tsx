@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
 import { searchMovies } from "@/lib/search";
 import { CheckCircleIcon, CircleIcon, CloseIcon, SearchIcon } from "./icons";
@@ -139,13 +140,32 @@ export default function SearchModal({
                     key={movie.id}
                     className={`search-result${w ? " watched" : ""}`}
                   >
-                    <div className="search-result-poster">
+                    <Link
+                      href={movieHref(movie.id)}
+                      className="search-result-poster"
+                      aria-label={`${movie.title} 상세 보기`}
+                      onClick={() => {
+                        onOpenFestival?.();
+                        onClose();
+                      }}
+                    >
                       <Poster movie={movie} festival={hits[0].festival} />
-                    </div>
+                    </Link>
                     <div className="search-result-body">
                       <div className="search-result-head">
                         <div className="search-result-title-wrap">
-                          <h3 className="search-result-title">{movie.title}</h3>
+                          <h3 className="search-result-title">
+                            <Link
+                              href={movieHref(movie.id)}
+                              className="search-result-title-link"
+                              onClick={() => {
+                                onOpenFestival?.();
+                                onClose();
+                              }}
+                            >
+                              {movie.title}
+                            </Link>
+                          </h3>
                           <p className="search-result-meta">
                             <DirectorNames
                               meta={movie.meta}

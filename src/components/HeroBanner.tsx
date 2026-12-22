@@ -12,6 +12,7 @@ import {
 import { findMovie, TROPHY_IMAGES } from "@/data/festivals";
 import { HERO_POOL_IDS } from "@/data/hero-pool";
 import { formatAwards } from "@/lib/meta";
+import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
 import { CheckCircleIcon, CircleIcon } from "./icons";
 import RatingControl from "./RatingControl";
@@ -390,10 +391,10 @@ export default function HeroBanner({
               <div className="hero-col">
                 <Link
                   key={`info-${current.movieId}`}
-                  href={`/festival/${current.festivalId}`}
+                  href={movieHref(current.movieId)}
                   className="hero-info"
                   onClick={onOpen}
-                  aria-label={`${current.festivalLabel}, ${current.title} — ${current.awardsText}. 영화제 상세 보기`}
+                  aria-label={`${current.festivalLabel}, ${current.title} — ${current.awardsText}. 영화 상세 보기`}
                 >
                   <span className="hero-fest">{current.festivalLabel}</span>
                   <span className="hero-title">{current.title}</span>
@@ -444,7 +445,11 @@ export default function HeroBanner({
                 return (
                   <Link
                     key={entry.movieId}
-                    href={`/festival/${entry.festivalId}`}
+                    href={
+                      isCenter
+                        ? movieHref(entry.movieId)
+                        : `/festival/${entry.festivalId}`
+                    }
                     className="hero-stack-card"
                     data-slot={slot}
                     draggable={false}
@@ -467,7 +472,7 @@ export default function HeroBanner({
                     }
                     aria-label={
                       isCenter
-                        ? `${entry.title} 포스터 — ${entry.festivalLabel} 수상작 보기`
+                        ? `${entry.title} 포스터 — 영화 상세 보기`
                         : distance < 0
                         ? `지나간 포스터 ${-distance}번째: ${entry.title} (${
                             entry.festivalLabel

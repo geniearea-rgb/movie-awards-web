@@ -9,6 +9,7 @@ import {
   type FestivalSeries,
 } from "@/lib/festival-series";
 import { formatAwards, parseMeta } from "@/lib/meta";
+import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
 import type { ReviewMap } from "@/lib/reviews";
 import { useRatings } from "@/lib/use-ratings";
@@ -320,11 +321,20 @@ export default function SeriesDetail({
                           trailerId ? " has-trailer" : ""
                         }`}
                       >
-                        <Poster movie={m} festival={edition} />
+                        <Link
+                          href={movieHref(m.id)}
+                          className="poster-link"
+                          aria-label={`${m.title} 상세 보기`}
+                        >
+                          <Poster movie={m} festival={edition} />
+                        </Link>
                         <div className="poster-pills">
-                          <span className="poster-pill poster-pill-title">
+                          <Link
+                            href={movieHref(m.id)}
+                            className="poster-pill poster-pill-title poster-pill-link"
+                          >
                             {m.title}
-                          </span>
+                          </Link>
                           {trailerId && (
                             <TrailerButton
                               videoId={trailerId}

@@ -6,6 +6,7 @@ import { useMemo, useState, type MouseEvent } from "react";
 import { getTrailerId } from "@/data/trailers";
 import type { Festival } from "@/data/festivals";
 import { formatAwards, parseMeta } from "@/lib/meta";
+import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
 import type { ReviewMap } from "@/lib/reviews";
 import { useRatings } from "@/lib/use-ratings";
@@ -232,11 +233,20 @@ export default function FestivalDetail({
                     videoId={trailerId}
                     className={`poster-media${trailerId ? " has-trailer" : ""}`}
                   >
-                    <Poster movie={m} festival={festival} />
+                    <Link
+                      href={movieHref(m.id)}
+                      className="poster-link"
+                      aria-label={`${m.title} 상세 보기`}
+                    >
+                      <Poster movie={m} festival={festival} />
+                    </Link>
                     <div className="poster-pills">
-                      <span className="poster-pill poster-pill-title">
+                      <Link
+                        href={movieHref(m.id)}
+                        className="poster-pill poster-pill-title poster-pill-link"
+                      >
                         {m.title}
-                      </span>
+                      </Link>
                       {trailerId && (
                         <TrailerButton
                           videoId={trailerId}
