@@ -2389,7 +2389,7 @@ export const FESTIVALS: Festival[] = [
     "movies": [
       {
         "id": "coda_2021",
-        "title": "Q104686893",
+        "title": "코다",
         "meta": "샨 헤이더 감독 · 2021",
         "awards": "작품상",
         "poster": "posters/coda_2021.jpg"
@@ -2456,7 +2456,7 @@ export const FESTIVALS: Festival[] = [
       },
       {
         "id": "coda_2021",
-        "title": "Q104686893",
+        "title": "코다",
         "meta": "샨 헤이더 감독 · 2021",
         "awards": "남우조연상(트로이 코처) · 각본상",
         "poster": "posters/coda_2021.jpg"
