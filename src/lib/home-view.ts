@@ -38,3 +38,45 @@ export function isHomeViewMode(value: unknown): value is HomeViewMode {
 export function pickRandomHomeViewMode(): HomeViewMode {
   return HOME_VIEW_MODES[Math.floor(Math.random() * HOME_VIEW_MODES.length)];
 }
+
+/**
+ * 홈 요청마다 서버(`src/app/page.tsx`)가 새로 뽑는 섹션 셔플 시드 (uint32).
+ * 영화제별 17개 섹션 · 감독별 섹션의 위아래 순서를 새로고침마다 바꾸는 데 쓴다.
+ */
+export function pickRandomShuffleSeed(): number {
+  return Math.floor(Math.random() * 0x1_0000_0000) >>> 0;
+}
+
+/**
+ * mulberry32 — 같은 시드에 대해 항상 같은 난수 순서를 내는 결정론적 PRNG.
+ * 서버 SSR과 클라이언트 하이드레이션이 완전히 같은 섹션 순서를 만들도록 쓴다.
+ */
+export function createSeededRandom(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Fisher-Yates 셔플 — 원본 배열은 그대로 두고 새 배열을 반환한다 */
+export function shuffleWithRandom<T>(
+  items: readonly T[],
+  random: () => number
+): T[] {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    const tmp = result[i];
+    result[i] = result[j];
+    result[j] = tmp;
+  }
+  return result;
+}
+
+/** 시드 기반 결정론적 셔플 — SSR HTML과 클라이언트 초기 렌더가 항상 같은 순서다 */
+export function shuffleWithSeed<T>(items: readonly T[], seed: number): T[] {
+  return shuffleWithRandom(items, createSeededRandom(seed));
+}

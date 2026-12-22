@@ -15,7 +15,10 @@ import { FESTIVAL_SERIES, countSeriesWatched } from "@/lib/festival-series";
 import {
   HOME_MODE_PAGE_SIZE,
   HOME_VIEW_MODE_TABS,
+  createSeededRandom,
   isHomeViewMode,
+  shuffleWithRandom,
+  shuffleWithSeed,
   type HomeViewMode,
 } from "@/lib/home-view";
 import type { RatingMap } from "@/lib/ratings";
@@ -38,6 +41,8 @@ import UserProgressWidget from "./UserProgressWidget";
 type Props = {
   /** 서버가 홈 진입/새로고침마다 랜덤으로 고른 하단 보드 보기 모드 */
   initialMode: HomeViewMode;
+  /** 서버가 홈 요청마다 뽑은 섹션 셔플 시드 — 영화제별·감독별 섹션 순서를 결정론적으로 섞는다 */
+  shuffleSeed: number;
   initialWatched: string[];
   initialRatings: RatingMap;
   isLoggedIn: boolean;
@@ -52,11 +57,20 @@ type Props = {
 /** 영화제 상세로 떠날 때 저장하는 홈 스크롤·보기 모드·필터 상태 */
 const HOME_STATE_KEY = "ma_home_state_v1";
 
-/** 감독별 모드 섹션 순서 — 수상작이 많은 감독 우선, 같으면 가나다순 (섹션 안은 최신 개봉 연도순) */
+/** 감독별 모드 기본 섹션 순서 — 수상작이 많은 감독 우선, 같으면 가나다순 (섹션 안은 최신 개봉 연도순) */
 const DIRECTOR_GROUPS = [...DIRECTORS].sort((a, b) => {
   if (b.total !== a.total) return b.total - a.total;
   return a.name.localeCompare(b.name, "ko");
 });
+/**
+ * 감독별 랜덤 셔플 풀 2개.
+ * - 1풀: 수상작 2편 이상 감독 (293명) — 홈 첫 화면(10명)과 앞쪽은 항상 이 풀에서 나온다.
+ * - 2풀: 수상작 1편뿐인 감독 (1,073명) — 2편 이상 감독을 다 펼친 뒤에 이어서 나온다.
+ * 전체를 한 풀에서 섞으면 첫 화면 대부분이 포스터 1장짜리 섹션이 되어 볼륨이 가벼워지므로,
+ * 풀을 나눠 각각 랜덤 셔플한 뒤 2편 이상 풀을 앞에 붙인다.
+ */
+const DIRECTOR_MULTI_AWARD_GROUPS = DIRECTOR_GROUPS.filter((d) => d.total >= 2);
+const DIRECTOR_SINGLE_AWARD_GROUPS = DIRECTOR_GROUPS.filter((d) => d.total < 2);
 const DIRECTOR_BY_SLUG = new Map(DIRECTORS.map((d) => [d.slug, d] as const));
 /** 연도별 섹션에서 쓰는 연도 → 영화제 회차 목록 (연도 내림차순, 같은 해 최신 수상일순 · 서울독립은 끝) */
 const FESTIVALS_BY_YEAR = new Map<number, Festival[]>();
@@ -74,6 +88,8 @@ type HomeSavedState = {
   filter?: string;
   /** "전체" 보기에서 펼쳐 둔 섹션 수 (더 보기 누적) */
   visibleSections?: number;
+  /** 섹션 셔플 시드 (2026-12-22 추가 — 뒤로가기 시 직전 영화제별·감독별 순서 그대로 복원) */
+  shuffleSeed?: number;
   /** 이전 버전 호환: 연도 필터·펼쳐 둔 연도 수 */
   yearFilter?: string;
   visibleYears?: number;
@@ -477,6 +493,7 @@ function DirectorMovieCard({
 
 export default function HomeBoard({
   initialMode,
+  shuffleSeed: initialShuffleSeed,
   initialWatched,
   initialRatings,
   isLoggedIn,
@@ -502,6 +519,22 @@ export default function HomeBoard({
   const activeToast = toast ?? ratingToast;
   /** 하단 보드 보기 모드 — 서버가 홈 진입/새로고침마다 랜덤으로 골라 내려 준다 */
   const [mode, setMode] = useState<HomeViewMode>(initialMode);
+  /** 섹션 셔플 시드 — 서버가 내려 준 값으로 시작하고, 뒤로가기 복원 때 sessionStorage 값으로 되돌린다 */
+  const [shuffleSeed, setShuffleSeed] = useState<number>(initialShuffleSeed);
+
+  // 영화제별 — 17개 시리즈의 위아래 순서를 시드로 셔플 (섹션 안 회차는 series.editions 최신 연도순 그대로)
+  const festivalOrder = useMemo(
+    () => shuffleWithSeed(FESTIVAL_SERIES, shuffleSeed),
+    [shuffleSeed]
+  );
+  // 감독별 — 수상작 2편 이상 감독 풀 → 1편 감독 풀 순서로, 두 풀을 각각 같은 시드 난수열로 셔플
+  // (섹션 안 영화 카드는 director.entries 최신 개봉 연도순 그대로)
+  const directorOrder = useMemo(() => {
+    const random = createSeededRandom((shuffleSeed ^ 0x9e3779b9) >>> 0);
+    const multi = shuffleWithRandom(DIRECTOR_MULTI_AWARD_GROUPS, random);
+    const single = shuffleWithRandom(DIRECTOR_SINGLE_AWARD_GROUPS, random);
+    return [...multi, ...single];
+  }, [shuffleSeed]);
   /** 현재 모드의 필터 값 (연도별=연도, 영화제별=시리즈 slug, 감독별=감독 slug, "all"=전체) */
   const [filter, setFilter] = useState<string>("all");
   /** "전체" 보기에서 현재 펼쳐 보여 주는 섹션 수 (모드별 더 보기 단위) */
@@ -536,31 +569,32 @@ export default function HomeBoard({
   const remainingYears = activeYear === "all" ? years.length - shownYears.length : 0;
   const nextBatch = Math.min(yearsPage, remainingYears);
 
-  // 영화제별 — 트로피 바와 같은 시리즈 순서, 섹션 안은 최신 연도순(series.editions)
+  // 영화제별 — 17개 시리즈를 시드로 섞은 순서(festivalOrder), 섹션 안은 최신 연도순(series.editions)
   const seriesPage = HOME_MODE_PAGE_SIZE.festival;
   const visibleSeries =
     activeSeriesSlug === "all"
-      ? FESTIVAL_SERIES.slice(
+      ? festivalOrder.slice(
           0,
-          Math.min(Math.max(visibleCount, seriesPage), FESTIVAL_SERIES.length)
+          Math.min(Math.max(visibleCount, seriesPage), festivalOrder.length)
         )
-      : FESTIVAL_SERIES.filter((s) => s.slug === activeSeriesSlug);
+      : festivalOrder.filter((s) => s.slug === activeSeriesSlug);
   const remainingSeries =
-    activeSeriesSlug === "all" ? FESTIVAL_SERIES.length - visibleSeries.length : 0;
+    activeSeriesSlug === "all" ? festivalOrder.length - visibleSeries.length : 0;
   const nextSeriesBatch = Math.min(seriesPage, remainingSeries);
 
-  // 감독별 — 수상작이 많은 감독 우선(DIRECTOR_GROUPS), 섹션 안은 최신 개봉 연도순(director.entries)
+  // 감독별 — 2편 이상 감독 → 1편 감독 순서 안에서 시드 셔플한 directorOrder,
+  // 섹션 안은 최신 개봉 연도순(director.entries)
   const directorPage = HOME_MODE_PAGE_SIZE.director;
   const visibleDirectors =
     activeDirectorSlug === "all"
-      ? DIRECTOR_GROUPS.slice(
+      ? directorOrder.slice(
           0,
-          Math.min(Math.max(visibleCount, directorPage), DIRECTOR_GROUPS.length)
+          Math.min(Math.max(visibleCount, directorPage), directorOrder.length)
         )
-      : DIRECTOR_GROUPS.filter((d) => d.slug === activeDirectorSlug);
+      : directorOrder.filter((d) => d.slug === activeDirectorSlug);
   const remainingDirectors =
     activeDirectorSlug === "all"
-      ? DIRECTOR_GROUPS.length - visibleDirectors.length
+      ? directorOrder.length - visibleDirectors.length
       : 0;
   const nextDirectorBatch = Math.min(directorPage, remainingDirectors);
 
@@ -605,6 +639,7 @@ export default function HomeBoard({
         filter: activeFilterValue,
         visibleSections:
           activeFilterValue === "all" ? shownSectionCount : visibleCount,
+        shuffleSeed,
         ts: Date.now(),
       };
       sessionStorage.setItem(HOME_STATE_KEY, JSON.stringify(payload));
@@ -644,6 +679,12 @@ export default function HomeBoard({
       rawVisible > pageSize
         ? Math.min(Math.ceil(rawVisible), totalSections)
         : pageSize;
+    if (
+      typeof saved.shuffleSeed === "number" &&
+      Number.isFinite(saved.shuffleSeed)
+    ) {
+      setShuffleSeed(saved.shuffleSeed >>> 0);
+    }
     setMode(savedMode);
     setFilter(nextFilter);
     setVisibleCount(nextVisible);
@@ -723,7 +764,7 @@ export default function HomeBoard({
       cancelAnimationFrame(rafA);
       cancelAnimationFrame(rafB);
     };
-  }, [pendingRestore, mode, activeFilterValue, visibleCount]);
+  }, [pendingRestore, mode, activeFilterValue, visibleCount, shuffleSeed]);
 
   // 감독별 드롭다운 옵션 — 찾기 쉽도록 가나다순(DIRECTORS 원래 순서)으로 나열한다.
   const directorOptions = useMemo(
@@ -1036,7 +1077,7 @@ export default function HomeBoard({
                 onClick={() =>
                   setVisibleCount((count) =>
                     Math.min(
-                      FESTIVAL_SERIES.length,
+                      festivalOrder.length,
                       Math.max(count, seriesPage) + seriesPage
                     )
                   )
@@ -1061,7 +1102,7 @@ export default function HomeBoard({
                 onClick={() =>
                   setVisibleCount((count) =>
                     Math.min(
-                      DIRECTOR_GROUPS.length,
+                      directorOrder.length,
                       Math.max(count, directorPage) + directorPage
                     )
                   )
