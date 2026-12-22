@@ -1,7 +1,6 @@
 import HomeBoard from "@/components/HomeBoard";
 import { findMovie } from "@/data/festivals";
 import { isAdminEmail } from "@/lib/admin";
-import { pickRandomHomeViewMode, pickRandomShuffleSeed } from "@/lib/home-view";
 import { getMovieRatings } from "@/lib/ratings";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import {
@@ -48,18 +47,8 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       ? savedMovie.movie.title
       : null;
 
-  // 홈 진입·새로고침마다 하단 수상작 보드(연도별/영화제별) 중 하나를 랜덤으로 고른다.
-  // force-dynamic 페이지라 매 요청 서버에서 새로 고르고, 그 값을 초기 상태로 내려 주어
-  // 서버 HTML 과 클라이언트 하이드레이션이 항상 같다(하이드레이션 불일치·깜빡임 없음).
-  const initialMode = pickRandomHomeViewMode();
-  // 영화제별 섹션 위아래 순서를 새로고침마다 섞는 시드 — 이 요청에서 함께 뽑아 내려 주고,
-  // 클라이언트는 같은 시드로 결정론적 셔플을 다시 계산해 SSR HTML과 순서가 100% 같다.
-  const shuffleSeed = pickRandomShuffleSeed();
-
   return (
     <HomeBoard
-      initialMode={initialMode}
-      shuffleSeed={shuffleSeed}
       initialWatched={watchedIds}
       initialRatings={ratings}
       isLoggedIn={user !== null}

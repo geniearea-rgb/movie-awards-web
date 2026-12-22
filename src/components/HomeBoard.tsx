@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { PointerEvent as ReactPointerEvent, ReactNode } from "react";
+import type { PointerEvent as ReactPointerEvent } from "react";
 import {
   getAllMovieIds,
   getFestivalYears,
@@ -11,13 +11,6 @@ import {
   type Festival,
 } from "@/data/festivals";
 import { FESTIVAL_SERIES, countSeriesWatched } from "@/lib/festival-series";
-import {
-  HOME_MODE_PAGE_SIZE,
-  HOME_VIEW_MODE_TABS,
-  isHomeViewMode,
-  shuffleWithSeed,
-  type HomeViewMode,
-} from "@/lib/home-view";
 import type { RatingMap } from "@/lib/ratings";
 import { useRatings } from "@/lib/use-ratings";
 import { useWatched } from "@/lib/use-watched";
@@ -36,10 +29,6 @@ import TopNav from "./TopNav";
 import UserProgressWidget from "./UserProgressWidget";
 
 type Props = {
-  /** 서버가 홈 진입/새로고침마다 랜덤으로 고른 하단 보드 보기 모드 */
-  initialMode: HomeViewMode;
-  /** 서버가 홈 요청마다 뽑은 섹션 셔플 시드 — 영화제별 섹션 순서를 결정론적으로 섞는다 */
-  shuffleSeed: number;
   initialWatched: string[];
   initialRatings: RatingMap;
   isLoggedIn: boolean;
@@ -53,30 +42,18 @@ type Props = {
   saveFailed?: boolean;
 };
 
-/** 영화제 상세로 떠날 때 저장하는 홈 스크롤·보기 모드·필터 상태 */
+/** 영화제 상세로 떠날 때 저장하는 홈 스크롤·연도 필터 상태 */
 const HOME_STATE_KEY = "ma_home_state_v1";
-
-/** 연도별 섹션에서 쓰는 연도 → 영화제 회차 목록 (연도 내림차순, 같은 해 최신 수상일순 · 서울독립은 끝) */
-const FESTIVALS_BY_YEAR = new Map<number, Festival[]>();
-for (const festival of getFestivalsSorted()) {
-  const list = FESTIVALS_BY_YEAR.get(festival.year);
-  if (list) list.push(festival);
-  else FESTIVALS_BY_YEAR.set(festival.year, [festival]);
-}
+/** "전체" 보기에서 처음 보여 주는 연도 수와 더 보기 단위 */
+const YEARS_PAGE_SIZE = 5;
 
 type HomeSavedState = {
   scrollY: number;
-  /** 보기 모드 (2026-12-22 추가 — 이전 저장값에는 없어서 없으면 연도별로 본다) */
-  mode?: HomeViewMode;
-  /** 모드별 필터 값 (연도별=연도, 영화제별=시리즈 slug) */
-  filter?: string;
-  /** "전체" 보기에서 펼쳐 둔 섹션 수 (더 보기 누적) */
-  visibleSections?: number;
-  /** 섹션 셔플 시드 (2026-12-22 추가 — 뒤로가기 시 직전 영화제별 순서 그대로 복원) */
-  shuffleSeed?: number;
-  /** 이전 버전 호환: 연도 필터·펼쳐 둔 연도 수 */
-  yearFilter?: string;
+  yearFilter: string;
+  /** "전체" 보기에서 펼쳐 둔 연도 수 (더 보기 누적) */
   visibleYears?: number;
+  /** 예전 보기 모드 실험(영화제별·감독별) 시절 저장값 — 남아 있어도 무시하고 연도별로 연다 */
+  mode?: string;
   ts: number;
 };
 
@@ -421,8 +398,6 @@ function FestivalCard({
 }
 
 export default function HomeBoard({
-  initialMode,
-  shuffleSeed: initialShuffleSeed,
   initialWatched,
   initialRatings,
   isLoggedIn,
@@ -433,6 +408,7 @@ export default function HomeBoard({
   savedTitle,
   saveFailed = false,
 }: Props) {
+  const sortedFestivals = useMemo(() => getFestivalsSorted(), []);
   const years = useMemo(() => getFestivalYears(), []);
   const allMovieIds = useMemo(() => getAllMovieIds(), []);
 
@@ -447,22 +423,9 @@ export default function HomeBoard({
     toast: ratingToast,
   } = useRatings(initialRatings, isLoggedIn);
   const activeToast = toast ?? ratingToast;
-  /** 하단 보드 보기 모드 — 서버가 홈 진입/새로고침마다 랜덤으로 골라 내려 준다 */
-  const [mode, setMode] = useState<HomeViewMode>(initialMode);
-  /** 섹션 셔플 시드 — 서버가 내려 준 값으로 시작하고, 뒤로가기 복원 때 sessionStorage 값으로 되돌린다 */
-  const [shuffleSeed, setShuffleSeed] = useState<number>(initialShuffleSeed);
-
-  // 영화제별 — 17개 시리즈의 위아래 순서를 시드로 셔플 (섹션 안 회차는 series.editions 최신 연도순 그대로)
-  const festivalOrder = useMemo(
-    () => shuffleWithSeed(FESTIVAL_SERIES, shuffleSeed),
-    [shuffleSeed]
-  );
-  /** 현재 모드의 필터 값 (연도별=연도, 영화제별=시리즈 slug, "all"=전체) */
-  const [filter, setFilter] = useState<string>("all");
-  /** "전체" 보기에서 현재 펼쳐 보여 주는 섹션 수 (모드별 더 보기 단위) */
-  const [visibleCount, setVisibleCount] = useState<number>(
-    () => HOME_MODE_PAGE_SIZE[initialMode]
-  );
+  const [yearFilter, setYearFilter] = useState<string>("all");
+  /** "전체" 보기에서 현재 펼쳐 보여 주는 연도 수 (더 보기 +5년 단위) */
+  const [visibleCount, setVisibleCount] = useState<number>(YEARS_PAGE_SIZE);
   const [searchOpen, setSearchOpen] = useState(false);
   // 상세 페이지에서 돌아왔을 때 복원할 스크롤 위치 (null이면 복원 중 아님)
   const [pendingRestore, setPendingRestore] = useState<number | null>(null);
@@ -473,47 +436,13 @@ export default function HomeBoard({
     [allMovieIds, watched]
   );
 
-  const activeYear =
-    mode === "year" && years.includes(Number(filter)) ? filter : "all";
-  const activeSeriesSlug =
-    mode === "festival" && FESTIVAL_SERIES.some((s) => s.slug === filter)
-      ? filter
-      : "all";
-
-  // 연도별 — 최신 연도부터, 섹션 안은 그 해 영화제 회차(최신 수상일순)
-  const yearsPage = HOME_MODE_PAGE_SIZE.year;
+  const activeYear = years.includes(Number(yearFilter)) ? yearFilter : "all";
   const shownYears =
     activeYear === "all"
-      ? years.slice(0, Math.min(Math.max(visibleCount, yearsPage), years.length))
+      ? years.slice(0, Math.min(Math.max(visibleCount, YEARS_PAGE_SIZE), years.length))
       : years.filter((y) => String(y) === activeYear);
   const remainingYears = activeYear === "all" ? years.length - shownYears.length : 0;
-  const nextBatch = Math.min(yearsPage, remainingYears);
-
-  // 영화제별 — 17개 시리즈를 시드로 섞은 순서(festivalOrder), 섹션 안은 최신 연도순(series.editions)
-  const seriesPage = HOME_MODE_PAGE_SIZE.festival;
-  const visibleSeries =
-    activeSeriesSlug === "all"
-      ? festivalOrder.slice(
-          0,
-          Math.min(Math.max(visibleCount, seriesPage), festivalOrder.length)
-        )
-      : festivalOrder.filter((s) => s.slug === activeSeriesSlug);
-  const remainingSeries =
-    activeSeriesSlug === "all" ? festivalOrder.length - visibleSeries.length : 0;
-  const nextSeriesBatch = Math.min(seriesPage, remainingSeries);
-
-  const activeFilterValue =
-    mode === "year" ? activeYear : activeSeriesSlug;
-  const shownSectionCount =
-    mode === "year" ? shownYears.length : visibleSeries.length;
-
-  /** 섹션 헤더의 보기 모드 탭 — 누르면 즉시 그 모드로 바꾸고 필터·펼침 수를 그 모드 기본값으로 되돌린다 */
-  const switchMode = (next: HomeViewMode) => {
-    if (next === mode) return;
-    setMode(next);
-    setFilter("all");
-    setVisibleCount(HOME_MODE_PAGE_SIZE[next]);
-  };
+  const nextBatch = Math.min(YEARS_PAGE_SIZE, remainingYears);
 
   // 로그인 직후 저장 안내 배너를 한 번 보여 준 뒤 주소창의 ?checked=… ?save=… 를 지운다.
   useEffect(() => {
@@ -525,17 +454,14 @@ export default function HomeBoard({
     window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
   }, [savedTitle, saveFailed]);
 
-  // 영화제 카드·제목 링크를 누르기 직전, 현재 스크롤 위치·보기 모드·필터·펼친 섹션 수를 sessionStorage에 남긴다.
-  // (뒤로가기로 홈에 돌아왔을 때 정확히 그 위치·모드·필터·더보기 상태로 되돌리기 위함)
+  // 영화제 카드를 누르기 직전, 현재 스크롤 위치·연도 필터·펼친 연도 수를 sessionStorage에 남긴다.
+  // (뒤로가기로 홈에 돌아왔을 때 정확히 그 위치·연도·더보기 상태로 되돌리기 위함)
   const saveHomePosition = () => {
     try {
       const payload: HomeSavedState = {
         scrollY: window.scrollY,
-        mode,
-        filter: activeFilterValue,
-        visibleSections:
-          activeFilterValue === "all" ? shownSectionCount : visibleCount,
-        shuffleSeed,
+        yearFilter: activeYear,
+        visibleYears: activeYear === "all" ? shownYears.length : visibleCount,
         ts: Date.now(),
       };
       sessionStorage.setItem(HOME_STATE_KEY, JSON.stringify(payload));
@@ -545,52 +471,28 @@ export default function HomeBoard({
   };
 
   const applySavedState = (saved: HomeSavedState) => {
-    // 예전 버전 저장값에 없어진 "director" 가 남아 있어도 isHomeViewMode 에서 걸러져 "year" 로 폴백된다.
-    // mode 가 아예 없던 옛 저장값(mode === undefined)은 연도별 시절 형식이라 그대로 연도별 복원에 쓴다.
-    const legacyNoMode = saved.mode === undefined;
-    const modeValid = legacyNoMode || isHomeViewMode(saved.mode);
-    const savedMode: HomeViewMode = isHomeViewMode(saved.mode) ? saved.mode : "year";
-    const rawFilter = legacyNoMode
-      ? (saved.yearFilter ?? "all")
-      : modeValid
-        ? (saved.filter ?? "all")
-        : "all";
-    let nextFilter = "all";
-    if (savedMode === "year") {
-      if (rawFilter !== "all" && years.includes(Number(rawFilter))) {
-        nextFilter = rawFilter;
-      }
-    } else if (FESTIVAL_SERIES.some((s) => s.slug === rawFilter)) {
-      nextFilter = rawFilter;
-    }
-    const pageSize = HOME_MODE_PAGE_SIZE[savedMode];
-    const totalSections =
-      savedMode === "year" ? years.length : FESTIVAL_SERIES.length;
-    const rawVisible = !modeValid
-      ? undefined
-      : legacyNoMode
-        ? saved.visibleYears
-        : saved.visibleSections;
-    const nextVisible =
-      typeof rawVisible === "number" &&
-      Number.isFinite(rawVisible) &&
-      rawVisible > pageSize
-        ? Math.min(Math.ceil(rawVisible), totalSections)
-        : pageSize;
+    // 예전 보기 모드 저장값(mode:"festival"·"director" 등)은 통째로 무시하고 연도별 기본으로 연다.
+    const legacyModeIgnored = saved.mode !== undefined && saved.mode !== "year";
     if (
-      modeValid &&
-      typeof saved.shuffleSeed === "number" &&
-      Number.isFinite(saved.shuffleSeed)
+      !legacyModeIgnored &&
+      saved.yearFilter &&
+      saved.yearFilter !== "all" &&
+      years.includes(Number(saved.yearFilter))
     ) {
-      setShuffleSeed(saved.shuffleSeed >>> 0);
+      setYearFilter(saved.yearFilter);
     }
-    setMode(savedMode);
-    setFilter(nextFilter);
-    setVisibleCount(nextVisible);
+    if (
+      !legacyModeIgnored &&
+      typeof saved.visibleYears === "number" &&
+      Number.isFinite(saved.visibleYears) &&
+      saved.visibleYears > YEARS_PAGE_SIZE
+    ) {
+      setVisibleCount(Math.min(Math.ceil(saved.visibleYears), years.length));
+    }
     setPendingRestore(saved.scrollY);
   };
 
-  // 홈이 새로 마운트될 때(상세에서 뒤로가기 등) 저장된 상태가 있으면 모드·필터·더보기 수를 먼저 되돌리고,
+  // 홈이 새로 마운트될 때(상세에서 뒤로가기 등) 저장된 상태가 있으면 연도 필터·더보기 수를 먼저 되돌리고,
   // 스크롤 복원은 다음 이펙트에서 레이아웃이 잡힌 뒤에 수행한다.
   useEffect(() => {
     const saved = readHomeState();
@@ -663,61 +565,7 @@ export default function HomeBoard({
       cancelAnimationFrame(rafA);
       cancelAnimationFrame(rafB);
     };
-  }, [pendingRestore, mode, activeFilterValue, visibleCount, shuffleSeed]);
-
-  // 섹션 헤더 오른쪽: 보기 모드 탭(연도별 · 영화제별) + 모드별 필터 드롭다운
-  const sectionControls = (
-    <div className="section-controls">
-      <div className="mode-tabs" role="group" aria-label="수상작 보기 방식">
-        {HOME_VIEW_MODE_TABS.map((tab) => (
-          <button
-            key={tab.key}
-            type="button"
-            className={`mode-tab${mode === tab.key ? " active" : ""}`}
-            aria-pressed={mode === tab.key}
-            onClick={() => switchMode(tab.key)}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-      <div className="year-filter">
-        <select
-          className="year-select"
-          aria-label={mode === "year" ? "연도 선택" : "영화제 선택"}
-          value={activeFilterValue}
-          onChange={(event) => setFilter(event.target.value)}
-        >
-          <option value="all">전체</option>
-          {mode === "year" &&
-            years.map((y) => (
-              <option key={y} value={String(y)}>
-                {y}
-              </option>
-            ))}
-          {mode === "festival" &&
-            FESTIVAL_SERIES.map((series) => (
-              <option key={series.slug} value={series.slug}>
-                {series.name}
-              </option>
-            ))}
-        </select>
-        <ChevronDownIcon className="year-select-caret" />
-      </div>
-    </div>
-  );
-
-  const renderSectionHead = (index: number, title: ReactNode) => (
-    <div className="section-head">
-      <div className="section-head-left">
-        <h2 className="section-heading">{title}</h2>
-        {index === 0 && !isLoggedIn && (
-          <span className="section-hint">수상작중 내가 본 영화는 ?</span>
-        )}
-      </div>
-      {index === 0 && sectionControls}
-    </div>
-  );
+  }, [pendingRestore, activeYear, visibleCount]);
 
   return (
     <>
@@ -818,91 +666,69 @@ export default function HomeBoard({
             onOpen={saveHomePosition}
           />
 
-          {mode === "year" &&
-            shownYears.map((year, index) => {
-              const festivals = FESTIVALS_BY_YEAR.get(year) ?? [];
-              return (
-                <section
-                  key={`year-${year}`}
-                  className="year-section"
-                  data-view-mode="year"
-                >
-                  {renderSectionHead(index, `${year} 수상작`)}
-
-                  <div className="festival-grid">
-                    {festivals.map((festival, cardIndex) => {
-                      const done = festival.movies.filter((m) =>
-                        watched.has(m.id)
-                      ).length;
-                      return (
-                        <FestivalCard
-                          key={festival.id}
-                          festival={festival}
-                          done={done}
-                          total={festival.movies.length}
-                          isLoggedIn={isLoggedIn}
-                          onOpen={saveHomePosition}
-                          eager={index === 0 && cardIndex < 12}
-                        />
-                      );
-                    })}
-                  </div>
-                </section>
-              );
-            })}
-
-          {mode === "festival" &&
-            visibleSeries.map((series, index) => (
-              <section
-                key={`festival-${series.slug}`}
-                className="year-section"
-                data-view-mode="festival"
-                data-series={series.slug}
-              >
-                {renderSectionHead(
-                  index,
-                  <Link
-                    href={`/award/${series.slug}`}
-                    className="section-heading-link"
-                    onClick={saveHomePosition}
-                    aria-label={`${series.name} 영화제 페이지로 이동`}
-                  >
-                    {series.name}
-                  </Link>
-                )}
-
-                <div className="festival-grid">
-                  {series.editions.map((festival, cardIndex) => {
-                    const done = festival.movies.filter((m) =>
-                      watched.has(m.id)
-                    ).length;
-                    return (
-                      <FestivalCard
-                        key={festival.id}
-                        festival={festival}
-                        done={done}
-                        total={festival.movies.length}
-                        isLoggedIn={isLoggedIn}
-                        onOpen={saveHomePosition}
-                        eager={index === 0 && cardIndex < 12}
-                      />
-                    );
-                  })}
+        {shownYears.map((year, index) => {
+          const festivals = sortedFestivals.filter((f) => f.year === year);
+          return (
+            <section key={year} className="year-section">
+              <div className="section-head">
+                <div className="section-head-left">
+                  <h2 className="section-heading">{year} 수상작</h2>
+                  {index === 0 && !isLoggedIn && (
+                    <span className="section-hint">
+                      수상작중 내가 본 영화는 ?
+                    </span>
+                  )}
                 </div>
-              </section>
-            ))}
+                {index === 0 && (
+                  <div className="year-filter">
+                    <select
+                      className="year-select"
+                      aria-label="연도 선택"
+                      value={activeYear}
+                      onChange={(event) => setYearFilter(event.target.value)}
+                    >
+                      <option value="all">전체</option>
+                      {years.map((y) => (
+                        <option key={y} value={String(y)}>
+                          {y}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDownIcon className="year-select-caret" />
+                  </div>
+                )}
+              </div>
 
-          {mode === "year" && remainingYears > 0 && (
+              <div className="festival-grid">
+                {festivals.map((festival, cardIndex) => {
+                  const done = festival.movies.filter((m) =>
+                    watched.has(m.id)
+                  ).length;
+                  return (
+                    <FestivalCard
+                      key={festival.id}
+                      festival={festival}
+                      done={done}
+                      total={festival.movies.length}
+                      isLoggedIn={isLoggedIn}
+                      onOpen={saveHomePosition}
+                      eager={index === 0 && cardIndex < 12}
+                    />
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+
+          {remainingYears > 0 && (
             <div className="load-more-wrap">
               <button
                 type="button"
                 className="load-more-btn"
                 onClick={() =>
                   setVisibleCount((count) =>
-                    Math.min(
-                      years.length,
-                      Math.max(count, yearsPage) + yearsPage
-                    )
+                    Math.min(years.length, Math.max(count, YEARS_PAGE_SIZE) + YEARS_PAGE_SIZE)
                   )
                 }
                 aria-label={`${nextBatch}년 더 보기, 남은 ${remainingYears}년`}
@@ -910,34 +736,7 @@ export default function HomeBoard({
                 <span className="load-more-label">
                   더 보기 (+{nextBatch}년)
                 </span>
-                <span className="load-more-remaining">
-                  남은 {remainingYears}년
-                </span>
-              </button>
-            </div>
-          )}
-
-          {mode === "festival" && remainingSeries > 0 && (
-            <div className="load-more-wrap">
-              <button
-                type="button"
-                className="load-more-btn"
-                onClick={() =>
-                  setVisibleCount((count) =>
-                    Math.min(
-                      festivalOrder.length,
-                      Math.max(count, seriesPage) + seriesPage
-                    )
-                  )
-                }
-                aria-label={`${nextSeriesBatch}개 영화제 더 보기, 남은 ${remainingSeries}개 영화제`}
-              >
-                <span className="load-more-label">
-                  더 보기 (+{nextSeriesBatch}개 영화제)
-                </span>
-                <span className="load-more-remaining">
-                  남은 {remainingSeries}개 영화제
-                </span>
+                <span className="load-more-remaining">남은 {remainingYears}년</span>
               </button>
             </div>
           )}
