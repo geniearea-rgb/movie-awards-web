@@ -6044,6 +6044,18 @@ button {
   overflow: hidden;
   background: transparent;
   pointer-events: none;
+  /* 페이드인 직전 0.35초 스크림(rgba(0,0,0,0.45), 300ms ease 로 어두워짐)이 사라지는 500ms 시네마틱 전환 */
+  transition: background-color 500ms ease;
+}
+/* iframe 을 드러내기 직전(pre-fade) — 배경을 살짝 어둡게 해 영상으로 넘어가는 전환을 준비한다 */
+.trailer-preview.is-fading {
+  background: rgba(0, 0, 0, 0.45);
+  transition: background-color 300ms ease;
+}
+/* 유튜브 초기 ◀ ❚❚ ▶ 오버레이·제목이 걷힌 뒤 영상이 드러나므로 스크림은 transparent 로 돌아간다 */
+.trailer-preview.is-ready {
+  background: transparent;
+  transition: background-color 500ms ease;
 }
 /* 예고편 호버 표시 (2026-12-23 윤 요청) — 예고편이 있는 포스터에 마우스를 올리면
    실제 영상이 뜨기 전까지(0.8초 대기 · 로딩 중) 중앙 다크 원형 유리 뱃지 안의
@@ -6162,12 +6174,15 @@ button {
   display: block;
   background: #000000;
   pointer-events: none;
-  /* 로딩·중앙 ⏸ 플래시를 감추려면 opacity 0 으로 마운트 → onLoad+1.2초 뒤 .is-ready 로 페이드인 */
+  /* 시네마틱 페이드인 (2026-12-23 윤 요청) — 아래에서 재생이 시작(PLAYING)된 뒤에도
+     3.6초는 opacity 0 으로 숨겨 두어 YouTube 초기 ◀ ❚❚ ▶ 오버레이·제목·더보기를 가린 뒤
+     .is-ready 로 500ms 페이드인한다. 숨길 때(일시정지·버퍼링)는 transition 이 없어 즉시 가려진다 */
   opacity: 0;
-  transition: opacity 420ms ease;
+  transition: none;
 }
 .trailer-preview-iframe.is-ready {
   opacity: 1;
+  transition: opacity 500ms ease;
 }
 /* 예고편 모달 플레이어 */
 .trailer-backdrop {
@@ -6373,7 +6388,11 @@ button {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .trailer-preview-iframe {
+  .trailer-preview,
+  .trailer-preview.is-fading,
+  .trailer-preview.is-ready,
+  .trailer-preview-iframe,
+  .trailer-preview-iframe.is-ready {
     transition: none;
   }
   .trailer-hint,

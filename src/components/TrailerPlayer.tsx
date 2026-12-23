@@ -16,10 +16,22 @@ const HOVER_DELAY_MS = 800;
 /** 미리보기는 최대 30초까지 재생하고 스스로 내려 포스터를 복원한다 (마우스를 떼면 그 전에 즉시 종료) */
 const PREVIEW_DURATION_MS = 30_000;
 const PREVIEW_START_SECONDS = 10;
-/** iframe onLoad 뒤 이만큼 기다렸다가 페이드인 — 초기 검은 로딩·가운데 ⏸ 플래시를 감춘다 */
-const FADE_IN_DELAY_MS = 1_200;
+/** YouTube 재생(PLAYING)이 시작된 뒤 이만큼은 iframe 을 opacity 0 으로 더 숨긴다 —
+ *  재생 시작 직후 YouTube 가 중앙에 띄우는 ◀ ❚❚ ▶(이전·일시정지·다음) 오버레이·상단 제목이
+ *  자동으로 사라질 때까지의 시간을 덮은 뒤에 드러낸다.
+ *  실측(2026-12-23 Chrome·Windows): 재생 시작 +3.2초까지 ◀ ❚❚ ▶ 가 보이고 +4.0초에는 사라져 있었다
+ *  → 3.6초 홀드(그 직전 0.35초 스크림) 뒤 500ms 페이드인하면 버튼이 화면에 드러나지 않는다 */
+const PLAYING_HOLD_MS = 3_600;
+/** 페이드인 직전 이만큼 먼저 배경을 살짝 어둡게(rgba(0,0,0,0.45)) 만들어 시네마틱 전환을 준비한다 */
+const PRE_FADE_MS = 350;
+/** iframe onLoad 뒤 이 시간 안에 YouTube IFrame API 상태 메시지가 오지 않으면
+ *  재생이 시작된 것으로 보고 PLAYING_HOLD_MS 타이머를 건다 (API 메시지 미수신 대비) */
+const LOAD_GUESS_DELAY_MS = 900;
 /** onLoad 이벤트가 끝내 오지 않아도 마운트 후 이 시간이 지나면 페이드인 (안전 타이머) */
-const FADE_IN_FALLBACK_MS = 4_000;
+const FADE_IN_FALLBACK_MS = 6_000;
+/** YouTube 위젯(IFrame API)에 listening 을 보냈는데 응답이 없을 때 한 번 더 보내는 간격 */
+const LISTEN_RETRY_MS = 400;
+
 
 /**
  * 공식 YouTube 예고편 주소 (youtube-nocookie 로만 임베드 — 우리 서버 트래픽·용량 0).
@@ -42,8 +54,11 @@ export function trailerModalUrl(videoId: string): string {
 /**
  * 공식 YouTube 예고편 미리보기 주소 (youtube-nocookie 로만 임베드 — 우리 서버 트래픽·용량 0).
  * - 기본 음소거·자동재생·컨트롤 없음·10초 지점부터·루프. 소리는 절대 나지 않는다.
+ * - `enablejsapi=1` 로 YouTube IFrame API 위젯 메시지(postMessage)를 받아 PLAYING·버퍼링·일시정지를
+ *   감지한다 — 재생이 시작(PLAYING)된 뒤에도 초기 ◀ ❚❚ ▶ 버튼이 사라질 때까지 iframe 을 숨겨 두고
+ *   페이드인하며, 버퍼링·일시정지로 돌아가면 즉시 다시 숨긴다
  */
-export function trailerPreviewUrl(videoId: string): string {
+export function trailerPreviewUrl(videoId: string, origin?: string): string {
   const params = new URLSearchParams({
     autoplay: "1",
     mute: "1",
@@ -57,7 +72,9 @@ export function trailerPreviewUrl(videoId: string): string {
     fs: "0",
     loop: "1",
     playlist: videoId,
+    enablejsapi: "1",
   });
+  if (origin) params.set("origin", origin);
   return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
     videoId
   )}?${params.toString()}`;
@@ -192,12 +209,18 @@ type TrailerHoverAreaProps = {
 /**
  * 포스터 영역을 감싸 데스크톱(마우스)에서만 0.8초 호버 → 최대 30초 음소거 미리보기를 띄운다.
  * - `@media (hover: hover) and (pointer: fine)` 환경 + pointerType==="mouse" 일 때만 동작
- * - 마우스를 올린 순간부터 실제 영상이 뜨기 전(ready)까지 포스터 위에 `예고편 재생` 표시(슬레이트·대기 링)를
+ * - 마우스를 올린 순간부터 영상이 실제로 드러날 때까지 포스터 위에 클래퍼보드 슬레이트 뱃지(`.trailer-hint`)를
  *   보여 주고, iframe 이 `.is-ready` 로 페이드인하면 그 표시는 즉시 사라진다(2026-12-23 윤 요청)
  * - 미리보기는 포스터 7:10 프레임을 cover 로 꽉 채우고(레터박스 없음), `pointer-events: none` 이라
  *   별점·한줄평·본 영화 클릭을 가리지 않는다
- * - iframe 은 opacity 0 으로 마운트해 백그라운드로 로딩·자동재생을 시작하고,
- *   onLoad 뒤 1.2초(또는 마운트 후 4초)에 `.is-ready` 를 붙여 부드럽게 페이드인한다
+ * - 시네마틱 페이드인(2026-12-23): YouTube iframe 이 재생 시작 직후 중앙에 띄우는 `◀ ❚❚ ▶` 오버레이·상단 제목은
+ *   cross-origin iframe 안이라 CSS 로 지울 수 없다. 그래서 iframe 은 opacity 0 으로 마운트해 백그라운드로
+ *   자동재생을 시작하고, YouTube IFrame API 상태 메시지로 PLAYING(재생 중)을 확인한 뒤에도
+ *   `PLAYING_HOLD_MS`(3.6초) 동안 더 숨겨 둔 상태를 유지하다가 — 그 직전 `PRE_FADE_MS`(0.35초) 동안
+ *   배경을 rgba(0,0,0,0.45) 로 살짝 어둡게 준비 — `.is-ready` 를 붙여 500ms 페이드인한다.
+ *   버퍼링·일시정지·종료 상태로 돌아가는 즉시 다시 숨긴다(opacity 0, transition 없음).
+ *   API 상태 메시지가 끝내 오지 않으면 onLoad 뒤 0.9초에 PLAYING 으로 간주해 같은 타이머를 걸고,
+ *   onLoad 마저 오지 않으면 마운트 후 6초에 안전하게 드러낸다
  * - 마우스가 떠나거나 안쪽 버튼을 누르는 순간 타이머를 지우고 iframe 을 즉시 제거한다
  * - 30초가 지나면 자동으로 내려 포스터를 복원한다
  */
@@ -208,12 +231,51 @@ export function TrailerHoverArea({
 }: TrailerHoverAreaProps) {
   const [previewing, setPreviewing] = useState(false);
   const [ready, setReady] = useState(false);
-  /** 마우스가 포스터 위에 있고 아직 영상이 뜨기 전 — 슬레이트 호버 표시를 띄운다 */
+  /** 페이드인 직전 0.35초 — 배경을 살짝 어둡게(rgba(0,0,0,0.45)) 만든다 */
+  const [fading, setFading] = useState(false);
+  /** 마우스가 포스터 위에 있고 아직 영상이 드러나기 전 — 슬레이트 호버 표시를 띄운다 */
   const [hinting, setHinting] = useState(false);
+  /** `origin=` 파라미터용 — SSR 과 hydration 결과가 같도록 마운트 후에 채운다 */
+  const [origin, setOrigin] = useState<string | null>(null);
+
   const delayRef = useRef<number | null>(null);
   const stopRef = useRef<number | null>(null);
+  /** PLAYING 확인 뒤 페이드인(ready) 타이머 */
   const fadeRef = useRef<number | null>(null);
+  /** 페이드인 직전 스크림 다크닝 타이머 */
+  const preFadeRef = useRef<number | null>(null);
+  /** onLoad 미도착 안전 타이머 */
   const fallbackRef = useRef<number | null>(null);
+  /** onLoad 뒤 API 무응답 시 PLAYING 으로 간주하는 타이머 */
+  const guessRef = useRef<number | null>(null);
+  /** listening 메시지 재전송 타이머 */
+  const listenRetryRef = useRef<number | null>(null);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  /** YouTube 위젯이 아무 메시지라도 응답했는지 */
+  const apiRespondedRef = useRef(false);
+  /** YouTube 위젯이 실제 재생 상태(playerState)를 알려 줬는지 */
+  const stateSeenRef = useRef(false);
+  /** 'hidden' 대기 · 'pending' PLAYING 후 페이드인 예약 · 'shown' 드러 내는 중/드러남 */
+  const phaseRef = useRef<"hidden" | "pending" | "shown">("hidden");
+
+  useEffect(() => {
+    setOrigin(window.location.origin);
+  }, []);
+
+  const clearRevealTimers = useCallback(() => {
+    if (preFadeRef.current !== null) {
+      window.clearTimeout(preFadeRef.current);
+      preFadeRef.current = null;
+    }
+    if (fadeRef.current !== null) {
+      window.clearTimeout(fadeRef.current);
+      fadeRef.current = null;
+    }
+    if (guessRef.current !== null) {
+      window.clearTimeout(guessRef.current);
+      guessRef.current = null;
+    }
+  }, []);
 
   const clearTimers = useCallback(() => {
     if (delayRef.current !== null) {
@@ -224,35 +286,168 @@ export function TrailerHoverArea({
       window.clearTimeout(stopRef.current);
       stopRef.current = null;
     }
-    if (fadeRef.current !== null) {
-      window.clearTimeout(fadeRef.current);
-      fadeRef.current = null;
-    }
     if (fallbackRef.current !== null) {
       window.clearTimeout(fallbackRef.current);
       fallbackRef.current = null;
     }
-  }, []);
+    if (listenRetryRef.current !== null) {
+      window.clearTimeout(listenRetryRef.current);
+      listenRetryRef.current = null;
+    }
+    clearRevealTimers();
+  }, [clearRevealTimers]);
 
-  const stop = useCallback(() => {
-    clearTimers();
-    setPreviewing(false);
+  /** 버퍼링·일시정지·종료로 돌아가는 즉시 숨긴다 (CSS: `.is-ready` 가 빠지면 transition 없이 opacity 0) */
+  const hideNow = useCallback(() => {
+    clearRevealTimers();
+    phaseRef.current = "hidden";
+    setFading(false);
     setReady(false);
-    setHinting(false);
-  }, [clearTimers]);
+  }, [clearRevealTimers]);
 
-  /** iframe onLoad → 1.2초 뒤 페이드인 (이미 예약됐거나 안전 타이머로 준비되면 무시) */
-  const handleIframeLoad = useCallback(() => {
-    if (fadeRef.current !== null) return;
-    fadeRef.current = window.setTimeout(() => {
-      fadeRef.current = null;
+  /** PLAYING 확인 뒤 delayMs(기본 PLAYING_HOLD_MS)만큼 더 숨겨 두었다가 — 직전 PRE_FADE_MS 동안
+   *  배경을 어둡게 준비한 뒤 — .is-ready 로 500ms 페이드인한다. 이미 예약·표시 상태면 무시 */
+  const scheduleReveal = useCallback(
+    (delayMs: number) => {
+      if (phaseRef.current !== "hidden") return;
+      phaseRef.current = "pending";
+      if (guessRef.current !== null) {
+        window.clearTimeout(guessRef.current);
+        guessRef.current = null;
+      }
       if (fallbackRef.current !== null) {
         window.clearTimeout(fallbackRef.current);
         fallbackRef.current = null;
       }
-      setReady(true);
-    }, FADE_IN_DELAY_MS);
-  }, []);
+      preFadeRef.current = window.setTimeout(
+        () => {
+          preFadeRef.current = null;
+          setFading(true);
+        },
+        Math.max(0, delayMs - PRE_FADE_MS)
+      );
+      fadeRef.current = window.setTimeout(() => {
+        fadeRef.current = null;
+        phaseRef.current = "shown";
+        setFading(false);
+        setReady(true);
+      }, delayMs);
+    },
+    []
+  );
+
+  const stop = useCallback(() => {
+    clearTimers();
+    phaseRef.current = "hidden";
+    apiRespondedRef.current = false;
+    stateSeenRef.current = false;
+    setPreviewing(false);
+    setReady(false);
+    setFading(false);
+    setHinting(false);
+  }, [clearTimers]);
+
+  /** YouTube IFrame API 위젯에 listening 을 알린다 (onStateChange·infoDelivery 수신 시작) */
+  const postListening = useCallback(() => {
+    const frame = iframeRef.current;
+    if (!frame?.contentWindow) return;
+    frame.contentWindow.postMessage(
+      JSON.stringify({
+        event: "listening",
+        id: `trailer-preview-${videoId}`,
+        channel: "widget",
+      }),
+      "*"
+    );
+  }, [videoId]);
+
+  /** iframe onLoad — 위젯 상태 메시지를 기다리다, 아무 응답이 없으면 0.9초 뒤 PLAYING 으로 간주 */
+  const handleIframeLoad = useCallback(() => {
+    apiRespondedRef.current = false;
+    stateSeenRef.current = false;
+    if (fallbackRef.current !== null) {
+      window.clearTimeout(fallbackRef.current);
+      fallbackRef.current = null;
+    }
+    postListening();
+    listenRetryRef.current = window.setTimeout(() => {
+      listenRetryRef.current = null;
+      if (!apiRespondedRef.current) postListening();
+    }, LISTEN_RETRY_MS);
+    guessRef.current = window.setTimeout(() => {
+      guessRef.current = null;
+      if (!stateSeenRef.current) scheduleReveal(PLAYING_HOLD_MS);
+    }, LOAD_GUESS_DELAY_MS);
+  }, [postListening, scheduleReveal]);
+
+  /** YouTube 위젯 메시지 수신 — PLAYING(1) 이면 페이드인 예약, 버퍼링(3)·일시정지(2)·종료(0)면 즉시 숨김 */
+  useEffect(() => {
+    if (!previewing) return;
+    const onMessage = (event: MessageEvent) => {
+      if (
+        event.origin !== "https://www.youtube-nocookie.com" &&
+        event.origin !== "https://www.youtube.com"
+      ) {
+        return;
+      }
+      const frame = iframeRef.current;
+      if (!frame || event.source !== frame.contentWindow) return;
+      let payload: unknown = event.data;
+      if (typeof payload === "string") {
+        try {
+          payload = JSON.parse(payload);
+        } catch {
+          return;
+        }
+      }
+      if (!payload || typeof payload !== "object") return;
+      const message = payload as { event?: unknown; info?: unknown };
+      if (message.event === "onReady") {
+        apiRespondedRef.current = true;
+        return;
+      }
+      if (message.event === "onError") {
+        // 임베드 불가·삭제된 영상 등 — 영원히 숨김 상태로 두지 않고 짧게 페이드인해 안내를 보여 준다
+        apiRespondedRef.current = true;
+        scheduleReveal(600);
+        return;
+      }
+      let state: number | null = null;
+      if (message.event === "onStateChange" && typeof message.info === "number") {
+        state = message.info;
+      } else if (
+        (message.event === "infoDelivery" ||
+          message.event === "initialDelivery") &&
+        message.info &&
+        typeof message.info === "object"
+      ) {
+        const playerState = (message.info as { playerState?: unknown })
+          .playerState;
+        if (typeof playerState === "number") state = playerState;
+      }
+      if (state === null) return;
+      apiRespondedRef.current = true;
+      if (state === 1) {
+        // PLAYING — 재생 시작. 초기 ◀ ❚❚ ▶ 버튼이 사라질 때까지 PLAYING_HOLD_MS 더 숨긴 뒤 드러낸다
+        stateSeenRef.current = true;
+        scheduleReveal(PLAYING_HOLD_MS);
+      } else if (
+        state === 2 ||
+        state === 3 ||
+        state === 0 ||
+        state === -1 ||
+        state === 5
+      ) {
+        // 일시정지(2)·버퍼링(3)·종료(0)·미시작(-1)·큐 대기(5) → 버튼이 다시 뜨므로 즉시 숨김
+        if (stateSeenRef.current || state === 2 || state === 3) {
+          stateSeenRef.current = true;
+          hideNow();
+        }
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [previewing, scheduleReveal, hideNow]);
 
   useEffect(() => stop, [stop, videoId]);
 
@@ -265,22 +460,34 @@ export function TrailerHoverArea({
       return;
     }
     clearTimers();
+    phaseRef.current = "hidden";
+    apiRespondedRef.current = false;
+    stateSeenRef.current = false;
     setPreviewing(false);
     setReady(false);
-    // 예고편이 있는 포스터에 마우스를 올리면 곧바로 슬레이트 표시 (영상이 뜨면 ready → 표시 사라짐)
+    setFading(false);
+    // 예고편이 있는 포스터에 마우스를 올리면 곧바로 슬레이트 표시 (영상이 드러나면 ready → 표시 사라짐)
     setHinting(true);
     delayRef.current = window.setTimeout(() => {
       delayRef.current = null;
       setReady(false);
+      setFading(false);
       setPreviewing(true);
+      // onLoad 마저 끝내 오지 않을 때의 안전 타이머 — 영상 없이 6초가 지나도 포스터가 덮이지 않게 드러낸다
       fallbackRef.current = window.setTimeout(() => {
         fallbackRef.current = null;
-        setReady(true);
+        if (phaseRef.current === "hidden") {
+          phaseRef.current = "shown";
+          setFading(false);
+          setReady(true);
+        }
       }, FADE_IN_FALLBACK_MS);
       stopRef.current = window.setTimeout(() => {
         stopRef.current = null;
         setPreviewing(false);
         setReady(false);
+        setFading(false);
+        phaseRef.current = "hidden";
         // 30초 미리보기가 끝나면 마우스가 아직 위에 있어도 표시를 다시 띄우지 않는다
         setHinting(false);
       }, PREVIEW_DURATION_MS);
@@ -334,11 +541,17 @@ export function TrailerHoverArea({
         </span>
       )}
       {videoId && previewing && (
-        <div className="trailer-preview" aria-hidden="true">
+        <div
+          className={`trailer-preview${fading ? " is-fading" : ""}${
+            ready ? " is-ready" : ""
+          }`}
+          aria-hidden="true"
+        >
           <iframe
+            ref={iframeRef}
             key={videoId}
             className={`trailer-preview-iframe${ready ? " is-ready" : ""}`}
-            src={trailerPreviewUrl(videoId)}
+            src={trailerPreviewUrl(videoId, origin ?? undefined)}
             title=""
             tabIndex={-1}
             allow="autoplay; encrypted-media"
