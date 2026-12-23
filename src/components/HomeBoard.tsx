@@ -11,7 +11,11 @@ import {
   type Festival,
   type Movie,
 } from "@/data/festivals";
-import { FESTIVAL_SERIES, countSeriesWatched } from "@/lib/festival-series";
+import {
+  FESTIVAL_SERIES,
+  countSeriesWatched,
+  type FestivalSeries,
+} from "@/lib/festival-series";
 import type { RatingMap } from "@/lib/ratings";
 import { useRatings } from "@/lib/use-ratings";
 import { useWatched } from "@/lib/use-watched";
@@ -129,10 +133,13 @@ function pickRepresentativeMovie(
  * - 누르면 `/award/{slug}` (영화제별 연도 페이지)로 이동한다.
  */
 function SeriesStrip({
+  seriesList,
   watched,
   isLoggedIn,
   onOpen,
 }: {
+  /** 18개 영화제 시리즈 — 요청 시드로 섞은 순서(시드가 같으면 SSR·하이드레이션 동일) */
+  seriesList: FestivalSeries[];
   watched: Set<string>;
   isLoggedIn: boolean;
   /** 시리즈 페이지로 떠나기 직전에 홈 스크롤 위치를 저장한다 */
@@ -278,7 +285,7 @@ function SeriesStrip({
           }
         }}
       >
-        {FESTIVAL_SERIES.map((series) => {
+        {seriesList.map((series) => {
           const done = isLoggedIn ? countSeriesWatched(series, watched) : 0;
           return (
             <Link
@@ -491,6 +498,14 @@ export default function HomeBoard({
       representativeByFestival: representatives,
     };
   }, [sortedFestivals, years, shuffleSeed]);
+
+  // 트로피 바(18개 영화제 칩) 일렬 순서도 요청 시드로 랜덤하게 섞는다.
+  // 연도별 카드 셔플과 독립된 시드를 써서 연도 필터·더 보기를 눌러도 순서가 그대로고,
+  // 시드가 같으면 항상 같은 순서라 SSR HTML 과 클라이언트 하이드레이션이 일치한다.
+  const shuffledSeries = useMemo(() => {
+    const rng = createSeededRng((shuffleSeed ^ 0x9e3779b9) >>> 0);
+    return shuffleWithRng(FESTIVAL_SERIES, rng);
+  }, [shuffleSeed]);
 
   const { watched, pendingIds, toggleWatched, toast } = useWatched(
     initialWatched,
@@ -741,6 +756,7 @@ export default function HomeBoard({
 
         <div className="wrap home-wrap home-wrap-hero">
           <SeriesStrip
+            seriesList={shuffledSeries}
             watched={watched}
             isLoggedIn={isLoggedIn}
             onOpen={saveHomePosition}
