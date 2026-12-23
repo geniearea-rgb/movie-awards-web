@@ -239,6 +239,50 @@ export function PlayIcon({ className }: IconProps) {
   );
 }
 
+export function VolumeOffIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path
+        d="M11 5.2 6.7 8.6H4.3a.8.8 0 0 0-.8.8v5.2a.8.8 0 0 0 .8.8h2.4L11 18.8a.5.5 0 0 0 .8-.4V5.6a.5.5 0 0 0-.8-.4z"
+        fill="currentColor"
+        stroke="none"
+      />
+      <path d="M15.6 9.6l4.8 4.8M20.4 9.6l-4.8 4.8" />
+    </svg>
+  );
+}
+
+export function VolumeOnIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path
+        d="M11 5.2 6.7 8.6H4.3a.8.8 0 0 0-.8.8v5.2a.8.8 0 0 0 .8.8h2.4L11 18.8a.5.5 0 0 0 .8-.4V5.6a.5.5 0 0 0-.8-.4z"
+        fill="currentColor"
+        stroke="none"
+      />
+      <path d="M15.2 8.9a4.4 4.4 0 0 1 0 6.2M18.1 6.2a8.3 8.3 0 0 1 0 11.6" />
+    </svg>
+  );
+}
+
 export function GoogleIcon() {
   return (
     <svg viewBox="0 0 48 48" aria-hidden="true">

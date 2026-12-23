@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { PointerEvent as ReactPointerEvent } from "react";
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
 import {
   getAllMovieIds,
   getFestivalYears,
@@ -350,14 +350,7 @@ function DonutGauge({ done, total }: { done: number; total: number }) {
     <div className="gauge" aria-hidden="true">
       <span className="gauge-plate" />
       <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size}>
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="none"
-          stroke="var(--gauge-track)"
-          strokeWidth={stroke}
-        />
+        {/* 배경 원은 .gauge-plate 하나로 통일 — svg 에는 초록 진행 호만 그린다(이중 알파 방지) */}
         {ratio > 0 && (
           <circle
             cx={size / 2}
@@ -377,6 +370,19 @@ function DonutGauge({ done, total }: { done: number; total: number }) {
       </span>
     </div>
   );
+}
+
+/**
+ * 카드 제목에서 가장 긴 단어(공백 기준)의 글자 수 — CSS 가 이 값(--title-chars)으로
+ * 한 줄 폭을 넘는 단어만 글자를 줄여(keep-all) 단어 중간이 쪼개지지 않게 한다.
+ */
+function longestWordLength(text: string): number {
+  let max = 1;
+  for (const token of text.split(/\s+/)) {
+    const len = Array.from(token).length;
+    if (len > max) max = len;
+  }
+  return max;
 }
 
 function FestivalCard({
@@ -401,6 +407,9 @@ function FestivalCard({
 }) {
   const trophy = TROPHY_IMAGES[festival.trophy];
   const allDone = total > 0 && done === total;
+  const titleStyle = {
+    "--title-chars": longestWordLength(festival.shortTitle),
+  } as CSSProperties;
 
   if (!isLoggedIn) {
     return (
@@ -417,7 +426,9 @@ function FestivalCard({
         </div>
         <span className="festival-card-shade" aria-hidden="true" />
         <div className="festival-card-top">
-          <h3 className="festival-card-title">{festival.shortTitle}</h3>
+          <h3 className="festival-card-title" style={titleStyle}>
+            {festival.shortTitle}
+          </h3>
           <p className="festival-card-date">{festival.date}</p>
         </div>
         <span className="total-pill">총 {total}</span>
@@ -447,7 +458,9 @@ function FestivalCard({
       </div>
       <span className="festival-card-shade" aria-hidden="true" />
       <div className="festival-card-top">
-        <h3 className="festival-card-title">{festival.shortTitle}</h3>
+        <h3 className="festival-card-title" style={titleStyle}>
+          {festival.shortTitle}
+        </h3>
         <p className="festival-card-date">{festival.date}</p>
       </div>
       <DonutGauge done={done} total={total} />

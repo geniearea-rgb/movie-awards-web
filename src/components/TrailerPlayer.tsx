@@ -6,11 +6,12 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { CloseIcon, PlayIcon } from "./icons";
+import { CloseIcon, PlayIcon, VolumeOffIcon, VolumeOnIcon } from "./icons";
 
 /** 0.8초 이상 머물렀을 때만 미리보기 iframe 을 띄운다 (스쳐 지나가는 호버는 iframe 0개) */
 const HOVER_DELAY_MS = 800;
@@ -75,6 +76,8 @@ export function trailerPreviewUrl(videoId: string, origin?: string): string {
     loop: "1",
     playlist: videoId,
     enablejsapi: "1",
+    // 2026-12-23 윤 요청: 미리보기에서 YouTube CC 자막이 뜨지 않도록 명시 (0 = 끔)
+    cc_load_policy: "0",
   });
   if (origin) params.set("origin", origin);
   return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
@@ -294,6 +297,10 @@ export function TrailerHoverArea({
   const [hinting, setHinting] = useState(false);
   /** `origin=` 파라미터용 — SSR 과 hydration 결과가 같도록 마운트 후에 채운다 */
   const [origin, setOrigin] = useState<string | null>(null);
+  /** 미리보기 소리 — 기본은 음소거(true). 우측 하단 스피커 버튼을 누르면 iframe 을 새로 붙이지 않고
+   *  YouTube IFrame API postMessage(unMute·setVolume) 로 소리만 켠다. 마우스가 떠나거나 30초가
+   *  지나 미리보기가 끝나면 다시 음소거(true)로 돌아간다 */
+  const [muted, setMuted] = useState(true);
 
   const delayRef = useRef<number | null>(null);
   const stopRef = useRef<number | null>(null);
@@ -312,6 +319,8 @@ export function TrailerHoverArea({
   const apiRespondedRef = useRef(false);
   /** YouTube 위젯이 실제 재생 상태(playerState)를 알려 줬는지 */
   const stateSeenRef = useRef(false);
+  /** CC 자막 모듈 unloadModule 을 이 iframe 로드에서 이미 보냈는지 (infoDelivery 가 반복돼도 한 번만) */
+  const captionsClearedRef = useRef(false);
   /** 'hidden' 대기 · 'pending' PLAYING 후 페이드인 예약 · 'shown' 드러 내는 중/드러남 */
   const phaseRef = useRef<"hidden" | "pending" | "shown">("hidden");
 
@@ -398,11 +407,13 @@ export function TrailerHoverArea({
     phaseRef.current = "hidden";
     apiRespondedRef.current = false;
     stateSeenRef.current = false;
+    captionsClearedRef.current = false;
     setPreviewing(false);
     setIframeOn(false);
     setReady(false);
     setFading(false);
     setHinting(false);
+    setMuted(true);
   }, [clearTimers]);
 
   /** YouTube IFrame API 위젯에 listening 을 알린다 (onStateChange·infoDelivery 수신 시작) */
@@ -419,10 +430,45 @@ export function TrailerHoverArea({
     );
   }, [videoId]);
 
+  /** YouTube IFrame API 위젯에 명령(mute·unMute·setVolume 등)을 보낸다 — iframe 은 그대로 둔다 */
+  const postPlayerCommand = useCallback((func: string, args: unknown[] = []) => {
+    iframeRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ event: "command", func, args }),
+      "*"
+    );
+  }, []);
+
+  /** YouTube CC 자막 모듈을 내린다 — 2026-12-23 윤 요청: 미리보기(음소거 자동재생) 중
+   *  검은 박스 흰 글씨 자막이 뜨지 않도록 iframe URL 의 cc_load_policy=0 과 함께 보조 호출.
+   *  (영상에 구워진 하드코딩 자막은 막을 수 없다) */
+  const disablePreviewCaptions = useCallback(() => {
+    postPlayerCommand("unloadModule", ["captions"]);
+    postPlayerCommand("unloadModule", ["cc"]);
+  }, [postPlayerCommand]);
+
+  /** 우측 하단 스피커 버튼 — 기본 꺼짐(음소거) ↔ 켜짐. 클릭이 카드 링크 이동·미리보기 종료로
+   *  새지 않도록 preventDefault·stopPropagation 을 여기서 처리한다 */
+  const togglePreviewSound = useCallback(
+    (event: ReactMouseEvent<HTMLButtonElement>) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const nextMuted = !muted;
+      if (nextMuted) {
+        postPlayerCommand("mute");
+      } else {
+        postPlayerCommand("unMute");
+        postPlayerCommand("setVolume", [100]);
+      }
+      setMuted(nextMuted);
+    },
+    [muted, postPlayerCommand]
+  );
+
   /** iframe onLoad — 위젯 상태 메시지를 기다리다, 아무 응답이 없으면 0.9초 뒤 PLAYING 으로 간주 */
   const handleIframeLoad = useCallback(() => {
     apiRespondedRef.current = false;
     stateSeenRef.current = false;
+    captionsClearedRef.current = false;
     if (fallbackRef.current !== null) {
       window.clearTimeout(fallbackRef.current);
       fallbackRef.current = null;
@@ -462,6 +508,10 @@ export function TrailerHoverArea({
       const message = payload as { event?: unknown; info?: unknown };
       if (message.event === "onReady") {
         apiRespondedRef.current = true;
+        if (!captionsClearedRef.current) {
+          captionsClearedRef.current = true;
+          disablePreviewCaptions();
+        }
         return;
       }
       if (message.event === "onError") {
@@ -488,6 +538,10 @@ export function TrailerHoverArea({
       if (state === 1) {
         // PLAYING — 재생 시작. 초기 ◀ ❚❚ ▶ 버튼이 사라질 때까지 PLAYING_HOLD_MS(3.9초) 더 숨긴 뒤 드러낸다
         stateSeenRef.current = true;
+        if (!captionsClearedRef.current) {
+          captionsClearedRef.current = true;
+          disablePreviewCaptions();
+        }
         scheduleReveal(PLAYING_HOLD_MS);
       } else if (
         state === 2 ||
@@ -505,7 +559,7 @@ export function TrailerHoverArea({
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [previewing, scheduleReveal, hideNow]);
+  }, [previewing, scheduleReveal, hideNow, disablePreviewCaptions]);
 
   useEffect(() => stop, [stop, videoId]);
 
@@ -524,6 +578,7 @@ export function TrailerHoverArea({
     setIframeOn(false);
     setReady(false);
     setFading(false);
+    setMuted(true);
     // 예고편이 있는 포스터에 마우스를 올리면 곧바로 암전 레이어(.trailer-preview, 1.0초 ease → #000000)와
     // 그 위 도트 그리드를 띄운다 (영상이 드러나면 ready → 도트 그리드 제거)
     setPreviewing(true);
@@ -550,6 +605,7 @@ export function TrailerHoverArea({
         setReady(false);
         setFading(false);
         phaseRef.current = "hidden";
+        setMuted(true);
         // 30초 미리보기가 끝나면 마우스가 아직 위에 있어도 표시를 다시 띄우지 않는다
         setHinting(false);
       }, PREVIEW_DURATION_MS);
@@ -605,6 +661,23 @@ export function TrailerHoverArea({
             />
           )}
         </div>
+      )}
+      {videoId && previewing && ready && (
+        <button
+          type="button"
+          className={`trailer-preview-sound${muted ? "" : " is-on"}`}
+          aria-label={muted ? "소리 켜기" : "소리 끄기"}
+          aria-pressed={!muted}
+          title={muted ? "소리 켜기" : "소리 끄기"}
+          onPointerDown={(event) => event.stopPropagation()}
+          onClick={togglePreviewSound}
+        >
+          {muted ? (
+            <VolumeOffIcon className="trailer-preview-sound-icon" />
+          ) : (
+            <VolumeOnIcon className="trailer-preview-sound-icon" />
+          )}
+        </button>
       )}
     </div>
   );

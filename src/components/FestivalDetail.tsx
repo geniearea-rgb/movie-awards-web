@@ -203,11 +203,15 @@ export default function FestivalDetail({
               aria-hidden="true"
               draggable={false}
             />
-            <p className="festival-tagline-text">{series.description}</p>
+            {/* 2026-12-23 윤 확정 레이아웃 "두줄이 되는거지": 왼쪽 트로피 옆 텍스트 컬럼에
+                ① 한 줄 소개 ② 흰색 '주요 수상작' 헤딩이 2줄 스택으로 붙는다 */}
+            <div className="festival-tagline-copy">
+              <p className="festival-tagline-text">{series.description}</p>
+              <h2 className="festival-featured-heading">주요 수상작</h2>
+            </div>
           </div>
         )}
-        {/* 2026-12-23 윤 시안: 한 줄 소개 아래 · 필터 줄 위에 흰색 '주요 수상작' 헤딩 */}
-        <h2 className="festival-featured-heading">주요 수상작</h2>
+        {!series && <h2 className="festival-featured-heading">주요 수상작</h2>}
         <div className="filter-row">
           <div className="filter-chips" role="group" aria-label="영화 필터">
             {FILTERS.map(({ key, label, icon, ariaLabel }) => (

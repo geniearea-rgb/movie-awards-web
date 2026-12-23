@@ -15,7 +15,8 @@
   /* 찜하기(나중에 볼 영화) — 별·트로피 골드와 어울리는 노란 액센트 */
   --watch: #ffbe0b;
   --watch-bright: #ffd34d;
-  /* 도넛 게이지: 체크 전 트랙 #111111 70% · 본 영화 호 #15FF00 (Figma 52.27×52.27) */
+  /* 도넛 게이지: 숫자 원·바깥 트랙이 함께 쓰는 단일 반투명 원 #111111 70% · 본 영화 호 #15FF00
+     (2026-12-23 윤 요청 — 안쪽 원과 바깥 링의 배경·투명도 통일) */
   --gauge-track: rgba(17, 17, 17, 0.7);
   --blue: #2d5afe;
   --blue-bright: #4d74ff;
@@ -1316,7 +1317,9 @@ button {
     background-color 160ms ease-out;
 }
 /* 카드 테두리 링: 포스터 바깥으로 1px도 비치지 않도록 기본은 순흑(테두리 없음),
-   호버·all-done 때만 안쪽에 링을 그린다 (자식 포스터 위에 그려지는 의사요소). */
+   호버 때만 안쪽에 링을 그린다 (자식 포스터 위에 그려지는 의사요소).
+   다 본 회차(.all-done) 카드도 2026-12-23 윤 요청으로 초록 테두리 없이 다른 카드와 동일하다
+   (초록 3/3 도넛 게이지 .gauge 만 유지). */
 .festival-card::after {
   content: "";
   position: absolute;
@@ -1433,25 +1436,38 @@ button {
 .festival-card-top {
   position: relative;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   padding: 12px 12px 0;
+  /* 제목이 카드 폭 안에서 단어 중간이 쪼개지지 않도록(keep-all) 넘칠 때만 글자를 줄인다.
+     cqw 는 이 요소의 콘텐츠 박스(카드 폭 - 좌우 패딩 24px) 기준 */
+  container-type: inline-size;
 }
 .card-in .festival-card-top {
   padding: 13px 12px 0;
 }
 .festival-card-title {
   margin: 0;
-  font-size: 14.5px;
+  /* --title-chars: shortTitle 에서 가장 긴 단어(공백 제외)의 글자 수. 그 단어가 한 줄에
+     다 들어가도록 폰트 크기를 카드 콘텐츠 폭에 맞춰 줄인다 — 예: 1280px 8열 카드에서
+     '46회 한국영화평론가협회상' 은 '46회' / '한국영화평론가협회상' 2줄로 깔끔하게. */
+  font-size: min(14.5px, calc(100cqw / var(--title-chars, 60) * 0.97));
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.28;
   color: #ffffff;
+  word-break: keep-all;
+  overflow-wrap: normal;
 }
 .festival-card-date {
-  margin: 2px 0 0;
+  /* 제목은 항상 flex 컬럼의 자기 줄을 차지하고 날짜는 그 아래 흐름에 놓여 겹치지 않는다 */
+  margin: 0;
   font-size: 12.5px;
   font-weight: 500;
   line-height: 1.2;
   color: #b4b4b4;
+  white-space: nowrap;
 }
 .total-pill {
   position: absolute;
@@ -1486,10 +1502,6 @@ button {
   background: #000000;
   border: 0;
 }
-.festival-card.card-in.all-done::after,
-.festival-card.card-in.all-done:hover::after {
-  box-shadow: inset 0 0 0 1px var(--green-border);
-}
 .gauge {
   position: absolute;
   left: 10px;
@@ -1501,15 +1513,16 @@ button {
   align-items: center;
   justify-content: center;
 }
+/* 도넛 게이지 배경 — 2026-12-23 윤 요청: 숫자가 들어 있는 안쪽 원과 관람 시 초록으로 차는
+   바깥 트랙의 배경·투명도를 하나로 통일. 52px 원 전체를 --gauge-track 하나의 원으로 깔고,
+   svg 에는 #15FF00 진행 호만 얹는다(트랙 stroke 를 따로 겹치지 않아 이중 알파로 가운데가
+   더 어두워지지 않는다). 가장자리는 아주 얇은 1px 안쪽 링으로 또렷하게 잡아 준다 */
 .gauge-plate {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 70%;
-  height: 70%;
-  transform: translate(-50%, -50%);
+  inset: 0;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.65);
+  background: var(--gauge-track);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   pointer-events: none;
 }
 .gauge svg {
@@ -1541,7 +1554,7 @@ button {
     font-size: 21px;
   }
   .festival-card-title {
-    font-size: 13.5px;
+    font-size: min(13.5px, calc(100cqw / var(--title-chars, 60) * 0.97));
   }
   .festival-trophy {
     width: 50px;
@@ -1762,6 +1775,20 @@ button {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+/* /festival/[id] 트로피 오른쪽 텍스트 컬럼 — ① 한 줄 소개 ② '주요 수상작' 2줄 스택.
+   소개가 길면 이 컬럼 안에서만 줄바꿈된다 (트로피 아래로 내려가지 않는다) */
+.festival-tagline-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+.festival-tagline-copy .festival-tagline-text {
+  flex: none;
+  width: 100%;
+}
 @media (max-width: 640px) {
   .festival-tagline {
     gap: 10px;
@@ -1775,22 +1802,29 @@ button {
     line-height: 1.45;
   }
 }
-/* 영화제 회차 페이지(/festival/[id]) — 한 줄 소개 아래 · 필터 줄 위 '주요 수상작' 흰색 볼드 헤딩
-   (2026-12-23 윤 시안) */
+/* 영화제 회차 페이지(/festival/[id]) — 소개 문구 바로 아래 '주요 수상작' 흰색 헤딩
+   (2026-12-23 윤 확정: 텍스트 컬럼 2줄 스택 · "주요수상작폰트는 좀 작아도 돼" → 15px/14px 세미볼드) */
 .festival-featured-heading {
   margin: 0 0 14px;
   padding: 0 2px;
   color: #ffffff;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.3;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
   text-align: left;
+}
+.festival-tagline-copy .festival-featured-heading {
+  margin: 0;
+  padding: 0;
 }
 @media (max-width: 640px) {
   .festival-featured-heading {
     margin: 0 0 12px;
-    font-size: 18px;
+    font-size: 14px;
+  }
+  .festival-tagline-copy .festival-featured-heading {
+    margin: 0;
   }
 }
 .filter-row {
@@ -6243,6 +6277,67 @@ button {
   opacity: 1;
   transition: opacity 1000ms ease;
 }
+/* 포스터 호버 미리보기 소리 토글 (2026-12-23 윤 요청) — 영상이 드러난 뒤(.is-ready) 우측 하단에
+   반투명 원형 버튼. 기본은 꺼짐(음소거) VolumeOff, 누르면 켜짐 VolumeOn.
+   iframe(z-index 4)·포스터 하단 컨트롤(z-index 3) 위에 뜨고 클릭만 받는다.
+   크기·여백은 카드 폭(cqw)에 맞춰 감독 카드(150px→모바일 96px)에서도 작고 깔끔하게 줄어든다 */
+.trailer-preview-sound {
+  position: absolute;
+  right: clamp(6px, 2.4cqw, 10px);
+  bottom: clamp(6px, 2.4cqw, 10px);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(26px, 12cqw, 34px);
+  height: clamp(26px, 12cqw, 34px);
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out,
+    transform 120ms ease-out;
+  animation: trailerSoundIn 180ms ease-out both;
+}
+.trailer-preview-sound:hover {
+  background: rgba(0, 0, 0, 0.78);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+.trailer-preview-sound:active {
+  transform: scale(0.94);
+}
+.trailer-preview-sound:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.trailer-preview-sound.is-on {
+  background: rgba(0, 0, 0, 0.72);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+.trailer-preview-sound-icon {
+  display: block;
+  width: 56%;
+  height: 56%;
+  /* 아이콘은 클릭·호버 대상에서 뺀다 — 음소거↔켜짐으로 아이콘 SVG 가 바뀌어도 포인터 아래 대상이
+     버튼 그대로라 Chromium 이 pointerleave/pointerenter 를 다시 쏘지 않는다
+     (그러지 않으면 바깥 wrapper 의 onPointerLeave={stop} 이 미리보기를 꺼 버린다) */
+  pointer-events: none;
+}
+@keyframes trailerSoundIn {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
 /* 예고편 모달 플레이어 */
 .trailer-backdrop {
   position: fixed;
@@ -6442,7 +6537,8 @@ button {
     font-size: 15px;
   }
   .trailer-preview,
-  .trailer-hint {
+  .trailer-hint,
+  .trailer-preview-sound {
     display: none;
   }
 }
@@ -6452,6 +6548,10 @@ button {
   .trailer-preview-iframe.is-ready {
     transition: none;
     animation: none;
+  }
+  .trailer-preview-sound {
+    animation: none;
+    transition: none;
   }
   .trailer-hint,
   .trailer-dot-grid-dot {
