@@ -65,6 +65,18 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <head>
+        {/* Google 태그 (Analytics/GTM) — 서버 HTML <head> 에 그대로 출력되어야 태그가 잡힌다 */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-T5TV78R9"
+        ></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());`,
+          }}
+        />
         {/* Google AdSense 게시자 스크립트 — 서버 HTML <head> 에 그대로 출력되어야 AdSense 크롤러가 찾는다 */}
         <script
           async
