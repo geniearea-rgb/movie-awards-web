@@ -6205,7 +6205,7 @@ button {
   background: #000000;
   pointer-events: none;
   /* 시네마틱 페이드인 (2026-12-23 윤 요청) — 아래에서 재생이 시작(PLAYING)된 뒤에도
-     4.6초는 opacity 0 으로 숨겨 두어 YouTube 초기 ◀ ❚❚ ▶ 오버레이·제목·더보기를 가린 뒤
+     3.9초는 opacity 0 으로 숨겨 두어 YouTube 초기 ◀ ❚❚ ▶ 오버레이·제목·더보기를 가린 뒤
      .is-ready 로 1000ms ease 페이드인한다. 숨길 때(일시정지·버퍼링)는 transition 이 없어 즉시 가려진다 */
   opacity: 0;
   transition: none;

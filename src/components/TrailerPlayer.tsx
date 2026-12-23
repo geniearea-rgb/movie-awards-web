@@ -21,14 +21,15 @@ const PREVIEW_START_SECONDS = 10;
  *  재생 시작 직후 YouTube 가 중앙에 띄우는 ◀ ❚❚ ▶(이전·일시정지·다음) 오버레이·상단 제목·더보기가
  *  자동으로 사라질 때까지의 시간을 넉넉히 덮은 뒤에 드러낸다.
  *  실측(2026-12-23 Chrome·Windows): 재생 시작 +3.2초까지 ◀ ❚❚ ▶ 가 보이고 +4.0초에는 사라져 있었다
- *  → 4600ms 홀드(그 직전 0.4초 슬레이트 페이드아웃) 뒤 1000ms 페이드인하면 버튼이 화면에 드러나지 않는다 */
-const PLAYING_HOLD_MS = 4_600;
+ *  → 2026-12-23 윤 요청으로 홀드를 4.6초 → 3.9초로 단축(그 직전 0.4초 도트 그리드 페이드아웃) 뒤
+ *  1000ms 페이드인한다 */
+const PLAYING_HOLD_MS = 3_900;
 /** 페이드인 직전 이만큼 먼저 도트 그리드를 부드럽게 사라지게 한다 (배경은 순흑 유지) */
 const PRE_FADE_MS = 400;
 /** iframe onLoad 뒤 이 시간 안에 YouTube IFrame API 상태 메시지가 오지 않으면
  *  재생이 시작된 것으로 보고 PLAYING_HOLD_MS 타이머를 건다 (API 메시지 미수신 대비) */
 const LOAD_GUESS_DELAY_MS = 900;
-/** onLoad 이벤트가 끝내 오지 않아도 마운트 후 이 시간이 지나면 페이드인 (안전 타이머 — 800+900+4600 초과) */
+/** onLoad 이벤트가 끝내 오지 않아도 마운트 후 이 시간이 지나면 페이드인 (안전 타이머 — 800+900+3900 초과) */
 const FADE_IN_FALLBACK_MS = 8_000;
 /** YouTube 위젯(IFrame API)에 listening 을 보냈는데 응답이 없을 때 한 번 더 보내는 간격 */
 const LISTEN_RETRY_MS = 400;
@@ -268,7 +269,7 @@ const HINT_DOTS: HintDot[] = Array.from({ length: DOT_COUNT }, (_, i) => {
  * - iframe 은 `hover + 800ms` 에 뒤에서 마운트되어 opacity 0 인 채로 음소거 자동재생을 시작한다
  * - 시네마틱 페이드인: YouTube iframe 이 재생 시작 직후 중앙에 띄우는 `◀ ❚❚ ▶` 오버레이·상단 제목은
  *   cross-origin iframe 안이라 CSS 로 지울 수 없다. 그래서 YouTube IFrame API 상태 메시지로
- *   PLAYING(재생 중)을 확인한 뒤에도 `PLAYING_HOLD_MS`(4.6초) 동안 순흑 + 도트 그리드를 유지하다가 —
+ *   PLAYING(재생 중)을 확인한 뒤에도 `PLAYING_HOLD_MS`(3.9초) 동안 순흑 + 도트 그리드를 유지하다가 —
  *   그 직전 `PRE_FADE_MS`(0.4초) 동안 도트 그리드를 부드럽게 사라지게 한 뒤 — `.is-ready` 를 붙여
  *   순흑 위에서 iframe 을 `1000ms ease` 로 페이드인한다(opacity 0 → 1).
  *   버퍼링·일시정지·종료 상태로 돌아가는 즉시 다시 숨긴다(opacity 0, transition 없음) — 순흑 + 도트 그리드로 복귀.
@@ -485,7 +486,7 @@ export function TrailerHoverArea({
       if (state === null) return;
       apiRespondedRef.current = true;
       if (state === 1) {
-        // PLAYING — 재생 시작. 초기 ◀ ❚❚ ▶ 버튼이 사라질 때까지 PLAYING_HOLD_MS(4.6초) 더 숨긴 뒤 드러낸다
+        // PLAYING — 재생 시작. 초기 ◀ ❚❚ ▶ 버튼이 사라질 때까지 PLAYING_HOLD_MS(3.9초) 더 숨긴 뒤 드러낸다
         stateSeenRef.current = true;
         scheduleReveal(PLAYING_HOLD_MS);
       } else if (
