@@ -21,7 +21,6 @@ import { useRatings } from "@/lib/use-ratings";
 import { useWatched } from "@/lib/use-watched";
 import HeroBanner from "./HeroBanner";
 import {
-  CheckCircleIcon,
   ChevronDownIcon,
   GoldTrophyIcon,
   SearchIcon,
@@ -700,7 +699,6 @@ export default function HomeBoard({
                 className="login-hint"
                 aria-label="나만의 영화기록, 나만의 평가"
               >
-                <CheckCircleIcon className="login-hint-icon" />
                 <span>나만의 영화기록, 나만의 평가</span>
               </Link>
             )}

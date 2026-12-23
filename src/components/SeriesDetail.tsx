@@ -304,7 +304,7 @@ export default function SeriesDetail({
             <section key={year} className="series-year">
               <div className="section-head">
                 <div className="section-head-left">
-                  <h2 className="section-heading">{year} 수상작</h2>
+                  <h2 className="section-heading">{year} 주요 수상작</h2>
                   {editionLabel && (
                     <span className="series-edition-sub">{editionLabel}</span>
                   )}
