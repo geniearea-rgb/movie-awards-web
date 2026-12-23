@@ -358,13 +358,6 @@ export default function DirectorDetail({
           <div className="empty-msg">{emptyMessage}</div>
         ) : (
           yearGroups.map((group) => {
-            const festivalLabels = Array.from(
-              new Set(
-                group.entries.flatMap((entry) =>
-                  entry.records.map((record) => record.festivalShortTitle)
-                )
-              )
-            );
             return (
               <section
                 key={group.year ?? "unknown"}
@@ -376,11 +369,6 @@ export default function DirectorDetail({
                     <h2 className="section-heading">
                       {group.year ?? "연도 미상"} 수상작
                     </h2>
-                    {festivalLabels.length > 0 && (
-                      <span className="series-edition-sub">
-                        {festivalLabels.join(" · ")}
-                      </span>
-                    )}
                   </div>
                   <span className="series-year-count">
                     총 {group.entries.length}편
