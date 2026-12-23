@@ -128,7 +128,7 @@ export function RatingDistPanel({
 }
 
 /* ============================================================
-   /watched 「본 영화」 — 상단 요약 (본 영화 정복률 · 100% 완주 회차)
+   /watched 「본 영화」 — 상단 요약 (본 영화 관람달성률 · 100% 완주 회차)
    ============================================================ */
 export function WatchedKpiStrip({
   displayName,
@@ -161,11 +161,11 @@ export function WatchedKpiStrip({
         <div className="me-kpi-sub">
           {isGuest ? (
             <>
-              수상작 정복률 · <b>{totalPct}%</b>
+              수상작 관람달성률 · <b>{totalPct}%</b>
             </>
           ) : (
             <>
-              {displayName} 님의 수상작 정복률 · <b>{totalPct}%</b>
+              {displayName} 님의 수상작 관람달성률 · <b>{totalPct}%</b>
             </>
           )}
         </div>
@@ -175,7 +175,7 @@ export function WatchedKpiStrip({
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={totalPct}
-          aria-label="전체 수상작 정복률"
+          aria-label="전체 수상작 관람달성률"
         >
           <div className="progress-fill" style={{ width: `${totalPct}%` }} />
         </div>

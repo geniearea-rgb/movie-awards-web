@@ -105,7 +105,7 @@ export default async function MoviePage({ params }: PageProps) {
   const reviews = await getMovieReviews(supabase, user?.id ?? null);
   const watchlistIds = await getWatchlistMovieIds(supabase, user?.id ?? null);
 
-  // 헤더 정복률과 클라이언트 동기화를 다른 상세 페이지와 같은 기준으로 맞춘다.
+  // 헤더 관람달성률과 클라이언트 동기화를 다른 상세 페이지와 같은 기준으로 맞춘다.
   const allMovieIds = new Set(getAllDataMovieIds());
   const validWatched = watchedIds.filter((movieId) =>
     allMovieIds.has(movieId)

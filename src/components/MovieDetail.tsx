@@ -41,7 +41,7 @@ type Props = {
   credits: MovieCredits | null;
   /** 출연 수상작이 2편 이상이라 배우 페이지(`/actor/[name]`)로 연결되는 배우 이름 목록 */
   clickableCast?: string[];
-  /** 로그인 사용자가 체크한 전체 영화 ID (헤더 정복률 계산·동기화 기준) */
+  /** 로그인 사용자가 체크한 전체 영화 ID (헤더 관람달성률 계산·동기화 기준) */
   initialWatched: string[];
   /** 로그인 사용자의 개인 별점 (movie_id -> 1~5) */
   initialRatings: RatingMap;
@@ -143,7 +143,7 @@ export default function MovieDetail({
   } = useWatchlist(initialWatchlist, isLoggedIn);
   const activeToast = toast ?? ratingToast ?? reviewToast ?? watchlistToast;
 
-  // 이 페이지에서 체크를 바꾼 만큼 헤더의 전체 정복률도 함께 움직인다.
+  // 이 페이지에서 체크를 바꾼 만큼 헤더의 전체 관람달성률도 함께 움직인다.
   const overallDone = Math.max(
     0,
     Math.min(overallTotal, initialOverallDone + (watched.size - initialWatched.length))

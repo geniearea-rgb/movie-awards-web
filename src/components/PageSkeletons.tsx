@@ -142,7 +142,7 @@ export function MeLoadingSkeleton() {
   );
 }
 
-/** /watched — 본 영화: KPI 2칸 · 연도별 막대 · 랭킹 2열 · 정복률 링 그리드 스켈레톤 */
+/** /watched — 본 영화: KPI 2칸 · 연도별 막대 · 랭킹 2열 · 관람달성률 링 그리드 스켈레톤 */
 export function WatchedLoadingSkeleton() {
   return (
     <>

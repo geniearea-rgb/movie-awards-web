@@ -30,7 +30,7 @@ import WatchlistButton from "./WatchlistButton";
 
 type Props = {
   festival: Festival;
-  /** 로그인 사용자가 체크한 전체 영화 ID (이 영화제 밖 영화 포함 — 헤더 정복률 계산·동기화 기준) */
+  /** 로그인 사용자가 체크한 전체 영화 ID (이 영화제 밖 영화 포함 — 헤더 관람달성률 계산·동기화 기준) */
   initialWatched: string[];
   /** 로그인 사용자의 개인 별점 (movie_id -> 1~5) */
   initialRatings: RatingMap;
@@ -110,7 +110,7 @@ export default function FestivalDetail({
   } = useWatchlist(initialWatchlist, isLoggedIn);
   const activeToast = toast ?? ratingToast ?? reviewToast ?? watchlistToast;
 
-  // 이 영화제에서 체크를 바꾼 만큼 헤더의 전체 정복률도 함께 움직인다.
+  // 이 영화제에서 체크를 바꾼 만큼 헤더의 전체 관람달성률도 함께 움직인다.
   const overallDone = Math.max(
     0,
     Math.min(
@@ -206,6 +206,8 @@ export default function FestivalDetail({
             <p className="festival-tagline-text">{series.description}</p>
           </div>
         )}
+        {/* 2026-12-23 윤 시안: 한 줄 소개 아래 · 필터 줄 위에 흰색 '주요 수상작' 헤딩 */}
+        <h2 className="festival-featured-heading">주요 수상작</h2>
         <div className="filter-row">
           <div className="filter-chips" role="group" aria-label="영화 필터">
             {FILTERS.map(({ key, label, icon, ariaLabel }) => (

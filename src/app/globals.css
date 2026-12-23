@@ -85,7 +85,7 @@ button {
 
 /* ============================================================
    상단 헤더 (Figma: 50px 슬림 한 줄 — 골드 트로피 + AWARDSEEN ·
-   우측 [정복률 게이지][%] [아바타+이름 님] [Logout/Login] [검색] 한 줄 정렬)
+   우측 [관람달성률 게이지][%] [아바타+이름 님] [Logout/Login] [검색] 한 줄 정렬)
    ============================================================ */
 .topbar {
   position: sticky;
@@ -302,7 +302,7 @@ button {
   cursor: default;
 }
 
-/* 상단 프로필 + 전체 정복률 위젯 (로그인 상태 · 한 줄: [게이지][%] [아바타][이름 님] · 클릭 시 /me) */
+/* 상단 프로필 + 전체 관람달성률 위젯 (로그인 상태 · 한 줄: [게이지][%] [아바타][이름 님] · 클릭 시 /me) */
 .user-progress {
   display: flex;
   flex-direction: row;
@@ -1773,6 +1773,24 @@ button {
   .festival-tagline-text {
     font-size: 14px;
     line-height: 1.45;
+  }
+}
+/* 영화제 회차 페이지(/festival/[id]) — 한 줄 소개 아래 · 필터 줄 위 '주요 수상작' 흰색 볼드 헤딩
+   (2026-12-23 윤 시안) */
+.festival-featured-heading {
+  margin: 0 0 14px;
+  padding: 0 2px;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  text-align: left;
+}
+@media (max-width: 640px) {
+  .festival-featured-heading {
+    margin: 0 0 12px;
+    font-size: 18px;
   }
 }
 .filter-row {
@@ -3795,7 +3813,7 @@ button {
   border-color: rgba(255, 255, 255, 0.22);
 }
 
-/* ---- 영화제별 정복률 원형 링 그리드 ---- */
+/* ---- 영화제별 관람달성률 원형 링 그리드 ---- */
 .ring-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -6409,7 +6427,7 @@ button {
 /* ============================================================
    2026-12-21 상단바 3대메뉴 분리 — /watched (본 영화) · /me (내 기록) 개편
    ============================================================ */
-/* /watched 상단 요약 — 본 영화 정복률 + 100% 완주 회차 2칸 */
+/* /watched 상단 요약 — 본 영화 관람달성률 + 100% 완주 회차 2칸 */
 .me-kpi-strip.is-watched {
   grid-template-columns: 1.6fr 1fr;
 }

@@ -39,7 +39,7 @@ type Props = {
   kind?: "director" | "actor";
   /** 배우 프로필 사진 경로 (있을 때만 — 없거나 로드 실패하면 이니셜 아바타) */
   personPhoto?: string;
-  /** 로그인 사용자가 체크한 전체 영화 ID (이 감독 작품 밖 영화 포함 — 헤더 정복률 계산·동기화 기준) */
+  /** 로그인 사용자가 체크한 전체 영화 ID (이 감독 작품 밖 영화 포함 — 헤더 관람달성률 계산·동기화 기준) */
   initialWatched: string[];
   /** 로그인 사용자의 개인 별점 (movie_id -> 1~5) */
   initialRatings: RatingMap;
@@ -132,7 +132,7 @@ export default function DirectorDetail({
   } = useWatchlist(initialWatchlist, isLoggedIn);
   const activeToast = toast ?? ratingToast ?? reviewToast ?? watchlistToast;
 
-  // 이 페이지에서 체크를 바꾼 만큼 헤더의 전체 정복률도 함께 움직인다.
+  // 이 페이지에서 체크를 바꾼 만큼 헤더의 전체 관람달성률도 함께 움직인다.
   const overallDone = Math.max(
     0,
     Math.min(
@@ -150,7 +150,7 @@ export default function DirectorDetail({
   const newestYear = years.length > 0 ? years[0] : 0;
   const oldestYear = years.length > 0 ? years[years.length - 1] : 0;
 
-  // 이 감독의 수상작 중 본 영화 수 (필터·연도와 무관한 전체 기준 정복률)
+  // 이 감독의 수상작 중 본 영화 수 (필터·연도와 무관한 전체 기준 관람달성률)
   const watchedCount = useMemo(
     () =>
       director.entries.reduce(
@@ -297,7 +297,7 @@ export default function DirectorDetail({
                   봄 <strong>{watchedCount}</strong>편
                 </span>
                 <span className="actor-stats-pct">
-                  정복률 {watchedPct}%
+                  관람달성률 {watchedPct}%
                 </span>
               </p>
               {director.years.length > 0 && (

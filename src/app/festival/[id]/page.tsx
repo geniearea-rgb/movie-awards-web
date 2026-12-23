@@ -48,7 +48,7 @@ export default async function FestivalPage({ params }: PageProps) {
   const reviews = await getMovieReviews(supabase, user?.id ?? null);
   const watchlistIds = await getWatchlistMovieIds(supabase, user?.id ?? null);
 
-  // 헤더의 전체 정복률(initialOverallDone + 이 영화제 체크 변화량)을 정확히 계산하고
+  // 헤더의 전체 관람달성률(initialOverallDone + 이 영화제 체크 변화량)을 정확히 계산하고
   // 클라이언트 동기화(Supabase 재조회)와 같은 기준으로 맞추기 위해, 이 영화제뿐 아니라
   // 로그인 사용자가 체크한 전체 영화 ID 를 넘긴다.
   const allMovieIds = new Set(getAllMovieIds());

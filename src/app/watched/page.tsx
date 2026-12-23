@@ -59,10 +59,10 @@ function releaseYear(meta: string): number | null {
 /**
  * /watched — 「본 영화」 페이지.
  * /me 에서 시청·통계 섹션만 분리해 아래 순서로 보여 준다.
- * 1) 맨 위 1행 3열(데스크톱 ≥1200px): 본 영화(총 본 영화 수 · 정복률) | 100% 완주 회차 | 연도별 본 영화
+ * 1) 맨 위 1행 3열(데스크톱 ≥1200px): 본 영화(총 본 영화 수 · 관람달성률) | 100% 완주 회차 | 연도별 본 영화
  * 2) 많이 본 감독
  * 3) 상위 본 영화제
- * 4) 영화제별 정복률 (SeriesRingGrid)
+ * 4) 영화제별 관람달성률 (SeriesRingGrid)
  * 5) 연도별 영화제 회차 상세 (YearProgressList)
  * 비로그인 접근은 /login 으로 보내지 않고 빈 대시보드(0편 / 0%) 미리보기를 그대로 보여 준다.
  * 이때 DB·로컬 캐시는 읽지 않는다 (다른 사용자의 기록이 새지 않도록).
@@ -182,7 +182,7 @@ export default async function WatchedPage() {
     .slice(0, 10)
     .map(([name, count]) => ({ name, count, href: directorHref(name) }));
 
-  // 영화제 시리즈별 정복률 (24개 — SVG 원형 링 그리드)
+  // 영화제 시리즈별 관람달성률 (24개 — SVG 원형 링 그리드)
   const seriesProgress: SeriesRingItem[] = FESTIVAL_SERIES.map((series) => {
     const done = countSeriesWatched(series, watched);
     const total = series.total;
@@ -258,9 +258,9 @@ export default async function WatchedPage() {
           <MeRankPanels topDirectors={topDirectors} topSeries={topSeries} />
         </div>
 
-        {/* 5) 영화제별 정복률 */}
+        {/* 5) 영화제별 관람달성률 */}
         <h2 className="section-title">
-          영화제별 정복률
+          영화제별 관람달성률
           <span className="section-count">
             {FESTIVAL_SERIES.length}개 영화제 · {fmt(watchedCount)}편 기준
           </span>

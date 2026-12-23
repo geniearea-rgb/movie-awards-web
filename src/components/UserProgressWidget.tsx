@@ -68,7 +68,7 @@ export default function UserProgressWidget({
     <Link
       href="/me"
       className="user-progress"
-      aria-label={`${name} 님의 수상작 정복률 ${safeDone} / ${safeTotal}편, ${pct}%. 내 기록 보기`}
+      aria-label={`${name} 님의 수상작 관람달성률 ${safeDone} / ${safeTotal}편, ${pct}%. 내 기록 보기`}
     >
       <span className="user-progress-meter">
         <span
