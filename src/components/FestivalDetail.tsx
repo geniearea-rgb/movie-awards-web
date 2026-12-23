@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState, type MouseEvent } from "react";
 import { getTrailerId } from "@/data/trailers";
 import type { Festival } from "@/data/festivals";
+import { getSeriesByTrophy } from "@/lib/festival-series";
 import { formatAwards, parseMeta } from "@/lib/meta";
 import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
@@ -119,6 +120,8 @@ export default function FestivalDetail({
   );
   const [filter, setFilter] = useState<Filter>("all");
   const [searchOpen, setSearchOpen] = useState(false);
+  // 회차 페이지 상단 한 줄 소개 — 같은 트로피(영화제) 시리즈의 소개를 그대로 보여 준다
+  const series = getSeriesByTrophy(festival.trophy);
 
   // 홈에서 넘어온 경우(저장된 스크롤 상태가 있음) 브라우저 뒤로가기로 돌아가
   // 홈의 이전 스크롤 위치를 다시 복원한다. 그렇지 않으면 기본 링크("/")로 이동한다.
@@ -191,6 +194,18 @@ export default function FestivalDetail({
       </header>
 
       <main className="wrap detail-wrap">
+        {series && (
+          <div className="festival-tagline">
+            <img
+              className="festival-tagline-trophy"
+              src={series.trophyImage.src}
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+            />
+            <p className="festival-tagline-text">{series.description}</p>
+          </div>
+        )}
         <div className="filter-row">
           <div className="filter-chips" role="group" aria-label="영화 필터">
             {FILTERS.map(({ key, label, icon, ariaLabel }) => (

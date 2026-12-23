@@ -1011,12 +1011,12 @@ button {
 .series-strip {
   margin: 0 0 26px;
   padding: 10px 8px 8px;
-  /* 배경 휴지도 18% (2026-12-23 윤 요청으로 28% → 18%, 더 희미하게 — 뒤 히어로의 빛이 스트립 뒤로 더 비치고 외곽 라인은 두지 않는다) */
+  /* 배경 휴지도 80% (2026-12-23 윤 요청: 18% → 0.8 — 트로피 바가 또렷하게 보이도록, blur(8px) 유지) */
   border: none;
   outline: none;
   box-shadow: none;
   border-radius: 18px;
-  background: rgba(8, 8, 8, 0.18);
+  background: rgba(8, 8, 8, 0.8);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
@@ -1731,6 +1731,49 @@ button {
    ============================================================ */
 .detail-wrap {
   padding-top: 26px;
+}
+/* 영화제 회차(`/festival/[id]`)·시리즈(`/award/[series]`) 페이지 상단 — 트로피 + 한 줄 소개
+   (2026-12-23 윤 시안: 상단바 바로 아래 콘텐츠 최상단, 좌측 정렬 · 세로 중앙) */
+.festival-tagline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: -4px 0 16px;
+  padding: 0 2px;
+}
+.festival-tagline-trophy {
+  height: 40px;
+  width: auto;
+  max-width: 46px;
+  object-fit: contain;
+  flex-shrink: 0;
+  user-select: none;
+  pointer-events: none;
+}
+.festival-tagline-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .festival-tagline {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .festival-tagline-trophy {
+    height: 36px;
+  }
+  .festival-tagline-text {
+    font-size: 14px;
+    line-height: 1.45;
+  }
 }
 .filter-row {
   display: flex;

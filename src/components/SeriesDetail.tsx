@@ -232,6 +232,16 @@ export default function SeriesDetail({
       </header>
 
       <main className="wrap detail-wrap">
+        <div className="festival-tagline">
+          <img
+            className="festival-tagline-trophy"
+            src={series.trophyImage.src}
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+          />
+          <p className="festival-tagline-text">{series.description}</p>
+        </div>
         <div className="filter-row series-toolbar director-toolbar">
           <div className="filter-chips" role="group" aria-label="영화 필터">
             {FILTERS.map(({ key, label, icon, ariaLabel }) => (
