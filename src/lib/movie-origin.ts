@@ -1,8 +1,8 @@
 /**
- * 영화 상세(`/movie/[id]`)·감독 페이지(`/director/[slug]`)의 "<" 뒤로가기·히스토리 원점 관리.
+ * 영화 상세(`/movie/[id]`)·감독(`/director/[slug]`)·배우(`/actor/[name]`) 페이지의 "<" 뒤로가기·히스토리 원점 관리.
  *
- * 탐색 그룹(exploration) = `/movie/*` ∪ `/director/*`
- *  - 영화 → 같은 감독의 다른 수상작, 영화 ↔ 감독 페이지, 감독 → 다른 작품 이동은 모두
+ * 탐색 그룹(exploration) = `/movie/*` ∪ `/director/*` ∪ `/actor/*`
+ *  - 영화 → 같은 감독의 다른 수상작, 영화 ↔ 감독 ↔ 배우 페이지, 감독·배우 → 다른 작품 이동은 모두
  *    `<Link replace>` 로 이동해 히스토리 엔트리를 쌓지 않는다.
  *  - 그래서 이 그룹 안에서 아무리 오가도 히스토리에는 "그룹에 처음 들어온 직전 페이지(원점)"
  *    바로 위의 엔트리 한 칸만 남는다 → 브라우저 뒤로가기 1회로 원점에 도착한다.
@@ -41,9 +41,14 @@ export function isDirectorPath(pathname: string): boolean {
   return pathname === "/director" || pathname.startsWith("/director/");
 }
 
-/** 영화·감독을 오가는 "탐색 그룹" 경로인가 (서로 replace 로 이동해 히스토리를 공유한다) */
+/** `/actor` 또는 `/actor/...` 경로인가 */
+export function isActorPath(pathname: string): boolean {
+  return pathname === "/actor" || pathname.startsWith("/actor/");
+}
+
+/** 영화·감독·배우를 오가는 "탐색 그룹" 경로인가 (서로 replace 로 이동해 히스토리를 공유한다) */
 export function isExplorationPath(pathname: string): boolean {
-  return isMoviePath(pathname) || isDirectorPath(pathname);
+  return isMoviePath(pathname) || isDirectorPath(pathname) || isActorPath(pathname);
 }
 
 /** 로그인·인증 경로 — 원점으로 삼지도, 원점을 덮어쓰지도 않는다 */

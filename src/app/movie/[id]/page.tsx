@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import MovieDetail from "@/components/MovieDetail";
 import { getAllMovieIds as getAllDataMovieIds } from "@/data/festivals";
 import { isAdminEmail } from "@/lib/admin";
+import { hasActorPage } from "@/lib/actors";
 import { getMovieCredits } from "@/lib/credits";
 import { getAllMovieIds, getMovieById, type MovieEntry } from "@/lib/movies";
 import { getMovieRatings } from "@/lib/ratings";
@@ -114,11 +115,16 @@ export default async function MoviePage({ params }: PageProps) {
   );
 
   const credits = getMovieCredits(movie.id);
+  // 출연 수상작이 2편 이상인 배우만 배우 페이지(`/actor/[name]`)로 연결한다.
+  const clickableCast = credits
+    ? credits.cast.filter((person) => hasActorPage(person.name)).map((person) => person.name)
+    : [];
 
   return (
     <MovieDetail
       movie={movie}
       credits={credits}
+      clickableCast={clickableCast}
       initialWatched={validWatched}
       initialRatings={ratings}
       initialReviews={reviews}

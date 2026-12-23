@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState, type MouseEvent } from "react";
 import { getTrailerId } from "@/data/trailers";
 import type { Director, DirectorEntry } from "@/lib/directors";
+import { getMovieOrigin } from "@/lib/movie-origin";
 import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
 import type { ReviewMap } from "@/lib/reviews";
@@ -34,6 +35,10 @@ import WatchlistButton from "./WatchlistButton";
 
 type Props = {
   director: Director;
+  /** "actor" 면 배우 페이지(`/actor/[name]`) — 원형 프로필·'배우' 문구·출연작 표현을 쓴다 */
+  kind?: "director" | "actor";
+  /** 배우 프로필 사진 경로 (있을 때만 — 없거나 로드 실패하면 이니셜 아바타) */
+  personPhoto?: string;
   /** 로그인 사용자가 체크한 전체 영화 ID (이 감독 작품 밖 영화 포함 — 헤더 정복률 계산·동기화 기준) */
   initialWatched: string[];
   /** 로그인 사용자의 개인 별점 (movie_id -> 1~5) */
@@ -86,6 +91,8 @@ const FILTERS: {
  */
 export default function DirectorDetail({
   director,
+  kind = "director",
+  personPhoto,
   initialWatched,
   initialRatings,
   initialReviews,
@@ -98,6 +105,9 @@ export default function DirectorDetail({
   avatarUrl,
 }: Props) {
   const router = useRouter();
+  const isActor = kind === "actor";
+  const roleLabel = isActor ? "배우" : "감독";
+  const [photoBroken, setPhotoBroken] = useState(false);
   const { watched, pendingIds, toggleWatched, toast } = useWatched(
     initialWatched,
     isLoggedIn
@@ -182,23 +192,24 @@ export default function DirectorDetail({
       ? "아직 본 영화로 체크한 작품이 없어요."
       : filter === "unwatched"
         ? activeYear === "all"
-          ? "이 감독 수상작을 모두 봤어요!"
+          ? `이 ${roleLabel} 수상작을 모두 봤어요!`
           : "이 연도 수상작을 모두 봤어요!"
         : "이 연도의 수상작이 없어요.";
 
-  // 어디서 들어왔든(영화제·영화제별 연도·영화 상세·다른 감독·검색) 직전 화면으로 돌아간다.
-  // 영화 상세 ↔ 감독 페이지 사이 이동은 모두 replace 라 히스토리 엔트리가 한 칸만 유지되므로,
-  // `<` 는 브라우저 뒤로가기와 똑같이 router.back() 한 번으로 원점(영화제·홈 등)에 도착한다.
-  // 직접 주소를 열어 온 기록이 없으면 홈으로 이동한다(replace).
+  // 어디서 들어왔든(영화제·영화 상세·감독·배우·검색) 원점(처음 들어온 영화제·홈 등)으로 돌아간다.
+  // 영화 ↔ 감독 ↔ 배우 사이 이동은 모두 replace 라 히스토리 엔트리가 한 칸만 유지되므로,
+  // `<` 는 브라우저 뒤로가기와 똑같이 router.back() 한 번으로 원점에 도착한다.
+  // (영화 상세 MovieDetail 과 같은 규칙 — 직접 접속이면 원점이 없으니 홈으로 replace)
   const handleBack = (event?: MouseEvent<HTMLAnchorElement>) => {
     if (event) event.preventDefault();
-    try {
-      if (window.history.length > 1) {
-        router.back();
-        return;
-      }
-    } catch {
-      // history 를 못 쓰면 홈으로 이동
+    const state = getMovieOrigin();
+    if (state && state.canBack && window.history.length > 1) {
+      router.back();
+      return;
+    }
+    if (state?.origin) {
+      router.replace(state.origin);
+      return;
     }
     router.replace("/");
   };
@@ -216,7 +227,11 @@ export default function DirectorDetail({
             >
               <ArrowLeftIcon className="glyph" />
             </Link>
-            <h1 className="detail-title">{director.name} 감독</h1>
+            {isActor ? (
+              <span className="detail-title">{director.name} 배우</span>
+            ) : (
+              <h1 className="detail-title">{director.name} 감독</h1>
+            )}
           </div>
 
           <TopNav isLoggedIn={isLoggedIn} isAdmin={isAdmin} />
@@ -251,6 +266,49 @@ export default function DirectorDetail({
       </header>
 
       <main className="wrap detail-wrap">
+        {isActor && (
+          <section className="actor-hero" aria-labelledby="actor-name">
+            <span className="actor-avatar">
+              {personPhoto && !photoBroken ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={personPhoto}
+                  alt={`${director.name} 프로필`}
+                  onError={() => setPhotoBroken(true)}
+                />
+              ) : (
+                <span className="actor-avatar-initial" aria-hidden="true">
+                  {Array.from(director.name.trim())[0]?.toUpperCase() ?? "?"}
+                </span>
+              )}
+            </span>
+            <div className="actor-hero-body">
+              <h1 className="actor-name" id="actor-name">
+                {director.name}
+              </h1>
+              <p className="actor-stats">
+                <span>
+                  출연 수상작 <strong>{director.total}</strong>편
+                </span>
+                <span className="actor-stats-sep" aria-hidden="true">
+                  ·
+                </span>
+                <span>
+                  봄 <strong>{watchedCount}</strong>편
+                </span>
+                <span className="actor-stats-pct">
+                  정복률 {watchedPct}%
+                </span>
+              </p>
+              {director.years.length > 0 && (
+                <p className="actor-years">
+                  {director.years[director.years.length - 1]}~{director.years[0]}년 출연 수상작
+                </p>
+              )}
+            </div>
+          </section>
+        )}
+
         <div className="filter-row series-toolbar director-toolbar">
           <div className="filter-chips" role="group" aria-label="영화 필터">
             {FILTERS.map(({ key, label, icon, ariaLabel }) => (
@@ -380,7 +438,7 @@ export default function DirectorDetail({
                           <p className="director-card-director">
                             <DirectorNames
                               meta={m.meta}
-                              currentName={director.name}
+                              currentName={isActor ? undefined : director.name}
                               replace
                             />
                           </p>

@@ -1305,10 +1305,27 @@ button {
   aspect-ratio: 1 / 1.2;
   border-radius: 14px;
   overflow: hidden;
+  isolation: isolate;
+  background: #000000;
   color: #ffffff;
   text-decoration: none;
-  transition: transform 140ms ease-out, border-color 160ms ease-out,
+  transition: transform 140ms ease-out, box-shadow 160ms ease-out,
     background-color 160ms ease-out;
+}
+/* 카드 테두리 링: 포스터 바깥으로 1px도 비치지 않도록 기본은 순흑(테두리 없음),
+   호버·all-done 때만 안쪽에 링을 그린다 (자식 포스터 위에 그려지는 의사요소). */
+.festival-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: box-shadow 160ms ease-out;
+}
+.festival-card:hover::after {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
 }
 .festival-card:active {
   transform: scale(0.98);
@@ -1320,17 +1337,16 @@ button {
 /* 로그아웃: 대표 수상작 포스터 배경 + Frame 99 빈티지 비네팅(상단·우측 순흑 + 스포트라이트) */
 .festival-card.card-out {
   background: #000000;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-.card-out:hover {
-  border-color: rgba(255, 255, 255, 0.22);
+  border: 0;
 }
 .festival-card-bg {
   position: absolute;
   inset: 0;
   overflow: hidden;
   container-type: inline-size;
+  border-radius: inherit;
   background: #000000;
+  transform: translateZ(0);
 }
 .festival-card-bg .poster-img {
   width: 100%;
@@ -1366,12 +1382,15 @@ button {
     #000000 100%
   );
 }
-/* 레이어드 그라데이션: 상단→하단, 우측→좌측, 타원형 radial spotlight */
+/* 레이어드 그라데이션: 상단→하단, 우측→좌측, 타원형 radial spotlight.
+   inset:-1px 로 맨 바깥 1px까지 순흑으로 완전히 덮어(iOS Retina 서브픽셀 반올림)
+   밝은 포스터가 카드 테두리로 삐져나오지 않게 한다. */
 .festival-card-shade {
   position: absolute;
-  inset: 0;
+  inset: -1px;
   z-index: 1;
   pointer-events: none;
+  box-shadow: inset 0 0 0 2px #000000;
   background:
     linear-gradient(
       180deg,
@@ -1462,13 +1481,11 @@ button {
 /* 로그인: 로그아웃과 같은 포스터 배경 + Frame 99 비네팅·블러, 좌하단 초록 도넛 게이지 */
 .festival-card.card-in {
   background: #000000;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 0;
 }
-.card-in:hover {
-  border-color: rgba(255, 255, 255, 0.22);
-}
-.festival-card.card-in.all-done {
-  border-color: var(--green-border);
+.festival-card.card-in.all-done::after,
+.festival-card.card-in.all-done:hover::after {
+  box-shadow: inset 0 0 0 1px var(--green-border);
 }
 .gauge {
   position: absolute;
@@ -7095,7 +7112,7 @@ button {
   display: grid;
   grid-template-columns: minmax(0, 268px) minmax(0, 1fr);
   gap: 40px;
-  align-items: start;
+  align-items: stretch;
   padding: 36px 40px 38px;
 }
 .movie-poster-col {
@@ -7287,12 +7304,15 @@ button {
   font-size: 13.5px;
 }
 
-/* ---- 감독·주연 배우 원형 프로필 줄 (액션 버튼 바로 아래) ---- */
+/* ---- 감독·주연 배우 원형 프로필 줄 (포스터 하단 라인에 맞춰 아래쪽 배치) ---- */
 .movie-cast {
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  margin-top: 22px;
+  /* 정보 칼럼(포스터 높이만큼 늘어난 flex column)에서 남는 공간을 모두 위쪽 여백으로 밀어
+     감독·배우 줄의 바닥을 포스터 하단 라인에 맞춘다. */
+  margin-top: auto;
+  padding-top: 28px;
 }
 .movie-cast-list {
   display: flex;
@@ -7318,10 +7338,14 @@ button {
   text-align: center;
 }
 .movie-cast-link {
-  display: block;
-  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  border-radius: 10px;
   text-decoration: none;
   outline: none;
+  cursor: pointer;
 }
 .movie-cast-avatar {
   display: flex;
@@ -7335,7 +7359,13 @@ button {
   background: #222222;
   color: #d4d4d4;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  cursor: default;
   transition: border-color 140ms ease-out, transform 140ms ease-out;
+}
+/* 클릭 가능한 감독·배우(출연작 2편 이상) — 도톰하고 밝은 테두리로 구분 */
+.movie-cast-link .movie-cast-avatar {
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  cursor: pointer;
 }
 .movie-cast-avatar img {
   width: 100%;
@@ -7353,8 +7383,8 @@ button {
 }
 .movie-cast-link:hover .movie-cast-avatar,
 .movie-cast-link:focus-visible .movie-cast-avatar {
-  border-color: rgba(255, 255, 255, 0.42);
-  transform: translateY(-1px);
+  border-color: #15ff00;
+  transform: scale(1.04);
 }
 .movie-cast-link:focus-visible .movie-cast-avatar {
   outline: 2px solid var(--green);
@@ -7415,6 +7445,85 @@ button {
 .movie-my-review-text {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+/* ---- 배우 페이지 프로필 헤더 (/actor/[name]) ---- */
+.actor-hero {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 18px;
+  padding: 24px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 20px;
+  background: #0d0d0d;
+}
+.actor-avatar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  background: #1c1c1c;
+  color: #e5e5e5;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+.actor-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+.actor-avatar-initial {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.actor-hero-body {
+  min-width: 0;
+}
+.actor-name {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+.actor-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #c9c9c9;
+}
+.actor-stats strong {
+  color: #ffffff;
+  font-weight: 800;
+}
+.actor-stats-sep {
+  color: var(--faint);
+}
+.actor-stats-pct {
+  color: var(--green);
+  font-weight: 800;
+}
+.actor-years {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--quiet);
 }
 
 /* ---- 수상 내역 ---- */
@@ -7649,7 +7758,8 @@ button {
     margin-top: 18px;
   }
   .movie-cast {
-    margin-top: 18px;
+    margin-top: 24px;
+    padding-top: 0;
   }
   .movie-cast-list {
     gap: 12px 14px;
@@ -7712,5 +7822,23 @@ button {
   .movie-award-pill {
     font-size: 12px;
     padding: 3px 9px;
+  }
+  .actor-hero {
+    gap: 16px;
+    padding: 18px 16px;
+  }
+  .actor-avatar {
+    width: 72px;
+    height: 72px;
+  }
+  .actor-avatar-initial {
+    font-size: 28px;
+  }
+  .actor-name {
+    font-size: 24px;
+  }
+  .actor-stats {
+    margin-top: 6px;
+    font-size: 13.5px;
   }
 }

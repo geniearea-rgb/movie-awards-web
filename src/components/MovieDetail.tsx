@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, type MouseEvent } from "react";
 import { TROPHY_IMAGES } from "@/data/festivals";
 import type { CreditPerson, MovieCredits } from "@/lib/credits";
-import { directorHref } from "@/lib/meta";
+import { actorHref, directorHref } from "@/lib/meta";
 import { getMovieOrigin } from "@/lib/movie-origin";
 import type { MovieEntry } from "@/lib/movies";
 import { movieHref } from "@/lib/movies";
@@ -39,6 +39,8 @@ type Props = {
   movie: MovieEntry;
   /** 감독·주연 배우 원형 프로필 (Wikidata / Wikimedia Commons) — 없으면 null */
   credits: MovieCredits | null;
+  /** 출연 수상작이 2편 이상이라 배우 페이지(`/actor/[name]`)로 연결되는 배우 이름 목록 */
+  clickableCast?: string[];
   /** 로그인 사용자가 체크한 전체 영화 ID (헤더 정복률 계산·동기화 기준) */
   initialWatched: string[];
   /** 로그인 사용자의 개인 별점 (movie_id -> 1~5) */
@@ -104,6 +106,7 @@ function CreditAvatar({ person }: { person: CreditPerson }) {
 export default function MovieDetail({
   movie,
   credits,
+  clickableCast = [],
   initialWatched,
   initialRatings,
   initialReviews,
@@ -147,6 +150,7 @@ export default function MovieDetail({
   );
 
   const [searchOpen, setSearchOpen] = useState(false);
+  const clickableCastSet = new Set(clickableCast);
 
   const w = watched.has(movie.id);
   const watchBusy = pendingIds.has(movie.id);
@@ -338,6 +342,13 @@ export default function MovieDetail({
                 )}
               </div>
 
+              {review.trim().length > 0 && (
+                <p className="movie-my-review">
+                  <span className="movie-my-review-label">내 한줄평</span>
+                  <span className="movie-my-review-text">{review}</span>
+                </p>
+              )}
+
               {credits && (credits.directors.length > 0 || credits.cast.length > 0) && (
                 <div className="movie-cast" role="group" aria-label="감독 및 주연 배우">
                   <ul className="movie-cast-list">
@@ -350,29 +361,40 @@ export default function MovieDetail({
                           href={directorHref(director.name)}
                           replace
                           className="movie-cast-link"
-                          aria-label={`${director.name} 감독`}
+                          aria-label={`${director.name} 감독 — 감독 페이지 보기`}
                         >
                           <CreditAvatar person={director} />
+                          <span className="movie-cast-name">{director.name}</span>
                         </Link>
-                        <span className="movie-cast-name">{director.name}</span>
                         <span className="movie-cast-role">감독</span>
                       </li>
                     ))}
-                    {credits.cast.map((person, index) => (
-                      <li key={`cast-${person.name}-${index}`} className="movie-cast-item">
-                        <CreditAvatar person={person} />
-                        <span className="movie-cast-name">{person.name}</span>
-                      </li>
-                    ))}
+                    {credits.cast.map((person, index) => {
+                      const clickable = clickableCastSet.has(person.name);
+                      if (clickable) {
+                        return (
+                          <li key={`cast-${person.name}-${index}`} className="movie-cast-item">
+                            <Link
+                              href={actorHref(person.name)}
+                              replace
+                              className="movie-cast-link movie-cast-link-actor"
+                              aria-label={`${person.name} 배우 — 출연 수상작 보기`}
+                            >
+                              <CreditAvatar person={person} />
+                              <span className="movie-cast-name">{person.name}</span>
+                            </Link>
+                          </li>
+                        );
+                      }
+                      return (
+                        <li key={`cast-${person.name}-${index}`} className="movie-cast-item">
+                          <CreditAvatar person={person} />
+                          <span className="movie-cast-name">{person.name}</span>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
-              )}
-
-              {review.trim().length > 0 && (
-                <p className="movie-my-review">
-                  <span className="movie-my-review-label">내 한줄평</span>
-                  <span className="movie-my-review-text">{review}</span>
-                </p>
               )}
             </div>
           </div>

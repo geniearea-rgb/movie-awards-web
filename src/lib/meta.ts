@@ -82,3 +82,8 @@ export function slugifyDirectorName(name: string): string {
 export function directorHref(name: string): string {
   return `/director/${encodeURIComponent(slugifyDirectorName(name))}`;
 }
+
+/** 배우 이름 → 배우 페이지 경로 (`/actor/{이름}`, 퍼센트 인코딩 포함) */
+export function actorHref(name: string): string {
+  return `/actor/${encodeURIComponent((name || "").normalize("NFC").trim())}`;
+}
