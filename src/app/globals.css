@@ -1011,12 +1011,12 @@ button {
 .series-strip {
   margin: 0 0 26px;
   padding: 10px 8px 8px;
-  /* 배경 휴지도 80% (2026-12-23 윤 요청: 18% → 0.8 — 트로피 바가 또렷하게 보이도록, blur(8px) 유지) */
+  /* 배경 휴지도 8% (2026-12-23 윤 요청: 18% → 0.8 → 0.08 — 0.8은 80%라 더 진해져서 0.08로, blur(8px) 유지) */
   border: none;
   outline: none;
   box-shadow: none;
   border-radius: 18px;
-  background: rgba(8, 8, 8, 0.8);
+  background: rgba(8, 8, 8, 0.08);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
