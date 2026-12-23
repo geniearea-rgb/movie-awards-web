@@ -6073,9 +6073,10 @@ button {
     background-color: rgba(0, 0, 0, 1);
   }
 }
-/* 예고편 호버 슬레이트 뱃지 (2026-12-23 윤 요청) — 예고편이 있는 포스터에 마우스를 올리면
-   암전 레이어(.trailer-preview, z-index 4) 위(z-index 5)에 중앙 다크 원형 유리 뱃지 안의
-   천천히 움직이는 클래퍼보드(슬레이트)만 보여 준다. (“잠시 후 예고편 재생” 알약 · 초록 로딩 링은 제거)
+/* 예고편 호버 도트 그리드 (2026-12-23 윤 요청 — 슬레이트 뱃지 제거) — 예고편이 있는 포스터에 마우스를 올리면
+   암전 레이어(.trailer-preview, z-index 4) 위(z-index 5) 중앙에 순흑 #000000 위 작은 흰 점 6×9=54개가
+   각자 다른 타이밍·크기·투명도로 나타났다 사라지며 파동·반짝임을 만든다 (핀터레스트 레퍼런스 Animated Grid —
+   순수 CSS, 이미지·Canvas·네트워크 요청 0).
    페이드인 직전 0.4초(`.is-out`) 동안 opacity 0 으로 부드럽게 사라지고,
    iframe 이 `.is-ready` 가 되면 언마운트된다 */
 .trailer-hint {
@@ -6091,7 +6092,7 @@ button {
   transition: opacity 400ms ease;
   animation: trailerHintIn 160ms ease-out;
 }
-/* 페이드인 직전 — 슬레이트 뱃지만 부드럽게 사라진다 (순흑 배경은 그대로) */
+/* 페이드인 직전 — 도트 그리드만 부드럽게 사라진다 (순흑 배경은 그대로) */
 .trailer-hint.is-out {
   opacity: 0;
 }
@@ -6103,91 +6104,102 @@ button {
     opacity: 1;
   }
 }
-.trailer-hint-badge {
-  position: relative;
-  display: inline-flex;
+/* 포스터 카드 너비의 약 44% — 1280px 5열 카드(≈240px)에서는 약 106px, 150px 감독 카드에서는 약 66px.
+   .poster-media·.director-card-media 가 container-type: inline-size 라 cqw 로 자연스럽게 축소된다 */
+.trailer-dot-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  column-gap: 2.1cqw;
+  row-gap: 1.9cqw;
+  width: 44cqw;
+  max-width: 118px;
+  aspect-ratio: 6 / 9;
   align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  border-radius: 999px;
-  background: rgba(8, 8, 8, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
-  animation: trailerHintPulse 1.1s ease-in-out 800ms infinite;
+  justify-items: center;
 }
-@keyframes trailerHintPulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.045);
-  }
-}
-.trailer-hint-slate {
+.trailer-dot-grid-dot {
   display: block;
-  width: 28px;
-  height: 28px;
-  color: #ffffff;
+  width: calc(clamp(2px, 1.5cqw, 3.6px) * var(--k, 1));
+  height: calc(clamp(2px, 1.5cqw, 3.6px) * var(--k, 1));
+  border-radius: 999px;
+  background: #ffffff;
+  opacity: var(--o, 0.85);
+  transform: scale(0.3);
+  transform-origin: center;
+  will-change: opacity, transform;
+  animation-duration: var(--t, 1.8s);
+  animation-timing-function: ease-in-out;
+  animation-delay: var(--d, 0s);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
 }
-.trailer-hint-slate-board,
-.trailer-hint-slate-stick-bar {
-  fill: currentColor;
+.trailer-dot-grid-dot.is-twinkle {
+  animation-name: trailerDotTwinkle;
 }
-.trailer-hint-slate-play,
-.trailer-hint-slate-stripe {
-  fill: #0b0b0b;
+.trailer-dot-grid-dot.is-wave {
+  animation-name: trailerDotWave;
 }
-/* 클래퍼보드 상단 막대가 왼쪽 경첩을 축으로 천천히 열렸다 탁 닫히고 잠시 쉬는 리듬 —
-   2.6초 주기로 2회만 움직이고 닫힌 채 멈춘다 (예전 1.3초 infinite 보다 느리고 차분하게, 2026-12-23 윤 요청) */
-.trailer-hint-slate-stick {
-  transform-box: view-box;
-  transform-origin: 4px 9.4px;
-  animation: trailerSlateSnap 2.6s cubic-bezier(0.4, 0, 0.2, 1) 2 both;
-}
-@keyframes trailerSlateSnap {
+/* 제각각 반짝임 — 나타났다 사라지며 가끔 두 번 반짝인다 (opacity + scale 만 변화) */
+@keyframes trailerDotTwinkle {
   0% {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: scale(0.3);
   }
   12% {
-    transform: rotate(-24deg);
+    opacity: 0.95;
+    transform: scale(1);
   }
-  24% {
-    transform: rotate(-24deg);
+  28% {
+    opacity: 0.3;
+    transform: scale(0.72);
   }
-  46% {
-    transform: rotate(0deg);
+  42% {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+  62% {
+    opacity: 0;
+    transform: scale(0.3);
   }
   100% {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: scale(0.3);
   }
 }
-@container (max-width: 180px) {
-  .trailer-hint-badge {
-    width: 48px;
-    height: 48px;
+/* 중앙에서 바깥으로 번지는 은은한 파동 (딜레이는 중심 거리로 계산) */
+@keyframes trailerDotWave {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
   }
-  .trailer-hint-slate {
-    width: 23px;
-    height: 23px;
+  18% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  38% {
+    opacity: 0.55;
+    transform: scale(0.82);
+  }
+  58% {
+    opacity: 0;
+    transform: scale(0.3);
   }
 }
 /* 16:9 YouTube iframe 을 7:10 세로 포스터 안에 cover 로 꽉 채운다
-   — width 255%(≈16/9÷0.7) · height 100% + scale(1.36) 중앙 크롭
-   → 2026-12-23 윤 요청: 기존 scale(1.78)은 너무 확대되어 화질이 깨져 보여서
-     "상·하 검은 레터박스 라인만 안 보일 정도의 최소 배율"로 축소.
-     2.39:1 시네마스코프 영상이 16:9 프레임 안에서 검은 띠를 갖는 비율은 상·하 각 12.8%
-     → 그 띠까지 숨기는 최소 배율 = 1/(1−0.256) ≈ 1.344. 약간의 여유를 둔 1.36(상·하 각 13.24% 크롭) */
+   — width 255%(≈16/9÷0.7) · height 100% + scale 배율 중앙 크롭
+   → 2026-12-23 윤 요청: 기존 scale(1.78)은 너무 확대되어 화질이 깨져 보여서 1.36 으로 줄였다가,
+     같은 날 "더 축소해서 직접 보고 판단" 요청으로 scale(1.05) 로 내렸다.
+     (16:9 영상: iframe 642×360 이 포스터 240×343 을 덮어 검은 바 없음.
+      2.39:1 시네마스코프 영상: iframe 안 상·하 12.8% 검은 띠가 포스터 위에서 약 14px 씩 보일 수 있음 — 윤 확인용) */
 .trailer-preview-iframe {
   position: absolute;
   top: 50%;
   left: 50%;
   width: 255%;
   height: 100%;
-  transform: translate(-50%, -50%) scale(1.36);
+  transform: translate(-50%, -50%) scale(1.05);
   border: 0;
   display: block;
   background: #000000;
@@ -6413,10 +6425,14 @@ button {
     animation: none;
   }
   .trailer-hint,
-  .trailer-hint-badge,
-  .trailer-hint-slate-stick {
+  .trailer-dot-grid-dot {
     animation: none;
     transition: none;
+  }
+  /* 차분한 정적 점 패턴 — 제각각 다른 투명도로 흩어져 있고 움직이지 않는다 */
+  .trailer-dot-grid-dot {
+    transform: none;
+    opacity: var(--o, 0.85);
   }
   .trailer-backdrop,
   .trailer-modal {

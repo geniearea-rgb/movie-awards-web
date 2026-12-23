@@ -5,6 +5,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
@@ -22,7 +23,7 @@ const PREVIEW_START_SECONDS = 10;
  *  실측(2026-12-23 Chrome·Windows): 재생 시작 +3.2초까지 ◀ ❚❚ ▶ 가 보이고 +4.0초에는 사라져 있었다
  *  → 4600ms 홀드(그 직전 0.4초 슬레이트 페이드아웃) 뒤 1000ms 페이드인하면 버튼이 화면에 드러나지 않는다 */
 const PLAYING_HOLD_MS = 4_600;
-/** 페이드인 직전 이만큼 먼저 슬레이트 뱃지를 부드럽게 사라지게 한다 (배경은 순흑 유지) */
+/** 페이드인 직전 이만큼 먼저 도트 그리드를 부드럽게 사라지게 한다 (배경은 순흑 유지) */
 const PRE_FADE_MS = 400;
 /** iframe onLoad 뒤 이 시간 안에 YouTube IFrame API 상태 메시지가 오지 않으면
  *  재생이 시작된 것으로 보고 PLAYING_HOLD_MS 타이머를 건다 (API 메시지 미수신 대비) */
@@ -206,19 +207,71 @@ type TrailerHoverAreaProps = {
   children: ReactNode;
 };
 
+/** 예고편 호버 암전 위에 뜨는 미니멀 화이트 도트 그리드 (2026-12-23 윤 요청 — 슬레이트 뱃지 대체).
+ *  6열 × 9행 = 54개 점. 각 점의 종류(파동/반짝임)·딜레이·길이·크기·기본 투명도는
+ *  결정론적 해시로 모듈 로드 때 한 번만 계산한다 — SSR 과 hydration 결과가 같고 다시 그려도 변하지 않는다.
+ *  순수 CSS 애니메이션이며 이미지·Canvas·네트워크 요청은 없다 */
+const DOT_COLS = 6;
+const DOT_ROWS = 9;
+const DOT_COUNT = DOT_COLS * DOT_ROWS;
+
+/** index 와 salt 로부터 0~1 사이의 고정된 난수 — 언제 실행해도 같은 값이 나온다 */
+function dotRand(i: number, salt: number): number {
+  const x = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+type HintDot = {
+  /** wave: 중앙에서 바깥으로 번지는 파동 / twinkle: 제각각 반짝임 */
+  kind: "wave" | "twinkle";
+  delay: number;
+  duration: number;
+  /** 점 크기 배수 (0.8~1.25) */
+  size: number;
+  /** prefers-reduced-motion 정적 패턴에서 쓰는 기본 투명도 */
+  baseOpacity: number;
+};
+
+const HINT_DOTS: HintDot[] = Array.from({ length: DOT_COUNT }, (_, i) => {
+  const col = i % DOT_COLS;
+  const row = Math.floor(i / DOT_COLS);
+  const dx = col - (DOT_COLS - 1) / 2;
+  const dy = row - (DOT_ROWS - 1) / 2;
+  const dist = Math.sqrt(dx * dx + dy * dy);
+  const baseOpacity = 0.3 + dotRand(i, 5) * 0.65;
+  // 약 40% 는 파동, 나머지 60% 는 제각각 반짝임
+  if (dotRand(i, 1) < 0.4) {
+    return {
+      kind: "wave",
+      // 중앙 점일수록 먼저, 바깥 점일수록 조금씩 늦게 — ripple 이 퍼지는 모양
+      delay: dist * 0.11 + dotRand(i, 2) * 0.2,
+      duration: 1.9 + dotRand(i, 3) * 0.5,
+      size: 0.85 + dotRand(i, 4) * 0.3,
+      baseOpacity,
+    };
+  }
+  return {
+    kind: "twinkle",
+    delay: dotRand(i, 2) * 1.8,
+    duration: 1.15 + dotRand(i, 3) * 1.5,
+    size: 0.8 + dotRand(i, 4) * 0.45,
+    baseOpacity,
+  };
+});
+
 /**
  * 포스터 영역을 감싸 데스크톱(마우스)에서만 0.8초 호버 → 최대 30초 음소거 미리보기를 띄운다.
  * - `@media (hover: hover) and (pointer: fine)` 환경 + pointerType==="mouse" 일 때만 동작
  * - 호버 → 1.0초 암전(2026-12-23 윤 요청): 마우스를 올린 순간 `.trailer-preview` 레이어가 포스터 위에
  *   마운트되고 배경 스크림이 transparent → `#000000`(rgba(0,0,0,1)) 으로 `1000ms ease` 동안 어두워진다.
- *   그 위(z-index 5)에 클래퍼보드 슬레이트 뱃지(`.trailer-hint`)가 보인다.
+ *   그 위(z-index 5)에 미니멀 화이트 도트 그리드(`.trailer-hint` 6×9)가 보인다.
  * - iframe 은 `hover + 800ms` 에 뒤에서 마운트되어 opacity 0 인 채로 음소거 자동재생을 시작한다
  * - 시네마틱 페이드인: YouTube iframe 이 재생 시작 직후 중앙에 띄우는 `◀ ❚❚ ▶` 오버레이·상단 제목은
  *   cross-origin iframe 안이라 CSS 로 지울 수 없다. 그래서 YouTube IFrame API 상태 메시지로
- *   PLAYING(재생 중)을 확인한 뒤에도 `PLAYING_HOLD_MS`(4.6초) 동안 순흑 + 슬레이트를 유지하다가 —
- *   그 직전 `PRE_FADE_MS`(0.4초) 동안 슬레이트 뱃지를 부드럽게 사라지게 한 뒤 — `.is-ready` 를 붙여
+ *   PLAYING(재생 중)을 확인한 뒤에도 `PLAYING_HOLD_MS`(4.6초) 동안 순흑 + 도트 그리드를 유지하다가 —
+ *   그 직전 `PRE_FADE_MS`(0.4초) 동안 도트 그리드를 부드럽게 사라지게 한 뒤 — `.is-ready` 를 붙여
  *   순흑 위에서 iframe 을 `1000ms ease` 로 페이드인한다(opacity 0 → 1).
- *   버퍼링·일시정지·종료 상태로 돌아가는 즉시 다시 숨긴다(opacity 0, transition 없음) — 순흑 + 슬레이트로 복귀.
+ *   버퍼링·일시정지·종료 상태로 돌아가는 즉시 다시 숨긴다(opacity 0, transition 없음) — 순흑 + 도트 그리드로 복귀.
  *   API 상태 메시지가 끝내 오지 않으면 onLoad 뒤 0.9초에 PLAYING 으로 간주해 같은 타이머를 걸고,
  *   onLoad 마저 오지 않으면 마운트 후 8초에 안전하게 드러낸다
  * - 마우스가 떠나거나 안쪽 버튼을 누르는 순간 타이머를 지우고 iframe 을 즉시 제거한다
@@ -234,9 +287,9 @@ export function TrailerHoverArea({
   /** `hover + 800ms` 뒤 YouTube iframe 마운트 — 뒤에서 음소거 자동재생 시작(스쳐 지나가는 호버는 iframe 0개) */
   const [iframeOn, setIframeOn] = useState(false);
   const [ready, setReady] = useState(false);
-  /** 페이드인 직전 0.4초 — 슬레이트 뱃지를 부드럽게 사라지게 한다 (순흑 배경은 유지) */
+  /** 페이드인 직전 0.4초 — 도트 그리드를 부드럽게 사라지게 한다 (순흑 배경은 유지) */
   const [fading, setFading] = useState(false);
-  /** 마우스가 포스터 위에 있고 아직 영상이 드러나기 전 — 슬레이트 호버 표시를 띄운다 */
+  /** 마우스가 포스터 위에 있고 아직 영상이 드러나기 전 — 도트 그리드 호버 표시를 띄운다 */
   const [hinting, setHinting] = useState(false);
   /** `origin=` 파라미터용 — SSR 과 hydration 결과가 같도록 마운트 후에 채운다 */
   const [origin, setOrigin] = useState<string | null>(null);
@@ -300,7 +353,7 @@ export function TrailerHoverArea({
     clearRevealTimers();
   }, [clearRevealTimers]);
 
-  /** 버퍼링·일시정지·종료로 돌아가는 즉시 숨긴다 (CSS: `.is-ready` 가 빠지면 transition 없이 opacity 0 → 순흑+슬레이트) */
+  /** 버퍼링·일시정지·종료로 돌아가는 즉시 숨긴다 (CSS: `.is-ready` 가 빠지면 transition 없이 opacity 0 → 순흑+도트 그리드) */
   const hideNow = useCallback(() => {
     clearRevealTimers();
     phaseRef.current = "hidden";
@@ -309,7 +362,7 @@ export function TrailerHoverArea({
   }, [clearRevealTimers]);
 
   /** PLAYING 확인 뒤 delayMs(기본 PLAYING_HOLD_MS)만큼 더 숨겨 두었다가 — 직전 PRE_FADE_MS 동안
-   *  슬레이트 뱃지를 페이드아웃한 뒤 — .is-ready 로 1000ms 페이드인한다. 이미 예약·표시 상태면 무시 */
+   *  도트 그리드를 페이드아웃한 뒤 — .is-ready 로 1000ms 페이드인한다. 이미 예약·표시 상태면 무시 */
   const scheduleReveal = useCallback(
     (delayMs: number) => {
       if (phaseRef.current !== "hidden") return;
@@ -471,7 +524,7 @@ export function TrailerHoverArea({
     setReady(false);
     setFading(false);
     // 예고편이 있는 포스터에 마우스를 올리면 곧바로 암전 레이어(.trailer-preview, 1.0초 ease → #000000)와
-    // 그 위 슬레이트 뱃지를 띄운다 (영상이 드러나면 ready → 슬레이트 제거)
+    // 그 위 도트 그리드를 띄운다 (영상이 드러나면 ready → 도트 그리드 제거)
     setPreviewing(true);
     setHinting(true);
     delayRef.current = window.setTimeout(() => {
@@ -515,39 +568,21 @@ export function TrailerHoverArea({
           className={`trailer-hint${fading ? " is-out" : ""}`}
           aria-hidden="true"
         >
-          <span className="trailer-hint-badge">
-            <svg
-              className="trailer-hint-slate"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <rect
-                className="trailer-hint-slate-board"
-                x="3.5"
-                y="11"
-                width="17"
-                height="9.5"
-                rx="1.4"
+          <span className="trailer-dot-grid">
+            {HINT_DOTS.map((dot, i) => (
+              <span
+                key={i}
+                className={`trailer-dot-grid-dot is-${dot.kind}`}
+                style={
+                  {
+                    "--d": `${dot.delay.toFixed(2)}s`,
+                    "--t": `${dot.duration.toFixed(2)}s`,
+                    "--k": dot.size.toFixed(2),
+                    "--o": dot.baseOpacity.toFixed(2),
+                  } as CSSProperties
+                }
               />
-              <path
-                className="trailer-hint-slate-play"
-                d="M10.6 13.3 15.1 15.75 10.6 18.2z"
-              />
-              <g className="trailer-hint-slate-stick">
-                <rect
-                  className="trailer-hint-slate-stick-bar"
-                  x="3.5"
-                  y="7.2"
-                  width="17"
-                  height="3.2"
-                  rx="0.7"
-                />
-                <path
-                  className="trailer-hint-slate-stripe"
-                  d="M5.2 7.2h1.3l-0.9 3.2H4.3zM9 7.2h1.3l-0.9 3.2H8.1zM12.8 7.2h1.3l-0.9 3.2h-1.3zM16.6 7.2h1.3l-0.9 3.2h-1.3z"
-                />
-              </g>
-            </svg>
+            ))}
           </span>
         </span>
       )}
