@@ -17,18 +17,18 @@ const HOVER_DELAY_MS = 800;
 const PREVIEW_DURATION_MS = 30_000;
 const PREVIEW_START_SECONDS = 10;
 /** YouTube 재생(PLAYING)이 시작된 뒤 이만큼은 iframe 을 opacity 0 으로 더 숨긴다 —
- *  재생 시작 직후 YouTube 가 중앙에 띄우는 ◀ ❚❚ ▶(이전·일시정지·다음) 오버레이·상단 제목이
- *  자동으로 사라질 때까지의 시간을 덮은 뒤에 드러낸다.
+ *  재생 시작 직후 YouTube 가 중앙에 띄우는 ◀ ❚❚ ▶(이전·일시정지·다음) 오버레이·상단 제목·더보기가
+ *  자동으로 사라질 때까지의 시간을 넉넉히 덮은 뒤에 드러낸다.
  *  실측(2026-12-23 Chrome·Windows): 재생 시작 +3.2초까지 ◀ ❚❚ ▶ 가 보이고 +4.0초에는 사라져 있었다
- *  → 3.6초 홀드(그 직전 0.35초 스크림) 뒤 500ms 페이드인하면 버튼이 화면에 드러나지 않는다 */
-const PLAYING_HOLD_MS = 3_600;
-/** 페이드인 직전 이만큼 먼저 배경을 살짝 어둡게(rgba(0,0,0,0.45)) 만들어 시네마틱 전환을 준비한다 */
-const PRE_FADE_MS = 350;
+ *  → 4600ms 홀드(그 직전 0.4초 슬레이트 페이드아웃) 뒤 1000ms 페이드인하면 버튼이 화면에 드러나지 않는다 */
+const PLAYING_HOLD_MS = 4_600;
+/** 페이드인 직전 이만큼 먼저 슬레이트 뱃지를 부드럽게 사라지게 한다 (배경은 순흑 유지) */
+const PRE_FADE_MS = 400;
 /** iframe onLoad 뒤 이 시간 안에 YouTube IFrame API 상태 메시지가 오지 않으면
  *  재생이 시작된 것으로 보고 PLAYING_HOLD_MS 타이머를 건다 (API 메시지 미수신 대비) */
 const LOAD_GUESS_DELAY_MS = 900;
-/** onLoad 이벤트가 끝내 오지 않아도 마운트 후 이 시간이 지나면 페이드인 (안전 타이머) */
-const FADE_IN_FALLBACK_MS = 6_000;
+/** onLoad 이벤트가 끝내 오지 않아도 마운트 후 이 시간이 지나면 페이드인 (안전 타이머 — 800+900+4600 초과) */
+const FADE_IN_FALLBACK_MS = 8_000;
 /** YouTube 위젯(IFrame API)에 listening 을 보냈는데 응답이 없을 때 한 번 더 보내는 간격 */
 const LISTEN_RETRY_MS = 400;
 
@@ -209,18 +209,18 @@ type TrailerHoverAreaProps = {
 /**
  * 포스터 영역을 감싸 데스크톱(마우스)에서만 0.8초 호버 → 최대 30초 음소거 미리보기를 띄운다.
  * - `@media (hover: hover) and (pointer: fine)` 환경 + pointerType==="mouse" 일 때만 동작
- * - 마우스를 올린 순간부터 영상이 실제로 드러날 때까지 포스터 위에 클래퍼보드 슬레이트 뱃지(`.trailer-hint`)를
- *   보여 주고, iframe 이 `.is-ready` 로 페이드인하면 그 표시는 즉시 사라진다(2026-12-23 윤 요청)
- * - 미리보기는 포스터 7:10 프레임을 cover 로 꽉 채우고(레터박스 없음), `pointer-events: none` 이라
- *   별점·한줄평·본 영화 클릭을 가리지 않는다
- * - 시네마틱 페이드인(2026-12-23): YouTube iframe 이 재생 시작 직후 중앙에 띄우는 `◀ ❚❚ ▶` 오버레이·상단 제목은
- *   cross-origin iframe 안이라 CSS 로 지울 수 없다. 그래서 iframe 은 opacity 0 으로 마운트해 백그라운드로
- *   자동재생을 시작하고, YouTube IFrame API 상태 메시지로 PLAYING(재생 중)을 확인한 뒤에도
- *   `PLAYING_HOLD_MS`(3.6초) 동안 더 숨겨 둔 상태를 유지하다가 — 그 직전 `PRE_FADE_MS`(0.35초) 동안
- *   배경을 rgba(0,0,0,0.45) 로 살짝 어둡게 준비 — `.is-ready` 를 붙여 500ms 페이드인한다.
- *   버퍼링·일시정지·종료 상태로 돌아가는 즉시 다시 숨긴다(opacity 0, transition 없음).
+ * - 호버 → 1.0초 암전(2026-12-23 윤 요청): 마우스를 올린 순간 `.trailer-preview` 레이어가 포스터 위에
+ *   마운트되고 배경 스크림이 transparent → `#000000`(rgba(0,0,0,1)) 으로 `1000ms ease` 동안 어두워진다.
+ *   그 위(z-index 5)에 클래퍼보드 슬레이트 뱃지(`.trailer-hint`)가 보인다.
+ * - iframe 은 `hover + 800ms` 에 뒤에서 마운트되어 opacity 0 인 채로 음소거 자동재생을 시작한다
+ * - 시네마틱 페이드인: YouTube iframe 이 재생 시작 직후 중앙에 띄우는 `◀ ❚❚ ▶` 오버레이·상단 제목은
+ *   cross-origin iframe 안이라 CSS 로 지울 수 없다. 그래서 YouTube IFrame API 상태 메시지로
+ *   PLAYING(재생 중)을 확인한 뒤에도 `PLAYING_HOLD_MS`(4.6초) 동안 순흑 + 슬레이트를 유지하다가 —
+ *   그 직전 `PRE_FADE_MS`(0.4초) 동안 슬레이트 뱃지를 부드럽게 사라지게 한 뒤 — `.is-ready` 를 붙여
+ *   순흑 위에서 iframe 을 `1000ms ease` 로 페이드인한다(opacity 0 → 1).
+ *   버퍼링·일시정지·종료 상태로 돌아가는 즉시 다시 숨긴다(opacity 0, transition 없음) — 순흑 + 슬레이트로 복귀.
  *   API 상태 메시지가 끝내 오지 않으면 onLoad 뒤 0.9초에 PLAYING 으로 간주해 같은 타이머를 걸고,
- *   onLoad 마저 오지 않으면 마운트 후 6초에 안전하게 드러낸다
+ *   onLoad 마저 오지 않으면 마운트 후 8초에 안전하게 드러낸다
  * - 마우스가 떠나거나 안쪽 버튼을 누르는 순간 타이머를 지우고 iframe 을 즉시 제거한다
  * - 30초가 지나면 자동으로 내려 포스터를 복원한다
  */
@@ -229,9 +229,12 @@ export function TrailerHoverArea({
   className = "",
   children,
 }: TrailerHoverAreaProps) {
+  /** 포스터 위 `.trailer-preview` 레이어 마운트 — 마우스를 올린 순간부터(암전 스크림 1.0초 ease) */
   const [previewing, setPreviewing] = useState(false);
+  /** `hover + 800ms` 뒤 YouTube iframe 마운트 — 뒤에서 음소거 자동재생 시작(스쳐 지나가는 호버는 iframe 0개) */
+  const [iframeOn, setIframeOn] = useState(false);
   const [ready, setReady] = useState(false);
-  /** 페이드인 직전 0.35초 — 배경을 살짝 어둡게(rgba(0,0,0,0.45)) 만든다 */
+  /** 페이드인 직전 0.4초 — 슬레이트 뱃지를 부드럽게 사라지게 한다 (순흑 배경은 유지) */
   const [fading, setFading] = useState(false);
   /** 마우스가 포스터 위에 있고 아직 영상이 드러나기 전 — 슬레이트 호버 표시를 띄운다 */
   const [hinting, setHinting] = useState(false);
@@ -297,7 +300,7 @@ export function TrailerHoverArea({
     clearRevealTimers();
   }, [clearRevealTimers]);
 
-  /** 버퍼링·일시정지·종료로 돌아가는 즉시 숨긴다 (CSS: `.is-ready` 가 빠지면 transition 없이 opacity 0) */
+  /** 버퍼링·일시정지·종료로 돌아가는 즉시 숨긴다 (CSS: `.is-ready` 가 빠지면 transition 없이 opacity 0 → 순흑+슬레이트) */
   const hideNow = useCallback(() => {
     clearRevealTimers();
     phaseRef.current = "hidden";
@@ -306,7 +309,7 @@ export function TrailerHoverArea({
   }, [clearRevealTimers]);
 
   /** PLAYING 확인 뒤 delayMs(기본 PLAYING_HOLD_MS)만큼 더 숨겨 두었다가 — 직전 PRE_FADE_MS 동안
-   *  배경을 어둡게 준비한 뒤 — .is-ready 로 500ms 페이드인한다. 이미 예약·표시 상태면 무시 */
+   *  슬레이트 뱃지를 페이드아웃한 뒤 — .is-ready 로 1000ms 페이드인한다. 이미 예약·표시 상태면 무시 */
   const scheduleReveal = useCallback(
     (delayMs: number) => {
       if (phaseRef.current !== "hidden") return;
@@ -342,6 +345,7 @@ export function TrailerHoverArea({
     apiRespondedRef.current = false;
     stateSeenRef.current = false;
     setPreviewing(false);
+    setIframeOn(false);
     setReady(false);
     setFading(false);
     setHinting(false);
@@ -428,7 +432,7 @@ export function TrailerHoverArea({
       if (state === null) return;
       apiRespondedRef.current = true;
       if (state === 1) {
-        // PLAYING — 재생 시작. 초기 ◀ ❚❚ ▶ 버튼이 사라질 때까지 PLAYING_HOLD_MS 더 숨긴 뒤 드러낸다
+        // PLAYING — 재생 시작. 초기 ◀ ❚❚ ▶ 버튼이 사라질 때까지 PLAYING_HOLD_MS(4.6초) 더 숨긴 뒤 드러낸다
         stateSeenRef.current = true;
         scheduleReveal(PLAYING_HOLD_MS);
       } else if (
@@ -463,17 +467,20 @@ export function TrailerHoverArea({
     phaseRef.current = "hidden";
     apiRespondedRef.current = false;
     stateSeenRef.current = false;
-    setPreviewing(false);
+    setIframeOn(false);
     setReady(false);
     setFading(false);
-    // 예고편이 있는 포스터에 마우스를 올리면 곧바로 슬레이트 표시 (영상이 드러나면 ready → 표시 사라짐)
+    // 예고편이 있는 포스터에 마우스를 올리면 곧바로 암전 레이어(.trailer-preview, 1.0초 ease → #000000)와
+    // 그 위 슬레이트 뱃지를 띄운다 (영상이 드러나면 ready → 슬레이트 제거)
+    setPreviewing(true);
     setHinting(true);
     delayRef.current = window.setTimeout(() => {
       delayRef.current = null;
       setReady(false);
       setFading(false);
-      setPreviewing(true);
-      // onLoad 마저 끝내 오지 않을 때의 안전 타이머 — 영상 없이 6초가 지나도 포스터가 덮이지 않게 드러낸다
+      // hover + 800ms — 이때부터 YouTube iframe 이 뒤에서 음소거 자동재생을 시작한다
+      setIframeOn(true);
+      // onLoad 마저 끝내 오지 않을 때의 안전 타이머 — 영상 없이 8초가 지나도 포스터가 덮이지 않게 드러낸다
       fallbackRef.current = window.setTimeout(() => {
         fallbackRef.current = null;
         if (phaseRef.current === "hidden") {
@@ -485,6 +492,7 @@ export function TrailerHoverArea({
       stopRef.current = window.setTimeout(() => {
         stopRef.current = null;
         setPreviewing(false);
+        setIframeOn(false);
         setReady(false);
         setFading(false);
         phaseRef.current = "hidden";
@@ -503,7 +511,10 @@ export function TrailerHoverArea({
     >
       {children}
       {videoId && hinting && !ready && (
-        <span className="trailer-hint" aria-hidden="true">
+        <span
+          className={`trailer-hint${fading ? " is-out" : ""}`}
+          aria-hidden="true"
+        >
           <span className="trailer-hint-badge">
             <svg
               className="trailer-hint-slate"
@@ -542,21 +553,21 @@ export function TrailerHoverArea({
       )}
       {videoId && previewing && (
         <div
-          className={`trailer-preview${fading ? " is-fading" : ""}${
-            ready ? " is-ready" : ""
-          }`}
+          className={`trailer-preview${ready ? " is-ready" : ""}`}
           aria-hidden="true"
         >
-          <iframe
-            ref={iframeRef}
-            key={videoId}
-            className={`trailer-preview-iframe${ready ? " is-ready" : ""}`}
-            src={trailerPreviewUrl(videoId, origin ?? undefined)}
-            title=""
-            tabIndex={-1}
-            allow="autoplay; encrypted-media"
-            onLoad={handleIframeLoad}
-          />
+          {iframeOn && (
+            <iframe
+              ref={iframeRef}
+              key={videoId}
+              className={`trailer-preview-iframe${ready ? " is-ready" : ""}`}
+              src={trailerPreviewUrl(videoId, origin ?? undefined)}
+              title=""
+              tabIndex={-1}
+              allow="autoplay; encrypted-media"
+              onLoad={handleIframeLoad}
+            />
+          )}
         </div>
       )}
     </div>

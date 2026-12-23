@@ -6036,46 +6036,46 @@ button {
     height: 9px;
   }
 }
-/* 0.8초 호버 미리보기 — 포스터(7:10) 위에 덮이는 iframe 레이어 (클릭은 절대 가로채지 않는다) */
+/* 0.8초 호버 미리보기 — 포스터(7:10) 위에 덮이는 레이어 (클릭은 절대 가로채지 않는다)
+   호버하는 순간 마운트되어 1.0초 동안 transparent → #000000(rgba(0,0,0,1)) 으로 암전한다 (2026-12-23 윤 요청) */
 .trailer-preview {
   position: absolute;
   inset: 0;
   z-index: 4;
   overflow: hidden;
-  background: transparent;
+  background: #000000;
   pointer-events: none;
-  /* 페이드인 직전 0.35초 스크림(rgba(0,0,0,0.45), 300ms ease 로 어두워짐)이 사라지는 500ms 시네마틱 전환 */
-  transition: background-color 500ms ease;
+  animation: trailerBlackout 1000ms ease both;
 }
-/* iframe 을 드러내기 직전(pre-fade) — 배경을 살짝 어둡게 해 영상으로 넘어가는 전환을 준비한다 */
-.trailer-preview.is-fading {
-  background: rgba(0, 0, 0, 0.45);
-  transition: background-color 300ms ease;
+@keyframes trailerBlackout {
+  from {
+    background-color: rgba(0, 0, 0, 0);
+  }
+  to {
+    background-color: rgba(0, 0, 0, 1);
+  }
 }
-/* 유튜브 초기 ◀ ❚❚ ▶ 오버레이·제목이 걷힌 뒤 영상이 드러나므로 스크림은 transparent 로 돌아간다 */
-.trailer-preview.is-ready {
-  background: transparent;
-  transition: background-color 500ms ease;
-}
-/* 예고편 호버 표시 (2026-12-23 윤 요청) — 예고편이 있는 포스터에 마우스를 올리면
-   실제 영상이 뜨기 전까지(0.8초 대기 · 로딩 중) 중앙 다크 원형 유리 뱃지 안의
-   움직이는 클래퍼보드(슬레이트)만 보여 준다. (“잠시 후 예고편 재생” 알약 · 초록 로딩 링은 제거)
-   iframe 이 `.is-ready` 가 되면 즉시 사라진다(JS에서 언마운트) */
+/* 예고편 호버 슬레이트 뱃지 (2026-12-23 윤 요청) — 예고편이 있는 포스터에 마우스를 올리면
+   암전 레이어(.trailer-preview, z-index 4) 위(z-index 5)에 중앙 다크 원형 유리 뱃지 안의
+   천천히 움직이는 클래퍼보드(슬레이트)만 보여 준다. (“잠시 후 예고편 재생” 알약 · 초록 로딩 링은 제거)
+   페이드인 직전 0.4초(`.is-out`) 동안 opacity 0 으로 부드럽게 사라지고,
+   iframe 이 `.is-ready` 가 되면 언마운트된다 */
 .trailer-hint {
   position: absolute;
   inset: 0;
-  z-index: 4;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  background: radial-gradient(
-    120% 90% at 50% 45%,
-    rgba(0, 0, 0, 0.12) 0%,
-    rgba(0, 0, 0, 0.32) 58%,
-    rgba(0, 0, 0, 0.56) 100%
-  );
-  animation: trailerHintIn 160ms ease-out both;
+  background: transparent;
+  opacity: 1;
+  transition: opacity 400ms ease;
+  animation: trailerHintIn 160ms ease-out;
+}
+/* 페이드인 직전 — 슬레이트 뱃지만 부드럽게 사라진다 (순흑 배경은 그대로) */
+.trailer-hint.is-out {
+  opacity: 0;
 }
 @keyframes trailerHintIn {
   from {
@@ -6123,24 +6123,24 @@ button {
 .trailer-hint-slate-stripe {
   fill: #0b0b0b;
 }
-/* 클래퍼보드 상단 막대가 왼쪽 경첩을 축으로 열렸다 딱 닫히기를 반복한다 */
+/* 클래퍼보드 상단 막대가 왼쪽 경첩을 축으로 천천히 열렸다 탁 닫히고 잠시 쉬는 리듬 —
+   2.6초 주기로 2회만 움직이고 닫힌 채 멈춘다 (예전 1.3초 infinite 보다 느리고 차분하게, 2026-12-23 윤 요청) */
 .trailer-hint-slate-stick {
   transform-box: view-box;
   transform-origin: 4px 9.4px;
-  animation: trailerSlateSnap 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: trailerSlateSnap 2.6s cubic-bezier(0.4, 0, 0.2, 1) 2 both;
 }
 @keyframes trailerSlateSnap {
-  0%,
+  0% {
+    transform: rotate(0deg);
+  }
   12% {
     transform: rotate(-24deg);
   }
-  34% {
-    transform: rotate(0deg);
+  24% {
+    transform: rotate(-24deg);
   }
-  44% {
-    transform: rotate(-11deg);
-  }
-  58% {
+  46% {
     transform: rotate(0deg);
   }
   100% {
@@ -6175,14 +6175,14 @@ button {
   background: #000000;
   pointer-events: none;
   /* 시네마틱 페이드인 (2026-12-23 윤 요청) — 아래에서 재생이 시작(PLAYING)된 뒤에도
-     3.6초는 opacity 0 으로 숨겨 두어 YouTube 초기 ◀ ❚❚ ▶ 오버레이·제목·더보기를 가린 뒤
-     .is-ready 로 500ms 페이드인한다. 숨길 때(일시정지·버퍼링)는 transition 이 없어 즉시 가려진다 */
+     4.6초는 opacity 0 으로 숨겨 두어 YouTube 초기 ◀ ❚❚ ▶ 오버레이·제목·더보기를 가린 뒤
+     .is-ready 로 1000ms ease 페이드인한다. 숨길 때(일시정지·버퍼링)는 transition 이 없어 즉시 가려진다 */
   opacity: 0;
   transition: none;
 }
 .trailer-preview-iframe.is-ready {
   opacity: 1;
-  transition: opacity 500ms ease;
+  transition: opacity 1000ms ease;
 }
 /* 예고편 모달 플레이어 */
 .trailer-backdrop {
@@ -6389,16 +6389,16 @@ button {
 }
 @media (prefers-reduced-motion: reduce) {
   .trailer-preview,
-  .trailer-preview.is-fading,
-  .trailer-preview.is-ready,
   .trailer-preview-iframe,
   .trailer-preview-iframe.is-ready {
     transition: none;
+    animation: none;
   }
   .trailer-hint,
   .trailer-hint-badge,
   .trailer-hint-slate-stick {
     animation: none;
+    transition: none;
   }
   .trailer-backdrop,
   .trailer-modal {
