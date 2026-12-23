@@ -192,6 +192,8 @@ type TrailerHoverAreaProps = {
 /**
  * 포스터 영역을 감싸 데스크톱(마우스)에서만 0.8초 호버 → 최대 30초 음소거 미리보기를 띄운다.
  * - `@media (hover: hover) and (pointer: fine)` 환경 + pointerType==="mouse" 일 때만 동작
+ * - 마우스를 올린 순간부터 실제 영상이 뜨기 전(ready)까지 포스터 위에 `예고편 재생` 표시(슬레이트·대기 링)를
+ *   보여 주고, iframe 이 `.is-ready` 로 페이드인하면 그 표시는 즉시 사라진다(2026-12-23 윤 요청)
  * - 미리보기는 포스터 7:10 프레임을 cover 로 꽉 채우고(레터박스 없음), `pointer-events: none` 이라
  *   별점·한줄평·본 영화 클릭을 가리지 않는다
  * - iframe 은 opacity 0 으로 마운트해 백그라운드로 로딩·자동재생을 시작하고,
@@ -206,6 +208,8 @@ export function TrailerHoverArea({
 }: TrailerHoverAreaProps) {
   const [previewing, setPreviewing] = useState(false);
   const [ready, setReady] = useState(false);
+  /** 마우스가 포스터 위에 있고 아직 영상이 뜨기 전 — 슬레이트 호버 표시를 띄운다 */
+  const [hinting, setHinting] = useState(false);
   const delayRef = useRef<number | null>(null);
   const stopRef = useRef<number | null>(null);
   const fadeRef = useRef<number | null>(null);
@@ -234,6 +238,7 @@ export function TrailerHoverArea({
     clearTimers();
     setPreviewing(false);
     setReady(false);
+    setHinting(false);
   }, [clearTimers]);
 
   /** iframe onLoad → 1.2초 뒤 페이드인 (이미 예약됐거나 안전 타이머로 준비되면 무시) */
@@ -262,6 +267,8 @@ export function TrailerHoverArea({
     clearTimers();
     setPreviewing(false);
     setReady(false);
+    // 예고편이 있는 포스터에 마우스를 올리면 곧바로 슬레이트 표시 (영상이 뜨면 ready → 표시 사라짐)
+    setHinting(true);
     delayRef.current = window.setTimeout(() => {
       delayRef.current = null;
       setReady(false);
@@ -274,6 +281,8 @@ export function TrailerHoverArea({
         stopRef.current = null;
         setPreviewing(false);
         setReady(false);
+        // 30초 미리보기가 끝나면 마우스가 아직 위에 있어도 표시를 다시 띄우지 않는다
+        setHinting(false);
       }, PREVIEW_DURATION_MS);
     }, HOVER_DELAY_MS);
   };
@@ -286,6 +295,63 @@ export function TrailerHoverArea({
       onPointerDown={stop}
     >
       {children}
+      {videoId && hinting && !ready && (
+        <span className="trailer-hint" aria-hidden="true">
+          <span className="trailer-hint-badge">
+            <svg
+              className="trailer-hint-ring"
+              viewBox="0 0 60 60"
+              aria-hidden="true"
+            >
+              <circle
+                className="trailer-hint-ring-track"
+                cx="30"
+                cy="30"
+                r="27"
+              />
+              <circle
+                className="trailer-hint-ring-progress"
+                cx="30"
+                cy="30"
+                r="27"
+              />
+            </svg>
+            <svg
+              className="trailer-hint-slate"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <rect
+                className="trailer-hint-slate-board"
+                x="3.5"
+                y="11"
+                width="17"
+                height="9.5"
+                rx="1.4"
+              />
+              <path
+                className="trailer-hint-slate-play"
+                d="M10.6 13.3 15.1 15.75 10.6 18.2z"
+              />
+              <g className="trailer-hint-slate-stick">
+                <rect
+                  className="trailer-hint-slate-stick-bar"
+                  x="3.5"
+                  y="7.2"
+                  width="17"
+                  height="3.2"
+                  rx="0.7"
+                />
+                <path
+                  className="trailer-hint-slate-stripe"
+                  d="M5.2 7.2h1.3l-0.9 3.2H4.3zM9 7.2h1.3l-0.9 3.2H8.1zM12.8 7.2h1.3l-0.9 3.2h-1.3zM16.6 7.2h1.3l-0.9 3.2h-1.3z"
+                />
+              </g>
+            </svg>
+          </span>
+          <span className="trailer-hint-label">잠시 후 예고편 재생</span>
+        </span>
+      )}
       {videoId && previewing && (
         <div className="trailer-preview" aria-hidden="true">
           <iframe

@@ -126,8 +126,9 @@ function pickRepresentativeMovie(
 
 /**
  * 헤더 바로 아래 24개 영화제를 한 줄로 나열한 트로피 스트립.
- * - 데스크톱: 14개(도쿄까지) 온전히 + 15번째(전주국제)가 걸치는 14.5개 peek 가로 스크롤(드래그·휠 지원),
- *   스크롤 방향 끝에만 은은한 페이드 마스크를 건다.
+ * - 데스크톱: 15개 온전히 + 16번째가 절반 걸치는 15.5개 peek 가로 스크롤(드래그·휠 지원),
+ *   스크롤 방향 왼쪽 끝에 34px 페이드를 건다. 오른쪽 끝 페이드는 6px만 두어
+ *   마지막 걸치는 칩(절반 노출)이 페이드에 가려지지 않고 또렷이 보이게 한다(2026-12-23).
  * - 모바일(≤820px): 터치 가로 스크롤(약 5.5개 peek).
  * - 로그인 전: 영화제별 등록 수상작 수(총 N편) / 로그인 후: 본 영화(연두색) / 전체 영화 수
  * - 누르면 `/award/{slug}` (영화제별 연도 페이지)로 이동한다.
@@ -164,7 +165,9 @@ function SeriesStrip({
     const updateFade = () => {
       const max = el.scrollWidth - el.clientWidth;
       const left = max > 2 && el.scrollLeft > 3 ? 34 : 0;
-      const right = max > 2 && el.scrollLeft < max - 3 ? 56 : 0;
+      // 오른쪽 끝 페이드는 6px만 — 2026-12-23: 56px 페이드가 마지막 걸치는 칩(절반 노출)을
+      // 통째로 투명하게 덮어 안 보이게 하던 문제를 고치고, 절반 노출 칩이 또렷이 보이게 한다
+      const right = max > 2 && el.scrollLeft < max - 3 ? 6 : 0;
       setFade((prev) => (prev.left === left && prev.right === right ? prev : { left, right }));
     };
     updateFade();
@@ -264,7 +267,11 @@ function SeriesStrip({
   const maskImage =
     fade.left === 0 && fade.right === 0
       ? undefined
-      : `linear-gradient(to right, transparent 0px, #000 ${fade.left}px, #000 calc(100% - ${fade.right}px), transparent 100%)`;
+      : fade.left > 0 && fade.right > 0
+      ? `linear-gradient(to right, transparent 0px, #000 ${fade.left}px, #000 calc(100% - ${fade.right}px), transparent 100%)`
+      : fade.left > 0
+      ? `linear-gradient(to right, transparent 0px, #000 ${fade.left}px)`
+      : `linear-gradient(to right, #000 calc(100% - ${fade.right}px), transparent 100%)`;
 
   return (
     <nav className="series-strip" aria-label="영화제별 수상작 보기">
@@ -678,10 +685,10 @@ export default function HomeBoard({
               <Link
                 href="/login"
                 className="login-hint"
-                aria-label="로그인하고 본 영화를 저장하세요"
+                aria-label="나만의 영화기록, 나만의 평가"
               >
                 <CheckCircleIcon className="login-hint-icon" />
-                <span>로그인하고 본 영화를 저장하세요</span>
+                <span>나만의 영화기록, 나만의 평가</span>
               </Link>
             )}
 
