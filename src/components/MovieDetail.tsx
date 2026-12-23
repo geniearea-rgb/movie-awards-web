@@ -271,7 +271,7 @@ export default function MovieDetail({
               </p>
 
               <div className="movie-badges" aria-label="수상 요약">
-                <span className="movie-badge movie-badge-green">
+                <span className="movie-badge">
                   <GoldTrophyIcon className="movie-badge-icon" />
                   총 {movie.totalFestivals}개 영화제 수상
                 </span>
