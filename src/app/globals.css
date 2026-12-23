@@ -6046,17 +6046,16 @@ button {
   pointer-events: none;
 }
 /* 예고편 호버 표시 (2026-12-23 윤 요청) — 예고편이 있는 포스터에 마우스를 올리면
-   실제 영상이 뜨기 전까지(0.8초 대기 · 로딩 중) 중앙에 움직이는 슬레이트 + 대기 진행 링 +
-   "잠시 후 예고편 재생" 알약을 띄운다. iframe 이 `.is-ready` 가 되면 즉시 사라진다(JS에서 언마운트) */
+   실제 영상이 뜨기 전까지(0.8초 대기 · 로딩 중) 중앙 다크 원형 유리 뱃지 안의
+   움직이는 클래퍼보드(슬레이트)만 보여 준다. (“잠시 후 예고편 재생” 알약 · 초록 로딩 링은 제거)
+   iframe 이 `.is-ready` 가 되면 즉시 사라진다(JS에서 언마운트) */
 .trailer-hint {
   position: absolute;
   inset: 0;
   z-index: 4;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
   pointer-events: none;
   background: radial-gradient(
     120% 90% at 50% 45%,
@@ -6098,35 +6097,6 @@ button {
     transform: scale(1.045);
   }
 }
-.trailer-hint-ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.trailer-hint-ring-track {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.16);
-  stroke-width: 3;
-}
-/* 0.8초 호버 대기 동안 링이 한 바퀴 채워진다 (둘레 2π×27 = 169.65) */
-.trailer-hint-ring-progress {
-  fill: none;
-  stroke: var(--green);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 169.65;
-  stroke-dashoffset: 169.65;
-  transform: rotate(-90deg);
-  transform-origin: 50% 50%;
-  animation: trailerHintRing 800ms linear forwards;
-}
-@keyframes trailerHintRing {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
 .trailer-hint-slate {
   display: block;
   width: 28px;
@@ -6165,25 +6135,7 @@ button {
     transform: rotate(0deg);
   }
 }
-.trailer-hint-label {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(8, 8, 8, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #f5f5f5;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
-  white-space: nowrap;
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-}
 @container (max-width: 180px) {
-  .trailer-hint {
-    gap: 7px;
-  }
   .trailer-hint-badge {
     width: 48px;
     height: 48px;
@@ -6191,10 +6143,6 @@ button {
   .trailer-hint-slate {
     width: 23px;
     height: 23px;
-  }
-  .trailer-hint-label {
-    padding: 3px 8px;
-    font-size: 10.5px;
   }
 }
 /* 16:9 YouTube iframe 을 7:10 세로 포스터 안에 cover 로 꽉 채운다
@@ -6430,12 +6378,8 @@ button {
   }
   .trailer-hint,
   .trailer-hint-badge,
-  .trailer-hint-slate-stick,
-  .trailer-hint-ring-progress {
+  .trailer-hint-slate-stick {
     animation: none;
-  }
-  .trailer-hint-ring-progress {
-    stroke-dashoffset: 0;
   }
   .trailer-backdrop,
   .trailer-modal {

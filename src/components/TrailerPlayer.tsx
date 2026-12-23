@@ -299,24 +299,6 @@ export function TrailerHoverArea({
         <span className="trailer-hint" aria-hidden="true">
           <span className="trailer-hint-badge">
             <svg
-              className="trailer-hint-ring"
-              viewBox="0 0 60 60"
-              aria-hidden="true"
-            >
-              <circle
-                className="trailer-hint-ring-track"
-                cx="30"
-                cy="30"
-                r="27"
-              />
-              <circle
-                className="trailer-hint-ring-progress"
-                cx="30"
-                cy="30"
-                r="27"
-              />
-            </svg>
-            <svg
               className="trailer-hint-slate"
               viewBox="0 0 24 24"
               aria-hidden="true"
@@ -349,7 +331,6 @@ export function TrailerHoverArea({
               </g>
             </svg>
           </span>
-          <span className="trailer-hint-label">잠시 후 예고편 재생</span>
         </span>
       )}
       {videoId && previewing && (
