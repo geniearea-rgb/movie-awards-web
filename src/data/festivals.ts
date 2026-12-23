@@ -1,4 +1,4 @@
-// 영화제별 수상작 데이터 (1990~2026, 17개 영화제)
+// 영화제별 수상작 데이터 (1990~2026, 18개 영화제)
 // - 영화·영화제 ID는 변경 금지(Supabase watched_movies 호환). 기존 ID는 그대로 두고 새 수상작만 덧붙였다.
 // - 2025~2026: 원본 mini-apps/movie-awards/data.js (수기 정리 데이터)
 // - 2000~2024: 위키백과(한국어·영어) 수상자 목록과 위키데이터(감독·개봉연도)를 대조해 생성한 실제 수상 기록.
@@ -10,6 +10,8 @@
 //   · 영국 BAFTA: 작품상·감독상·남우주연상·여우주연상·남우조연상·여우조연상·각본상 (제53회 2000 ~ 제79회 2026)
 //   · 대종상영화제: 작품상·감독상·남우주연상·여우주연상·남우조연상·여우조연상·신인감독상·각본상 (2000~2023, 2024~2026 미개최)
 //   · 부산국제영화제: 대상·뉴 커런츠상·뉴 커런츠 특별언급·김지석상·심사위원특별상·감독상·남우주연상·FIPRESCI상·NETPAC상
+//   · 로카르노 국제영화제(2026-12-23 추가, 43~79회=1990~2026 · 2020년 73회 특별판 제외): 황금표범상·심사위원특별상·감독상·남우주연상·여우주연상·연기상·심사위원 특별언급 (1990년대는 은표범상·동표범상·동표범상 연기상, 1997년 관객상)
+//     · 로카르노 데이터 출처: 영문 위키백과 개별 회차 문서의 Official Awards(International/Main Competition) 절, 크레딧·포스터는 위키데이터·위키백과 문서 이미지.
 // - 1990~1999: 위키백과(한국어·영어) 수상자 목록 기반 추가. 청룡은 1990~99년 12월 개최, 대종상은 1998년 IMF로 미개최(제36회는 1999.4), 부산은 1996년 창설(제1회)부터, 부일영화상은 휴지기(1974~2007)로 없음.
 //   · 아카데미·골든글로브·BAFTA에는 장편애니메이션상 수상작을 추가했다(아카데미 2001~, 골든글로브·BAFTA 2006~ / 이미 수상 목록에 있는 작품은 awards에 항목만 덧붙임).
 // - 포스터: public/posters/ 로컬 JPEG. 2025~2026 주요 작품은 가로 400px, 그 외 200~320px JPEG.
@@ -42,7 +44,8 @@ export type TrophyKey =
   | "tokyo"
   | "jiff"
   | "bifan"
-  | "siff";
+  | "siff"
+  | "locarno";
 
 export type Festival = {
   id: string;
@@ -83,6 +86,7 @@ export const TROPHY_IMAGES: Record<
   jiff: { src: "/trophies/jiff.png", alt: "전주 트로피" },
   bifan: { src: "/trophies/bifan.png", alt: "부천 트로피" },
   siff: { src: "/trophies/siff.png", alt: "서울독립 트로피" },
+  locarno: { src: "/trophies/locarno.png", alt: "황금표범 트로피" },
 };
 
 export const FESTIVALS: Festival[] = [
@@ -17469,8 +17473,8 @@ export const FESTIVALS: Festival[] = [
       },
       {
         "id": "the_last_black_man_in_san_francisco_2019",
-        "title": "샌프란시스코의 마지막 흑인 사나이",
-        "meta": "Joe Talbot 감독 · 2019",
+        "title": "라스트 블랙 맨 인 샌프란시스코",
+        "meta": "조 탈봇 감독 · 2019",
         "awards": "감독상",
         "poster": "posters/the_last_black_man_in_san_francisco_2019.jpg"
       },
@@ -23562,6 +23566,1767 @@ export const FESTIVALS: Festival[] = [
         "meta": "김면우 감독 · 2026",
         "awards": "관객상",
         "poster": ""
+      }
+    ]
+  },
+  {
+    "id": "locarno-90",
+    "title": "90 로카르노 국제영화제",
+    "subtitle": "제43회 로카르노 국제영화제 · 1990.08",
+    "shortTitle": "43회 로카르노 국제영화제",
+    "date": "1990.08",
+    "year": 1990,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "accidental_waltz_1990",
+        "title": "Accidental Waltz",
+        "meta": "스베틀라나 프로슈리나 감독 · 1990",
+        "awards": "황금표범상",
+        "poster": "posters/accidental_waltz_1990.jpg"
+      },
+      {
+        "id": "the_reflecting_skin_1990",
+        "title": "The Reflecting Skin",
+        "meta": "필립 리들리 감독 · 1990",
+        "awards": "은표범상",
+        "poster": "posters/the_reflecting_skin_1990.jpg"
+      },
+      {
+        "id": "metropolitan_1990",
+        "title": "Metropolitan",
+        "meta": "위트 스틸만 감독 · 1990",
+        "awards": "은표범상",
+        "poster": "posters/metropolitan_1990.jpg"
+      },
+      {
+        "id": "journey_of_hope_1990",
+        "title": "희망의 여행",
+        "meta": "Xavier Koller 감독 · 1990",
+        "awards": "동표범상",
+        "poster": "posters/journey_of_hope_1990.jpg"
+      },
+      {
+        "id": "twilight_1990",
+        "title": "Twilight",
+        "meta": "György Fehér 감독 · 1990",
+        "awards": "동표범상",
+        "poster": "posters/twilight_1990.jpg"
+      },
+      {
+        "id": "hush_a_bye_baby_1990",
+        "title": "Hush-a-Bye Baby",
+        "meta": "Margo Harkin 감독 · 1990",
+        "awards": "동표범상 연기상(Emer McCourt)",
+        "poster": "posters/hush_a_bye_baby_1990.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-91",
+    "title": "91 로카르노 국제영화제",
+    "subtitle": "제44회 로카르노 국제영화제 · 1991.08",
+    "shortTitle": "44회 로카르노 국제영화제",
+    "date": "1991.08",
+    "year": 1991,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "johnny_suede_1991",
+        "title": "Johnny Suede",
+        "meta": "톰 디실로 감독 · 1991",
+        "awards": "황금표범상",
+        "poster": "posters/johnny_suede_1991.jpg"
+      },
+      {
+        "id": "cloud_paradise_1990",
+        "title": "Cloud-Paradise",
+        "meta": "Nikolay Dostal 감독 · 1990",
+        "awards": "은표범상",
+        "poster": "posters/cloud_paradise_1990.jpg"
+      },
+      {
+        "id": "h_1990",
+        "title": "H",
+        "meta": "Darrell Wasyk 감독 · 1990",
+        "awards": "동표범상",
+        "poster": "posters/h_1990.jpg"
+      },
+      {
+        "id": "cheb_1991",
+        "title": "Cheb",
+        "meta": "라쉬드 부샤렙 감독 · 1991",
+        "awards": "동표범상",
+        "poster": "posters/cheb_1991.jpg"
+      },
+      {
+        "id": "the_dove_s_lost_necklace_1991",
+        "title": "The Dove's Lost Necklace",
+        "meta": "Nacer Khemir 감독 · 1991",
+        "awards": "동표범상",
+        "poster": "posters/the_dove_s_lost_necklace_1991.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-92",
+    "title": "92 로카르노 국제영화제",
+    "subtitle": "제45회 로카르노 국제영화제 · 1992.08",
+    "shortTitle": "45회 로카르노 국제영화제",
+    "date": "1992.08",
+    "year": 1992,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "autumn_moon_1992",
+        "title": "Autumn Moon",
+        "meta": "클라라 로 감독 · 1992",
+        "awards": "황금표범상",
+        "poster": "posters/autumn_moon_1992.jpg"
+      },
+      {
+        "id": "kairat_1992",
+        "title": "Kairat",
+        "meta": "Darezhan Omirbaev 감독 · 1992",
+        "awards": "은표범상",
+        "poster": "posters/kairat_1992.jpg"
+      },
+      {
+        "id": "die_terroristen_1992",
+        "title": "Die Terroristen",
+        "meta": "Philip Gröning 감독 · 1992",
+        "awards": "동표범상",
+        "poster": "posters/die_terroristen_1992.jpg"
+      },
+      {
+        "id": "eddie_king_1992",
+        "title": "Eddie King",
+        "meta": "Gidi Dar 감독 · 1992",
+        "awards": "동표범상",
+        "poster": "posters/eddie_king_1992.jpg"
+      },
+      {
+        "id": "holozan_1992",
+        "title": "Holozän",
+        "meta": "Heinz Bütler, Manfred Eicher 감독 · 1992",
+        "awards": "동표범상",
+        "poster": "posters/holozan_1992.jpg"
+      },
+      {
+        "id": "quartier_mozart_1992",
+        "title": "Quartier Mozart",
+        "meta": "장피에르 베콜로 감독 · 1992",
+        "awards": "심사위원특별상",
+        "poster": "posters/quartier_mozart_1992.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-93",
+    "title": "93 로카르노 국제영화제",
+    "subtitle": "제46회 로카르노 국제영화제 · 1993.08",
+    "shortTitle": "46회 로카르노 국제영화제",
+    "date": "1993.08",
+    "year": 1993,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "the_place_on_the_tricorne_1993",
+        "title": "The Place on the Tricorne",
+        "meta": "Yermek Shinarbayev 감독 · 1993",
+        "awards": "황금표범상",
+        "poster": ""
+      },
+      {
+        "id": "zghvardze_1993",
+        "title": "Zghvardze",
+        "meta": "Dito Tsintsadze 감독 · 1993",
+        "awards": "은표범상",
+        "poster": "posters/zghvardze_1993.jpg"
+      },
+      {
+        "id": "travolta_and_me_1994",
+        "title": "Travolta and Me",
+        "meta": "Patricia Mazuy 감독 · 1994",
+        "awards": "동표범상",
+        "poster": "posters/travolta_and_me_1994.jpg"
+      },
+      {
+        "id": "kaspar_hauser_1993",
+        "title": "Kaspar Hauser",
+        "meta": "Peter Sehr 감독 · 1993",
+        "awards": "동표범상 연기상(André Eisermann)",
+        "poster": "posters/kaspar_hauser_1993.jpg"
+      },
+      {
+        "id": "love_hurts_1993",
+        "title": "Love Hurts",
+        "meta": "마이케 드 용 감독 · 1993",
+        "awards": "심사위원특별상",
+        "poster": "posters/love_hurts_1993.jpg"
+      },
+      {
+        "id": "beijing_bastards_1993",
+        "title": "Beijing Bastards",
+        "meta": "장위안 감독 · 1993",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/beijing_bastards_1993.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-94",
+    "title": "94 로카르노 국제영화제",
+    "subtitle": "제47회 로카르노 국제영화제 · 1994.08",
+    "shortTitle": "47회 로카르노 국제영화제",
+    "date": "1994.08",
+    "year": 1994,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "khomreh_1992",
+        "title": "Khomreh",
+        "meta": "Ebrahim Forouzesh 감독 · 1992",
+        "awards": "황금표범상",
+        "poster": "posters/khomreh_1992.jpg"
+      },
+      {
+        "id": "the_abadanis_1992",
+        "title": "The Abadanis",
+        "meta": "Kyanoush Ayari 감독 · 1992",
+        "awards": "은표범상",
+        "poster": "posters/the_abadanis_1992.jpg"
+      },
+      {
+        "id": "rosine_1994",
+        "title": "Rosine",
+        "meta": "Lisa Fässler 감독 · 1994",
+        "awards": "동표범상",
+        "poster": "posters/rosine_1994.jpg"
+      },
+      {
+        "id": "nobody_loves_me_1994",
+        "title": "Nobody Loves Me",
+        "meta": "마리옹 베르누 감독 · 1994",
+        "awards": "동표범상 연기상(Bulle Ogier 외)",
+        "poster": "posters/nobody_loves_me_1994.jpg"
+      },
+      {
+        "id": "ermo_1995",
+        "title": "Ermo",
+        "meta": "저우샤오원 감독 · 1995",
+        "awards": "심사위원특별상",
+        "poster": "posters/ermo_1995.jpg"
+      },
+      {
+        "id": "emmene_moi_1994",
+        "title": "Emmène-moi",
+        "meta": "Michel Spinosa 감독 · 1994",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/emmene_moi_1994.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-95",
+    "title": "95 로카르노 국제영화제",
+    "subtitle": "제48회 로카르노 국제영화제 · 1995.08",
+    "shortTitle": "48회 로카르노 국제영화제",
+    "date": "1995.08",
+    "year": 1995,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "rai_1995",
+        "title": "Raï",
+        "meta": "Thomas Gilou 감독 · 1995",
+        "awards": "황금표범상",
+        "poster": "posters/rai_1995.jpg"
+      },
+      {
+        "id": "panther_1995",
+        "title": "Panther",
+        "meta": "마리오 밴 피블스 감독 · 1995",
+        "awards": "은표범상",
+        "poster": "posters/panther_1995.jpg"
+      },
+      {
+        "id": "the_blue_veiled_1995",
+        "title": "The Blue-Veiled",
+        "meta": "라흐샨 바니 에테마드 감독 · 1995",
+        "awards": "동표범상",
+        "poster": "posters/the_blue_veiled_1995.jpg"
+      },
+      {
+        "id": "goodbye_1995",
+        "title": "Goodbye",
+        "meta": "Heddy Honigmann 감독 · 1995",
+        "awards": "동표범상 연기상(Johanna Ter Steege)",
+        "poster": "posters/goodbye_1995.jpg"
+      },
+      {
+        "id": "guimba_the_tyrant_1995",
+        "title": "Guimba the Tyrant",
+        "meta": "Cheick Oumar Sissoko 감독 · 1995",
+        "awards": "심사위원특별상",
+        "poster": "posters/guimba_the_tyrant_1995.jpg"
+      },
+      {
+        "id": "institute_benjamenta_1995",
+        "title": "Institute Benjamenta",
+        "meta": "Quay Brothers 감독 · 1995",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/institute_benjamenta_1995.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-96",
+    "title": "96 로카르노 국제영화제",
+    "subtitle": "제49회 로카르노 국제영화제 · 1996.08",
+    "shortTitle": "49회 로카르노 국제영화제",
+    "date": "1996.08",
+    "year": 1996,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "nenette_and_boni_1996",
+        "title": "Nenette and Boni",
+        "meta": "클레르 드니 감독 · 1996",
+        "awards": "황금표범상",
+        "poster": "posters/nenette_and_boni_1996.jpg"
+      },
+      {
+        "id": "floating_life_1996",
+        "title": "Floating Life",
+        "meta": "클라라 로 감독 · 1996",
+        "awards": "은표범상",
+        "poster": "posters/floating_life_1996.jpg"
+      },
+      {
+        "id": "marian_1996",
+        "title": "Marian",
+        "meta": "Petr Václav 감독 · 1996",
+        "awards": "은표범상",
+        "poster": "posters/marian_1996.jpg"
+      },
+      {
+        "id": "afarit_el_asphalt_1996",
+        "title": "Afarit el-asphalt",
+        "meta": "Oussama Fawzi 감독 · 1996",
+        "awards": "심사위원특별상",
+        "poster": "posters/afarit_el_asphalt_1996.jpg"
+      },
+      {
+        "id": "a_moment_of_innocence_1996",
+        "title": "순수의 순간",
+        "meta": "모흐센 마흐말바프 감독 · 1996",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/a_moment_of_innocence_1996.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-97",
+    "title": "97 로카르노 국제영화제",
+    "subtitle": "제50회 로카르노 국제영화제 · 1997.08",
+    "shortTitle": "50회 로카르노 국제영화제",
+    "date": "1997.08",
+    "year": 1997,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "the_mirror_1997",
+        "title": "The Mirror",
+        "meta": "자파르 파나히 감독 · 1997",
+        "awards": "황금표범상",
+        "poster": "posters/the_mirror_1997.jpg"
+      },
+      {
+        "id": "the_crazy_stranger_1997",
+        "title": "가쵸 딜로",
+        "meta": "토니 가틀리프 감독 · 1997",
+        "awards": "은표범상",
+        "poster": "posters/the_crazy_stranger_1997.jpg"
+      },
+      {
+        "id": "fools_1997",
+        "title": "Fools",
+        "meta": "Ramadan Suleman 감독 · 1997",
+        "awards": "은표범상",
+        "poster": "posters/fools_1997.jpg"
+      },
+      {
+        "id": "we_all_fall_down_1997",
+        "title": "We All Fall Down",
+        "meta": "Davide Ferrario 감독 · 1997",
+        "awards": "동표범상 연기상(Valerio Mastandrea)",
+        "poster": "posters/we_all_fall_down_1997.jpg"
+      },
+      {
+        "id": "made_in_hong_kong_1997",
+        "title": "메이드 인 홍콩",
+        "meta": "찬궈 감독 · 1997",
+        "awards": "심사위원특별상",
+        "poster": "posters/made_in_hong_kong_1997.jpg"
+      },
+      {
+        "id": "the_full_monty_1997",
+        "title": "풀 몬티",
+        "meta": "Peter Cattaneo 감독 · 1997",
+        "awards": "관객상",
+        "poster": "posters/the_full_monty_1997.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-98",
+    "title": "98 로카르노 국제영화제",
+    "subtitle": "제51회 로카르노 국제영화제 · 1998.08",
+    "shortTitle": "51회 로카르노 국제영화제",
+    "date": "1998.08",
+    "year": 1998,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "mr_zhao_1998",
+        "title": "Mr. Zhao",
+        "meta": "뤼웨 감독 · 1998",
+        "awards": "황금표범상",
+        "poster": "posters/mr_zhao_1998.jpg"
+      },
+      {
+        "id": "dance_of_dust_1998",
+        "title": "Dance of Dust",
+        "meta": "Abolfazl Jalili 감독 · 1998",
+        "awards": "은표범상",
+        "poster": "posters/dance_of_dust_1998.jpg"
+      },
+      {
+        "id": "beshkempir_1998",
+        "title": "Beshkempir",
+        "meta": "Aktan Abdykalykov 감독 · 1998",
+        "awards": "은표범상",
+        "poster": "posters/beshkempir_1998.jpg"
+      },
+      {
+        "id": "hors_jeu_1999",
+        "title": "Hors jeu",
+        "meta": "카림 드리디 감독 · 1999",
+        "awards": "동표범상 연기상(Rossy De Palma)",
+        "poster": "posters/hors_jeu_1999.jpg"
+      },
+      {
+        "id": "short_sharp_shock_1998",
+        "title": "Short Sharp Shock",
+        "meta": "파티흐 아킨 감독 · 1998",
+        "awards": "동표범상 연기상(Adam Bousdoukos 외)",
+        "poster": "posters/short_sharp_shock_1998.jpg"
+      },
+      {
+        "id": "time_of_a_dancer_1998",
+        "title": "Time of a Dancer",
+        "meta": "Vadim Abdrashitov 감독 · 1998",
+        "awards": "심사위원특별상",
+        "poster": "posters/time_of_a_dancer_1998.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-99",
+    "title": "99 로카르노 국제영화제",
+    "subtitle": "제52회 로카르노 국제영화제 · 1999.08",
+    "shortTitle": "52회 로카르노 국제영화제",
+    "date": "1999.08",
+    "year": 1999,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "skin_of_man_heart_of_beast_1999",
+        "title": "Skin of Man, Heart of Beast",
+        "meta": "Hélène Angel 감독 · 1999",
+        "awards": "황금표범상",
+        "poster": "posters/skin_of_man_heart_of_beast_1999.jpg"
+      },
+      {
+        "id": "barak_1999",
+        "title": "Barak",
+        "meta": "Valerij Ogorodnikov 감독 · 1999",
+        "awards": "은표범상",
+        "poster": "posters/barak_1999.jpg"
+      },
+      {
+        "id": "life_doesn_t_scare_me_1999",
+        "title": "Life Doesn't Scare Me",
+        "meta": "노에미 르보브스키 감독 · 1999",
+        "awards": "은표범상",
+        "poster": "posters/life_doesn_t_scare_me_1999.jpg"
+      },
+      {
+        "id": "madeleine_1999",
+        "title": "Madeleine",
+        "meta": "Laurent Bouhnik 감독 · 1999",
+        "awards": "동표범상 연기상(Vera Briole)",
+        "poster": "posters/madeleine_1999.jpg"
+      },
+      {
+        "id": "el_madina_1999",
+        "title": "El Madina",
+        "meta": "Yousry Nasrallah 감독 · 1999",
+        "awards": "심사위원특별상",
+        "poster": "posters/el_madina_1999.jpg"
+      },
+      {
+        "id": "the_miracle_of_p_tinto_1998",
+        "title": "The Miracle of P. Tinto",
+        "meta": "Javier Fesser 감독 · 1998",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/the_miracle_of_p_tinto_1998.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-00",
+    "title": "00 로카르노 국제영화제",
+    "subtitle": "제53회 로카르노 국제영화제 · 2000.08",
+    "shortTitle": "53회 로카르노 국제영화제",
+    "date": "2000.08",
+    "year": 2000,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "father_2000",
+        "title": "Father",
+        "meta": "왕숴 감독 · 2000",
+        "awards": "황금표범상",
+        "poster": "posters/father_2000.jpg"
+      },
+      {
+        "id": "little_cheung_1999",
+        "title": "Little Cheung",
+        "meta": "찬궈 감독 · 1999",
+        "awards": "은표범상",
+        "poster": "posters/little_cheung_1999.jpg"
+      },
+      {
+        "id": "manila_2000",
+        "title": "Manila",
+        "meta": "Romuald Karmakar 감독 · 2000",
+        "awards": "은표범상",
+        "poster": "posters/manila_2000.jpg"
+      },
+      {
+        "id": "l_amour_l_argent_l_amour_2000",
+        "title": "L'amour, l'argent, l'amour",
+        "meta": "필립 그로닝 감독 · 2000",
+        "awards": "동표범상 연기상(Sabine Timoteo)",
+        "poster": "posters/l_amour_l_argent_l_amour_2000.jpg"
+      },
+      {
+        "id": "gostanza_da_libbiano_2000",
+        "title": "Gostanza da Libbiano",
+        "meta": "Paolo Benvenuti 감독 · 2000",
+        "awards": "심사위원특별상",
+        "poster": "posters/gostanza_da_libbiano_2000.jpg"
+      },
+      {
+        "id": "in_vanda_s_room_2000",
+        "title": "In Vanda's Room",
+        "meta": "페드루 코스타 감독 · 2000",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/in_vanda_s_room_2000.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-01",
+    "title": "01 로카르노 국제영화제",
+    "subtitle": "제54회 로카르노 국제영화제 · 2001.08",
+    "shortTitle": "54회 로카르노 국제영화제",
+    "date": "2001.08",
+    "year": 2001,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "off_to_the_revolution_by_a_2cv_2001",
+        "title": "Off to the Revolution by a 2CV",
+        "meta": "Maurizio Sciarra 감독 · 2001",
+        "awards": "황금표범상",
+        "poster": "posters/off_to_the_revolution_by_a_2cv_2001.jpg"
+      },
+      {
+        "id": "love_the_hard_way_2001",
+        "title": "Love the Hard Way",
+        "meta": "Peter Sehr 감독 · 2001",
+        "awards": "은표범상",
+        "poster": "posters/love_the_hard_way_2001.jpg"
+      },
+      {
+        "id": "as_a_man_2001",
+        "title": "As a Man",
+        "meta": "Alain Gomis 감독 · 2001",
+        "awards": "은표범상",
+        "poster": "posters/as_a_man_2001.jpg"
+      },
+      {
+        "id": "nabi_2001",
+        "title": "나비",
+        "meta": "문승욱 감독 · 2001",
+        "awards": "동표범상 연기상(김호정)",
+        "poster": "posters/nabi_2001.jpg"
+      },
+      {
+        "id": "delbaran_2001",
+        "title": "Delbaran",
+        "meta": "Abolfazl Jalili 감독 · 2001",
+        "awards": "심사위원특별상",
+        "poster": "posters/delbaran_2001.jpg"
+      },
+      {
+        "id": "baby_boy_2001",
+        "title": "Baby Boy",
+        "meta": "존 싱글턴 감독 · 2001",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/baby_boy_2001.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-02",
+    "title": "02 로카르노 국제영화제",
+    "subtitle": "제55회 로카르노 국제영화제 · 2002.08",
+    "shortTitle": "55회 로카르노 국제영화제",
+    "date": "2002.08",
+    "year": 2002,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "the_longing_2002",
+        "title": "The Longing",
+        "meta": "Iain Dilthey 감독 · 2002",
+        "awards": "황금표범상",
+        "poster": "posters/the_longing_2002.jpg"
+      },
+      {
+        "id": "suddenly_2002",
+        "title": "Suddenly",
+        "meta": "Diego Lerman 감독 · 2002",
+        "awards": "은표범상",
+        "poster": "posters/suddenly_2002.jpg"
+      },
+      {
+        "id": "pleasant_days_2002",
+        "title": "Pleasant Days",
+        "meta": "문드루초 코르넬 감독 · 2002",
+        "awards": "은표범상",
+        "poster": "posters/pleasant_days_2002.jpg"
+      },
+      {
+        "id": "i_m_taraneh_15_2002",
+        "title": "I'm Taraneh, 15",
+        "meta": "Rasul Sadr-Ameli 감독 · 2002",
+        "awards": "심사위원특별상 · 여우주연상(Taraneh Alidoosti)",
+        "poster": "posters/i_m_taraneh_15_2002.jpg"
+      },
+      {
+        "id": "hard_goodbyes_my_father_2002",
+        "title": "Hard Goodbyes: My Father",
+        "meta": "Penny Panayotopoulou 감독 · 2002",
+        "awards": "남우주연상(Giorgos Karayannis)",
+        "poster": "posters/hard_goodbyes_my_father_2002.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-03",
+    "title": "03 로카르노 국제영화제",
+    "subtitle": "제56회 로카르노 국제영화제 · 2003.08",
+    "shortTitle": "56회 로카르노 국제영화제",
+    "date": "2003.08",
+    "year": 2003,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "khamosh_pani_2003",
+        "title": "Khamosh Pani",
+        "meta": "사비하 수마르 감독 · 2003",
+        "awards": "황금표범상",
+        "poster": "posters/khamosh_pani_2003.jpg"
+      },
+      {
+        "id": "thirteen_2003",
+        "title": "13살의 반란",
+        "meta": "캐서린 하드윅 감독 · 2003",
+        "awards": "은표범상",
+        "poster": "posters/thirteen_2003.jpg"
+      },
+      {
+        "id": "fuse_2003",
+        "title": "퓨즈",
+        "meta": "Pjer Žalica 감독 · 2003",
+        "awards": "은표범상",
+        "poster": "posters/fuse_2003.jpg"
+      },
+      {
+        "id": "maria_2003",
+        "title": "Maria",
+        "meta": "Călin Peter Netzer 감독 · 2003",
+        "awards": "심사위원특별상 · 남우주연상(Serban Ionescu) · 여우주연상(Diana Dumbrava)",
+        "poster": "posters/maria_2003.jpg"
+      },
+      {
+        "id": "onna_rihatsushi_no_koi_2003",
+        "title": "Onna Rihatsushi no Koi",
+        "meta": "Masahiro Kobayashi 감독 · 2003",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/onna_rihatsushi_no_koi_2003.jpg"
+      },
+      {
+        "id": "danehaye_rize_barf_2003",
+        "title": "Danehaye Rize Barf",
+        "meta": "Alireza Amini 감독 · 2003",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/danehaye_rize_barf_2003.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-04",
+    "title": "04 로카르노 국제영화제",
+    "subtitle": "제57회 로카르노 국제영화제 · 2004.08",
+    "shortTitle": "57회 로카르노 국제영화제",
+    "date": "2004.08",
+    "year": 2004,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "private_2004",
+        "title": "프라이빗",
+        "meta": "사베리오 코스탄조 감독 · 2004",
+        "awards": "황금표범상 · 남우주연상(Mohammad Bakri)",
+        "poster": "posters/private_2004.jpg"
+      },
+      {
+        "id": "dastan_natamam_2004",
+        "title": "Dastan Natamam",
+        "meta": "Hassan Yektapanah 감독 · 2004",
+        "awards": "은표범상",
+        "poster": "posters/dastan_natamam_2004.jpg"
+      },
+      {
+        "id": "en_garde_2004",
+        "title": "En Garde",
+        "meta": "Ayşe Polat 감독 · 2004",
+        "awards": "은표범상 · 여우주연상(Pinar Erincin, Maria Kwiatkowsky)",
+        "poster": "posters/en_garde_2004.jpg"
+      },
+      {
+        "id": "tony_takitani_2004",
+        "title": "토니 타키타니",
+        "meta": "이치카와 준 감독 · 2004",
+        "awards": "심사위원특별상",
+        "poster": "posters/tony_takitani_2004.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-05",
+    "title": "05 로카르노 국제영화제",
+    "subtitle": "제58회 로카르노 국제영화제 · 2005.08",
+    "shortTitle": "58회 로카르노 국제영화제",
+    "date": "2005.08",
+    "year": 2005,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "nine_lives_2005",
+        "title": "나인 라이브즈",
+        "meta": "로드리고 가르시아 감독 · 2005",
+        "awards": "황금표범상 · 여우주연상(Robin Wright, Glenn Close 외)",
+        "poster": "posters/nine_lives_2005.jpg"
+      },
+      {
+        "id": "fratricide_2005",
+        "title": "Fratricide",
+        "meta": "Yılmaz Arslan 감독 · 2005",
+        "awards": "은표범상",
+        "poster": "posters/fratricide_2005.jpg"
+      },
+      {
+        "id": "3_degrees_colder_2005",
+        "title": "3 Degrees Colder",
+        "meta": "플로리안 호프마이스터 감독 · 2005",
+        "awards": "은표범상",
+        "poster": "posters/3_degrees_colder_2005.jpg"
+      },
+      {
+        "id": "the_novena_2005",
+        "title": "The Novena",
+        "meta": "Bernard Émond 감독 · 2005",
+        "awards": "남우주연상(Patrick Drolet)",
+        "poster": "posters/the_novena_2005.jpg"
+      },
+      {
+        "id": "a_perfect_couple_2005",
+        "title": "퍼펙트 커플",
+        "meta": "스와 노부히로 감독 · 2005",
+        "awards": "심사위원특별상",
+        "poster": "posters/a_perfect_couple_2005.jpg"
+      },
+      {
+        "id": "the_piano_tuner_of_earthquakes_2005",
+        "title": "The Piano Tuner of Earthquakes",
+        "meta": "Quay Brothers 감독 · 2005",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/the_piano_tuner_of_earthquakes_2005.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-06",
+    "title": "06 로카르노 국제영화제",
+    "subtitle": "제59회 로카르노 국제영화제 · 2006.08",
+    "shortTitle": "59회 로카르노 국제영화제",
+    "date": "2006.08",
+    "year": 2006,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "das_fraulein_2006",
+        "title": "Das Fräulein",
+        "meta": "Andrea Štaka 감독 · 2006",
+        "awards": "황금표범상",
+        "poster": "posters/das_fraulein_2006.jpg"
+      },
+      {
+        "id": "half_nelson_2006",
+        "title": "하프 넬슨",
+        "meta": "라이언 플렉 감독 · 2006",
+        "awards": "심사위원특별상",
+        "poster": "posters/half_nelson_2006.jpg"
+      },
+      {
+        "id": "stephanie_daley_2006",
+        "title": "Stephanie Daley",
+        "meta": "Hilary Brougher 감독 · 2006",
+        "awards": "여우주연상(Amber Tamblyn)",
+        "poster": "posters/stephanie_daley_2006.jpg"
+      },
+      {
+        "id": "the_man_from_the_embassy_2006",
+        "title": "The Man from the Embassy",
+        "meta": "디토 친차체 감독 · 2006",
+        "awards": "남우주연상(Burghart Klaußner)",
+        "poster": "posters/the_man_from_the_embassy_2006.jpg"
+      },
+      {
+        "id": "le_dernier_des_fous_2006",
+        "title": "Le Dernier des fous",
+        "meta": "Laurent Achard 감독 · 2006",
+        "awards": "감독상",
+        "poster": "posters/le_dernier_des_fous_2006.jpg"
+      },
+      {
+        "id": "defteri_fisi_2006",
+        "title": "Defteri Fisi",
+        "meta": "Vardis Marinakis 감독 · 2006",
+        "awards": "심사위원 특별언급",
+        "poster": ""
+      }
+    ]
+  },
+  {
+    "id": "locarno-07",
+    "title": "07 로카르노 국제영화제",
+    "subtitle": "제60회 로카르노 국제영화제 · 2007.08",
+    "shortTitle": "60회 로카르노 국제영화제",
+    "date": "2007.08",
+    "year": 2007,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "the_rebirth_2007",
+        "title": "The Rebirth",
+        "meta": "코바야시 마사히로 감독 · 2007",
+        "awards": "황금표범상",
+        "poster": "posters/the_rebirth_2007.jpg"
+      },
+      {
+        "id": "memories_2007",
+        "title": "Memories",
+        "meta": "Eugène Green, Pedro Costa 감독 · 2007",
+        "awards": "심사위원특별상",
+        "poster": ""
+      },
+      {
+        "id": "the_best_of_me_2007",
+        "title": "The Best of Me",
+        "meta": "Roser Aguilar 감독 · 2007",
+        "awards": "여우주연상(Marian Álvarez)",
+        "poster": "posters/the_best_of_me_2007.jpg"
+      },
+      {
+        "id": "beneath_the_rooftops_of_paris_2007",
+        "title": "Beneath the Rooftops of Paris",
+        "meta": "이네 살림 감독 · 2007",
+        "awards": "남우주연상(Michel Piccoli)",
+        "poster": "posters/beneath_the_rooftops_of_paris_2007.jpg"
+      },
+      {
+        "id": "captain_ahab_2007",
+        "title": "Captain Ahab",
+        "meta": "Philippe Ramos 감독 · 2007",
+        "awards": "감독상",
+        "poster": "posters/captain_ahab_2007.jpg"
+      },
+      {
+        "id": "boys_of_tomorrow_2006",
+        "title": "우리에게 내일은 없다",
+        "meta": "Noh Dong-seok 감독 · 2006",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/boys_of_tomorrow_2006.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-08",
+    "title": "08 로카르노 국제영화제",
+    "subtitle": "제61회 로카르노 국제영화제 · 2008.08",
+    "shortTitle": "61회 로카르노 국제영화제",
+    "date": "2008.08",
+    "year": 2008,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "parque_via_2008",
+        "title": "Parque via",
+        "meta": "Enrique Rivero 감독 · 2008",
+        "awards": "황금표범상",
+        "poster": "posters/parque_via_2008.jpg"
+      },
+      {
+        "id": "black_sea_2008",
+        "title": "Black Sea",
+        "meta": "Federico Bondi 감독 · 2008",
+        "awards": "여우주연상(Ilaria Occhini)",
+        "poster": "posters/black_sea_2008.jpg"
+      },
+      {
+        "id": "the_market_2008",
+        "title": "The Market",
+        "meta": "Ben Hopkins 감독 · 2008",
+        "awards": "남우주연상(Tayanc Ayaydin)",
+        "poster": "posters/the_market_2008.jpg"
+      },
+      {
+        "id": "all_that_she_wants_2008",
+        "title": "All That She Wants",
+        "meta": "Denis Côté 감독 · 2008",
+        "awards": "감독상",
+        "poster": "posters/all_that_she_wants_2008.jpg"
+      },
+      {
+        "id": "33_scenes_from_life_2008",
+        "title": "33 Scenes from Life",
+        "meta": "마우고자타 슈모프스카 감독 · 2008",
+        "awards": "심사위원특별상",
+        "poster": "posters/33_scenes_from_life_2008.jpg"
+      },
+      {
+        "id": "natsul_2008",
+        "title": "낮술",
+        "meta": "노영석 감독 · 2008",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/natsul_2008.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-09",
+    "title": "09 로카르노 국제영화제",
+    "subtitle": "제62회 로카르노 국제영화제 · 2009.08",
+    "shortTitle": "62회 로카르노 국제영화제",
+    "date": "2009.08",
+    "year": 2009,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "she_a_chinese_2009",
+        "title": "She, a Chinese",
+        "meta": "궈샤오루 감독 · 2009",
+        "awards": "황금표범상",
+        "poster": "posters/she_a_chinese_2009.jpg"
+      },
+      {
+        "id": "nothing_personal_2009",
+        "title": "낫씽 퍼스널",
+        "meta": "우르슐라 안토니아크 감독 · 2009",
+        "awards": "여우주연상(Lotte Verbeek)",
+        "poster": "posters/nothing_personal_2009.jpg"
+      },
+      {
+        "id": "plato_s_academy_2009",
+        "title": "Plato's Academy",
+        "meta": "Filippos Tsitos 감독 · 2009",
+        "awards": "남우주연상(Antonis Kafetzopoulos)",
+        "poster": "posters/plato_s_academy_2009.jpg"
+      },
+      {
+        "id": "buben_baraban_2009",
+        "title": "Buben, baraban",
+        "meta": "Alexei Mizgiryov 감독 · 2009",
+        "awards": "심사위원특별상 · 감독상",
+        "poster": "posters/buben_baraban_2009.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-10",
+    "title": "10 로카르노 국제영화제",
+    "subtitle": "제63회 로카르노 국제영화제 · 2010.08",
+    "shortTitle": "63회 로카르노 국제영화제",
+    "date": "2010.08",
+    "year": 2010,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "winter_vacation_2010",
+        "title": "Winter Vacation",
+        "meta": "Hongqi Li 감독 · 2010",
+        "awards": "황금표범상",
+        "poster": "posters/winter_vacation_2010.jpg"
+      },
+      {
+        "id": "white_white_world_2010",
+        "title": "White White World",
+        "meta": "올레그 노브코비치 감독 · 2010",
+        "awards": "여우주연상(Jasna Đuričić)",
+        "poster": "posters/white_white_world_2010.jpg"
+      },
+      {
+        "id": "curling_2010",
+        "title": "Curling",
+        "meta": "Denis Côté 감독 · 2010",
+        "awards": "남우주연상(Emmanuel Bilodeau) · 감독상",
+        "poster": "posters/curling_2010.jpg"
+      },
+      {
+        "id": "morgen_2010",
+        "title": "Morgen",
+        "meta": "Marian Crișan 감독 · 2010",
+        "awards": "심사위원특별상",
+        "poster": "posters/morgen_2010.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-11",
+    "title": "11 로카르노 국제영화제",
+    "subtitle": "제64회 로카르노 국제영화제 · 2011.08",
+    "shortTitle": "64회 로카르노 국제영화제",
+    "date": "2011.08",
+    "year": 2011,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "back_to_stay_2011",
+        "title": "Back to Stay",
+        "meta": "Milagros Mumenthaler 감독 · 2011",
+        "awards": "황금표범상 · 여우주연상(María Canale)",
+        "poster": "posters/back_to_stay_2011.jpg"
+      },
+      {
+        "id": "tokyo_park_2011",
+        "title": "도쿄 공원",
+        "meta": "아오야마 신지 감독 · 2011",
+        "awards": "황금표범 특별상",
+        "poster": "posters/tokyo_park_2011.jpg"
+      },
+      {
+        "id": "policeman_2011",
+        "title": "Policeman",
+        "meta": "나다브 라피드 감독 · 2011",
+        "awards": "심사위원특별상",
+        "poster": "posters/policeman_2011.jpg"
+      },
+      {
+        "id": "best_intentions_2011",
+        "title": "Best Intentions",
+        "meta": "아드리안 시타루 감독 · 2011",
+        "awards": "감독상 · 남우주연상(Bogdan Dumitrache)",
+        "poster": "posters/best_intentions_2011.jpg"
+      },
+      {
+        "id": "goodbye_first_love_2011",
+        "title": "Goodbye First Love",
+        "meta": "미아 한센뢰베 감독 · 2011",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/goodbye_first_love_2011.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-12",
+    "title": "12 로카르노 국제영화제",
+    "subtitle": "제65회 로카르노 국제영화제 · 2012.08",
+    "shortTitle": "65회 로카르노 국제영화제",
+    "date": "2012.08",
+    "year": 2012,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "the_girl_from_nowhere_2012",
+        "title": "The Girl from Nowhere",
+        "meta": "장클로드 브리소 감독 · 2012",
+        "awards": "황금표범상",
+        "poster": "posters/the_girl_from_nowhere_2012.jpg"
+      },
+      {
+        "id": "somebody_up_there_likes_me_2012",
+        "title": "Somebody Up There Likes Me",
+        "meta": "Bob Byington 감독 · 2012",
+        "awards": "심사위원특별상",
+        "poster": "posters/somebody_up_there_likes_me_2012.jpg"
+      },
+      {
+        "id": "when_night_falls_2012",
+        "title": "When Night Falls",
+        "meta": "Ying Liang 감독 · 2012",
+        "awards": "감독상 · 여우주연상(An Nai)",
+        "poster": "posters/when_night_falls_2012.jpg"
+      },
+      {
+        "id": "the_shine_of_day_2012",
+        "title": "The Shine of Day",
+        "meta": "Rainer Frimmel, Tizza Covi 감독 · 2012",
+        "awards": "남우주연상(Walter Saabel)",
+        "poster": "posters/the_shine_of_day_2012.jpg"
+      },
+      {
+        "id": "the_last_time_i_saw_macao_2012",
+        "title": "The Last Time I Saw Macao",
+        "meta": "주앙 페드루 호드리게스, João Rui Guerra da Mata 감독 · 2012",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/the_last_time_i_saw_macao_2012.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-13",
+    "title": "13 로카르노 국제영화제",
+    "subtitle": "제66회 로카르노 국제영화제 · 2013.08",
+    "shortTitle": "66회 로카르노 국제영화제",
+    "date": "2013.08",
+    "year": 2013,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "story_of_my_death_2013",
+        "title": "Story of My Death",
+        "meta": "알베르트 세라 감독 · 2013",
+        "awards": "황금표범상",
+        "poster": "posters/story_of_my_death_2013.jpg"
+      },
+      {
+        "id": "what_now_remind_me_2013",
+        "title": "What Now? Remind Me",
+        "meta": "조아킹 핀투 감독 · 2013",
+        "awards": "심사위원특별상",
+        "poster": "posters/what_now_remind_me_2013.jpg"
+      },
+      {
+        "id": "our_sunhi_2013",
+        "title": "우리 선희",
+        "meta": "홍상수 감독 · 2013",
+        "awards": "감독상",
+        "poster": "posters/our_sunhi_2013.jpg"
+      },
+      {
+        "id": "short_term_12_2013",
+        "title": "숏텀 12",
+        "meta": "데스틴 대니얼 크레턴 감독 · 2013",
+        "awards": "여우주연상(Brie Larson)",
+        "poster": "posters/short_term_12_2013.jpg"
+      },
+      {
+        "id": "el_mudo_2013",
+        "title": "El Mudo",
+        "meta": "Daniel Vega Vidal, Diego Vega Vidal 감독 · 2013",
+        "awards": "남우주연상(Fernando Bacilio)",
+        "poster": "posters/el_mudo_2013.jpg"
+      },
+      {
+        "id": "tableau_noir_2013",
+        "title": "Tableau Noir",
+        "meta": "Yves Yersin 감독 · 2013",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/tableau_noir_2013.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-14",
+    "title": "14 로카르노 국제영화제",
+    "subtitle": "제67회 로카르노 국제영화제 · 2014.08",
+    "shortTitle": "67회 로카르노 국제영화제",
+    "date": "2014.08",
+    "year": 2014,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "from_what_is_before_2014",
+        "title": "From What Is Before",
+        "meta": "라브 디아스 감독 · 2014",
+        "awards": "황금표범상",
+        "poster": "posters/from_what_is_before_2014.jpg"
+      },
+      {
+        "id": "listen_up_philip_2014",
+        "title": "Listen Up Philip",
+        "meta": "알렉스 로스 페리 감독 · 2014",
+        "awards": "심사위원특별상",
+        "poster": "posters/listen_up_philip_2014.jpg"
+      },
+      {
+        "id": "horse_money_2014",
+        "title": "Horse Money",
+        "meta": "페드루 코스타 감독 · 2014",
+        "awards": "감독상",
+        "poster": "posters/horse_money_2014.jpg"
+      },
+      {
+        "id": "fidelio_2014",
+        "title": "Fidelio",
+        "meta": "Lucie Borleteau 감독 · 2014",
+        "awards": "여우주연상(Ariane Labed)",
+        "poster": "posters/fidelio_2014.jpg"
+      },
+      {
+        "id": "the_fool_2014",
+        "title": "얼간이들",
+        "meta": "유리 비코프 감독 · 2014",
+        "awards": "남우주연상(Artem Bystrov)",
+        "poster": "posters/the_fool_2014.jpg"
+      },
+      {
+        "id": "august_winds_2014",
+        "title": "August Winds",
+        "meta": "가브리엘 마스카루 감독 · 2014",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/august_winds_2014.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-15",
+    "title": "15 로카르노 국제영화제",
+    "subtitle": "제68회 로카르노 국제영화제 · 2015.08",
+    "shortTitle": "68회 로카르노 국제영화제",
+    "date": "2015.08",
+    "year": 2015,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "right_now_wrong_then_2015",
+        "title": "지금은맞고그때는틀리다",
+        "meta": "홍상수 감독 · 2015",
+        "awards": "황금표범상 · 남우주연상(정재영)",
+        "poster": "posters/right_now_wrong_then_2015.jpg"
+      },
+      {
+        "id": "tikkun_2015",
+        "title": "Tikkun",
+        "meta": "Avishai Sivan 감독 · 2015",
+        "awards": "심사위원특별상",
+        "poster": "posters/tikkun_2015.jpg"
+      },
+      {
+        "id": "cosmos_2015",
+        "title": "Cosmos",
+        "meta": "안제이 주와프스키 감독 · 2015",
+        "awards": "감독상",
+        "poster": "posters/cosmos_2015.jpg"
+      },
+      {
+        "id": "happy_hour_2015",
+        "title": "해피 아워",
+        "meta": "하마구치 류스케 감독 · 2015",
+        "awards": "여우주연상(다나카 사치에 외)",
+        "poster": "posters/happy_hour_2015.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-16",
+    "title": "16 로카르노 국제영화제",
+    "subtitle": "제69회 로카르노 국제영화제 · 2016.08",
+    "shortTitle": "69회 로카르노 국제영화제",
+    "date": "2016.08",
+    "year": 2016,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "godless_2016",
+        "title": "Godless",
+        "meta": "Ralitza Petrova 감독 · 2016",
+        "awards": "황금표범상 · 여우주연상(Irena Ivanova)",
+        "poster": "posters/godless_2016.jpg"
+      },
+      {
+        "id": "scarred_hearts_2016",
+        "title": "Scarred Hearts",
+        "meta": "라두 주데 감독 · 2016",
+        "awards": "심사위원특별상",
+        "poster": "posters/scarred_hearts_2016.jpg"
+      },
+      {
+        "id": "o_ornitologo_2016",
+        "title": "O Ornitólogo",
+        "meta": "주앙 페드루 호드리게스 감독 · 2016",
+        "awards": "감독상",
+        "poster": "posters/o_ornitologo_2016.jpg"
+      },
+      {
+        "id": "the_last_family_2016",
+        "title": "The Last Family",
+        "meta": "Jan P. Matuszyński 감독 · 2016",
+        "awards": "남우주연상(Andrzej Seweryn)",
+        "poster": "posters/the_last_family_2016.jpg"
+      },
+      {
+        "id": "mister_universo_2016",
+        "title": "Mister Universo",
+        "meta": "Tizza Covi, Rainer Frimmel 감독 · 2016",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/mister_universo_2016.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-17",
+    "title": "17 로카르노 국제영화제",
+    "subtitle": "제70회 로카르노 국제영화제 · 2017.08",
+    "shortTitle": "70회 로카르노 국제영화제",
+    "date": "2017.08",
+    "year": 2017,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "mrs_fang_2017",
+        "title": "Mrs. Fang",
+        "meta": "왕빙 감독 · 2017",
+        "awards": "황금표범상",
+        "poster": "posters/mrs_fang_2017.jpg"
+      },
+      {
+        "id": "good_manners_2017",
+        "title": "Good Manners",
+        "meta": "줄리아나 호헤스, 마르코 두트라 감독 · 2017",
+        "awards": "심사위원특별상",
+        "poster": "posters/good_manners_2017.jpg"
+      },
+      {
+        "id": "9_fingers_2017",
+        "title": "9 Fingers",
+        "meta": "F. J. Ossang 감독 · 2017",
+        "awards": "감독상",
+        "poster": "posters/9_fingers_2017.jpg"
+      },
+      {
+        "id": "madame_hyde_2017",
+        "title": "Madame Hyde",
+        "meta": "세르쥬 보종 감독 · 2017",
+        "awards": "여우주연상(Isabelle Huppert)",
+        "poster": "posters/madame_hyde_2017.jpg"
+      },
+      {
+        "id": "winter_brothers_2017",
+        "title": "Winter Brothers",
+        "meta": "흘리누르 팔메이슨 감독 · 2017",
+        "awards": "남우주연상(Elliott Crosset Hove)",
+        "poster": "posters/winter_brothers_2017.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-18",
+    "title": "18 로카르노 국제영화제",
+    "subtitle": "제71회 로카르노 국제영화제 · 2018.08",
+    "shortTitle": "71회 로카르노 국제영화제",
+    "date": "2018.08",
+    "year": 2018,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "a_land_imagined_2018",
+        "title": "환토: 상상의 땅",
+        "meta": "크리스 여 감독 · 2018",
+        "awards": "황금표범상",
+        "poster": "posters/a_land_imagined_2018.jpg"
+      },
+      {
+        "id": "m_2018",
+        "title": "M",
+        "meta": "Yolande Zauberman 감독 · 2018",
+        "awards": "심사위원특별상",
+        "poster": "posters/m_2018.jpg"
+      },
+      {
+        "id": "too_late_to_die_young_2018",
+        "title": "Too Late to Die Young",
+        "meta": "Dominga Sotomayor Castillo 감독 · 2018",
+        "awards": "감독상",
+        "poster": "posters/too_late_to_die_young_2018.jpg"
+      },
+      {
+        "id": "alice_t_2018",
+        "title": "Alice T.",
+        "meta": "Radu Muntean 감독 · 2018",
+        "awards": "여우주연상(Andra Guți)",
+        "poster": "posters/alice_t_2018.jpg"
+      },
+      {
+        "id": "hotel_by_the_river_2018",
+        "title": "강변호텔",
+        "meta": "홍상수 감독 · 2018",
+        "awards": "남우주연상(기주봉)",
+        "poster": "posters/hotel_by_the_river_2018.jpg"
+      },
+      {
+        "id": "ray_and_liz_2018",
+        "title": "Ray & Liz",
+        "meta": "Richard Billingham 감독 · 2018",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/ray_and_liz_2018.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-19",
+    "title": "19 로카르노 국제영화제",
+    "subtitle": "제72회 로카르노 국제영화제 · 2019.08",
+    "shortTitle": "72회 로카르노 국제영화제",
+    "date": "2019.08",
+    "year": 2019,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "vitalina_varela_2019",
+        "title": "Vitalina Varela",
+        "meta": "페드루 코스타 감독 · 2019",
+        "awards": "황금표범상 · 여우주연상(Vitalina Varela)",
+        "poster": "posters/vitalina_varela_2019.jpg"
+      },
+      {
+        "id": "height_of_the_wave_2019",
+        "title": "파고",
+        "meta": "박정범 감독 · 2019",
+        "awards": "심사위원특별상",
+        "poster": "posters/height_of_the_wave_2019.jpg"
+      },
+      {
+        "id": "isadora_s_children_2019",
+        "title": "Isadora's Children",
+        "meta": "Damien Manivel 감독 · 2019",
+        "awards": "감독상",
+        "poster": "posters/isadora_s_children_2019.jpg"
+      },
+      {
+        "id": "the_fever_2019",
+        "title": "The Fever",
+        "meta": "Maya Da-Rin 감독 · 2019",
+        "awards": "남우주연상(Regis Myrupu)",
+        "poster": "posters/the_fever_2019.jpg"
+      },
+      {
+        "id": "the_science_of_fictions_2019",
+        "title": "The Science of Fictions",
+        "meta": "요셉 앙기 눈 감독 · 2019",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/the_science_of_fictions_2019.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-21",
+    "title": "21 로카르노 국제영화제",
+    "subtitle": "제74회 로카르노 국제영화제 · 2021.08",
+    "shortTitle": "74회 로카르노 국제영화제",
+    "date": "2021.08",
+    "year": 2021,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "vengeance_is_mine_all_others_pay_cash_2021",
+        "title": "Vengeance Is Mine, All Others Pay Cash",
+        "meta": "Edwin 감독 · 2021",
+        "awards": "황금표범상",
+        "poster": "posters/vengeance_is_mine_all_others_pay_cash_2021.jpg"
+      },
+      {
+        "id": "a_new_old_play_2022",
+        "title": "A New Old Play",
+        "meta": "Qiu Jiongjiong 감독 · 2022",
+        "awards": "심사위원특별상",
+        "poster": "posters/a_new_old_play_2022.jpg"
+      },
+      {
+        "id": "zeros_and_ones_2021",
+        "title": "제로스 앤 원스",
+        "meta": "에이블 페라라 감독 · 2021",
+        "awards": "감독상",
+        "poster": "posters/zeros_and_ones_2021.jpg"
+      },
+      {
+        "id": "the_odd_job_men_2021",
+        "title": "The Odd-Job Men",
+        "meta": "네우스 발류스 감독 · 2021",
+        "awards": "남우주연상(Mohamed Mellali, Valero Escolar)",
+        "poster": "posters/the_odd_job_men_2021.jpg"
+      },
+      {
+        "id": "gerda_2021",
+        "title": "Gerda",
+        "meta": "Natalya Kudryashova 감독 · 2021",
+        "awards": "여우주연상(Anastasiya Krasovskaya)",
+        "poster": "posters/gerda_2021.jpg"
+      },
+      {
+        "id": "the_sacred_spirit_2021",
+        "title": "The Sacred Spirit",
+        "meta": "Chema García Ibarra 감독 · 2021",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/the_sacred_spirit_2021.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-22",
+    "title": "22 로카르노 국제영화제",
+    "subtitle": "제75회 로카르노 국제영화제 · 2022.08",
+    "shortTitle": "75회 로카르노 국제영화제",
+    "date": "2022.08",
+    "year": 2022,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "rule_34_2022",
+        "title": "Rule 34",
+        "meta": "Júlia Murat 감독 · 2022",
+        "awards": "황금표범상",
+        "poster": "posters/rule_34_2022.jpg"
+      },
+      {
+        "id": "the_adventures_of_gigi_the_law_2022",
+        "title": "The Adventures of Gigi the Law",
+        "meta": "Alessandro Comodin 감독 · 2022",
+        "awards": "심사위원특별상",
+        "poster": "posters/the_adventures_of_gigi_the_law_2022.jpg"
+      },
+      {
+        "id": "i_have_electric_dreams_2022",
+        "title": "I Have Electric Dreams",
+        "meta": "Valentina Maurel 감독 · 2022",
+        "awards": "감독상 · 남우주연상(Reinaldo Amien Gutiérrez) · 여우주연상(Daniela Marín Navarro)",
+        "poster": "posters/i_have_electric_dreams_2022.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-23",
+    "title": "23 로카르노 국제영화제",
+    "subtitle": "제76회 로카르노 국제영화제 · 2023.08",
+    "shortTitle": "76회 로카르노 국제영화제",
+    "date": "2023.08",
+    "year": 2023,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "critical_zone_2023",
+        "title": "Critical Zone",
+        "meta": "Ali Ahmadzadeh 감독 · 2023",
+        "awards": "황금표범상",
+        "poster": "posters/critical_zone_2023.jpg"
+      },
+      {
+        "id": "do_not_expect_too_much_from_the_end_of_the_world_2023",
+        "title": "Do Not Expect Too Much from the End of the World",
+        "meta": "라두 주데 감독 · 2023",
+        "awards": "심사위원특별상",
+        "poster": "posters/do_not_expect_too_much_from_the_end_of_the_world_2023.jpg"
+      },
+      {
+        "id": "stepne_2023",
+        "title": "Stepne",
+        "meta": "Maryna Vroda 감독 · 2023",
+        "awards": "감독상",
+        "poster": "posters/stepne_2023.jpg"
+      },
+      {
+        "id": "animal_2023",
+        "title": "Animal",
+        "meta": "Sofia Exarchou 감독 · 2023",
+        "awards": "연기상(Dimitra Vlagopoulou)",
+        "poster": "posters/animal_2023.jpg"
+      },
+      {
+        "id": "sweet_dreams_2023",
+        "title": "Sweet Dreams",
+        "meta": "Ena Sendijarević 감독 · 2023",
+        "awards": "연기상(Renée Soutendijk)",
+        "poster": "posters/sweet_dreams_2023.jpg"
+      },
+      {
+        "id": "obscure_night_goodbye_here_anywhere_2023",
+        "title": "Obscure Night – Goodbye Here, Anywhere",
+        "meta": "Sylvain George 감독 · 2023",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/obscure_night_goodbye_here_anywhere_2023.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-24",
+    "title": "24 로카르노 국제영화제",
+    "subtitle": "제77회 로카르노 국제영화제 · 2024.08",
+    "shortTitle": "77회 로카르노 국제영화제",
+    "date": "2024.08",
+    "year": 2024,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "toxic_2024",
+        "title": "Toxic",
+        "meta": "Saulė Bliuvaitė 감독 · 2024",
+        "awards": "황금표범상",
+        "poster": "posters/toxic_2024.jpg"
+      },
+      {
+        "id": "moon_2024",
+        "title": "Moon",
+        "meta": "Kurdwin Ayub 감독 · 2024",
+        "awards": "심사위원특별상",
+        "poster": "posters/moon_2024.jpg"
+      },
+      {
+        "id": "drowning_dry_2024",
+        "title": "Drowning Dry",
+        "meta": "Laurynas Bareiša 감독 · 2024",
+        "awards": "감독상 · 연기상(Gelminė Glemžaitė 외)",
+        "poster": "posters/drowning_dry_2024.jpg"
+      },
+      {
+        "id": "by_the_stream_2024",
+        "title": "수유천",
+        "meta": "홍상수 감독 · 2024",
+        "awards": "연기상(김민희)",
+        "poster": "posters/by_the_stream_2024.jpg"
+      },
+      {
+        "id": "youth_hard_times_2024",
+        "title": "Youth (Hard Times)",
+        "meta": "왕빙 감독 · 2024",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/youth_hard_times_2024.jpg"
+      },
+      {
+        "id": "salve_maria_2024",
+        "title": "Salve Maria",
+        "meta": "Mar Coll 감독 · 2024",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/salve_maria_2024.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-25",
+    "title": "25 로카르노 국제영화제",
+    "subtitle": "제78회 로카르노 국제영화제 · 2025.08",
+    "shortTitle": "78회 로카르노 국제영화제",
+    "date": "2025.08",
+    "year": 2025,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "two_seasons_two_strangers_2025",
+        "title": "여행과 나날",
+        "meta": "미야케 쇼 감독 · 2025",
+        "awards": "황금표범상",
+        "poster": "posters/two_seasons_two_strangers_2025.jpg"
+      },
+      {
+        "id": "white_snail_2025",
+        "title": "White Snail",
+        "meta": "Elsa Kremser, Levin Peter 감독 · 2025",
+        "awards": "심사위원특별상 · 연기상(Marya Imbro, Mikhail Senkov)",
+        "poster": "posters/white_snail_2025.jpg"
+      },
+      {
+        "id": "tales_of_the_wounded_land_2025",
+        "title": "Tales of the Wounded Land",
+        "meta": "Abbas Fahdel 감독 · 2025",
+        "awards": "감독상",
+        "poster": "posters/tales_of_the_wounded_land_2025.jpg"
+      },
+      {
+        "id": "god_will_not_help_2025",
+        "title": "God Will Not Help",
+        "meta": "Hana Jušić 감독 · 2025",
+        "awards": "연기상(Manuela Martelli, Ana Marija Veselčić)",
+        "poster": "posters/god_will_not_help_2025.jpg"
+      },
+      {
+        "id": "dry_leaf_2025",
+        "title": "Dry Leaf",
+        "meta": "Aleksandre Koberidze 감독 · 2025",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/dry_leaf_2025.jpg"
+      }
+    ]
+  },
+  {
+    "id": "locarno-26",
+    "title": "26 로카르노 국제영화제",
+    "subtitle": "제79회 로카르노 국제영화제 · 2026.08",
+    "shortTitle": "79회 로카르노 국제영화제",
+    "date": "2026.08",
+    "year": 2026,
+    "trophy": "locarno",
+    "movies": [
+      {
+        "id": "you_don_t_belong_here_2026",
+        "title": "You Don't Belong Here",
+        "meta": "Florin Șerban 감독 · 2026",
+        "awards": "황금표범상",
+        "poster": "posters/you_don_t_belong_here_2026.jpg"
+      },
+      {
+        "id": "the_riverbank_2026",
+        "title": "The Riverbank",
+        "meta": "Matheus Farias, Enock Carvalho 감독 · 2026",
+        "awards": "심사위원특별상",
+        "poster": "posters/the_riverbank_2026.jpg"
+      },
+      {
+        "id": "nowhere_to_lay_my_eyes_2026",
+        "title": "눈 둘 데가 없네",
+        "meta": "홍상수 감독 · 2026",
+        "awards": "감독상 · 연기상(김민희)",
+        "poster": "posters/nowhere_to_lay_my_eyes_2026.jpg"
+      },
+      {
+        "id": "kettice_2026",
+        "title": "Ketticè",
+        "meta": "Giovanni Tortorici 감독 · 2026",
+        "awards": "연기상(Monica Bellucci)",
+        "poster": "posters/kettice_2026.jpg"
+      },
+      {
+        "id": "nobody_s_violence_2026",
+        "title": "Nobody's Violence",
+        "meta": "Denis Côté 감독 · 2026",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/nobody_s_violence_2026.jpg"
       }
     ]
   }

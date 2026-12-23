@@ -182,7 +182,7 @@ export default async function WatchedPage() {
     .slice(0, 10)
     .map(([name, count]) => ({ name, count, href: directorHref(name) }));
 
-  // 영화제 시리즈별 정복률 (17개 — SVG 원형 링 그리드)
+  // 영화제 시리즈별 정복률 (18개 — SVG 원형 링 그리드)
   const seriesProgress: SeriesRingItem[] = FESTIVAL_SERIES.map((series) => {
     const done = countSeriesWatched(series, watched);
     const total = series.total;

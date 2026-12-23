@@ -8,7 +8,7 @@ import { getAllMovieIds } from "@/lib/movies";
  * sitemap.xml — 검색엔진에 알리는 공개 페이지 목록.
  *
  * 정적 핵심 페이지(홈·본 영화·보고싶은 영화) + 데이터 기반 동적 페이지
- * (영화제 시리즈 17 · 영화제 회차 579 · 감독 1,383 · 영화 상세 1,837) = 약 3,819 URL.
+ * (영화제 시리즈 18 · 영화제 회차 615 · 감독 1,383 · 영화 상세 1,837) = 약 3,819 URL.
  * `/admin`, `/login`, `/me` 등 개인/비공개 페이지는 넣지 않는다.
  */
 const BASE_URL = "https://www.awardseen.com";
