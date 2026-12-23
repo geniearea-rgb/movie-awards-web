@@ -125,7 +125,7 @@ function pickRepresentativeMovie(
 }
 
 /**
- * 헤더 바로 아래 18개 영화제를 한 줄로 나열한 트로피 스트립.
+ * 헤더 바로 아래 24개 영화제를 한 줄로 나열한 트로피 스트립.
  * - 데스크톱: 14개(도쿄까지) 온전히 + 15번째(전주국제)가 걸치는 14.5개 peek 가로 스크롤(드래그·휠 지원),
  *   스크롤 방향 끝에만 은은한 페이드 마스크를 건다.
  * - 모바일(≤820px): 터치 가로 스크롤(약 5.5개 peek).
@@ -138,7 +138,7 @@ function SeriesStrip({
   isLoggedIn,
   onOpen,
 }: {
-  /** 18개 영화제 시리즈 — 요청 시드로 섞은 순서(시드가 같으면 SSR·하이드레이션 동일) */
+  /** 24개 영화제 시리즈 — 요청 시드로 섞은 순서(시드가 같으면 SSR·하이드레이션 동일) */
   seriesList: FestivalSeries[];
   watched: Set<string>;
   isLoggedIn: boolean;
@@ -499,7 +499,7 @@ export default function HomeBoard({
     };
   }, [sortedFestivals, years, shuffleSeed]);
 
-  // 트로피 바(18개 영화제 칩) 일렬 순서도 요청 시드로 랜덤하게 섞는다.
+  // 트로피 바(24개 영화제 칩) 일렬 순서도 요청 시드로 랜덤하게 섞는다.
   // 연도별 카드 셔플과 독립된 시드를 써서 연도 필터·더 보기를 눌러도 순서가 그대로고,
   // 시드가 같으면 항상 같은 순서라 SSR HTML 과 클라이언트 하이드레이션이 일치한다.
   const shuffledSeries = useMemo(() => {

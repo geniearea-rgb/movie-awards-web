@@ -1,4 +1,4 @@
-// 영화제별 수상작 데이터 (1990~2026, 18개 영화제)
+// 영화제별 수상작 데이터 (1990~2026, 24개 영화제)
 // - 영화·영화제 ID는 변경 금지(Supabase watched_movies 호환). 기존 ID는 그대로 두고 새 수상작만 덧붙였다.
 // - 2025~2026: 원본 mini-apps/movie-awards/data.js (수기 정리 데이터)
 // - 2000~2024: 위키백과(한국어·영어) 수상자 목록과 위키데이터(감독·개봉연도)를 대조해 생성한 실제 수상 기록.
@@ -12,6 +12,9 @@
 //   · 부산국제영화제: 대상·뉴 커런츠상·뉴 커런츠 특별언급·김지석상·심사위원특별상·감독상·남우주연상·FIPRESCI상·NETPAC상
 //   · 로카르노 국제영화제(2026-12-23 추가, 43~79회=1990~2026 · 2020년 73회 특별판 제외): 황금표범상·심사위원특별상·감독상·남우주연상·여우주연상·연기상·심사위원 특별언급 (1990년대는 은표범상·동표범상·동표범상 연기상, 1997년 관객상)
 //     · 로카르노 데이터 출처: 영문 위키백과 개별 회차 문서의 Official Awards(International/Main Competition) 절, 크레딧·포스터는 위키데이터·위키백과 문서 이미지.
+//   · 1차 핵심 비평가상 6종(2026-12-23 추가): 한국영화평론가협회상(영평상, 제10회 1990~제46회 2026)·뉴욕 영화 비평가 협회상(NYFCC, 제56~92회)·LA 영화 비평가 협회상(LAFCA, 제16~52회)·런던 영화 비평가 협회상(ALFS, 제11~46회)·전미 비평가 협회상(NSFC, 제25~60회)·전미 비평가 위원회상(NBR, 제62~98회)
+//     · 국제 비평가 5부문: 작품상·감독상·남우주연상·여우주연상·외국어영화상 (LAFCA 2022~2026은 성중립 '주연상', NSFC 외국어영화상은 미수상 연도 있음) / 영평상 5부문: 최우수작품상·감독상·남우주연상·여우주연상·각본상 (1997 감독상·2006 여우주연상 등 원문에 없는 회차는 비움)
+//     · 비평가상 데이터 출처: 영문·한국어 위키백과 부문별 수상자 목록(1990~2026) + 연간 문서(LAFCA 2022~2026 연기 부문·ALFS 2025 연간 문서). 크레딧·포스터는 위키데이터·위키백과 문서 이미지(비-TMDB).
 // - 1990~1999: 위키백과(한국어·영어) 수상자 목록 기반 추가. 청룡은 1990~99년 12월 개최, 대종상은 1998년 IMF로 미개최(제36회는 1999.4), 부산은 1996년 창설(제1회)부터, 부일영화상은 휴지기(1974~2007)로 없음.
 //   · 아카데미·골든글로브·BAFTA에는 장편애니메이션상 수상작을 추가했다(아카데미 2001~, 골든글로브·BAFTA 2006~ / 이미 수상 목록에 있는 작품은 awards에 항목만 덧붙임).
 // - 포스터: public/posters/ 로컬 JPEG. 2025~2026 주요 작품은 가로 400px, 그 외 200~320px JPEG.
@@ -45,7 +48,13 @@ export type TrophyKey =
   | "jiff"
   | "bifan"
   | "siff"
-  | "locarno";
+  | "locarno"
+  | "kafcc"
+  | "nyfcc"
+  | "lafca"
+  | "alfs"
+  | "nsfc"
+  | "nbr";
 
 export type Festival = {
   id: string;
@@ -87,6 +96,12 @@ export const TROPHY_IMAGES: Record<
   bifan: { src: "/trophies/bifan.png", alt: "부천 트로피" },
   siff: { src: "/trophies/siff.png", alt: "서울독립 트로피" },
   locarno: { src: "/trophies/locarno.png", alt: "황금표범 트로피" },
+  kafcc: { src: "/trophies/kafcc.png", alt: "한국영화평론가협회상 트로피" },
+  nyfcc: { src: "/trophies/nyfcc.png", alt: "뉴욕 영화 비평가 협회상 트로피" },
+  lafca: { src: "/trophies/lafca.png", alt: "LA 영화 비평가 협회상 트로피" },
+  alfs: { src: "/trophies/alfs.png", alt: "런던 영화 비평가 협회상 트로피" },
+  nsfc: { src: "/trophies/nsfc.png", alt: "전미 비평가 협회상 트로피" },
+  nbr: { src: "/trophies/nbr.png", alt: "전미 비평가 위원회상 트로피" },
 };
 
 export const FESTIVALS: Festival[] = [
@@ -25329,7 +25344,8681 @@ export const FESTIVALS: Festival[] = [
         "poster": "posters/nobody_s_violence_2026.jpg"
       }
     ]
+  },
+
+  // ---- 2026-12-23 추가: 1차 핵심 비평가상 6종(영평상·NYFCC·LAFCA·런던비평가·NSFC·NBR) ----
+  {
+    "id": "kafcc-90",
+    "title": "90 한국영화평론가협회상",
+    "subtitle": "제10회 한국영화평론가협회상 · 1990.11",
+    "shortTitle": "10회 한국영화평론가협회상",
+    "date": "1990.11",
+    "year": 1990,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "q16262046_1990",
+        "title": "청송으로 가는 길",
+        "meta": "이두용 감독 · 1990",
+        "awards": "최우수작품상 · 감독상",
+        "poster": "posters/q16262046_1990.jpg"
+      },
+      {
+        "id": "the_lovers_of_woomook_baemi_1990",
+        "title": "우묵배미의 사랑",
+        "meta": "장선우 감독 · 1990",
+        "awards": "남우주연상(박중훈)",
+        "poster": "posters/the_lovers_of_woomook_baemi_1990.jpg"
+      },
+      {
+        "id": "all_that_falls_has_wings_1990",
+        "title": "추락하는 것에는 날개가 있다",
+        "meta": "장길수 감독 · 1990",
+        "awards": "여우주연상(강수연)",
+        "poster": "posters/all_that_falls_has_wings_1990.jpg"
+      },
+      {
+        "id": "q27952114_1990",
+        "title": "수탉",
+        "meta": "신승수 감독 · 1990",
+        "awards": "각본상",
+        "poster": "posters/q27952114_1990.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-91",
+    "title": "91 한국영화평론가협회상",
+    "subtitle": "제11회 한국영화평론가협회상 · 1991.11",
+    "shortTitle": "11회 한국영화평론가협회상",
+    "date": "1991.11",
+    "year": 1991,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "black_republic_1990",
+        "title": "그들도 우리처럼",
+        "meta": "박광수 감독 · 1990",
+        "awards": "최우수작품상 · 감독상",
+        "poster": "posters/black_republic_1990.jpg"
+      },
+      {
+        "id": "q16164539_1990",
+        "title": "단지 그대가 여자라는 이유만으로",
+        "meta": "김유진 감독 · 1990",
+        "awards": "남우주연상(이영하)",
+        "poster": "posters/q16164539_1990.jpg"
+      },
+      {
+        "id": "silver_stallion_1991",
+        "title": "은마는 오지 않는다",
+        "meta": "장길수 감독 · 1991",
+        "awards": "여우주연상(이혜숙)",
+        "poster": "posters/silver_stallion_1991.jpg"
+      },
+      {
+        "id": "my_love_my_bride_1990",
+        "title": "나의 사랑 나의 신부",
+        "meta": "이명세 감독 · 1990",
+        "awards": "각본상",
+        "poster": "posters/my_love_my_bride_1990.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-92",
+    "title": "92 한국영화평론가협회상",
+    "subtitle": "제12회 한국영화평론가협회상 · 1992.11",
+    "shortTitle": "12회 한국영화평론가협회상",
+    "date": "1992.11",
+    "year": 1992,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "q12583623_1991",
+        "title": "경마장 가는 길",
+        "meta": "장선우 감독 · 1991",
+        "awards": "최우수작품상 · 감독상 · 남우주연상(문성근)",
+        "poster": "posters/q12583623_1991.jpg"
+      },
+      {
+        "id": "q21709641_1992",
+        "title": "눈꽃",
+        "meta": "박철수 감독 · 1992",
+        "awards": "여우주연상(윤정희)",
+        "poster": "posters/q21709641_1992.jpg"
+      },
+      {
+        "id": "berlin_report_1991",
+        "title": "베를린 리포트",
+        "meta": "박광수 감독 · 1991",
+        "awards": "각본상",
+        "poster": "posters/berlin_report_1991.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-93",
+    "title": "93 한국영화평론가협회상",
+    "subtitle": "제13회 한국영화평론가협회상 · 1993.11",
+    "shortTitle": "13회 한국영화평론가협회상",
+    "date": "1993.11",
+    "year": 1993,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "seopyeonje_1993",
+        "title": "서편제",
+        "meta": "임권택 감독 · 1993",
+        "awards": "최우수작품상 · 감독상 · 남우주연상(김명곤)",
+        "poster": "posters/seopyeonje_1993.jpg"
+      },
+      {
+        "id": "marriage_story_1992",
+        "title": "결혼 이야기 (Marriage Story)",
+        "meta": "김의석 감독 · 1992",
+        "awards": "여우주연상(심혜진)",
+        "poster": "posters/marriage_story_1992.jpg"
+      },
+      {
+        "id": "q16261009_1992",
+        "title": "가슴에 돋는 칼로 슬픔을 자르고",
+        "meta": "홍기선 감독 · 1992",
+        "awards": "각본상",
+        "poster": "posters/q16261009_1992.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-94",
+    "title": "94 한국영화평론가협회상",
+    "subtitle": "제14회 한국영화평론가협회상 · 1994.11",
+    "shortTitle": "14회 한국영화평론가협회상",
+    "date": "1994.11",
+    "year": 1994,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "hwa_om_kyung_1993",
+        "title": "화엄경",
+        "meta": "장선우 감독 · 1993",
+        "awards": "최우수작품상 · 감독상",
+        "poster": "posters/hwa_om_kyung_1993.jpg"
+      },
+      {
+        "id": "two_cops_1993",
+        "title": "투캅스",
+        "meta": "강우석 감독 · 1993",
+        "awards": "남우주연상(안성기)",
+        "poster": "posters/two_cops_1993.jpg"
+      },
+      {
+        "id": "the_story_of_two_women_1994",
+        "title": "두 여자 이야기",
+        "meta": "이정국 감독 · 1994",
+        "awards": "여우주연상(김서라)",
+        "poster": "posters/the_story_of_two_women_1994.jpg"
+      },
+      {
+        "id": "i_will_survive_1993",
+        "title": "살어리랏다",
+        "meta": "윤삼륙 감독 · 1993",
+        "awards": "각본상",
+        "poster": "posters/i_will_survive_1993.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-95",
+    "title": "95 한국영화평론가협회상",
+    "subtitle": "제15회 한국영화평론가협회상 · 1995.11",
+    "shortTitle": "15회 한국영화평론가협회상",
+    "date": "1995.11",
+    "year": 1995,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "the_eternal_empire_1994",
+        "title": "영원한 제국",
+        "meta": "박종원 감독 · 1994",
+        "awards": "최우수작품상 · 남우주연상(안성기)",
+        "poster": "posters/the_eternal_empire_1994.jpg"
+      },
+      {
+        "id": "mom_the_star_and_the_sea_anemone_1995",
+        "title": "말미잘",
+        "meta": "유현목 감독 · 1995",
+        "awards": "감독상",
+        "poster": "posters/mom_the_star_and_the_sea_anemone_1995.jpg"
+      },
+      {
+        "id": "q16169680_1994",
+        "title": "장미빛 인생",
+        "meta": "이원식 감독 · 1994",
+        "awards": "여우주연상(최명길) · 각본상",
+        "poster": "posters/q16169680_1994.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-96",
+    "title": "96 한국영화평론가협회상",
+    "subtitle": "제16회 한국영화평론가협회상 · 1996.11",
+    "shortTitle": "16회 한국영화평론가협회상",
+    "date": "1996.11",
+    "year": 1996,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "festival_1996",
+        "title": "축제",
+        "meta": "임권택 감독 · 1996",
+        "awards": "최우수작품상 · 남우주연상(안성기)",
+        "poster": "posters/festival_1996.jpg"
+      },
+      {
+        "id": "q16192047_1996",
+        "title": "학생부군신위",
+        "meta": "박철수 감독 · 1996",
+        "awards": "감독상",
+        "poster": "posters/q16192047_1996.jpg"
+      },
+      {
+        "id": "301_302_1995",
+        "title": "301 302",
+        "meta": "박철수 감독 · 1995",
+        "awards": "여우주연상(방은진)",
+        "poster": "posters/301_302_1995.jpg"
+      },
+      {
+        "id": "love_story_1996",
+        "title": "러브스토리",
+        "meta": "배창호 감독 · 1996",
+        "awards": "각본상",
+        "poster": "posters/love_story_1996.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-97",
+    "title": "97 한국영화평론가협회상",
+    "subtitle": "제17회 한국영화평론가협회상 · 1997.11",
+    "shortTitle": "17회 한국영화평론가협회상",
+    "date": "1997.11",
+    "year": 1997,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "green_fish_1997",
+        "title": "초록물고기",
+        "meta": "이창동 감독 · 1997",
+        "awards": "최우수작품상 · 남우주연상(한석규) · 각본상",
+        "poster": "posters/green_fish_1997.jpg"
+      },
+      {
+        "id": "time_lasts_1996",
+        "title": "시간은 오래 지속된다",
+        "meta": "김응수 감독 · 1996",
+        "awards": "여우주연상(김선재)",
+        "poster": "posters/time_lasts_1996.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-98",
+    "title": "98 한국영화평론가협회상",
+    "subtitle": "제18회 한국영화평론가협회상 · 1998.11",
+    "shortTitle": "18회 한국영화평론가협회상",
+    "date": "1998.11",
+    "year": 1998,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "christmas_in_august_1998",
+        "title": "8월의 크리스마스",
+        "meta": "허진호 감독 · 1998",
+        "awards": "최우수작품상 · 감독상 · 여우주연상(심은하)",
+        "poster": "posters/christmas_in_august_1998.jpg"
+      },
+      {
+        "id": "the_quiet_family_1998",
+        "title": "조용한 가족",
+        "meta": "김지운 감독 · 1998",
+        "awards": "남우주연상(송강호)",
+        "poster": "posters/the_quiet_family_1998.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-99",
+    "title": "99 한국영화평론가협회상",
+    "subtitle": "제19회 한국영화평론가협회상 · 1999.11",
+    "shortTitle": "19회 한국영화평론가협회상",
+    "date": "1999.11",
+    "year": 1999,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "spring_in_my_hometown_1998",
+        "title": "아름다운 시절",
+        "meta": "이광모 감독 · 1998",
+        "awards": "최우수작품상 · 감독상",
+        "poster": "posters/spring_in_my_hometown_1998.jpg"
+      },
+      {
+        "id": "city_of_the_rising_sun_1999",
+        "title": "태양은 없다",
+        "meta": "김성수 감독 · 1999",
+        "awards": "남우주연상(이정재)",
+        "poster": "posters/city_of_the_rising_sun_1999.jpg"
+      },
+      {
+        "id": "an_affair_1998",
+        "title": "정사",
+        "meta": "이재용 감독 · 1998",
+        "awards": "여우주연상(이미숙)",
+        "poster": "posters/an_affair_1998.jpg"
+      },
+      {
+        "id": "shiri_1999",
+        "title": "쉬리",
+        "meta": "강제규 감독 · 1999",
+        "awards": "각본상",
+        "poster": "posters/shiri_1999.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-00",
+    "title": "00 한국영화평론가협회상",
+    "subtitle": "제20회 한국영화평론가협회상 · 2000.11",
+    "shortTitle": "20회 한국영화평론가협회상",
+    "date": "2000.11",
+    "year": 2000,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "peppermint_candy_2000",
+        "title": "박하사탕",
+        "meta": "이창동 감독 · 2000",
+        "awards": "최우수작품상 · 감독상 · 각본상",
+        "poster": "posters/peppermint_candy_2000.jpg"
+      },
+      {
+        "id": "nowhere_to_hide_1999",
+        "title": "인정사정 볼 것 없다",
+        "meta": "이명세 감독 · 1999",
+        "awards": "남우주연상(박중훈)",
+        "poster": "posters/nowhere_to_hide_1999.jpg"
+      },
+      {
+        "id": "happy_end_1999",
+        "title": "해피엔드",
+        "meta": "정지우 감독 · 1999",
+        "awards": "여우주연상(전도연)",
+        "poster": "posters/happy_end_1999.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-01",
+    "title": "01 한국영화평론가협회상",
+    "subtitle": "제21회 한국영화평론가협회상 · 2001.11",
+    "shortTitle": "21회 한국영화평론가협회상",
+    "date": "2001.11",
+    "year": 2001,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "one_fine_spring_day_2001",
+        "title": "봄날은 간다",
+        "meta": "허진호 감독 · 2001",
+        "awards": "최우수작품상",
+        "poster": "posters/one_fine_spring_day_2001.jpg"
+      },
+      {
+        "id": "waikiki_brothers_2001",
+        "title": "와이키키 브라더스",
+        "meta": "임순례 감독 · 2001",
+        "awards": "감독상",
+        "poster": "posters/waikiki_brothers_2001.jpg"
+      },
+      {
+        "id": "failan_2001",
+        "title": "파이란",
+        "meta": "송해성 감독 · 2001",
+        "awards": "남우주연상(최민식)",
+        "poster": "posters/failan_2001.jpg"
+      },
+      {
+        "id": "take_care_of_my_cat_2001",
+        "title": "고양이를 부탁해",
+        "meta": "정재은 감독 · 2001",
+        "awards": "여우주연상(배두나)",
+        "poster": "posters/take_care_of_my_cat_2001.jpg"
+      },
+      {
+        "id": "address_unknown_2001",
+        "title": "수취인불명",
+        "meta": "김기덕 감독 · 2001",
+        "awards": "각본상",
+        "poster": "posters/address_unknown_2001.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-02",
+    "title": "02 한국영화평론가협회상",
+    "subtitle": "제22회 한국영화평론가협회상 · 2002.11",
+    "shortTitle": "22회 한국영화평론가협회상",
+    "date": "2002.11",
+    "year": 2002,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "oasis_2002",
+        "title": "오아시스",
+        "meta": "이창동 감독 · 2002",
+        "awards": "최우수작품상 · 남우주연상(설경구) · 여우주연상(문소리)",
+        "poster": "posters/oasis_2002.jpg"
+      },
+      {
+        "id": "sympathy_for_mr_vengeance_2002",
+        "title": "복수는 나의 것",
+        "meta": "박찬욱 감독 · 2002",
+        "awards": "감독상 · 각본상",
+        "poster": "posters/sympathy_for_mr_vengeance_2002.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-03",
+    "title": "03 한국영화평론가협회상",
+    "subtitle": "제23회 한국영화평론가협회상 · 2003.11",
+    "shortTitle": "23회 한국영화평론가협회상",
+    "date": "2003.11",
+    "year": 2003,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "memories_of_murder_2003",
+        "title": "살인의 추억",
+        "meta": "봉준호 감독 · 2003",
+        "awards": "최우수작품상 · 감독상 · 남우주연상(송강호)",
+        "poster": "posters/memories_of_murder_2003.jpg"
+      },
+      {
+        "id": "untold_scandal_2003",
+        "title": "스캔들: 조선남녀상열지사",
+        "meta": "이재용 감독 · 2003",
+        "awards": "여우주연상(이미숙)",
+        "poster": "posters/untold_scandal_2003.jpg"
+      },
+      {
+        "id": "a_good_lawyer_s_wife_2003",
+        "title": "바람난 가족",
+        "meta": "임상수 감독 · 2003",
+        "awards": "각본상",
+        "poster": "posters/a_good_lawyer_s_wife_2003.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-04",
+    "title": "04 한국영화평론가협회상",
+    "subtitle": "제24회 한국영화평론가협회상 · 2004.11",
+    "shortTitle": "24회 한국영화평론가협회상",
+    "date": "2004.11",
+    "year": 2004,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "oldboy_2003",
+        "title": "올드보이",
+        "meta": "박찬욱 감독 · 2003",
+        "awards": "최우수작품상 · 감독상 · 남우주연상(최민식)",
+        "poster": "posters/oldboy_2003.jpg"
+      },
+      {
+        "id": "the_big_swindle_2004",
+        "title": "범죄의 재구성",
+        "meta": "최동훈 감독 · 2004",
+        "awards": "여우주연상(염정아)",
+        "poster": "posters/the_big_swindle_2004.jpg"
+      },
+      {
+        "id": "3_iron_2004",
+        "title": "빈 집",
+        "meta": "김기덕 감독 · 2004",
+        "awards": "각본상",
+        "poster": "posters/3_iron_2004.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-05",
+    "title": "05 한국영화평론가협회상",
+    "subtitle": "제25회 한국영화평론가협회상 · 2005.11",
+    "shortTitle": "25회 한국영화평론가협회상",
+    "date": "2005.11",
+    "year": 2005,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "duelist_2005",
+        "title": "형사 Duelist",
+        "meta": "이명세 감독 · 2005",
+        "awards": "최우수작품상 · 감독상",
+        "poster": "posters/duelist_2005.jpg"
+      },
+      {
+        "id": "a_bittersweet_life_2005",
+        "title": "달콤한 인생",
+        "meta": "김지운 감독 · 2005",
+        "awards": "남우주연상(이병헌)",
+        "poster": "posters/a_bittersweet_life_2005.jpg"
+      },
+      {
+        "id": "you_are_my_sunshine_2005",
+        "title": "너는 내 운명",
+        "meta": "박진표 감독 · 2005",
+        "awards": "여우주연상(전도연)",
+        "poster": "posters/you_are_my_sunshine_2005.jpg"
+      },
+      {
+        "id": "blood_rain_2005",
+        "title": "혈의 누",
+        "meta": "김대승 감독 · 2005",
+        "awards": "각본상",
+        "poster": "posters/blood_rain_2005.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-06",
+    "title": "06 한국영화평론가협회상",
+    "subtitle": "제26회 한국영화평론가협회상 · 2006.11",
+    "shortTitle": "26회 한국영화평론가협회상",
+    "date": "2006.11",
+    "year": 2006,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "family_ties_2006",
+        "title": "가족의 탄생",
+        "meta": "김태용 감독 · 2006",
+        "awards": "최우수작품상",
+        "poster": "posters/family_ties_2006.jpg"
+      },
+      {
+        "id": "a_dirty_carnival_2006",
+        "title": "비열한 거리",
+        "meta": "유하 감독 · 2006",
+        "awards": "감독상",
+        "poster": "posters/a_dirty_carnival_2006.jpg"
+      },
+      {
+        "id": "radio_star_2006",
+        "title": "라디오 스타",
+        "meta": "이준익 감독 · 2006",
+        "awards": "남우주연상(안성기)",
+        "poster": "posters/radio_star_2006.jpg"
+      },
+      {
+        "id": "forbidden_quest_2006",
+        "title": "음란서생",
+        "meta": "김대우 감독 · 2006",
+        "awards": "각본상",
+        "poster": "posters/forbidden_quest_2006.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-07",
+    "title": "07 한국영화평론가협회상",
+    "subtitle": "제27회 한국영화평론가협회상 · 2007.11",
+    "shortTitle": "27회 한국영화평론가협회상",
+    "date": "2007.11",
+    "year": 2007,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "the_show_must_go_on_2007",
+        "title": "우아한 세계",
+        "meta": "한재림 감독 · 2007",
+        "awards": "최우수작품상 · 남우주연상(송강호)",
+        "poster": "posters/the_show_must_go_on_2007.jpg"
+      },
+      {
+        "id": "m_2007",
+        "title": "M",
+        "meta": "이명세 감독 · 2007",
+        "awards": "감독상",
+        "poster": "posters/m_2007.jpg"
+      },
+      {
+        "id": "secret_sunshine_2007",
+        "title": "밀양",
+        "meta": "이창동 감독 · 2007",
+        "awards": "여우주연상(전도연)",
+        "poster": "posters/secret_sunshine_2007.jpg"
+      },
+      {
+        "id": "happiness_2007",
+        "title": "행복",
+        "meta": "허진호 감독 · 2007",
+        "awards": "각본상",
+        "poster": "posters/happiness_2007.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-08",
+    "title": "08 한국영화평론가협회상",
+    "subtitle": "제28회 한국영화평론가협회상 · 2008.11",
+    "shortTitle": "28회 한국영화평론가협회상",
+    "date": "2008.11",
+    "year": 2008,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "night_and_day_2008",
+        "title": "밤과 낮",
+        "meta": "홍상수 감독 · 2008",
+        "awards": "최우수작품상 · 각본상",
+        "poster": "posters/night_and_day_2008.jpg"
+      },
+      {
+        "id": "dream_2008",
+        "title": "비몽",
+        "meta": "김기덕 감독 · 2008",
+        "awards": "감독상",
+        "poster": "posters/dream_2008.jpg"
+      },
+      {
+        "id": "rough_cut_2008",
+        "title": "영화는 영화다",
+        "meta": "장훈 감독 · 2008",
+        "awards": "남우주연상(소지섭)",
+        "poster": "posters/rough_cut_2008.jpg"
+      },
+      {
+        "id": "sunny_2008",
+        "title": "님은 먼곳에",
+        "meta": "이준익 감독 · 2008",
+        "awards": "여우주연상(수애)",
+        "poster": "posters/sunny_2008.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-09",
+    "title": "09 한국영화평론가협회상",
+    "subtitle": "제29회 한국영화평론가협회상 · 2009.11",
+    "shortTitle": "29회 한국영화평론가협회상",
+    "date": "2009.11",
+    "year": 2009,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "mother_2009",
+        "title": "마더",
+        "meta": "봉준호 감독 · 2009",
+        "awards": "최우수작품상 · 여우주연상(김혜자) · 각본상",
+        "poster": "posters/mother_2009.jpg"
+      },
+      {
+        "id": "take_off_2009",
+        "title": "국가대표",
+        "meta": "김용화 감독 · 2009",
+        "awards": "감독상",
+        "poster": "posters/take_off_2009.jpg"
+      },
+      {
+        "id": "bronze_medalist_2009",
+        "title": "킹콩을 들다",
+        "meta": "박건용 감독 · 2009",
+        "awards": "남우주연상(이범수)",
+        "poster": "posters/bronze_medalist_2009.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-10",
+    "title": "10 한국영화평론가협회상",
+    "subtitle": "제30회 한국영화평론가협회상 · 2010.11",
+    "shortTitle": "30회 한국영화평론가협회상",
+    "date": "2010.11",
+    "year": 2010,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "poetry_2010",
+        "title": "시",
+        "meta": "이창동 감독 · 2010",
+        "awards": "최우수작품상 · 각본상",
+        "poster": "posters/poetry_2010.jpg"
+      },
+      {
+        "id": "secret_reunion_2010",
+        "title": "의형제",
+        "meta": "장훈 감독 · 2010",
+        "awards": "감독상 · 남우주연상(강동원)",
+        "poster": "posters/secret_reunion_2010.jpg"
+      },
+      {
+        "id": "bedevilled_2010_2",
+        "title": "Bedevilled",
+        "meta": "JANG Cheol Su 감독 · 2010",
+        "awards": "여우주연상(서영희)",
+        "poster": "posters/bedevilled_2010_2.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-11",
+    "title": "11 한국영화평론가협회상",
+    "subtitle": "제31회 한국영화평론가협회상 · 2011.11",
+    "shortTitle": "31회 한국영화평론가협회상",
+    "date": "2011.11",
+    "year": 2011,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "the_front_line_2011",
+        "title": "고지전",
+        "meta": "장훈 감독 · 2011",
+        "awards": "최우수작품상 · 감독상 · 각본상",
+        "poster": "posters/the_front_line_2011.jpg"
+      },
+      {
+        "id": "the_yellow_sea_2011",
+        "title": "The Yellow Sea",
+        "meta": "NA Hong Jin 감독 · 2011",
+        "awards": "남우주연상(하정우)",
+        "poster": "posters/the_yellow_sea_2011.jpg"
+      },
+      {
+        "id": "late_autumn_2011",
+        "title": "만추",
+        "meta": "김태용 감독 · 2011",
+        "awards": "여우주연상(탕웨이)",
+        "poster": "posters/late_autumn_2011.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-12",
+    "title": "12 한국영화평론가협회상",
+    "subtitle": "제32회 한국영화평론가협회상 · 2012.11",
+    "shortTitle": "32회 한국영화평론가협회상",
+    "date": "2012.11",
+    "year": 2012,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "pieta_2012",
+        "title": "피에타",
+        "meta": "김기덕 감독 · 2012",
+        "awards": "최우수작품상 · 감독상 · 여우주연상(조민수)",
+        "poster": "posters/pieta_2012.jpg"
+      },
+      {
+        "id": "broken_arrow_2012",
+        "title": "부러진 화살",
+        "meta": "정지영 감독 · 2012",
+        "awards": "남우주연상(안성기)",
+        "poster": "posters/broken_arrow_2012.jpg"
+      },
+      {
+        "id": "nameless_gangster_rules_of_the_time_2012",
+        "title": "범죄와의 전쟁: 나쁜놈들 전성시대",
+        "meta": "윤종빈 감독 · 2012",
+        "awards": "각본상",
+        "poster": "posters/nameless_gangster_rules_of_the_time_2012.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-13",
+    "title": "13 한국영화평론가협회상",
+    "subtitle": "제33회 한국영화평론가협회상 · 2013.11",
+    "shortTitle": "33회 한국영화평론가협회상",
+    "date": "2013.11",
+    "year": 2013,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "snowpiercer_2013",
+        "title": "설국열차",
+        "meta": "봉준호 감독 · 2013",
+        "awards": "최우수작품상 · 감독상",
+        "poster": "posters/snowpiercer_2013.jpg"
+      },
+      {
+        "id": "the_face_reader_2013",
+        "title": "관상",
+        "meta": "한재림 감독 · 2013",
+        "awards": "남우주연상(송강호)",
+        "poster": "posters/the_face_reader_2013.jpg"
+      },
+      {
+        "id": "hope_2013",
+        "title": "소원",
+        "meta": "이준익 감독 · 2013",
+        "awards": "여우주연상(엄지원)",
+        "poster": "posters/hope_2013.jpg"
+      },
+      {
+        "id": "the_russian_novel_2012",
+        "title": "러시안 소설",
+        "meta": "신연식 감독 · 2012",
+        "awards": "각본상",
+        "poster": "posters/the_russian_novel_2012.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-14",
+    "title": "14 한국영화평론가협회상",
+    "subtitle": "제34회 한국영화평론가협회상 · 2014.11",
+    "shortTitle": "34회 한국영화평론가협회상",
+    "date": "2014.11",
+    "year": 2014,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "hill_of_freedom_2014",
+        "title": "자유의 언덕",
+        "meta": "홍상수 감독 · 2014",
+        "awards": "최우수작품상",
+        "poster": "posters/hill_of_freedom_2014.jpg"
+      },
+      {
+        "id": "gyeongju_2014",
+        "title": "경주",
+        "meta": "장률 감독 · 2014",
+        "awards": "감독상",
+        "poster": "posters/gyeongju_2014.jpg"
+      },
+      {
+        "id": "the_admiral_roaring_currents_2014",
+        "title": "명량",
+        "meta": "김한민 감독 · 2014",
+        "awards": "남우주연상(최민식)",
+        "poster": "posters/the_admiral_roaring_currents_2014.jpg"
+      },
+      {
+        "id": "han_gong_ju_2013",
+        "title": "한공주",
+        "meta": "이수진 감독 · 2013",
+        "awards": "여우주연상(천우희) · 각본상",
+        "poster": "posters/han_gong_ju_2013.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-15",
+    "title": "15 한국영화평론가협회상",
+    "subtitle": "제35회 한국영화평론가협회상 · 2015.11",
+    "shortTitle": "35회 한국영화평론가협회상",
+    "date": "2015.11",
+    "year": 2015,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "the_throne_2015",
+        "title": "사도",
+        "meta": "이준익 감독 · 2015",
+        "awards": "최우수작품상 · 각본상",
+        "poster": "posters/the_throne_2015.jpg"
+      },
+      {
+        "id": "veteran_2015",
+        "title": "베테랑",
+        "meta": "류승완 감독 · 2015",
+        "awards": "감독상",
+        "poster": "posters/veteran_2015.jpg"
+      },
+      {
+        "id": "right_now_wrong_then_2015",
+        "title": "지금은맞고그때는틀리다",
+        "meta": "홍상수 감독 · 2015",
+        "awards": "남우주연상(정재영)",
+        "poster": "posters/right_now_wrong_then_2015.jpg"
+      },
+      {
+        "id": "coin_locker_girl_2015",
+        "title": "Coin Locker Girl",
+        "meta": "HAN Jun Hee 감독 · 2015",
+        "awards": "여우주연상(김혜수)",
+        "poster": "posters/coin_locker_girl_2015.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-16",
+    "title": "16 한국영화평론가협회상",
+    "subtitle": "제36회 한국영화평론가협회상 · 2016.11",
+    "shortTitle": "36회 한국영화평론가협회상",
+    "date": "2016.11",
+    "year": 2016,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "the_age_of_shadows_2016",
+        "title": "밀정",
+        "meta": "김지운 감독 · 2016",
+        "awards": "최우수작품상",
+        "poster": "posters/the_age_of_shadows_2016.jpg"
+      },
+      {
+        "id": "the_truth_beneath_2016",
+        "title": "비밀은 없다",
+        "meta": "이경미 감독 · 2016",
+        "awards": "감독상 · 여우주연상(손예진)",
+        "poster": "posters/the_truth_beneath_2016.jpg"
+      },
+      {
+        "id": "inside_men_2015",
+        "title": "내부자들",
+        "meta": "우민호 감독 · 2015",
+        "awards": "남우주연상(이병헌)",
+        "poster": "posters/inside_men_2015.jpg"
+      },
+      {
+        "id": "dongju_the_portrait_of_a_poet_2016",
+        "title": "동주",
+        "meta": "이준익 감독 · 2016",
+        "awards": "각본상",
+        "poster": "posters/dongju_the_portrait_of_a_poet_2016.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-17",
+    "title": "17 한국영화평론가협회상",
+    "subtitle": "제37회 한국영화평론가협회상 · 2017.11",
+    "shortTitle": "37회 한국영화평론가협회상",
+    "date": "2017.11",
+    "year": 2017,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "the_fortress_2017",
+        "title": "남한산성",
+        "meta": "황동혁 감독 · 2017",
+        "awards": "최우수작품상 · 감독상",
+        "poster": "posters/the_fortress_2017.jpg"
+      },
+      {
+        "id": "anarchist_from_colony_2017",
+        "title": "박열",
+        "meta": "이준익 감독 · 2017",
+        "awards": "각본상",
+        "poster": "posters/anarchist_from_colony_2017.jpg"
+      },
+      {
+        "id": "the_merciless_2017",
+        "title": "불한당: 나쁜 놈들의 세상",
+        "meta": "변성현 감독 · 2017",
+        "awards": "남우주연상(설경구)",
+        "poster": "posters/the_merciless_2017.jpg"
+      },
+      {
+        "id": "i_can_speak_2017",
+        "title": "아이 캔 스피크",
+        "meta": "김현석 감독 · 2017",
+        "awards": "여우주연상(나문희)",
+        "poster": "posters/i_can_speak_2017.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-18",
+    "title": "18 한국영화평론가협회상",
+    "subtitle": "제38회 한국영화평론가협회상 · 2018.11",
+    "shortTitle": "38회 한국영화평론가협회상",
+    "date": "2018.11",
+    "year": 2018,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "1987_when_the_day_comes_2017",
+        "title": "1987",
+        "meta": "장준환 감독 · 2017",
+        "awards": "최우수작품상",
+        "poster": "posters/1987_when_the_day_comes_2017.jpg"
+      },
+      {
+        "id": "the_spy_gone_north_2018",
+        "title": "공작",
+        "meta": "윤종빈 감독 · 2018",
+        "awards": "감독상 · 남우주연상(이성민)",
+        "poster": "posters/the_spy_gone_north_2018.jpg"
+      },
+      {
+        "id": "dark_figure_of_crime_2018",
+        "title": "암수살인",
+        "meta": "김태균 감독 · 2018",
+        "awards": "각본상",
+        "poster": "posters/dark_figure_of_crime_2018.jpg"
+      },
+      {
+        "id": "miss_baek_2018",
+        "title": "미쓰백",
+        "meta": "이지원 감독 · 2018",
+        "awards": "여우주연상(한지민)",
+        "poster": "posters/miss_baek_2018.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-19",
+    "title": "19 한국영화평론가협회상",
+    "subtitle": "제39회 한국영화평론가협회상 · 2019.11",
+    "shortTitle": "39회 한국영화평론가협회상",
+    "date": "2019.11",
+    "year": 2019,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "parasite_2019",
+        "title": "기생충",
+        "meta": "봉준호 감독 · 2019",
+        "awards": "최우수작품상 · 감독상",
+        "poster": "posters/parasite_2019.jpg"
+      },
+      {
+        "id": "inseparable_bros_2019",
+        "title": "나의 특별한 형제",
+        "meta": "육상효 감독 · 2019",
+        "awards": "남우주연상(신하균) · 각본상",
+        "poster": "posters/inseparable_bros_2019.jpg"
+      },
+      {
+        "id": "innocent_witness_2019",
+        "title": "증인",
+        "meta": "이한 감독 · 2019",
+        "awards": "여우주연상(김향기)",
+        "poster": "posters/innocent_witness_2019.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-20",
+    "title": "20 한국영화평론가협회상",
+    "subtitle": "제40회 한국영화평론가협회상 · 2020.11",
+    "shortTitle": "40회 한국영화평론가협회상",
+    "date": "2020.11",
+    "year": 2020,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "the_man_standing_next_2020",
+        "title": "남산의 부장들",
+        "meta": "우민호 감독 · 2020",
+        "awards": "최우수작품상 · 남우주연상(이병헌)",
+        "poster": "posters/the_man_standing_next_2020.jpg"
+      },
+      {
+        "id": "moonlit_winter_2019",
+        "title": "윤희에게",
+        "meta": "임대형 감독 · 2019",
+        "awards": "감독상 · 각본상",
+        "poster": "posters/moonlit_winter_2019.jpg"
+      },
+      {
+        "id": "kim_ji_young_born_1982_2019",
+        "title": "82년생 김지영",
+        "meta": "김도영 감독 · 2019",
+        "awards": "여우주연상(정유미)",
+        "poster": "posters/kim_ji_young_born_1982_2019.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-21",
+    "title": "21 한국영화평론가협회상",
+    "subtitle": "제41회 한국영화평론가협회상 · 2021.11",
+    "shortTitle": "41회 한국영화평론가협회상",
+    "date": "2021.11",
+    "year": 2021,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "the_book_of_fish_2021",
+        "title": "자산어보",
+        "meta": "이준익 감독 · 2021",
+        "awards": "최우수작품상 · 남우주연상(설경구) · 각본상",
+        "poster": "posters/the_book_of_fish_2021.jpg"
+      },
+      {
+        "id": "escape_from_mogadishu_2021",
+        "title": "모가디슈",
+        "meta": "류승완 감독 · 2021",
+        "awards": "감독상",
+        "poster": "posters/escape_from_mogadishu_2021.jpg"
+      },
+      {
+        "id": "three_sisters_2021",
+        "title": "세자매",
+        "meta": "이승원 감독 · 2021",
+        "awards": "여우주연상(문소리)",
+        "poster": "posters/three_sisters_2021.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-22",
+    "title": "22 한국영화평론가협회상",
+    "subtitle": "제42회 한국영화평론가협회상 · 2022.11",
+    "shortTitle": "42회 한국영화평론가협회상",
+    "date": "2022.11",
+    "year": 2022,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "decision_to_leave_2022",
+        "title": "헤어질 결심",
+        "meta": "박찬욱 감독 · 2022",
+        "awards": "최우수작품상 · 감독상 · 여우주연상(탕웨이) · 각본상",
+        "poster": "posters/decision_to_leave_2022.jpg"
+      },
+      {
+        "id": "hunt_2022",
+        "title": "헌트",
+        "meta": "이정재 감독 · 2022",
+        "awards": "남우주연상(정우성)",
+        "poster": "posters/hunt_2022.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-23",
+    "title": "23 한국영화평론가협회상",
+    "subtitle": "제43회 한국영화평론가협회상 · 2023.11",
+    "shortTitle": "43회 한국영화평론가협회상",
+    "date": "2023.11",
+    "year": 2023,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "next_sohee_2023",
+        "title": "다음 소희",
+        "meta": "정주리 감독 · 2023",
+        "awards": "최우수작품상",
+        "poster": "posters/next_sohee_2023.jpg"
+      },
+      {
+        "id": "dream_palace_2023",
+        "title": "드림팰리스",
+        "meta": "가성문 감독 · 2023",
+        "awards": "감독상",
+        "poster": "posters/dream_palace_2023.jpg"
+      },
+      {
+        "id": "on_the_sand_house_2023",
+        "title": "흐르다",
+        "meta": "김현정 감독 · 2023",
+        "awards": "각본상",
+        "poster": "posters/on_the_sand_house_2023.jpg"
+      },
+      {
+        "id": "the_night_owl_2022",
+        "title": "올빼미",
+        "meta": "안태진 감독 · 2022",
+        "awards": "남우주연상(류준열)",
+        "poster": "posters/the_night_owl_2022.jpg"
+      },
+      {
+        "id": "q130598081_2023",
+        "title": "비닐하우스",
+        "meta": "이솔희 감독 · 2023",
+        "awards": "여우주연상(김서형)",
+        "poster": "posters/q130598081_2023.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-24",
+    "title": "24 한국영화평론가협회상",
+    "subtitle": "제44회 한국영화평론가협회상 · 2024.11",
+    "shortTitle": "44회 한국영화평론가협회상",
+    "date": "2024.11",
+    "year": 2024,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "a_wild_roomer_2022",
+        "title": "a Wild Roomer",
+        "meta": "Lee Jeong-hong 감독 · 2022",
+        "awards": "최우수작품상",
+        "poster": "posters/a_wild_roomer_2022.jpg"
+      },
+      {
+        "id": "12_12_the_day_2023",
+        "title": "서울의 봄",
+        "meta": "김성수 감독 · 2023",
+        "awards": "감독상",
+        "poster": "posters/12_12_the_day_2023.jpg"
+      },
+      {
+        "id": "faq_2024",
+        "title": "막걸리가 알려줄거야",
+        "meta": "김다민 감독 · 2024",
+        "awards": "각본상",
+        "poster": "posters/faq_2024.jpg"
+      },
+      {
+        "id": "handsome_guys_2024",
+        "title": "핸섬가이즈",
+        "meta": "Nam Dong-hyup 감독 · 2024",
+        "awards": "남우주연상(이희준)",
+        "poster": "posters/handsome_guys_2024.jpg"
+      },
+      {
+        "id": "blesser_2024",
+        "title": "그녀에게",
+        "meta": "이상철 감독 · 2024",
+        "awards": "여우주연상(김재화)",
+        "poster": "posters/blesser_2024.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-25",
+    "title": "25 한국영화평론가협회상",
+    "subtitle": "제45회 한국영화평론가협회상 · 2025.11",
+    "shortTitle": "45회 한국영화평론가협회상",
+    "date": "2025.11",
+    "year": 2025,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "the_final_semester_2025",
+        "title": "3학년 2학기",
+        "meta": "이란희 감독 · 2025",
+        "awards": "최우수작품상 · 각본상",
+        "poster": "posters/the_final_semester_2025.jpg"
+      },
+      {
+        "id": "when_this_summer_is_over_2025",
+        "title": "여름이 지나가면",
+        "meta": "장병기 감독 · 2025",
+        "awards": "감독상",
+        "poster": "posters/when_this_summer_is_over_2025.jpg"
+      },
+      {
+        "id": "the_ugly",
+        "title": "얼굴",
+        "meta": "연상호 감독 · 2025",
+        "awards": "남우주연상(박정민)",
+        "poster": "posters/the_ugly.jpg"
+      },
+      {
+        "id": "hong_i_2024",
+        "title": "홍이",
+        "meta": "황슬기 감독 · 2024",
+        "awards": "여우주연상(장선)",
+        "poster": "posters/hong_i_2024.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kafcc-26",
+    "title": "26 한국영화평론가협회상",
+    "subtitle": "제46회 한국영화평론가협회상 · 2026.11",
+    "shortTitle": "46회 한국영화평론가협회상",
+    "date": "2026.11",
+    "year": 2026,
+    "trophy": "kafcc",
+    "movies": [
+      {
+        "id": "possible_love",
+        "title": "가능한 사랑",
+        "meta": "이창동 감독 · 2026",
+        "awards": "최우수작품상 · 여우주연상(전도연)",
+        "poster": "posters/possible_love.jpg"
+      },
+      {
+        "id": "hope",
+        "title": "호프",
+        "meta": "나홍진 감독 · 2026",
+        "awards": "감독상 · 남우주연상(조인성)",
+        "poster": "posters/hope.jpg"
+      },
+      {
+        "id": "good_news",
+        "title": "굿뉴스",
+        "meta": "변성현 감독 · 2025",
+        "awards": "각본상",
+        "poster": "posters/good_news.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-90",
+    "title": "90 뉴욕 영화 비평가 협회상",
+    "subtitle": "제56회 뉴욕 영화 비평가 협회상 · 1990.12",
+    "shortTitle": "56회 뉴욕 영화 비평가 협회상",
+    "date": "1990.12",
+    "year": 1990,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "goodfellas_1990",
+        "title": "좋은 친구들",
+        "meta": "마틴 스코세이지 감독 · 1990",
+        "awards": "작품상 · 감독상 · 남우주연상(로버트 드니로)",
+        "poster": "posters/goodfellas_1990.jpg"
+      },
+      {
+        "id": "awakenings_1990",
+        "title": "사랑의 기적",
+        "meta": "페니 마셜 감독 · 1990",
+        "awards": "남우주연상(로버트 드니로)",
+        "poster": "posters/awakenings_1990.jpg"
+      },
+      {
+        "id": "mr_and_mrs_bridge_1990",
+        "title": "Mr. and Mrs. Bridge",
+        "meta": "제임스 아이보리 감독 · 1990",
+        "awards": "여우주연상(조앤 우드워드)",
+        "poster": "posters/mr_and_mrs_bridge_1990.jpg"
+      },
+      {
+        "id": "the_nasty_girl_1990",
+        "title": "더 걸",
+        "meta": "미하엘 페어회벤 감독 · 1990",
+        "awards": "외국어영화상",
+        "poster": "posters/the_nasty_girl_1990.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-91",
+    "title": "91 뉴욕 영화 비평가 협회상",
+    "subtitle": "제57회 뉴욕 영화 비평가 협회상 · 1991.12",
+    "shortTitle": "57회 뉴욕 영화 비평가 협회상",
+    "date": "1991.12",
+    "year": 1991,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "the_silence_of_the_lambs_1991",
+        "title": "양들의 침묵",
+        "meta": "조너선 데미 감독 · 1991",
+        "awards": "작품상 · 감독상 · 남우주연상(앤서니 홉킨스) · 여우주연상(조디 포스터)",
+        "poster": "posters/the_silence_of_the_lambs_1991.jpg"
+      },
+      {
+        "id": "europa_europa_1990",
+        "title": "유로파 유로파",
+        "meta": "아그니에슈카 홀란트 감독 · 1990",
+        "awards": "외국어영화상",
+        "poster": "posters/europa_europa_1990.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-92",
+    "title": "92 뉴욕 영화 비평가 협회상",
+    "subtitle": "제58회 뉴욕 영화 비평가 협회상 · 1992.12",
+    "shortTitle": "58회 뉴욕 영화 비평가 협회상",
+    "date": "1992.12",
+    "year": 1992,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "the_player_1992",
+        "title": "플레이어",
+        "meta": "로버트 올트먼 감독 · 1992",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/the_player_1992.jpg"
+      },
+      {
+        "id": "malcolm_x_1992",
+        "title": "말콤 X",
+        "meta": "스파이크 리 감독 · 1992",
+        "awards": "남우주연상(덴절 워싱턴)",
+        "poster": "posters/malcolm_x_1992.jpg"
+      },
+      {
+        "id": "howards_end_1992",
+        "title": "하워즈 엔드",
+        "meta": "제임스 아이보리 감독 · 1992",
+        "awards": "여우주연상(에마 톰프슨)",
+        "poster": "posters/howards_end_1992.jpg"
+      },
+      {
+        "id": "raise_the_red_lantern_1991",
+        "title": "홍등",
+        "meta": "장이머우 감독 · 1991",
+        "awards": "외국어영화상",
+        "poster": "posters/raise_the_red_lantern_1991.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-93",
+    "title": "93 뉴욕 영화 비평가 협회상",
+    "subtitle": "제59회 뉴욕 영화 비평가 협회상 · 1993.12",
+    "shortTitle": "59회 뉴욕 영화 비평가 협회상",
+    "date": "1993.12",
+    "year": 1993,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "schindler_s_list_1993",
+        "title": "쉰들러 리스트",
+        "meta": "스티븐 스필버그 감독 · 1993",
+        "awards": "작품상",
+        "poster": "posters/schindler_s_list_1993.jpg"
+      },
+      {
+        "id": "the_piano_1993",
+        "title": "피아노",
+        "meta": "제인 캠피언 감독 · 1993",
+        "awards": "감독상 · 여우주연상(홀리 헌터)",
+        "poster": "posters/the_piano_1993.jpg"
+      },
+      {
+        "id": "naked_1993",
+        "title": "네이키드",
+        "meta": "마이크 리 감독 · 1993",
+        "awards": "남우주연상(데이비드 슐리스)",
+        "poster": "posters/naked_1993.jpg"
+      },
+      {
+        "id": "farewell_my_concubine_1993",
+        "title": "패왕별희",
+        "meta": "천카이거 감독 · 1993",
+        "awards": "외국어영화상",
+        "poster": "posters/farewell_my_concubine_1993.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-94",
+    "title": "94 뉴욕 영화 비평가 협회상",
+    "subtitle": "제60회 뉴욕 영화 비평가 협회상 · 1994.12",
+    "shortTitle": "60회 뉴욕 영화 비평가 협회상",
+    "date": "1994.12",
+    "year": 1994,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "quiz_show_1994",
+        "title": "퀴즈 쇼",
+        "meta": "로버트 레드퍼드 감독 · 1994",
+        "awards": "작품상",
+        "poster": "posters/quiz_show_1994.jpg"
+      },
+      {
+        "id": "pulp_fiction_1994",
+        "title": "펄프 픽션",
+        "meta": "쿠엔틴 타란티노 감독 · 1994",
+        "awards": "감독상",
+        "poster": "posters/pulp_fiction_1994.jpg"
+      },
+      {
+        "id": "nobody_s_fool_1994",
+        "title": "노스바스의 추억",
+        "meta": "로버트 벤턴 감독 · 1994",
+        "awards": "남우주연상(폴 뉴먼)",
+        "poster": "posters/nobody_s_fool_1994.jpg"
+      },
+      {
+        "id": "the_last_seduction_1994",
+        "title": "라스트 시덕션",
+        "meta": "존 달 감독 · 1994",
+        "awards": "여우주연상(린다 피오렌티노)",
+        "poster": "posters/the_last_seduction_1994.jpg"
+      },
+      {
+        "id": "three_colours_red_1994",
+        "title": "세 가지 색: 레드",
+        "meta": "크지슈토프 키에실로브스키 감독 · 1994",
+        "awards": "외국어영화상",
+        "poster": "posters/three_colours_red_1994.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-95",
+    "title": "95 뉴욕 영화 비평가 협회상",
+    "subtitle": "제61회 뉴욕 영화 비평가 협회상 · 1995.12",
+    "shortTitle": "61회 뉴욕 영화 비평가 협회상",
+    "date": "1995.12",
+    "year": 1995,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "leaving_las_vegas_1995",
+        "title": "라스베가스를 떠나며",
+        "meta": "마이크 피기스 감독 · 1995",
+        "awards": "작품상 · 남우주연상(니콜라스 케이지)",
+        "poster": "posters/leaving_las_vegas_1995.jpg"
+      },
+      {
+        "id": "sense_and_sensibility_1995",
+        "title": "센스 앤 센서빌리티",
+        "meta": "리안 감독 · 1995",
+        "awards": "감독상",
+        "poster": "posters/sense_and_sensibility_1995.jpg"
+      },
+      {
+        "id": "georgia_1995",
+        "title": "Georgia",
+        "meta": "울루 그로스바드 감독 · 1995",
+        "awards": "여우주연상(제니퍼 제이슨 리)",
+        "poster": "posters/georgia_1995.jpg"
+      },
+      {
+        "id": "wild_reeds_1994",
+        "title": "야생 갈대",
+        "meta": "앙드레 테시네 감독 · 1994",
+        "awards": "외국어영화상",
+        "poster": "posters/wild_reeds_1994.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-96",
+    "title": "96 뉴욕 영화 비평가 협회상",
+    "subtitle": "제62회 뉴욕 영화 비평가 협회상 · 1996.12",
+    "shortTitle": "62회 뉴욕 영화 비평가 협회상",
+    "date": "1996.12",
+    "year": 1996,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "fargo_1996",
+        "title": "파고",
+        "meta": "조엘 코엔 · 이선 코엔 감독 · 1996",
+        "awards": "작품상",
+        "poster": "posters/fargo_1996.jpg"
+      },
+      {
+        "id": "breaking_the_waves_1996",
+        "title": "브레이킹 더 웨이브",
+        "meta": "라르스 폰 트리에르 감독 · 1996",
+        "awards": "감독상 · 여우주연상(에밀리 왓슨)",
+        "poster": "posters/breaking_the_waves_1996.jpg"
+      },
+      {
+        "id": "shine_1996",
+        "title": "샤인",
+        "meta": "스콧 힉스 감독 · 1996",
+        "awards": "남우주연상(제프리 러시)",
+        "poster": "posters/shine_1996.jpg"
+      },
+      {
+        "id": "the_white_balloon_1994",
+        "title": "하얀 풍선",
+        "meta": "자파르 파나히 감독 · 1994",
+        "awards": "외국어영화상",
+        "poster": "posters/the_white_balloon_1994.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-97",
+    "title": "97 뉴욕 영화 비평가 협회상",
+    "subtitle": "제63회 뉴욕 영화 비평가 협회상 · 1997.12",
+    "shortTitle": "63회 뉴욕 영화 비평가 협회상",
+    "date": "1997.12",
+    "year": 1997,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "l_a_confidential_1997",
+        "title": "LA 컨피덴셜",
+        "meta": "커티스 핸슨 감독 · 1997",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/l_a_confidential_1997.jpg"
+      },
+      {
+        "id": "ulee_s_gold_1997",
+        "title": "율리스 골드",
+        "meta": "Victor Nuñez 감독 · 1997",
+        "awards": "남우주연상(피터 폰다)",
+        "poster": "posters/ulee_s_gold_1997.jpg"
+      },
+      {
+        "id": "afterglow_1997",
+        "title": "회상",
+        "meta": "앨런 루돌프 감독 · 1997",
+        "awards": "여우주연상(줄리 크리스티)",
+        "poster": "posters/afterglow_1997.jpg"
+      },
+      {
+        "id": "ponette_1996",
+        "title": "뽀네뜨",
+        "meta": "자크 두아용 감독 · 1996",
+        "awards": "외국어영화상",
+        "poster": "posters/ponette_1996.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-98",
+    "title": "98 뉴욕 영화 비평가 협회상",
+    "subtitle": "제64회 뉴욕 영화 비평가 협회상 · 1998.12",
+    "shortTitle": "64회 뉴욕 영화 비평가 협회상",
+    "date": "1998.12",
+    "year": 1998,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "saving_private_ryan_1998",
+        "title": "라이언 일병 구하기",
+        "meta": "스티븐 스필버그 감독 · 1998",
+        "awards": "작품상",
+        "poster": "posters/saving_private_ryan_1998.jpg"
+      },
+      {
+        "id": "the_thin_red_line_1998",
+        "title": "씬 레드 라인",
+        "meta": "테런스 맬릭 감독 · 1998",
+        "awards": "감독상",
+        "poster": "posters/the_thin_red_line_1998.jpg"
+      },
+      {
+        "id": "affliction_1997",
+        "title": "어플릭션",
+        "meta": "폴 슈레이더 감독 · 1997",
+        "awards": "남우주연상(닉 놀티)",
+        "poster": "posters/affliction_1997.jpg"
+      },
+      {
+        "id": "there_s_something_about_mary_1998",
+        "title": "메리에겐 뭔가 특별한 것이 있다",
+        "meta": "피터 패럴리, 바비 패럴리 감독 · 1998",
+        "awards": "여우주연상(캐머런 디애즈)",
+        "poster": "posters/there_s_something_about_mary_1998.jpg"
+      },
+      {
+        "id": "the_celebration_1998",
+        "title": "셀레브레이션",
+        "meta": "토마스 빈터베르 감독 · 1998",
+        "awards": "외국어영화상",
+        "poster": "posters/the_celebration_1998.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-99",
+    "title": "99 뉴욕 영화 비평가 협회상",
+    "subtitle": "제65회 뉴욕 영화 비평가 협회상 · 1999.12",
+    "shortTitle": "65회 뉴욕 영화 비평가 협회상",
+    "date": "1999.12",
+    "year": 1999,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "topsy_turvy_1999",
+        "title": "뒤죽박죽",
+        "meta": "마이크 리 감독 · 1999",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/topsy_turvy_1999.jpg"
+      },
+      {
+        "id": "the_straight_story_1999",
+        "title": "스트레이트 스토리",
+        "meta": "데이비드 린치 감독 · 1999",
+        "awards": "남우주연상(리처드 판즈워스)",
+        "poster": "posters/the_straight_story_1999.jpg"
+      },
+      {
+        "id": "boys_don_t_cry_1999",
+        "title": "소년은 울지 않는다",
+        "meta": "킴벌리 피어스 감독 · 1999",
+        "awards": "여우주연상(힐러리 스왱크)",
+        "poster": "posters/boys_don_t_cry_1999.jpg"
+      },
+      {
+        "id": "all_about_my_mother_1999",
+        "title": "내 어머니의 모든 것",
+        "meta": "페드로 알모도바르 감독 · 1999",
+        "awards": "외국어영화상",
+        "poster": "posters/all_about_my_mother_1999.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-00",
+    "title": "00 뉴욕 영화 비평가 협회상",
+    "subtitle": "제66회 뉴욕 영화 비평가 협회상 · 2000.12",
+    "shortTitle": "66회 뉴욕 영화 비평가 협회상",
+    "date": "2000.12",
+    "year": 2000,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "traffic_2000",
+        "title": "트래픽",
+        "meta": "스티븐 소더버그 감독 · 2000",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/traffic_2000.jpg"
+      },
+      {
+        "id": "erin_brockovich_2000",
+        "title": "에린 브로코비치",
+        "meta": "스티븐 소더버그 감독 · 2000",
+        "awards": "감독상",
+        "poster": "posters/erin_brockovich_2000.jpg"
+      },
+      {
+        "id": "cast_away_2000",
+        "title": "캐스트 어웨이",
+        "meta": "로버트 저메키스 감독 · 2000",
+        "awards": "남우주연상(톰 행크스)",
+        "poster": "posters/cast_away_2000.jpg"
+      },
+      {
+        "id": "you_can_count_on_me_2000",
+        "title": "유 캔 카운트 온 미",
+        "meta": "케네스 로너건 감독 · 2000",
+        "awards": "여우주연상(로라 리니)",
+        "poster": "posters/you_can_count_on_me_2000.jpg"
+      },
+      {
+        "id": "yi_yi_2000",
+        "title": "하나 그리고 둘",
+        "meta": "에드워드 양 감독 · 2000",
+        "awards": "외국어영화상",
+        "poster": "posters/yi_yi_2000.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-01",
+    "title": "01 뉴욕 영화 비평가 협회상",
+    "subtitle": "제67회 뉴욕 영화 비평가 협회상 · 2001.12",
+    "shortTitle": "67회 뉴욕 영화 비평가 협회상",
+    "date": "2001.12",
+    "year": 2001,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "mulholland_drive_2001",
+        "title": "멀홀랜드 드라이브",
+        "meta": "데이비드 린치 감독 · 2001",
+        "awards": "작품상",
+        "poster": "posters/mulholland_drive_2001.jpg"
+      },
+      {
+        "id": "gosford_park_2001",
+        "title": "고스포드 파크",
+        "meta": "로버트 올트먼 감독 · 2001",
+        "awards": "감독상",
+        "poster": "posters/gosford_park_2001.jpg"
+      },
+      {
+        "id": "in_the_bedroom_2001",
+        "title": "침실에서",
+        "meta": "토드 필드 감독 · 2001",
+        "awards": "남우주연상(톰 윌킨슨) · 여우주연상(시시 스파이섹)",
+        "poster": "posters/in_the_bedroom_2001.jpg"
+      },
+      {
+        "id": "in_the_mood_for_love_2000",
+        "title": "화양연화",
+        "meta": "왕가위 감독 · 2000",
+        "awards": "외국어영화상",
+        "poster": "posters/in_the_mood_for_love_2000.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-02",
+    "title": "02 뉴욕 영화 비평가 협회상",
+    "subtitle": "제68회 뉴욕 영화 비평가 협회상 · 2002.12",
+    "shortTitle": "68회 뉴욕 영화 비평가 협회상",
+    "date": "2002.12",
+    "year": 2002,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "far_from_heaven_2002",
+        "title": "파 프롬 헤븐",
+        "meta": "토드 헤인즈 감독 · 2002",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/far_from_heaven_2002.jpg"
+      },
+      {
+        "id": "gangs_of_new_york_2002",
+        "title": "갱스 오브 뉴욕",
+        "meta": "마틴 스코세이지 감독 · 2002",
+        "awards": "남우주연상(대니얼 데이루이스)",
+        "poster": "posters/gangs_of_new_york_2002.jpg"
+      },
+      {
+        "id": "unfaithful_2002",
+        "title": "언페이스풀",
+        "meta": "에이드리언 라인 감독 · 2002",
+        "awards": "여우주연상(다이앤 레인)",
+        "poster": "posters/unfaithful_2002.jpg"
+      },
+      {
+        "id": "y_tu_mama_tambien_2001",
+        "title": "이 투 마마",
+        "meta": "알폰소 쿠아론 감독 · 2001",
+        "awards": "외국어영화상",
+        "poster": "posters/y_tu_mama_tambien_2001.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-03",
+    "title": "03 뉴욕 영화 비평가 협회상",
+    "subtitle": "제69회 뉴욕 영화 비평가 협회상 · 2003.12",
+    "shortTitle": "69회 뉴욕 영화 비평가 협회상",
+    "date": "2003.12",
+    "year": 2003,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "the_lord_of_the_rings_the_return_of_the_king_2003",
+        "title": "반지의 제왕: 왕의 귀환",
+        "meta": "피터 잭슨 감독 · 2003",
+        "awards": "작품상",
+        "poster": "posters/the_lord_of_the_rings_the_return_of_the_king_2003.jpg"
+      },
+      {
+        "id": "lost_in_translation_2003",
+        "title": "사랑도 통역이 되나요?",
+        "meta": "소피아 코폴라 감독 · 2003",
+        "awards": "감독상 · 남우주연상(빌 머리)",
+        "poster": "posters/lost_in_translation_2003.jpg"
+      },
+      {
+        "id": "american_splendor_2003",
+        "title": "아메리칸 스플렌더",
+        "meta": "샤리 스프링어 버만 · 로버트 풀치니 감독 · 2003",
+        "awards": "여우주연상(호프 데이비스)",
+        "poster": "posters/american_splendor_2003.jpg"
+      },
+      {
+        "id": "the_secret_lives_of_dentists_2002",
+        "title": "The Secret Lives of Dentists",
+        "meta": "앨런 루돌프 감독 · 2002",
+        "awards": "여우주연상(호프 데이비스)",
+        "poster": "posters/the_secret_lives_of_dentists_2002.jpg"
+      },
+      {
+        "id": "city_of_god_2002",
+        "title": "시티 오브 갓",
+        "meta": "페르난두 메이렐리스, 카티아 런드 감독 · 2002",
+        "awards": "외국어영화상",
+        "poster": "posters/city_of_god_2002.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-04",
+    "title": "04 뉴욕 영화 비평가 협회상",
+    "subtitle": "제70회 뉴욕 영화 비평가 협회상 · 2004.12",
+    "shortTitle": "70회 뉴욕 영화 비평가 협회상",
+    "date": "2004.12",
+    "year": 2004,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "sideways_2004",
+        "title": "사이드웨이",
+        "meta": "알렉산더 페인 감독 · 2004",
+        "awards": "작품상 · 남우주연상(폴 지어마티)",
+        "poster": "posters/sideways_2004.jpg"
+      },
+      {
+        "id": "million_dollar_baby_2004",
+        "title": "밀리언 달러 베이비",
+        "meta": "클린트 이스트우드 감독 · 2004",
+        "awards": "감독상",
+        "poster": "posters/million_dollar_baby_2004.jpg"
+      },
+      {
+        "id": "vera_drake_2004",
+        "title": "베라 드레이크",
+        "meta": "마이크 리 감독 · 2004",
+        "awards": "여우주연상(이멜다 스탠턴)",
+        "poster": "posters/vera_drake_2004.jpg"
+      },
+      {
+        "id": "bad_education_2004",
+        "title": "나쁜 교육",
+        "meta": "페드로 알모도바르 감독 · 2004",
+        "awards": "외국어영화상",
+        "poster": "posters/bad_education_2004.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-05",
+    "title": "05 뉴욕 영화 비평가 협회상",
+    "subtitle": "제71회 뉴욕 영화 비평가 협회상 · 2005.12",
+    "shortTitle": "71회 뉴욕 영화 비평가 협회상",
+    "date": "2005.12",
+    "year": 2005,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "brokeback_mountain_2005",
+        "title": "브로크백 마운틴",
+        "meta": "리안 감독 · 2005",
+        "awards": "작품상 · 감독상 · 남우주연상(히스 레저)",
+        "poster": "posters/brokeback_mountain_2005.jpg"
+      },
+      {
+        "id": "walk_the_line_2005",
+        "title": "앙코르",
+        "meta": "제임스 맨골드 감독 · 2005",
+        "awards": "여우주연상(리스 위더스푼)",
+        "poster": "posters/walk_the_line_2005.jpg"
+      },
+      {
+        "id": "2046_2004",
+        "title": "2046",
+        "meta": "왕가위 감독 · 2004",
+        "awards": "외국어영화상",
+        "poster": "posters/2046_2004.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-06",
+    "title": "06 뉴욕 영화 비평가 협회상",
+    "subtitle": "제72회 뉴욕 영화 비평가 협회상 · 2006.12",
+    "shortTitle": "72회 뉴욕 영화 비평가 협회상",
+    "date": "2006.12",
+    "year": 2006,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "united_93_2006",
+        "title": "플라이트 93",
+        "meta": "폴 그린그래스 감독 · 2006",
+        "awards": "작품상",
+        "poster": "posters/united_93_2006.jpg"
+      },
+      {
+        "id": "the_departed_2006",
+        "title": "디파티드",
+        "meta": "마틴 스코세이지 감독 · 2006",
+        "awards": "감독상",
+        "poster": "posters/the_departed_2006.jpg"
+      },
+      {
+        "id": "the_last_king_of_scotland_2006",
+        "title": "라스트 킹",
+        "meta": "케빈 맥도널드 감독 · 2006",
+        "awards": "남우주연상(포리스트 휘터커)",
+        "poster": "posters/the_last_king_of_scotland_2006.jpg"
+      },
+      {
+        "id": "the_queen_2006",
+        "title": "더 퀸",
+        "meta": "스티븐 프리어스 감독 · 2006",
+        "awards": "여우주연상(헬렌 미렌)",
+        "poster": "posters/the_queen_2006.jpg"
+      },
+      {
+        "id": "army_of_shadows_2006",
+        "title": "그림자 군단",
+        "meta": "장피에르 멜빌 감독 · 2006",
+        "awards": "외국어영화상",
+        "poster": "posters/army_of_shadows_2006.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-07",
+    "title": "07 뉴욕 영화 비평가 협회상",
+    "subtitle": "제73회 뉴욕 영화 비평가 협회상 · 2007.12",
+    "shortTitle": "73회 뉴욕 영화 비평가 협회상",
+    "date": "2007.12",
+    "year": 2007,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "no_country_for_old_men_2007",
+        "title": "노인을 위한 나라는 없다",
+        "meta": "조엘 코엔, 이선 코엔 감독 · 2007",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/no_country_for_old_men_2007.jpg"
+      },
+      {
+        "id": "there_will_be_blood_2007",
+        "title": "데어 윌 비 블러드",
+        "meta": "폴 토머스 앤더슨 감독 · 2007",
+        "awards": "남우주연상(대니얼 데이루이스)",
+        "poster": "posters/there_will_be_blood_2007.jpg"
+      },
+      {
+        "id": "away_from_her_2006",
+        "title": "어웨이 프롬 허",
+        "meta": "세라 폴리 감독 · 2006",
+        "awards": "여우주연상(줄리 크리스티)",
+        "poster": "posters/away_from_her_2006.jpg"
+      },
+      {
+        "id": "the_lives_of_others_2006",
+        "title": "타인의 삶",
+        "meta": "플로리안 헨켈 폰 도너스마르크 감독 · 2006",
+        "awards": "외국어영화상",
+        "poster": "posters/the_lives_of_others_2006.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-08",
+    "title": "08 뉴욕 영화 비평가 협회상",
+    "subtitle": "제74회 뉴욕 영화 비평가 협회상 · 2008.12",
+    "shortTitle": "74회 뉴욕 영화 비평가 협회상",
+    "date": "2008.12",
+    "year": 2008,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "milk_2008",
+        "title": "밀크",
+        "meta": "거스 밴샌트 감독 · 2008",
+        "awards": "작품상 · 남우주연상(숀 펜)",
+        "poster": "posters/milk_2008.jpg"
+      },
+      {
+        "id": "happy_go_lucky_2008",
+        "title": "해피 고 럭키",
+        "meta": "마이크 리 감독 · 2008",
+        "awards": "감독상 · 여우주연상(샐리 호킨스)",
+        "poster": "posters/happy_go_lucky_2008.jpg"
+      },
+      {
+        "id": "4_months_3_weeks_and_2_days_2007",
+        "title": "4개월, 3주... 그리고 2일",
+        "meta": "크리스티안 문지우 감독 · 2007",
+        "awards": "외국어영화상",
+        "poster": "posters/4_months_3_weeks_and_2_days_2007.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-09",
+    "title": "09 뉴욕 영화 비평가 협회상",
+    "subtitle": "제75회 뉴욕 영화 비평가 협회상 · 2009.12",
+    "shortTitle": "75회 뉴욕 영화 비평가 협회상",
+    "date": "2009.12",
+    "year": 2009,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "the_hurt_locker_2008",
+        "title": "허트 로커",
+        "meta": "캐스린 비글로 감독 · 2008",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/the_hurt_locker_2008.jpg"
+      },
+      {
+        "id": "up_in_the_air_2009",
+        "title": "인 디 에어",
+        "meta": "제이슨 라이트먼 감독 · 2009",
+        "awards": "남우주연상(조지 클루니)",
+        "poster": "posters/up_in_the_air_2009.jpg"
+      },
+      {
+        "id": "julie_julia_2009",
+        "title": "줄리 & 줄리아",
+        "meta": "노라 에프런 감독 · 2009",
+        "awards": "여우주연상(메릴 스트립)",
+        "poster": "posters/julie_julia_2009.jpg"
+      },
+      {
+        "id": "summer_hours_2008",
+        "title": "여름의 조각들",
+        "meta": "올리비에 아사야스 감독 · 2008",
+        "awards": "외국어영화상",
+        "poster": "posters/summer_hours_2008.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-10",
+    "title": "10 뉴욕 영화 비평가 협회상",
+    "subtitle": "제76회 뉴욕 영화 비평가 협회상 · 2010.12",
+    "shortTitle": "76회 뉴욕 영화 비평가 협회상",
+    "date": "2010.12",
+    "year": 2010,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "the_social_network_2010",
+        "title": "소셜 네트워크",
+        "meta": "데이비드 핀처 감독 · 2010",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/the_social_network_2010.jpg"
+      },
+      {
+        "id": "the_king_s_speech_2010",
+        "title": "킹스 스피치",
+        "meta": "톰 후퍼 감독 · 2010",
+        "awards": "남우주연상(콜린 퍼스)",
+        "poster": "posters/the_king_s_speech_2010.jpg"
+      },
+      {
+        "id": "the_kids_are_all_right_2010",
+        "title": "에브리바디 올라잇",
+        "meta": "리사 촐로덴코 감독 · 2010",
+        "awards": "여우주연상(아네트 베닝)",
+        "poster": "posters/the_kids_are_all_right_2010.jpg"
+      },
+      {
+        "id": "carlos_2010",
+        "title": "Carlos",
+        "meta": "올리비에 아사야스 감독 · 2010",
+        "awards": "외국어영화상",
+        "poster": "posters/carlos_2010.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-11",
+    "title": "11 뉴욕 영화 비평가 협회상",
+    "subtitle": "제77회 뉴욕 영화 비평가 협회상 · 2011.12",
+    "shortTitle": "77회 뉴욕 영화 비평가 협회상",
+    "date": "2011.12",
+    "year": 2011,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "the_artist_2011",
+        "title": "아티스트",
+        "meta": "미셸 하자나비시우스 감독 · 2011",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/the_artist_2011.jpg"
+      },
+      {
+        "id": "moneyball_2011",
+        "title": "머니볼",
+        "meta": "베넷 밀러 감독 · 2011",
+        "awards": "남우주연상(브래드 피트)",
+        "poster": "posters/moneyball_2011.jpg"
+      },
+      {
+        "id": "the_tree_of_life_2011",
+        "title": "트리 오브 라이프",
+        "meta": "테런스 맬릭 감독 · 2011",
+        "awards": "남우주연상(브래드 피트)",
+        "poster": "posters/the_tree_of_life_2011.jpg"
+      },
+      {
+        "id": "the_iron_lady_2011",
+        "title": "철의 여인",
+        "meta": "필리다 로이드 감독 · 2011",
+        "awards": "여우주연상(메릴 스트립)",
+        "poster": "posters/the_iron_lady_2011.jpg"
+      },
+      {
+        "id": "a_separation_2011",
+        "title": "씨민과 나데르의 별거",
+        "meta": "아스가르 파르하디 감독 · 2011",
+        "awards": "외국어영화상",
+        "poster": "posters/a_separation_2011.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-12",
+    "title": "12 뉴욕 영화 비평가 협회상",
+    "subtitle": "제78회 뉴욕 영화 비평가 협회상 · 2012.12",
+    "shortTitle": "78회 뉴욕 영화 비평가 협회상",
+    "date": "2012.12",
+    "year": 2012,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "zero_dark_thirty_2012",
+        "title": "빈라덴 암살작전 - 제로 다크 서티",
+        "meta": "캐스린 비글로 감독 · 2012",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/zero_dark_thirty_2012.jpg"
+      },
+      {
+        "id": "lincoln_2012",
+        "title": "링컨",
+        "meta": "스티븐 스필버그 감독 · 2012",
+        "awards": "남우주연상(대니얼 데이루이스)",
+        "poster": "posters/lincoln_2012.jpg"
+      },
+      {
+        "id": "the_deep_blue_sea_2011",
+        "title": "더 딥 블루 씨",
+        "meta": "테렌스 데이비스 감독 · 2011",
+        "awards": "여우주연상(레이철 바이스)",
+        "poster": "posters/the_deep_blue_sea_2011.jpg"
+      },
+      {
+        "id": "amour_2012",
+        "title": "아무르",
+        "meta": "미하엘 하네케 감독 · 2012",
+        "awards": "외국어영화상",
+        "poster": "posters/amour_2012.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-13",
+    "title": "13 뉴욕 영화 비평가 협회상",
+    "subtitle": "제79회 뉴욕 영화 비평가 협회상 · 2013.12",
+    "shortTitle": "79회 뉴욕 영화 비평가 협회상",
+    "date": "2013.12",
+    "year": 2013,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "american_hustle_2013",
+        "title": "아메리칸 허슬",
+        "meta": "데이비드 O. 러셀 감독 · 2013",
+        "awards": "작품상",
+        "poster": "posters/american_hustle_2013.jpg"
+      },
+      {
+        "id": "12_years_a_slave_2013",
+        "title": "노예 12년",
+        "meta": "스티브 매퀸 감독 · 2013",
+        "awards": "감독상",
+        "poster": "posters/12_years_a_slave_2013.jpg"
+      },
+      {
+        "id": "all_is_lost_2013",
+        "title": "올 이즈 로스트",
+        "meta": "J.C. 챈더 감독 · 2013",
+        "awards": "남우주연상(로버트 레드퍼드)",
+        "poster": "posters/all_is_lost_2013.jpg"
+      },
+      {
+        "id": "blue_jasmine_2013",
+        "title": "블루 재스민",
+        "meta": "우디 앨런 감독 · 2013",
+        "awards": "여우주연상(케이트 블란쳇)",
+        "poster": "posters/blue_jasmine_2013.jpg"
+      },
+      {
+        "id": "blue_is_the_warmest_colour_2013",
+        "title": "가장 따뜻한 색, 블루",
+        "meta": "압둘라티프 케시시 감독 · 2013",
+        "awards": "외국어영화상",
+        "poster": "posters/blue_is_the_warmest_colour_2013.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-14",
+    "title": "14 뉴욕 영화 비평가 협회상",
+    "subtitle": "제80회 뉴욕 영화 비평가 협회상 · 2014.12",
+    "shortTitle": "80회 뉴욕 영화 비평가 협회상",
+    "date": "2014.12",
+    "year": 2014,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "boyhood_2014",
+        "title": "보이후드",
+        "meta": "리처드 링클레이터 감독 · 2014",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/boyhood_2014.jpg"
+      },
+      {
+        "id": "mr_turner_2014",
+        "title": "미스터 터너",
+        "meta": "마이크 리 감독 · 2014",
+        "awards": "남우주연상(티머시 스폴)",
+        "poster": "posters/mr_turner_2014.jpg"
+      },
+      {
+        "id": "the_immigrant_2013",
+        "title": "이민자",
+        "meta": "제임스 그레이 감독 · 2013",
+        "awards": "여우주연상(마리옹 코티야르)",
+        "poster": "posters/the_immigrant_2013.jpg"
+      },
+      {
+        "id": "two_days_one_night_2014",
+        "title": "투 데이즈 원 나잇",
+        "meta": "장피에르 다르덴, 뤼크 다르덴 감독 · 2014",
+        "awards": "여우주연상(마리옹 코티야르)",
+        "poster": "posters/two_days_one_night_2014.jpg"
+      },
+      {
+        "id": "ida_2013",
+        "title": "이다",
+        "meta": "파베우 파블리코프스키 감독 · 2013",
+        "awards": "외국어영화상",
+        "poster": "posters/ida_2013.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-15",
+    "title": "15 뉴욕 영화 비평가 협회상",
+    "subtitle": "제81회 뉴욕 영화 비평가 협회상 · 2015.12",
+    "shortTitle": "81회 뉴욕 영화 비평가 협회상",
+    "date": "2015.12",
+    "year": 2015,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "carol_2015",
+        "title": "캐롤",
+        "meta": "토드 헤인즈 감독 · 2015",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/carol_2015.jpg"
+      },
+      {
+        "id": "spotlight_2015",
+        "title": "스포트라이트",
+        "meta": "토머스 매카시 감독 · 2015",
+        "awards": "남우주연상(마이클 키튼)",
+        "poster": "posters/spotlight_2015.jpg"
+      },
+      {
+        "id": "brooklyn_2015",
+        "title": "브루클린",
+        "meta": "존 크롤리 감독 · 2015",
+        "awards": "여우주연상(시얼샤 로넌)",
+        "poster": "posters/brooklyn_2015.jpg"
+      },
+      {
+        "id": "timbuktu_2014",
+        "title": "팀북투",
+        "meta": "아브데라만 시사코 감독 · 2014",
+        "awards": "외국어영화상",
+        "poster": "posters/timbuktu_2014.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-16",
+    "title": "16 뉴욕 영화 비평가 협회상",
+    "subtitle": "제82회 뉴욕 영화 비평가 협회상 · 2016.12",
+    "shortTitle": "82회 뉴욕 영화 비평가 협회상",
+    "date": "2016.12",
+    "year": 2016,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "la_la_land_2016",
+        "title": "라라랜드",
+        "meta": "데이미언 셔젤 감독 · 2016",
+        "awards": "작품상",
+        "poster": "posters/la_la_land_2016.jpg"
+      },
+      {
+        "id": "moonlight_2016",
+        "title": "문라이트",
+        "meta": "배리 젱킨스 감독 · 2016",
+        "awards": "감독상",
+        "poster": "posters/moonlight_2016.jpg"
+      },
+      {
+        "id": "manchester_by_the_sea_2016",
+        "title": "맨체스터 바이 더 씨",
+        "meta": "케네스 로너건 감독 · 2016",
+        "awards": "남우주연상(케이시 애플렉)",
+        "poster": "posters/manchester_by_the_sea_2016.jpg"
+      },
+      {
+        "id": "elle_2016",
+        "title": "엘르",
+        "meta": "파울 페르후번 감독 · 2016",
+        "awards": "여우주연상(이자벨 위페르)",
+        "poster": "posters/elle_2016.jpg"
+      },
+      {
+        "id": "toni_erdmann_2016",
+        "title": "토니 에르트만",
+        "meta": "마렌 아데 감독 · 2016",
+        "awards": "외국어영화상",
+        "poster": "posters/toni_erdmann_2016.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-17",
+    "title": "17 뉴욕 영화 비평가 협회상",
+    "subtitle": "제83회 뉴욕 영화 비평가 협회상 · 2017.12",
+    "shortTitle": "83회 뉴욕 영화 비평가 협회상",
+    "date": "2017.12",
+    "year": 2017,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "lady_bird_2017",
+        "title": "레이디 버드",
+        "meta": "그레타 거윅 감독 · 2017",
+        "awards": "작품상 · 여우주연상(시얼샤 로넌)",
+        "poster": "posters/lady_bird_2017.jpg"
+      },
+      {
+        "id": "the_florida_project_2017",
+        "title": "플로리다 프로젝트",
+        "meta": "션 베이커 감독 · 2017",
+        "awards": "감독상",
+        "poster": "posters/the_florida_project_2017.jpg"
+      },
+      {
+        "id": "call_me_by_your_name_2017",
+        "title": "콜 미 바이 유어 네임",
+        "meta": "루카 구아다니노 감독 · 2017",
+        "awards": "남우주연상(티모시 샬라메)",
+        "poster": "posters/call_me_by_your_name_2017.jpg"
+      },
+      {
+        "id": "bpm_beats_per_minute_2017_2",
+        "title": "BPM (Beats per Minute)",
+        "meta": "로뱅 캉피요 감독 · 2017",
+        "awards": "외국어영화상",
+        "poster": "posters/bpm_beats_per_minute_2017_2.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-18",
+    "title": "18 뉴욕 영화 비평가 협회상",
+    "subtitle": "제84회 뉴욕 영화 비평가 협회상 · 2018.12",
+    "shortTitle": "84회 뉴욕 영화 비평가 협회상",
+    "date": "2018.12",
+    "year": 2018,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "roma_2018",
+        "title": "로마",
+        "meta": "알폰소 쿠아론 감독 · 2018",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/roma_2018.jpg"
+      },
+      {
+        "id": "first_reformed_2017",
+        "title": "퍼스트 리폼드",
+        "meta": "폴 슈레이더 감독 · 2017",
+        "awards": "남우주연상(이선 호크)",
+        "poster": "posters/first_reformed_2017.jpg"
+      },
+      {
+        "id": "support_the_girls_2018",
+        "title": "그녀들을 도와줘",
+        "meta": "앤드루 부잘스키 감독 · 2018",
+        "awards": "여우주연상(레지나 홀)",
+        "poster": "posters/support_the_girls_2018.jpg"
+      },
+      {
+        "id": "cold_war_2018",
+        "title": "콜드 워",
+        "meta": "파베우 파블리코프스키 감독 · 2018",
+        "awards": "외국어영화상",
+        "poster": "posters/cold_war_2018.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-19",
+    "title": "19 뉴욕 영화 비평가 협회상",
+    "subtitle": "제85회 뉴욕 영화 비평가 협회상 · 2019.12",
+    "shortTitle": "85회 뉴욕 영화 비평가 협회상",
+    "date": "2019.12",
+    "year": 2019,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "the_irishman_2019",
+        "title": "아이리시맨",
+        "meta": "마틴 스코세이지 감독 · 2019",
+        "awards": "작품상",
+        "poster": "posters/the_irishman_2019.jpg"
+      },
+      {
+        "id": "uncut_gems_2019",
+        "title": "언컷 젬스",
+        "meta": "베니 샤프디, 조쉬 사프디 감독 · 2019",
+        "awards": "감독상",
+        "poster": "posters/uncut_gems_2019.jpg"
+      },
+      {
+        "id": "pain_and_glory_2019",
+        "title": "페인 앤 글로리",
+        "meta": "페드로 알모도바르 감독 · 2019",
+        "awards": "남우주연상(안토니오 반데라스)",
+        "poster": "posters/pain_and_glory_2019.jpg"
+      },
+      {
+        "id": "us_2019",
+        "title": "어스",
+        "meta": "조던 필 감독 · 2019",
+        "awards": "여우주연상(루피타 뇽오)",
+        "poster": "posters/us_2019.jpg"
+      },
+      {
+        "id": "parasite_2019",
+        "title": "기생충",
+        "meta": "봉준호 감독 · 2019",
+        "awards": "외국어영화상",
+        "poster": "posters/parasite_2019.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-20",
+    "title": "20 뉴욕 영화 비평가 협회상",
+    "subtitle": "제86회 뉴욕 영화 비평가 협회상 · 2020.12",
+    "shortTitle": "86회 뉴욕 영화 비평가 협회상",
+    "date": "2020.12",
+    "year": 2020,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "first_cow_2019",
+        "title": "퍼스트 카우",
+        "meta": "켈리 라이카트 감독 · 2019",
+        "awards": "작품상",
+        "poster": "posters/first_cow_2019.jpg"
+      },
+      {
+        "id": "nomadland_2020",
+        "title": "노마드랜드",
+        "meta": "클로이 자오 감독 · 2020",
+        "awards": "감독상",
+        "poster": "posters/nomadland_2020.jpg"
+      },
+      {
+        "id": "da_5_bloods_2020",
+        "title": "다 5 블러즈",
+        "meta": "스파이크 리 감독 · 2020",
+        "awards": "남우주연상(델로이 린도)",
+        "poster": "posters/da_5_bloods_2020.jpg"
+      },
+      {
+        "id": "never_rarely_sometimes_always_2020",
+        "title": "네버 레얼리 썸타임즈 올웨이즈",
+        "meta": "일라이자 히트먼 감독 · 2020",
+        "awards": "여우주연상(시드니 플래니건)",
+        "poster": "posters/never_rarely_sometimes_always_2020.jpg"
+      },
+      {
+        "id": "bacurau_2019",
+        "title": "바쿠라우",
+        "meta": "클레베르 멘돈사 필류 감독 · 2019",
+        "awards": "외국어영화상",
+        "poster": "posters/bacurau_2019.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-21",
+    "title": "21 뉴욕 영화 비평가 협회상",
+    "subtitle": "제87회 뉴욕 영화 비평가 협회상 · 2021.12",
+    "shortTitle": "87회 뉴욕 영화 비평가 협회상",
+    "date": "2021.12",
+    "year": 2021,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "drive_my_car_2021",
+        "title": "내 차를 운전",
+        "meta": "하마구치 류스케 감독 · 2021",
+        "awards": "작품상",
+        "poster": "posters/drive_my_car_2021.jpg"
+      },
+      {
+        "id": "the_power_of_the_dog_2021",
+        "title": "파워 오브 도그",
+        "meta": "제인 캠피언 감독 · 2021",
+        "awards": "감독상 · 남우주연상(베네딕트 컴버배치)",
+        "poster": "posters/the_power_of_the_dog_2021.jpg"
+      },
+      {
+        "id": "house_of_gucci_2021",
+        "title": "하우스 오브 구찌",
+        "meta": "리들리 스콧 감독 · 2021",
+        "awards": "여우주연상(레이디 가가)",
+        "poster": "posters/house_of_gucci_2021.jpg"
+      },
+      {
+        "id": "the_worst_person_in_the_world_2021",
+        "title": "사랑할 땐 누구나 최악이 된다",
+        "meta": "요아킴 트리에르 감독 · 2021",
+        "awards": "외국어영화상",
+        "poster": "posters/the_worst_person_in_the_world_2021.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-22",
+    "title": "22 뉴욕 영화 비평가 협회상",
+    "subtitle": "제88회 뉴욕 영화 비평가 협회상 · 2022.12",
+    "shortTitle": "88회 뉴욕 영화 비평가 협회상",
+    "date": "2022.12",
+    "year": 2022,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "tar_2022",
+        "title": "타르",
+        "meta": "토드 필드 감독 · 2022",
+        "awards": "작품상 · 여우주연상(케이트 블란쳇)",
+        "poster": "posters/tar_2022.jpg"
+      },
+      {
+        "id": "rrr_2022",
+        "title": "RRR: 라이즈 로어 리볼트",
+        "meta": "S. S. 라자몰리 감독 · 2022",
+        "awards": "감독상",
+        "poster": "posters/rrr_2022.jpg"
+      },
+      {
+        "id": "after_yang_2021",
+        "title": "애프터 양",
+        "meta": "코고나다 감독 · 2021",
+        "awards": "남우주연상(콜린 패럴)",
+        "poster": "posters/after_yang_2021.jpg"
+      },
+      {
+        "id": "the_banshees_of_inisherin_2022",
+        "title": "더 밴쉬즈 오브 이니셔린",
+        "meta": "마틴 맥도나 감독 · 2022",
+        "awards": "남우주연상(콜린 패럴)",
+        "poster": "posters/the_banshees_of_inisherin_2022.jpg"
+      },
+      {
+        "id": "eo_2022",
+        "title": "EO",
+        "meta": "예지 스콜리모프스키 감독 · 2022",
+        "awards": "외국어영화상",
+        "poster": "posters/eo_2022.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-23",
+    "title": "23 뉴욕 영화 비평가 협회상",
+    "subtitle": "제89회 뉴욕 영화 비평가 협회상 · 2023.12",
+    "shortTitle": "89회 뉴욕 영화 비평가 협회상",
+    "date": "2023.12",
+    "year": 2023,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "killers_of_the_flower_moon_2023",
+        "title": "플라워 킬링 문",
+        "meta": "마틴 스코세이지 감독 · 2023",
+        "awards": "작품상 · 여우주연상(릴리 글래드스턴)",
+        "poster": "posters/killers_of_the_flower_moon_2023.jpg"
+      },
+      {
+        "id": "oppenheimer_2023",
+        "title": "오펜하이머",
+        "meta": "크리스토퍼 놀런 감독 · 2023",
+        "awards": "감독상",
+        "poster": "posters/oppenheimer_2023.jpg"
+      },
+      {
+        "id": "passages_2023",
+        "title": "패시지스",
+        "meta": "아이라 잭스 감독 · 2023",
+        "awards": "남우주연상(프란츠 로고프스키)",
+        "poster": "posters/passages_2023.jpg"
+      },
+      {
+        "id": "anatomy_of_a_fall_2023",
+        "title": "추락의 해부",
+        "meta": "쥐스틴 트리에 감독 · 2023",
+        "awards": "외국어영화상",
+        "poster": "posters/anatomy_of_a_fall_2023.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-24",
+    "title": "24 뉴욕 영화 비평가 협회상",
+    "subtitle": "제90회 뉴욕 영화 비평가 협회상 · 2024.12",
+    "shortTitle": "90회 뉴욕 영화 비평가 협회상",
+    "date": "2024.12",
+    "year": 2024,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "the_brutalist_2024",
+        "title": "브루탈리스트",
+        "meta": "브레이디 코베이 감독 · 2024",
+        "awards": "작품상 · 남우주연상(에이드리언 브로디)",
+        "poster": "posters/the_brutalist_2024.jpg"
+      },
+      {
+        "id": "nickel_boys_2024",
+        "title": "니클의 소년들",
+        "meta": "RaMell Ross 감독 · 2024",
+        "awards": "감독상",
+        "poster": "posters/nickel_boys_2024.jpg"
+      },
+      {
+        "id": "hard_truths_2024",
+        "title": "하드 트루스",
+        "meta": "마이크 리 감독 · 2024",
+        "awards": "여우주연상(마리애나 장 밥티스트)",
+        "poster": "posters/hard_truths_2024.jpg"
+      },
+      {
+        "id": "all_we_imagine_as_light_2024",
+        "title": "빛으로 상상하는 모든 것",
+        "meta": "파얄 카파디아 감독 · 2024",
+        "awards": "외국어영화상",
+        "poster": "posters/all_we_imagine_as_light_2024.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-25",
+    "title": "25 뉴욕 영화 비평가 협회상",
+    "subtitle": "제91회 뉴욕 영화 비평가 협회상 · 2025.12",
+    "shortTitle": "91회 뉴욕 영화 비평가 협회상",
+    "date": "2025.12",
+    "year": 2025,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "one_battle",
+        "title": "원 배틀 애프터 어나더",
+        "meta": "폴 토마스 앤더슨 감독 · 2025",
+        "awards": "작품상",
+        "poster": "posters/one_battle.jpg"
+      },
+      {
+        "id": "it_was_just_an_accident_2025",
+        "title": "It Was Just an Accident",
+        "meta": "자파르 파나히 감독 · 2025",
+        "awards": "감독상",
+        "poster": "posters/it_was_just_an_accident_2025.jpg"
+      },
+      {
+        "id": "the_secret_agent_2025",
+        "title": "The Secret Agent",
+        "meta": "클레베르 멘돈사 필류 감독 · 2025",
+        "awards": "남우주연상(바그네르 모라) · 외국어영화상",
+        "poster": "posters/the_secret_agent_2025.jpg"
+      },
+      {
+        "id": "if_i_had_legs_i_d_kick_you_2025",
+        "title": "다리가 있다면 너를 걷어찰거야",
+        "meta": "메리 브론스타인 감독 · 2025",
+        "awards": "여우주연상(로즈 번)",
+        "poster": "posters/if_i_had_legs_i_d_kick_you_2025.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nyfcc-26",
+    "title": "26 뉴욕 영화 비평가 협회상",
+    "subtitle": "제92회 뉴욕 영화 비평가 협회상 · 2026.12",
+    "shortTitle": "92회 뉴욕 영화 비평가 협회상",
+    "date": "2026.12",
+    "year": 2026,
+    "trophy": "nyfcc",
+    "movies": [
+      {
+        "id": "you_can_see_everything_2026",
+        "title": "유 캔 씨 에브리씽",
+        "meta": "Lance Oppenheim, 네이선 필더 감독 · 2026",
+        "awards": "작품상",
+        "poster": "posters/you_can_see_everything_2026.jpg"
+      },
+      {
+        "id": "paper_tiger_2026",
+        "title": "페이퍼 타이거",
+        "meta": "제임스 그레이 감독 · 2026",
+        "awards": "감독상",
+        "poster": "posters/paper_tiger_2026.jpg"
+      },
+      {
+        "id": "the_only_living_pickpocket_in_new_york_2026",
+        "title": "The Only Living Pickpocket In New York",
+        "meta": "노아 시건 감독 · 2026",
+        "awards": "남우주연상(존 터투로)",
+        "poster": "posters/the_only_living_pickpocket_in_new_york_2026.jpg"
+      },
+      {
+        "id": "possible_love",
+        "title": "가능한 사랑",
+        "meta": "이창동 감독 · 2026",
+        "awards": "여우주연상(전도연)",
+        "poster": "posters/possible_love.jpg"
+      },
+      {
+        "id": "all_of_a_sudden_2026",
+        "title": "갑자기 병세가 악화되다",
+        "meta": "하마구치 류스케 감독 · 2026",
+        "awards": "외국어영화상",
+        "poster": "posters/all_of_a_sudden_2026.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-90",
+    "title": "90 LA 영화 비평가 협회상",
+    "subtitle": "제16회 LA 영화 비평가 협회상 · 1990.12",
+    "shortTitle": "16회 LA 영화 비평가 협회상",
+    "date": "1990.12",
+    "year": 1990,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "goodfellas_1990",
+        "title": "좋은 친구들",
+        "meta": "마틴 스코세이지 감독 · 1990",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/goodfellas_1990.jpg"
+      },
+      {
+        "id": "reversal_of_fortune_1990",
+        "title": "행운의 반전",
+        "meta": "바르베 슈뢰더 감독 · 1990",
+        "awards": "남우주연상(제러미 아이언스)",
+        "poster": "posters/reversal_of_fortune_1990.jpg"
+      },
+      {
+        "id": "the_grifters_1990",
+        "title": "그리프터스",
+        "meta": "스티븐 프리어스 감독 · 1990",
+        "awards": "여우주연상(앤젤리카 휴스턴)",
+        "poster": "posters/the_grifters_1990.jpg"
+      },
+      {
+        "id": "the_witches_1990",
+        "title": "마녀와 루크",
+        "meta": "니컬러스 로그 감독 · 1990",
+        "awards": "여우주연상(앤젤리카 휴스턴)",
+        "poster": "posters/the_witches_1990.jpg"
+      },
+      {
+        "id": "life_and_nothing_but_1989",
+        "title": "라이프 앤 낫씽 벗",
+        "meta": "베르트랑 타베르니에 감독 · 1989",
+        "awards": "외국어영화상",
+        "poster": "posters/life_and_nothing_but_1989.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-91",
+    "title": "91 LA 영화 비평가 협회상",
+    "subtitle": "제17회 LA 영화 비평가 협회상 · 1991.12",
+    "shortTitle": "17회 LA 영화 비평가 협회상",
+    "date": "1991.12",
+    "year": 1991,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "bugsy_1991",
+        "title": "벅시",
+        "meta": "배리 레빈슨 감독 · 1991",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/bugsy_1991.jpg"
+      },
+      {
+        "id": "the_prince_of_tides_1991",
+        "title": "사랑과 추억",
+        "meta": "바브라 스트라이샌드 감독 · 1991",
+        "awards": "남우주연상(닉 놀티)",
+        "poster": "posters/the_prince_of_tides_1991.jpg"
+      },
+      {
+        "id": "the_fisher_king_1991",
+        "title": "피셔 킹",
+        "meta": "테리 길리엄 감독 · 1991",
+        "awards": "여우주연상(머세이디스 룰)",
+        "poster": "posters/the_fisher_king_1991.jpg"
+      },
+      {
+        "id": "la_belle_noiseuse_1991",
+        "title": "누드 모델",
+        "meta": "자크 리베트 감독 · 1991",
+        "awards": "외국어영화상",
+        "poster": "posters/la_belle_noiseuse_1991.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-92",
+    "title": "92 LA 영화 비평가 협회상",
+    "subtitle": "제18회 LA 영화 비평가 협회상 · 1992.12",
+    "shortTitle": "18회 LA 영화 비평가 협회상",
+    "date": "1992.12",
+    "year": 1992,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "unforgiven_1992",
+        "title": "용서받지 못한 자 (Unforgiven)",
+        "meta": "클린트 이스트우드 감독 · 1992",
+        "awards": "작품상 · 감독상 · 남우주연상(클린트 이스트우드)",
+        "poster": "posters/unforgiven_1992.jpg"
+      },
+      {
+        "id": "howards_end_1992",
+        "title": "하워즈 엔드",
+        "meta": "제임스 아이보리 감독 · 1992",
+        "awards": "여우주연상(에마 톰프슨)",
+        "poster": "posters/howards_end_1992.jpg"
+      },
+      {
+        "id": "the_crying_game_1992",
+        "title": "크라잉 게임",
+        "meta": "닐 조던 감독 · 1992",
+        "awards": "외국어영화상",
+        "poster": "posters/the_crying_game_1992.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-93",
+    "title": "93 LA 영화 비평가 협회상",
+    "subtitle": "제19회 LA 영화 비평가 협회상 · 1993.12",
+    "shortTitle": "19회 LA 영화 비평가 협회상",
+    "date": "1993.12",
+    "year": 1993,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "schindler_s_list_1993",
+        "title": "쉰들러 리스트",
+        "meta": "스티븐 스필버그 감독 · 1993",
+        "awards": "작품상",
+        "poster": "posters/schindler_s_list_1993.jpg"
+      },
+      {
+        "id": "the_piano_1993",
+        "title": "피아노",
+        "meta": "제인 캠피언 감독 · 1993",
+        "awards": "감독상 · 여우주연상(홀리 헌터)",
+        "poster": "posters/the_piano_1993.jpg"
+      },
+      {
+        "id": "the_remains_of_the_day_1993",
+        "title": "남아있는 나날",
+        "meta": "제임스 아이보리 감독 · 1993",
+        "awards": "남우주연상(앤서니 홉킨스)",
+        "poster": "posters/the_remains_of_the_day_1993.jpg"
+      },
+      {
+        "id": "shadowlands_1993",
+        "title": "샤도우랜드",
+        "meta": "리처드 애튼버러 감독 · 1993",
+        "awards": "남우주연상(앤서니 홉킨스)",
+        "poster": "posters/shadowlands_1993.jpg"
+      },
+      {
+        "id": "farewell_my_concubine_1993",
+        "title": "패왕별희",
+        "meta": "천카이거 감독 · 1993",
+        "awards": "외국어영화상",
+        "poster": "posters/farewell_my_concubine_1993.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-94",
+    "title": "94 LA 영화 비평가 협회상",
+    "subtitle": "제20회 LA 영화 비평가 협회상 · 1994.12",
+    "shortTitle": "20회 LA 영화 비평가 협회상",
+    "date": "1994.12",
+    "year": 1994,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "pulp_fiction_1994",
+        "title": "펄프 픽션",
+        "meta": "쿠엔틴 타란티노 감독 · 1994",
+        "awards": "작품상 · 감독상 · 남우주연상(존 트라볼타)",
+        "poster": "posters/pulp_fiction_1994.jpg"
+      },
+      {
+        "id": "blue_sky_1994",
+        "title": "블루 스카이",
+        "meta": "토니 리처드슨 감독 · 1994",
+        "awards": "여우주연상(제시카 랭)",
+        "poster": "posters/blue_sky_1994.jpg"
+      },
+      {
+        "id": "three_colours_red_1994",
+        "title": "세 가지 색: 레드",
+        "meta": "크지슈토프 키에실로브스키 감독 · 1994",
+        "awards": "외국어영화상",
+        "poster": "posters/three_colours_red_1994.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-95",
+    "title": "95 LA 영화 비평가 협회상",
+    "subtitle": "제21회 LA 영화 비평가 협회상 · 1995.12",
+    "shortTitle": "21회 LA 영화 비평가 협회상",
+    "date": "1995.12",
+    "year": 1995,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "leaving_las_vegas_1995",
+        "title": "라스베가스를 떠나며",
+        "meta": "마이크 피기스 감독 · 1995",
+        "awards": "작품상 · 감독상 · 남우주연상(니콜라스 케이지) · 여우주연상(엘리자베스 슈)",
+        "poster": "posters/leaving_las_vegas_1995.jpg"
+      },
+      {
+        "id": "wild_reeds_1994",
+        "title": "야생 갈대",
+        "meta": "앙드레 테시네 감독 · 1994",
+        "awards": "외국어영화상",
+        "poster": "posters/wild_reeds_1994.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-96",
+    "title": "96 LA 영화 비평가 협회상",
+    "subtitle": "제22회 LA 영화 비평가 협회상 · 1996.12",
+    "shortTitle": "22회 LA 영화 비평가 협회상",
+    "date": "1996.12",
+    "year": 1996,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "secrets_lies_1996",
+        "title": "비밀과 거짓말",
+        "meta": "마이크 리 감독 · 1996",
+        "awards": "작품상 · 감독상 · 여우주연상(브렌다 블레신)",
+        "poster": "posters/secrets_lies_1996.jpg"
+      },
+      {
+        "id": "shine_1996",
+        "title": "샤인",
+        "meta": "스콧 힉스 감독 · 1996",
+        "awards": "남우주연상(제프리 러시)",
+        "poster": "posters/shine_1996.jpg"
+      },
+      {
+        "id": "la_ceremonie_1995",
+        "title": "의식",
+        "meta": "클로드 샤브롤 감독 · 1995",
+        "awards": "외국어영화상",
+        "poster": "posters/la_ceremonie_1995.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-97",
+    "title": "97 LA 영화 비평가 협회상",
+    "subtitle": "제23회 LA 영화 비평가 협회상 · 1997.12",
+    "shortTitle": "23회 LA 영화 비평가 협회상",
+    "date": "1997.12",
+    "year": 1997,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "l_a_confidential_1997",
+        "title": "LA 컨피덴셜",
+        "meta": "커티스 핸슨 감독 · 1997",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/l_a_confidential_1997.jpg"
+      },
+      {
+        "id": "the_apostle_1997",
+        "title": "사도",
+        "meta": "로버트 듀발 감독 · 1997",
+        "awards": "남우주연상(로버트 듀발)",
+        "poster": "posters/the_apostle_1997.jpg"
+      },
+      {
+        "id": "the_wings_of_the_dove_1997",
+        "title": "도브",
+        "meta": "이언 소프틀리 감독 · 1997",
+        "awards": "여우주연상(헬레나 보넘 카터)",
+        "poster": "posters/the_wings_of_the_dove_1997.jpg"
+      },
+      {
+        "id": "la_promesse_1996",
+        "title": "La Promesse",
+        "meta": "뤼크 다르덴, 장피에르 다르덴 감독 · 1996",
+        "awards": "외국어영화상",
+        "poster": "posters/la_promesse_1996.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-98",
+    "title": "98 LA 영화 비평가 협회상",
+    "subtitle": "제24회 LA 영화 비평가 협회상 · 1998.12",
+    "shortTitle": "24회 LA 영화 비평가 협회상",
+    "date": "1998.12",
+    "year": 1998,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "saving_private_ryan_1998",
+        "title": "라이언 일병 구하기",
+        "meta": "스티븐 스필버그 감독 · 1998",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/saving_private_ryan_1998.jpg"
+      },
+      {
+        "id": "gods_and_monsters_1998",
+        "title": "갓 앤 몬스터",
+        "meta": "빌 콘던 감독 · 1998",
+        "awards": "남우주연상(이언 매켈런)",
+        "poster": "posters/gods_and_monsters_1998.jpg"
+      },
+      {
+        "id": "central_station_1998",
+        "title": "중앙역",
+        "meta": "바우테르 살리스 감독 · 1998",
+        "awards": "여우주연상(페르난다 몬테네그루)",
+        "poster": "posters/central_station_1998.jpg"
+      },
+      {
+        "id": "high_art_1998",
+        "title": "High Art",
+        "meta": "리사 촐로덴코 감독 · 1998",
+        "awards": "여우주연상(앨리 시디)",
+        "poster": "posters/high_art_1998.jpg"
+      },
+      {
+        "id": "the_celebration_1998",
+        "title": "셀레브레이션",
+        "meta": "토마스 빈터베르 감독 · 1998",
+        "awards": "외국어영화상",
+        "poster": "posters/the_celebration_1998.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-99",
+    "title": "99 LA 영화 비평가 협회상",
+    "subtitle": "제25회 LA 영화 비평가 협회상 · 1999.12",
+    "shortTitle": "25회 LA 영화 비평가 협회상",
+    "date": "1999.12",
+    "year": 1999,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "the_insider_1999",
+        "title": "인사이더",
+        "meta": "마이클 맨 감독 · 1999",
+        "awards": "작품상 · 남우주연상(러셀 크로)",
+        "poster": "posters/the_insider_1999.jpg"
+      },
+      {
+        "id": "american_beauty_1999",
+        "title": "아메리칸 뷰티",
+        "meta": "샘 멘디스 감독 · 1999",
+        "awards": "감독상",
+        "poster": "posters/american_beauty_1999.jpg"
+      },
+      {
+        "id": "boys_don_t_cry_1999",
+        "title": "소년은 울지 않는다",
+        "meta": "킴벌리 피어스 감독 · 1999",
+        "awards": "여우주연상(힐러리 스왱크)",
+        "poster": "posters/boys_don_t_cry_1999.jpg"
+      },
+      {
+        "id": "all_about_my_mother_1999",
+        "title": "내 어머니의 모든 것",
+        "meta": "페드로 알모도바르 감독 · 1999",
+        "awards": "외국어영화상",
+        "poster": "posters/all_about_my_mother_1999.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-00",
+    "title": "00 LA 영화 비평가 협회상",
+    "subtitle": "제26회 LA 영화 비평가 협회상 · 2000.12",
+    "shortTitle": "26회 LA 영화 비평가 협회상",
+    "date": "2000.12",
+    "year": 2000,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "crouching_tiger_hidden_dragon_2000",
+        "title": "와호장룡",
+        "meta": "리안 감독 · 2000",
+        "awards": "작품상",
+        "poster": "posters/crouching_tiger_hidden_dragon_2000.jpg"
+      },
+      {
+        "id": "erin_brockovich_2000",
+        "title": "에린 브로코비치",
+        "meta": "스티븐 소더버그 감독 · 2000",
+        "awards": "감독상 · 여우주연상(줄리아 로버츠)",
+        "poster": "posters/erin_brockovich_2000.jpg"
+      },
+      {
+        "id": "traffic_2000",
+        "title": "트래픽",
+        "meta": "스티븐 소더버그 감독 · 2000",
+        "awards": "감독상",
+        "poster": "posters/traffic_2000.jpg"
+      },
+      {
+        "id": "wonder_boys_2000",
+        "title": "원더 보이즈",
+        "meta": "커티스 핸슨 감독 · 2000",
+        "awards": "남우주연상(마이클 더글러스)",
+        "poster": "posters/wonder_boys_2000.jpg"
+      },
+      {
+        "id": "yi_yi_2000",
+        "title": "하나 그리고 둘",
+        "meta": "에드워드 양 감독 · 2000",
+        "awards": "외국어영화상",
+        "poster": "posters/yi_yi_2000.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-01",
+    "title": "01 LA 영화 비평가 협회상",
+    "subtitle": "제27회 LA 영화 비평가 협회상 · 2001.12",
+    "shortTitle": "27회 LA 영화 비평가 협회상",
+    "date": "2001.12",
+    "year": 2001,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "in_the_bedroom_2001",
+        "title": "침실에서",
+        "meta": "토드 필드 감독 · 2001",
+        "awards": "작품상 · 여우주연상(시시 스파이섹)",
+        "poster": "posters/in_the_bedroom_2001.jpg"
+      },
+      {
+        "id": "mulholland_drive_2001",
+        "title": "멀홀랜드 드라이브",
+        "meta": "데이비드 린치 감독 · 2001",
+        "awards": "감독상",
+        "poster": "posters/mulholland_drive_2001.jpg"
+      },
+      {
+        "id": "training_day_2001",
+        "title": "트레이닝 데이",
+        "meta": "앤트완 퓨콰 감독 · 2001",
+        "awards": "남우주연상(덴절 워싱턴)",
+        "poster": "posters/training_day_2001.jpg"
+      },
+      {
+        "id": "no_man_s_land_2001",
+        "title": "노 맨스 랜드",
+        "meta": "다니스 타노비치 감독 · 2001",
+        "awards": "외국어영화상",
+        "poster": "posters/no_man_s_land_2001.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-02",
+    "title": "02 LA 영화 비평가 협회상",
+    "subtitle": "제28회 LA 영화 비평가 협회상 · 2002.12",
+    "shortTitle": "28회 LA 영화 비평가 협회상",
+    "date": "2002.12",
+    "year": 2002,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "about_schmidt_2002",
+        "title": "어바웃 슈미트",
+        "meta": "알렉산더 페인 감독 · 2002",
+        "awards": "작품상 · 남우주연상(잭 니콜슨)",
+        "poster": "posters/about_schmidt_2002.jpg"
+      },
+      {
+        "id": "talk_to_her_2002",
+        "title": "그녀에게",
+        "meta": "페드로 알모도바르 감독 · 2002",
+        "awards": "감독상",
+        "poster": "posters/talk_to_her_2002.jpg"
+      },
+      {
+        "id": "gangs_of_new_york_2002",
+        "title": "갱스 오브 뉴욕",
+        "meta": "마틴 스코세이지 감독 · 2002",
+        "awards": "남우주연상(대니얼 데이루이스)",
+        "poster": "posters/gangs_of_new_york_2002.jpg"
+      },
+      {
+        "id": "far_from_heaven_2002",
+        "title": "파 프롬 헤븐",
+        "meta": "토드 헤인즈 감독 · 2002",
+        "awards": "여우주연상(줄리앤 무어)",
+        "poster": "posters/far_from_heaven_2002.jpg"
+      },
+      {
+        "id": "the_hours_2002",
+        "title": "디 아워스",
+        "meta": "스티븐 돌드리 감독 · 2002",
+        "awards": "여우주연상(줄리앤 무어)",
+        "poster": "posters/the_hours_2002.jpg"
+      },
+      {
+        "id": "y_tu_mama_tambien_2001",
+        "title": "이 투 마마",
+        "meta": "알폰소 쿠아론 감독 · 2001",
+        "awards": "외국어영화상",
+        "poster": "posters/y_tu_mama_tambien_2001.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-03",
+    "title": "03 LA 영화 비평가 협회상",
+    "subtitle": "제29회 LA 영화 비평가 협회상 · 2003.12",
+    "shortTitle": "29회 LA 영화 비평가 협회상",
+    "date": "2003.12",
+    "year": 2003,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "american_splendor_2003",
+        "title": "아메리칸 스플렌더",
+        "meta": "샤리 스프링어 버만 · 로버트 풀치니 감독 · 2003",
+        "awards": "작품상",
+        "poster": "posters/american_splendor_2003.jpg"
+      },
+      {
+        "id": "the_lord_of_the_rings_the_return_of_the_king_2003",
+        "title": "반지의 제왕: 왕의 귀환",
+        "meta": "피터 잭슨 감독 · 2003",
+        "awards": "감독상",
+        "poster": "posters/the_lord_of_the_rings_the_return_of_the_king_2003.jpg"
+      },
+      {
+        "id": "lost_in_translation_2003",
+        "title": "사랑도 통역이 되나요?",
+        "meta": "소피아 코폴라 감독 · 2003",
+        "awards": "남우주연상(빌 머리)",
+        "poster": "posters/lost_in_translation_2003.jpg"
+      },
+      {
+        "id": "21_grams_2003",
+        "title": "21그램",
+        "meta": "알레한드로 곤살레스 이냐리투 감독 · 2003",
+        "awards": "여우주연상(나오미 와츠)",
+        "poster": "posters/21_grams_2003.jpg"
+      },
+      {
+        "id": "the_man_on_the_train_2002",
+        "title": "기차를 타고 온 남자",
+        "meta": "파트리스 르콩트 감독 · 2002",
+        "awards": "외국어영화상",
+        "poster": "posters/the_man_on_the_train_2002.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-04",
+    "title": "04 LA 영화 비평가 협회상",
+    "subtitle": "제30회 LA 영화 비평가 협회상 · 2004.12",
+    "shortTitle": "30회 LA 영화 비평가 협회상",
+    "date": "2004.12",
+    "year": 2004,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "sideways_2004",
+        "title": "사이드웨이",
+        "meta": "알렉산더 페인 감독 · 2004",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/sideways_2004.jpg"
+      },
+      {
+        "id": "kinsey_2004",
+        "title": "킨제이 보고서",
+        "meta": "빌 콘던 감독 · 2004",
+        "awards": "남우주연상(리암 니슨)",
+        "poster": "posters/kinsey_2004.jpg"
+      },
+      {
+        "id": "vera_drake_2004",
+        "title": "베라 드레이크",
+        "meta": "마이크 리 감독 · 2004",
+        "awards": "여우주연상(이멜다 스탠턴)",
+        "poster": "posters/vera_drake_2004.jpg"
+      },
+      {
+        "id": "house_of_flying_daggers_2004",
+        "title": "연인",
+        "meta": "장이머우 감독 · 2004",
+        "awards": "외국어영화상",
+        "poster": "posters/house_of_flying_daggers_2004.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-05",
+    "title": "05 LA 영화 비평가 협회상",
+    "subtitle": "제31회 LA 영화 비평가 협회상 · 2005.12",
+    "shortTitle": "31회 LA 영화 비평가 협회상",
+    "date": "2005.12",
+    "year": 2005,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "brokeback_mountain_2005",
+        "title": "브로크백 마운틴",
+        "meta": "리안 감독 · 2005",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/brokeback_mountain_2005.jpg"
+      },
+      {
+        "id": "capote_2005",
+        "title": "카포티",
+        "meta": "베넷 밀러 감독 · 2005",
+        "awards": "남우주연상(필립 시모어 호프먼)",
+        "poster": "posters/capote_2005.jpg"
+      },
+      {
+        "id": "down_to_the_bone_2004",
+        "title": "Down to the Bone",
+        "meta": "데브라 그레닉 감독 · 2004",
+        "awards": "여우주연상(베라 파미가)",
+        "poster": "posters/down_to_the_bone_2004.jpg"
+      },
+      {
+        "id": "cache_2005",
+        "title": "히든",
+        "meta": "미하엘 하네케 감독 · 2005",
+        "awards": "외국어영화상",
+        "poster": "posters/cache_2005.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-06",
+    "title": "06 LA 영화 비평가 협회상",
+    "subtitle": "제32회 LA 영화 비평가 협회상 · 2006.12",
+    "shortTitle": "32회 LA 영화 비평가 협회상",
+    "date": "2006.12",
+    "year": 2006,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "letters_from_iwo_jima_2006",
+        "title": "이오지마에서 온 편지",
+        "meta": "클린트 이스트우드 감독 · 2006",
+        "awards": "작품상",
+        "poster": "posters/letters_from_iwo_jima_2006.jpg"
+      },
+      {
+        "id": "united_93_2006",
+        "title": "플라이트 93",
+        "meta": "폴 그린그래스 감독 · 2006",
+        "awards": "감독상",
+        "poster": "posters/united_93_2006.jpg"
+      },
+      {
+        "id": "borat_2006",
+        "title": "보랏: 카자흐스탄 킹카의 미국 문화 빨아들이기",
+        "meta": "래리 찰스 감독 · 2006",
+        "awards": "남우주연상(사샤 바론 코헨)",
+        "poster": "posters/borat_2006.jpg"
+      },
+      {
+        "id": "the_last_king_of_scotland_2006",
+        "title": "라스트 킹",
+        "meta": "케빈 맥도널드 감독 · 2006",
+        "awards": "남우주연상(포리스트 휘터커)",
+        "poster": "posters/the_last_king_of_scotland_2006.jpg"
+      },
+      {
+        "id": "the_queen_2006",
+        "title": "더 퀸",
+        "meta": "스티븐 프리어스 감독 · 2006",
+        "awards": "여우주연상(헬렌 미렌)",
+        "poster": "posters/the_queen_2006.jpg"
+      },
+      {
+        "id": "the_lives_of_others_2006",
+        "title": "타인의 삶",
+        "meta": "플로리안 헨켈 폰 도너스마르크 감독 · 2006",
+        "awards": "외국어영화상",
+        "poster": "posters/the_lives_of_others_2006.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-07",
+    "title": "07 LA 영화 비평가 협회상",
+    "subtitle": "제33회 LA 영화 비평가 협회상 · 2007.12",
+    "shortTitle": "33회 LA 영화 비평가 협회상",
+    "date": "2007.12",
+    "year": 2007,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "there_will_be_blood_2007",
+        "title": "데어 윌 비 블러드",
+        "meta": "폴 토머스 앤더슨 감독 · 2007",
+        "awards": "작품상 · 감독상 · 남우주연상(대니얼 데이루이스)",
+        "poster": "posters/there_will_be_blood_2007.jpg"
+      },
+      {
+        "id": "la_vie_en_rose_2007",
+        "title": "라 비 앙 로즈",
+        "meta": "올리비에 다한 감독 · 2007",
+        "awards": "여우주연상(마리옹 코티야르)",
+        "poster": "posters/la_vie_en_rose_2007.jpg"
+      },
+      {
+        "id": "4_months_3_weeks_and_2_days_2007",
+        "title": "4개월, 3주... 그리고 2일",
+        "meta": "크리스티안 문지우 감독 · 2007",
+        "awards": "외국어영화상",
+        "poster": "posters/4_months_3_weeks_and_2_days_2007.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-08",
+    "title": "08 LA 영화 비평가 협회상",
+    "subtitle": "제34회 LA 영화 비평가 협회상 · 2008.12",
+    "shortTitle": "34회 LA 영화 비평가 협회상",
+    "date": "2008.12",
+    "year": 2008,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "wall_e_2008",
+        "title": "월-E",
+        "meta": "앤드루 스탠턴 감독 · 2008",
+        "awards": "작품상",
+        "poster": "posters/wall_e_2008.jpg"
+      },
+      {
+        "id": "slumdog_millionaire_2008",
+        "title": "슬럼독 밀리어네어",
+        "meta": "대니 보일, Loveleen Tandan 감독 · 2008",
+        "awards": "감독상",
+        "poster": "posters/slumdog_millionaire_2008.jpg"
+      },
+      {
+        "id": "milk_2008",
+        "title": "밀크",
+        "meta": "거스 밴샌트 감독 · 2008",
+        "awards": "남우주연상(숀 펜)",
+        "poster": "posters/milk_2008.jpg"
+      },
+      {
+        "id": "happy_go_lucky_2008",
+        "title": "해피 고 럭키",
+        "meta": "마이크 리 감독 · 2008",
+        "awards": "여우주연상(샐리 호킨스)",
+        "poster": "posters/happy_go_lucky_2008.jpg"
+      },
+      {
+        "id": "still_life_2006",
+        "title": "스틸 라이프",
+        "meta": "지아장커 감독 · 2006",
+        "awards": "외국어영화상",
+        "poster": "posters/still_life_2006.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-09",
+    "title": "09 LA 영화 비평가 협회상",
+    "subtitle": "제35회 LA 영화 비평가 협회상 · 2009.12",
+    "shortTitle": "35회 LA 영화 비평가 협회상",
+    "date": "2009.12",
+    "year": 2009,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "the_hurt_locker_2008",
+        "title": "허트 로커",
+        "meta": "캐스린 비글로 감독 · 2008",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/the_hurt_locker_2008.jpg"
+      },
+      {
+        "id": "crazy_heart_2009",
+        "title": "크레이지 하트",
+        "meta": "스콧 쿠퍼 감독 · 2009",
+        "awards": "남우주연상(제프 브리지스)",
+        "poster": "posters/crazy_heart_2009.jpg"
+      },
+      {
+        "id": "seraphine_2008",
+        "title": "세라핀",
+        "meta": "마르탱 프로보스트 감독 · 2008",
+        "awards": "여우주연상(욜랑드 모로)",
+        "poster": "posters/seraphine_2008.jpg"
+      },
+      {
+        "id": "summer_hours_2008",
+        "title": "여름의 조각들",
+        "meta": "올리비에 아사야스 감독 · 2008",
+        "awards": "외국어영화상",
+        "poster": "posters/summer_hours_2008.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-10",
+    "title": "10 LA 영화 비평가 협회상",
+    "subtitle": "제36회 LA 영화 비평가 협회상 · 2010.12",
+    "shortTitle": "36회 LA 영화 비평가 협회상",
+    "date": "2010.12",
+    "year": 2010,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "the_social_network_2010",
+        "title": "소셜 네트워크",
+        "meta": "데이비드 핀처 감독 · 2010",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/the_social_network_2010.jpg"
+      },
+      {
+        "id": "carlos_2010",
+        "title": "Carlos",
+        "meta": "올리비에 아사야스 감독 · 2010",
+        "awards": "감독상 · 외국어영화상",
+        "poster": "posters/carlos_2010.jpg"
+      },
+      {
+        "id": "the_king_s_speech_2010",
+        "title": "킹스 스피치",
+        "meta": "톰 후퍼 감독 · 2010",
+        "awards": "남우주연상(콜린 퍼스)",
+        "poster": "posters/the_king_s_speech_2010.jpg"
+      },
+      {
+        "id": "mother_2009",
+        "title": "마더",
+        "meta": "봉준호 감독 · 2009",
+        "awards": "여우주연상(김혜자)",
+        "poster": "posters/mother_2009.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-11",
+    "title": "11 LA 영화 비평가 협회상",
+    "subtitle": "제37회 LA 영화 비평가 협회상 · 2011.12",
+    "shortTitle": "37회 LA 영화 비평가 협회상",
+    "date": "2011.12",
+    "year": 2011,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "the_descendants_2011",
+        "title": "디센던트",
+        "meta": "알렉산더 페인 감독 · 2011",
+        "awards": "작품상",
+        "poster": "posters/the_descendants_2011.jpg"
+      },
+      {
+        "id": "the_tree_of_life_2011",
+        "title": "트리 오브 라이프",
+        "meta": "테런스 맬릭 감독 · 2011",
+        "awards": "감독상",
+        "poster": "posters/the_tree_of_life_2011.jpg"
+      },
+      {
+        "id": "a_dangerous_method_2011",
+        "title": "데인저러스 메소드",
+        "meta": "데이비드 크로넌버그 감독 · 2011",
+        "awards": "남우주연상(마이클 패스벤더)",
+        "poster": "posters/a_dangerous_method_2011.jpg"
+      },
+      {
+        "id": "jane_eyre_2011",
+        "title": "제인 에어",
+        "meta": "캐리 후쿠나가 감독 · 2011",
+        "awards": "남우주연상(마이클 패스벤더)",
+        "poster": "posters/jane_eyre_2011.jpg"
+      },
+      {
+        "id": "shame_2011",
+        "title": "셰임",
+        "meta": "스티브 매퀸 감독 · 2011",
+        "awards": "남우주연상(마이클 패스벤더)",
+        "poster": "posters/shame_2011.jpg"
+      },
+      {
+        "id": "x_men_first_class_2011",
+        "title": "엑스맨: 퍼스트 클래스",
+        "meta": "매슈 본 감독 · 2011",
+        "awards": "남우주연상(마이클 패스벤더)",
+        "poster": "posters/x_men_first_class_2011.jpg"
+      },
+      {
+        "id": "poetry_2010",
+        "title": "시",
+        "meta": "이창동 감독 · 2010",
+        "awards": "여우주연상(윤정희)",
+        "poster": "posters/poetry_2010.jpg"
+      },
+      {
+        "id": "city_of_life_and_death_2009",
+        "title": "난징! 난징!",
+        "meta": "루추안 감독 · 2009",
+        "awards": "외국어영화상",
+        "poster": "posters/city_of_life_and_death_2009.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-12",
+    "title": "12 LA 영화 비평가 협회상",
+    "subtitle": "제38회 LA 영화 비평가 협회상 · 2012.12",
+    "shortTitle": "38회 LA 영화 비평가 협회상",
+    "date": "2012.12",
+    "year": 2012,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "amour_2012",
+        "title": "아무르",
+        "meta": "미하엘 하네케 감독 · 2012",
+        "awards": "작품상 · 여우주연상(에마뉘엘 리바)",
+        "poster": "posters/amour_2012.jpg"
+      },
+      {
+        "id": "the_master_2012",
+        "title": "더 마스터",
+        "meta": "폴 토머스 앤더슨 감독 · 2012",
+        "awards": "감독상 · 남우주연상(호아킨 피닉스)",
+        "poster": "posters/the_master_2012.jpg"
+      },
+      {
+        "id": "silver_linings_playbook_2012",
+        "title": "실버 라이닝스 플레이북",
+        "meta": "데이비드 O. 러셀 감독 · 2012",
+        "awards": "여우주연상(제니퍼 로렌스)",
+        "poster": "posters/silver_linings_playbook_2012.jpg"
+      },
+      {
+        "id": "holy_motors_2012",
+        "title": "홀리 모터스",
+        "meta": "레오스 카락스 감독 · 2012",
+        "awards": "외국어영화상",
+        "poster": "posters/holy_motors_2012.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-13",
+    "title": "13 LA 영화 비평가 협회상",
+    "subtitle": "제39회 LA 영화 비평가 협회상 · 2013.12",
+    "shortTitle": "39회 LA 영화 비평가 협회상",
+    "date": "2013.12",
+    "year": 2013,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "gravity_2013",
+        "title": "그래비티",
+        "meta": "알폰소 쿠아론 감독 · 2013",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/gravity_2013.jpg"
+      },
+      {
+        "id": "her_2013",
+        "title": "허",
+        "meta": "스파이크 존스 감독 · 2013",
+        "awards": "작품상",
+        "poster": "posters/her_2013.jpg"
+      },
+      {
+        "id": "nebraska_2013",
+        "title": "네브래스카",
+        "meta": "알렉산더 페인 감독 · 2013",
+        "awards": "남우주연상(브루스 던)",
+        "poster": "posters/nebraska_2013.jpg"
+      },
+      {
+        "id": "blue_jasmine_2013",
+        "title": "블루 재스민",
+        "meta": "우디 앨런 감독 · 2013",
+        "awards": "여우주연상(케이트 블란쳇)",
+        "poster": "posters/blue_jasmine_2013.jpg"
+      },
+      {
+        "id": "blue_is_the_warmest_colour_2013",
+        "title": "가장 따뜻한 색, 블루",
+        "meta": "압둘라티프 케시시 감독 · 2013",
+        "awards": "여우주연상(아델 에그자르코풀로스) · 외국어영화상",
+        "poster": "posters/blue_is_the_warmest_colour_2013.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-14",
+    "title": "14 LA 영화 비평가 협회상",
+    "subtitle": "제40회 LA 영화 비평가 협회상 · 2014.12",
+    "shortTitle": "40회 LA 영화 비평가 협회상",
+    "date": "2014.12",
+    "year": 2014,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "boyhood_2014",
+        "title": "보이후드",
+        "meta": "리처드 링클레이터 감독 · 2014",
+        "awards": "작품상 · 감독상 · 여우주연상(퍼트리샤 아켓)",
+        "poster": "posters/boyhood_2014.jpg"
+      },
+      {
+        "id": "locke_2013",
+        "title": "로크",
+        "meta": "스티븐 나이트 감독 · 2013",
+        "awards": "남우주연상(톰 하디)",
+        "poster": "posters/locke_2013.jpg"
+      },
+      {
+        "id": "ida_2013",
+        "title": "이다",
+        "meta": "파베우 파블리코프스키 감독 · 2013",
+        "awards": "외국어영화상",
+        "poster": "posters/ida_2013.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-15",
+    "title": "15 LA 영화 비평가 협회상",
+    "subtitle": "제41회 LA 영화 비평가 협회상 · 2015.12",
+    "shortTitle": "41회 LA 영화 비평가 협회상",
+    "date": "2015.12",
+    "year": 2015,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "spotlight_2015",
+        "title": "스포트라이트",
+        "meta": "토머스 매카시 감독 · 2015",
+        "awards": "작품상",
+        "poster": "posters/spotlight_2015.jpg"
+      },
+      {
+        "id": "mad_max_fury_road_2015",
+        "title": "매드 맥스: 분노의 도로",
+        "meta": "조지 밀러 감독 · 2015",
+        "awards": "감독상",
+        "poster": "posters/mad_max_fury_road_2015.jpg"
+      },
+      {
+        "id": "steve_jobs_2015",
+        "title": "스티브 잡스",
+        "meta": "대니 보일 감독 · 2015",
+        "awards": "남우주연상(마이클 패스벤더)",
+        "poster": "posters/steve_jobs_2015.jpg"
+      },
+      {
+        "id": "45_years_2015",
+        "title": "45년 후",
+        "meta": "앤드루 헤이그 감독 · 2015",
+        "awards": "여우주연상(샬럿 램플링)",
+        "poster": "posters/45_years_2015.jpg"
+      },
+      {
+        "id": "son_of_saul_2015",
+        "title": "사울의 아들",
+        "meta": "네메시 옐레시 라슬로 감독 · 2015",
+        "awards": "외국어영화상",
+        "poster": "posters/son_of_saul_2015.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-16",
+    "title": "16 LA 영화 비평가 협회상",
+    "subtitle": "제42회 LA 영화 비평가 협회상 · 2016.12",
+    "shortTitle": "42회 LA 영화 비평가 협회상",
+    "date": "2016.12",
+    "year": 2016,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "moonlight_2016",
+        "title": "문라이트",
+        "meta": "배리 젱킨스 감독 · 2016",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/moonlight_2016.jpg"
+      },
+      {
+        "id": "paterson_2016",
+        "title": "패터슨",
+        "meta": "짐 자무시 감독 · 2016",
+        "awards": "남우주연상(애덤 드라이버)",
+        "poster": "posters/paterson_2016.jpg"
+      },
+      {
+        "id": "elle_2016",
+        "title": "엘르",
+        "meta": "파울 페르후번 감독 · 2016",
+        "awards": "여우주연상(이자벨 위페르)",
+        "poster": "posters/elle_2016.jpg"
+      },
+      {
+        "id": "things_to_come_2016",
+        "title": "다가오는 것들",
+        "meta": "미아 한센뢰베 감독 · 2016",
+        "awards": "여우주연상(이자벨 위페르)",
+        "poster": "posters/things_to_come_2016.jpg"
+      },
+      {
+        "id": "the_handmaiden_2016",
+        "title": "아가씨",
+        "meta": "박찬욱 감독 · 2016",
+        "awards": "외국어영화상",
+        "poster": "posters/the_handmaiden_2016.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-17",
+    "title": "17 LA 영화 비평가 협회상",
+    "subtitle": "제43회 LA 영화 비평가 협회상 · 2017.12",
+    "shortTitle": "43회 LA 영화 비평가 협회상",
+    "date": "2017.12",
+    "year": 2017,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "call_me_by_your_name_2017",
+        "title": "콜 미 바이 유어 네임",
+        "meta": "루카 구아다니노 감독 · 2017",
+        "awards": "작품상 · 감독상 · 남우주연상(티모시 샬라메)",
+        "poster": "posters/call_me_by_your_name_2017.jpg"
+      },
+      {
+        "id": "the_shape_of_water_2017",
+        "title": "셰이프 오브 워터: 사랑의 모양",
+        "meta": "기예르모 델 토로 감독 · 2017",
+        "awards": "감독상 · 여우주연상(샐리 호킨스)",
+        "poster": "posters/the_shape_of_water_2017.jpg"
+      },
+      {
+        "id": "bpm_beats_per_minute_2017_2",
+        "title": "BPM (Beats per Minute)",
+        "meta": "로뱅 캉피요 감독 · 2017",
+        "awards": "외국어영화상",
+        "poster": "posters/bpm_beats_per_minute_2017_2.jpg"
+      },
+      {
+        "id": "loveless_2017",
+        "title": "러브리스",
+        "meta": "안드레이 즈뱌긴체프 감독 · 2017",
+        "awards": "외국어영화상",
+        "poster": "posters/loveless_2017.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-18",
+    "title": "18 LA 영화 비평가 협회상",
+    "subtitle": "제44회 LA 영화 비평가 협회상 · 2018.12",
+    "shortTitle": "44회 LA 영화 비평가 협회상",
+    "date": "2018.12",
+    "year": 2018,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "roma_2018",
+        "title": "로마",
+        "meta": "알폰소 쿠아론 감독 · 2018",
+        "awards": "작품상",
+        "poster": "posters/roma_2018.jpg"
+      },
+      {
+        "id": "leave_no_trace_2018",
+        "title": "흔적 없는 삶",
+        "meta": "데브라 그레닉 감독 · 2018",
+        "awards": "감독상",
+        "poster": "posters/leave_no_trace_2018.jpg"
+      },
+      {
+        "id": "first_reformed_2017",
+        "title": "퍼스트 리폼드",
+        "meta": "폴 슈레이더 감독 · 2017",
+        "awards": "남우주연상(이선 호크)",
+        "poster": "posters/first_reformed_2017.jpg"
+      },
+      {
+        "id": "the_favourite_2018",
+        "title": "더 페이버릿: 여왕의 여자",
+        "meta": "요르고스 란티모스 감독 · 2018",
+        "awards": "여우주연상(올리비아 콜먼)",
+        "poster": "posters/the_favourite_2018.jpg"
+      },
+      {
+        "id": "burning_2018",
+        "title": "버닝",
+        "meta": "이창동 감독 · 2018",
+        "awards": "외국어영화상",
+        "poster": "posters/burning_2018.jpg"
+      },
+      {
+        "id": "shoplifters_2018",
+        "title": "어느 가족",
+        "meta": "고레에다 히로카즈 감독 · 2018",
+        "awards": "외국어영화상",
+        "poster": "posters/shoplifters_2018.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-19",
+    "title": "19 LA 영화 비평가 협회상",
+    "subtitle": "제45회 LA 영화 비평가 협회상 · 2019.12",
+    "shortTitle": "45회 LA 영화 비평가 협회상",
+    "date": "2019.12",
+    "year": 2019,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "parasite_2019",
+        "title": "기생충",
+        "meta": "봉준호 감독 · 2019",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/parasite_2019.jpg"
+      },
+      {
+        "id": "pain_and_glory_2019",
+        "title": "페인 앤 글로리",
+        "meta": "페드로 알모도바르 감독 · 2019",
+        "awards": "남우주연상(안토니오 반데라스) · 외국어영화상",
+        "poster": "posters/pain_and_glory_2019.jpg"
+      },
+      {
+        "id": "diane_2018",
+        "title": "Diane",
+        "meta": "Kent Jones 감독 · 2018",
+        "awards": "여우주연상(메리 케이 플레이스)",
+        "poster": "posters/diane_2018.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-20",
+    "title": "20 LA 영화 비평가 협회상",
+    "subtitle": "제46회 LA 영화 비평가 협회상 · 2020.12",
+    "shortTitle": "46회 LA 영화 비평가 협회상",
+    "date": "2020.12",
+    "year": 2020,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "small_axe_2020",
+        "title": "Small Axe",
+        "meta": "스티브 매퀸 감독 · 2020",
+        "awards": "작품상",
+        "poster": "posters/small_axe_2020.jpg"
+      },
+      {
+        "id": "nomadland_2020",
+        "title": "노마드랜드",
+        "meta": "클로이 자오 감독 · 2020",
+        "awards": "감독상",
+        "poster": "posters/nomadland_2020.jpg"
+      },
+      {
+        "id": "ma_rainey_s_black_bottom_2020",
+        "title": "마 레이니의 검은 엉덩이",
+        "meta": "조지 C. 울프 감독 · 2020",
+        "awards": "남우주연상(채드윅 보즈먼)",
+        "poster": "posters/ma_rainey_s_black_bottom_2020.jpg"
+      },
+      {
+        "id": "promising_young_woman_2020",
+        "title": "프로미싱 영 우먼",
+        "meta": "에머럴드 피넬 감독 · 2020",
+        "awards": "여우주연상(케리 멀리건)",
+        "poster": "posters/promising_young_woman_2020.jpg"
+      },
+      {
+        "id": "beanpole_2019",
+        "title": "빈폴",
+        "meta": "칸테미르 발라고프 감독 · 2019",
+        "awards": "외국어영화상",
+        "poster": "posters/beanpole_2019.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-21",
+    "title": "21 LA 영화 비평가 협회상",
+    "subtitle": "제47회 LA 영화 비평가 협회상 · 2021.12",
+    "shortTitle": "47회 LA 영화 비평가 협회상",
+    "date": "2021.12",
+    "year": 2021,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "drive_my_car_2021",
+        "title": "내 차를 운전",
+        "meta": "하마구치 류스케 감독 · 2021",
+        "awards": "작품상",
+        "poster": "posters/drive_my_car_2021.jpg"
+      },
+      {
+        "id": "the_power_of_the_dog_2021",
+        "title": "파워 오브 도그",
+        "meta": "제인 캠피언 감독 · 2021",
+        "awards": "감독상",
+        "poster": "posters/the_power_of_the_dog_2021.jpg"
+      },
+      {
+        "id": "red_rocket_2021",
+        "title": "레드 로켓",
+        "meta": "션 베이커 감독 · 2021",
+        "awards": "남우주연상(사이먼 렉스)",
+        "poster": "posters/red_rocket_2021.jpg"
+      },
+      {
+        "id": "parallel_mothers_2021",
+        "title": "마드레스 파랄렐라스",
+        "meta": "페드로 알모도바르 감독 · 2021",
+        "awards": "여우주연상(페넬로페 크루스)",
+        "poster": "posters/parallel_mothers_2021.jpg"
+      },
+      {
+        "id": "petite_maman_2021",
+        "title": "쁘띠 마망",
+        "meta": "셀린 시아마 감독 · 2021",
+        "awards": "외국어영화상",
+        "poster": "posters/petite_maman_2021.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-22",
+    "title": "22 LA 영화 비평가 협회상",
+    "subtitle": "제48회 LA 영화 비평가 협회상 · 2022.12",
+    "shortTitle": "48회 LA 영화 비평가 협회상",
+    "date": "2022.12",
+    "year": 2022,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "everything_everywhere_all_at_once_2022",
+        "title": "에브리씽 에브리웨어 올 앤 원스",
+        "meta": "대니얼 콴, 대니얼 샤이너트 감독 · 2022",
+        "awards": "작품상",
+        "poster": "posters/everything_everywhere_all_at_once_2022.jpg"
+      },
+      {
+        "id": "tar_2022",
+        "title": "타르",
+        "meta": "토드 필드 감독 · 2022",
+        "awards": "작품상 · 감독상 · 주연상(케이트 블란쳇)",
+        "poster": "posters/tar_2022.jpg"
+      },
+      {
+        "id": "eo_2022",
+        "title": "EO",
+        "meta": "예지 스콜리모프스키 감독 · 2022",
+        "awards": "외국어영화상",
+        "poster": "posters/eo_2022.jpg"
+      },
+      {
+        "id": "living_2022",
+        "title": "리빙",
+        "meta": "올리버 허머너스 감독 · 2022",
+        "awards": "주연상(빌 나이)",
+        "poster": "posters/living_2022.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-23",
+    "title": "23 LA 영화 비평가 협회상",
+    "subtitle": "제49회 LA 영화 비평가 협회상 · 2023.12",
+    "shortTitle": "49회 LA 영화 비평가 협회상",
+    "date": "2023.12",
+    "year": 2023,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "the_zone_of_interest_2023",
+        "title": "더 존 오브 인터레스트",
+        "meta": "조너선 글레이저 감독 · 2023",
+        "awards": "작품상 · 감독상 · 주연상(잔드라 휠러)",
+        "poster": "posters/the_zone_of_interest_2023.jpg"
+      },
+      {
+        "id": "anatomy_of_a_fall_2023",
+        "title": "추락의 해부",
+        "meta": "쥐스틴 트리에 감독 · 2023",
+        "awards": "주연상(잔드라 휠러) · 외국어영화상",
+        "poster": "posters/anatomy_of_a_fall_2023.jpg"
+      },
+      {
+        "id": "poor_things_2023",
+        "title": "가여운 것들",
+        "meta": "요르고스 란티모스 감독 · 2023",
+        "awards": "주연상(엠마 스톤)",
+        "poster": "posters/poor_things_2023.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-24",
+    "title": "24 LA 영화 비평가 협회상",
+    "subtitle": "제50회 LA 영화 비평가 협회상 · 2024.12",
+    "shortTitle": "50회 LA 영화 비평가 협회상",
+    "date": "2024.12",
+    "year": 2024,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "anora_2024",
+        "title": "아노라",
+        "meta": "션 베이커 감독 · 2024",
+        "awards": "작품상 · 주연상(마이키 매디슨)",
+        "poster": "posters/anora_2024.jpg"
+      },
+      {
+        "id": "the_seed_of_the_sacred_fig_2024",
+        "title": "신성한 나무의 씨앗",
+        "meta": "Mohammad Rasoulof 감독 · 2024",
+        "awards": "감독상",
+        "poster": "posters/the_seed_of_the_sacred_fig_2024.jpg"
+      },
+      {
+        "id": "all_we_imagine_as_light_2024",
+        "title": "빛으로 상상하는 모든 것",
+        "meta": "파얄 카파디아 감독 · 2024",
+        "awards": "외국어영화상",
+        "poster": "posters/all_we_imagine_as_light_2024.jpg"
+      },
+      {
+        "id": "hard_truths_2024",
+        "title": "하드 트루스",
+        "meta": "마이크 리 감독 · 2024",
+        "awards": "주연상(마리애나 장 밥티스트)",
+        "poster": "posters/hard_truths_2024.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-25",
+    "title": "25 LA 영화 비평가 협회상",
+    "subtitle": "제51회 LA 영화 비평가 협회상 · 2025.12",
+    "shortTitle": "51회 LA 영화 비평가 협회상",
+    "date": "2025.12",
+    "year": 2025,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "one_battle",
+        "title": "원 배틀 애프터 어나더",
+        "meta": "폴 토마스 앤더슨 감독 · 2025",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/one_battle.jpg"
+      },
+      {
+        "id": "the_secret_agent_2025",
+        "title": "The Secret Agent",
+        "meta": "클레베르 멘돈사 필류 감독 · 2025",
+        "awards": "외국어영화상",
+        "poster": "posters/the_secret_agent_2025.jpg"
+      },
+      {
+        "id": "if_i_had_legs_i_d_kick_you_2025",
+        "title": "다리가 있다면 너를 걷어찰거야",
+        "meta": "메리 브론스타인 감독 · 2025",
+        "awards": "주연상(로즈 번)",
+        "poster": "posters/if_i_had_legs_i_d_kick_you_2025.jpg"
+      },
+      {
+        "id": "blue_moon_2025",
+        "title": "Blue Moon",
+        "meta": "리처드 링클레이터 감독 · 2025",
+        "awards": "주연상(이선 호크)",
+        "poster": "posters/blue_moon_2025.jpg"
+      }
+    ]
+  },
+  {
+    "id": "lafca-26",
+    "title": "26 LA 영화 비평가 협회상",
+    "subtitle": "제52회 LA 영화 비평가 협회상 · 2026.12",
+    "shortTitle": "52회 LA 영화 비평가 협회상",
+    "date": "2026.12",
+    "year": 2026,
+    "trophy": "lafca",
+    "movies": [
+      {
+        "id": "possible_love",
+        "title": "가능한 사랑",
+        "meta": "이창동 감독 · 2026",
+        "awards": "작품상 · 주연상(전도연)",
+        "poster": "posters/possible_love.jpg"
+      },
+      {
+        "id": "all_of_a_sudden_2026",
+        "title": "갑자기 병세가 악화되다",
+        "meta": "하마구치 류스케 감독 · 2026",
+        "awards": "감독상",
+        "poster": "posters/all_of_a_sudden_2026.jpg"
+      },
+      {
+        "id": "la_gradiva_2026",
+        "title": "La Gradiva",
+        "meta": "Marine Atlan 감독 · 2026",
+        "awards": "외국어영화상",
+        "poster": "posters/la_gradiva_2026.jpg"
+      },
+      {
+        "id": "elsinore_2026",
+        "title": "엘시노어",
+        "meta": "Simon Stone 감독 · 2026",
+        "awards": "주연상(앤드루 스콧)",
+        "poster": "posters/elsinore_2026.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-90",
+    "title": "90 런던 영화 비평가 협회상",
+    "subtitle": "제11회 런던 영화 비평가 협회상 · 1991.02",
+    "shortTitle": "11회 런던 영화 비평가 협회상",
+    "date": "1991.02",
+    "year": 1990,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "crimes_and_misdemeanors_1989",
+        "title": "범죄와 비행",
+        "meta": "우디 앨런 감독 · 1989",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/crimes_and_misdemeanors_1989.jpg"
+      },
+      {
+        "id": "cinema_paradiso_1988",
+        "title": "시네마 천국",
+        "meta": "주세페 토르나토레 감독 · 1988",
+        "awards": "남우주연상(필리프 누아레) · 외국어영화상",
+        "poster": "posters/cinema_paradiso_1988.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-91",
+    "title": "91 런던 영화 비평가 협회상",
+    "subtitle": "제12회 런던 영화 비평가 협회상 · 1992.02",
+    "shortTitle": "12회 런던 영화 비평가 협회상",
+    "date": "1992.02",
+    "year": 1991,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "thelma_louise_1991",
+        "title": "델마와 루이스",
+        "meta": "리들리 스콧 감독 · 1991",
+        "awards": "작품상 · 감독상 · 여우주연상(수전 서랜던)",
+        "poster": "posters/thelma_louise_1991.jpg"
+      },
+      {
+        "id": "cyrano_de_bergerac_1990",
+        "title": "시라노",
+        "meta": "장폴 라프노 감독 · 1990",
+        "awards": "남우주연상(제라르 드파르디외) · 외국어영화상",
+        "poster": "posters/cyrano_de_bergerac_1990.jpg"
+      },
+      {
+        "id": "white_palace_1990",
+        "title": "하얀 궁전",
+        "meta": "Luis Mandoki 감독 · 1990",
+        "awards": "여우주연상(수전 서랜던)",
+        "poster": "posters/white_palace_1990.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-92",
+    "title": "92 런던 영화 비평가 협회상",
+    "subtitle": "제13회 런던 영화 비평가 협회상 · 1993.02",
+    "shortTitle": "13회 런던 영화 비평가 협회상",
+    "date": "1993.02",
+    "year": 1992,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "unforgiven_1992",
+        "title": "용서받지 못한 자 (Unforgiven)",
+        "meta": "클린트 이스트우드 감독 · 1992",
+        "awards": "작품상",
+        "poster": "posters/unforgiven_1992.jpg"
+      },
+      {
+        "id": "the_player_1992",
+        "title": "플레이어",
+        "meta": "로버트 올트먼 감독 · 1992",
+        "awards": "감독상",
+        "poster": "posters/the_player_1992.jpg"
+      },
+      {
+        "id": "chaplin_1992",
+        "title": "채플린",
+        "meta": "리처드 애튼버러 감독 · 1992",
+        "awards": "남우주연상(로버트 다우니 주니어)",
+        "poster": "posters/chaplin_1992.jpg"
+      },
+      {
+        "id": "husbands_and_wives_1992",
+        "title": "부부 일기",
+        "meta": "우디 앨런 감독 · 1992",
+        "awards": "여우주연상(주디 데이비스)",
+        "poster": "posters/husbands_and_wives_1992.jpg"
+      },
+      {
+        "id": "barton_fink_1991",
+        "title": "바톤 핑크",
+        "meta": "조엘 코엔 · 이선 코엔 감독 · 1991",
+        "awards": "여우주연상(주디 데이비스)",
+        "poster": "posters/barton_fink_1991.jpg"
+      },
+      {
+        "id": "naked_lunch_1991",
+        "title": "네이키드 런치",
+        "meta": "데이비드 크로넌버그 감독 · 1991",
+        "awards": "여우주연상(주디 데이비스)",
+        "poster": "posters/naked_lunch_1991.jpg"
+      },
+      {
+        "id": "raise_the_red_lantern_1991",
+        "title": "홍등",
+        "meta": "장이머우 감독 · 1991",
+        "awards": "외국어영화상",
+        "poster": "posters/raise_the_red_lantern_1991.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-93",
+    "title": "93 런던 영화 비평가 협회상",
+    "subtitle": "제14회 런던 영화 비평가 협회상 · 1994.02",
+    "shortTitle": "14회 런던 영화 비평가 협회상",
+    "date": "1994.02",
+    "year": 1993,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "the_piano_1993",
+        "title": "피아노",
+        "meta": "제인 캠피언 감독 · 1993",
+        "awards": "작품상 · 여우주연상(홀리 헌터)",
+        "poster": "posters/the_piano_1993.jpg"
+      },
+      {
+        "id": "the_remains_of_the_day_1993",
+        "title": "남아있는 나날",
+        "meta": "제임스 아이보리 감독 · 1993",
+        "awards": "감독상 · 남우주연상(앤서니 홉킨스)",
+        "poster": "posters/the_remains_of_the_day_1993.jpg"
+      },
+      {
+        "id": "a_heart_in_winter_1992",
+        "title": "금지된 사랑",
+        "meta": "클로드 소테 감독 · 1992",
+        "awards": "외국어영화상",
+        "poster": "posters/a_heart_in_winter_1992.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-94",
+    "title": "94 런던 영화 비평가 협회상",
+    "subtitle": "제15회 런던 영화 비평가 협회상 · 1995.02",
+    "shortTitle": "15회 런던 영화 비평가 협회상",
+    "date": "1995.02",
+    "year": 1994,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "schindler_s_list_1993",
+        "title": "쉰들러 리스트",
+        "meta": "스티븐 스필버그 감독 · 1993",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/schindler_s_list_1993.jpg"
+      },
+      {
+        "id": "pulp_fiction_1994",
+        "title": "펄프 픽션",
+        "meta": "쿠엔틴 타란티노 감독 · 1994",
+        "awards": "남우주연상(존 트라볼타)",
+        "poster": "posters/pulp_fiction_1994.jpg"
+      },
+      {
+        "id": "the_last_seduction_1994",
+        "title": "라스트 시덕션",
+        "meta": "존 달 감독 · 1994",
+        "awards": "여우주연상(린다 피오렌티노)",
+        "poster": "posters/the_last_seduction_1994.jpg"
+      },
+      {
+        "id": "farewell_my_concubine_1993",
+        "title": "패왕별희",
+        "meta": "천카이거 감독 · 1993",
+        "awards": "외국어영화상",
+        "poster": "posters/farewell_my_concubine_1993.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-95",
+    "title": "95 런던 영화 비평가 협회상",
+    "subtitle": "제16회 런던 영화 비평가 협회상 · 1996.02",
+    "shortTitle": "16회 런던 영화 비평가 협회상",
+    "date": "1996.02",
+    "year": 1995,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "babe_1995",
+        "title": "꼬마돼지 베이브",
+        "meta": "Chris Noonan 감독 · 1995",
+        "awards": "작품상",
+        "poster": "posters/babe_1995.jpg"
+      },
+      {
+        "id": "heavenly_creatures_1994",
+        "title": "천상의 피조물",
+        "meta": "피터 잭슨 감독 · 1994",
+        "awards": "감독상",
+        "poster": "posters/heavenly_creatures_1994.jpg"
+      },
+      {
+        "id": "ed_wood_1994",
+        "title": "에드 우드",
+        "meta": "팀 버턴 감독 · 1994",
+        "awards": "남우주연상(조니 뎁)",
+        "poster": "posters/ed_wood_1994.jpg"
+      },
+      {
+        "id": "don_juan_demarco_1995",
+        "title": "돈 쥬앙",
+        "meta": "Jeremy Leven 감독 · 1995",
+        "awards": "남우주연상(조니 뎁)",
+        "poster": "posters/don_juan_demarco_1995.jpg"
+      },
+      {
+        "id": "to_die_for_1995",
+        "title": "투 다이 포",
+        "meta": "거스 밴샌트 감독 · 1995",
+        "awards": "여우주연상(니콜 키드먼)",
+        "poster": "posters/to_die_for_1995.jpg"
+      },
+      {
+        "id": "il_postino_the_postman_1994",
+        "title": "일 포스티노",
+        "meta": "마이클 래드퍼드 감독 · 1994",
+        "awards": "외국어영화상",
+        "poster": "posters/il_postino_the_postman_1994.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-96",
+    "title": "96 런던 영화 비평가 협회상",
+    "subtitle": "제17회 런던 영화 비평가 협회상 · 1997.02",
+    "shortTitle": "17회 런던 영화 비평가 협회상",
+    "date": "1997.02",
+    "year": 1996,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "fargo_1996",
+        "title": "파고",
+        "meta": "조엘 코엔 · 이선 코엔 감독 · 1996",
+        "awards": "작품상 · 감독상 · 여우주연상(프랜시스 맥도먼드)",
+        "poster": "posters/fargo_1996.jpg"
+      },
+      {
+        "id": "seven_1995",
+        "title": "세븐",
+        "meta": "데이비드 핀처 감독 · 1995",
+        "awards": "남우주연상(모건 프리먼)",
+        "poster": "posters/seven_1995.jpg"
+      },
+      {
+        "id": "les_miserables_1995",
+        "title": "레 미제라블",
+        "meta": "클로드 를루슈 감독 · 1995",
+        "awards": "외국어영화상",
+        "poster": "posters/les_miserables_1995.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-97",
+    "title": "97 런던 영화 비평가 협회상",
+    "subtitle": "제18회 런던 영화 비평가 협회상 · 1998.02",
+    "shortTitle": "18회 런던 영화 비평가 협회상",
+    "date": "1998.02",
+    "year": 1997,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "l_a_confidential_1997",
+        "title": "LA 컨피덴셜",
+        "meta": "커티스 핸슨 감독 · 1997",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/l_a_confidential_1997.jpg"
+      },
+      {
+        "id": "shine_1996",
+        "title": "샤인",
+        "meta": "스콧 힉스 감독 · 1996",
+        "awards": "남우주연상(제프리 러시)",
+        "poster": "posters/shine_1996.jpg"
+      },
+      {
+        "id": "romeo_juliet_1996",
+        "title": "로미오와 줄리엣",
+        "meta": "배즈 루어먼 감독 · 1996",
+        "awards": "여우주연상(클레어 데인스)",
+        "poster": "posters/romeo_juliet_1996.jpg"
+      },
+      {
+        "id": "ridicule_1996",
+        "title": "리디큘",
+        "meta": "파트리스 르콩트 감독 · 1996",
+        "awards": "외국어영화상",
+        "poster": "posters/ridicule_1996.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-98",
+    "title": "98 런던 영화 비평가 협회상",
+    "subtitle": "제19회 런던 영화 비평가 협회상 · 1999.02",
+    "shortTitle": "19회 런던 영화 비평가 협회상",
+    "date": "1999.02",
+    "year": 1998,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "saving_private_ryan_1998",
+        "title": "라이언 일병 구하기",
+        "meta": "스티븐 스필버그 감독 · 1998",
+        "awards": "작품상",
+        "poster": "posters/saving_private_ryan_1998.jpg"
+      },
+      {
+        "id": "the_truman_show_1998",
+        "title": "트루먼 쇼",
+        "meta": "피터 위어 감독 · 1998",
+        "awards": "감독상",
+        "poster": "posters/the_truman_show_1998.jpg"
+      },
+      {
+        "id": "as_good_as_it_gets_1997",
+        "title": "이보다 더 좋을 순 없다",
+        "meta": "제임스 L. 브룩스 감독 · 1997",
+        "awards": "남우주연상(잭 니콜슨)",
+        "poster": "posters/as_good_as_it_gets_1997.jpg"
+      },
+      {
+        "id": "elizabeth_1998",
+        "title": "엘리자베스",
+        "meta": "세자르 카푸르 감독 · 1998",
+        "awards": "여우주연상(케이트 블란쳇)",
+        "poster": "posters/elizabeth_1998.jpg"
+      },
+      {
+        "id": "shall_we_dance_1996",
+        "title": "쉘 위 댄스",
+        "meta": "스오 마사유키 감독 · 1996",
+        "awards": "외국어영화상",
+        "poster": "posters/shall_we_dance_1996.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-99",
+    "title": "99 런던 영화 비평가 협회상",
+    "subtitle": "제20회 런던 영화 비평가 협회상 · 2000.02",
+    "shortTitle": "20회 런던 영화 비평가 협회상",
+    "date": "2000.02",
+    "year": 1999,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "american_beauty_1999",
+        "title": "아메리칸 뷰티",
+        "meta": "샘 멘디스 감독 · 1999",
+        "awards": "작품상 · 감독상 · 남우주연상(케빈 스페이시) · 여우주연상(아네트 베닝)",
+        "poster": "posters/american_beauty_1999.jpg"
+      },
+      {
+        "id": "all_about_my_mother_1999",
+        "title": "내 어머니의 모든 것",
+        "meta": "페드로 알모도바르 감독 · 1999",
+        "awards": "외국어영화상",
+        "poster": "posters/all_about_my_mother_1999.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-00",
+    "title": "00 런던 영화 비평가 협회상",
+    "subtitle": "제21회 런던 영화 비평가 협회상 · 2001.02",
+    "shortTitle": "21회 런던 영화 비평가 협회상",
+    "date": "2001.02",
+    "year": 2000,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "being_john_malkovich_1999",
+        "title": "존 말코비치 되기",
+        "meta": "스파이크 존스 감독 · 1999",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/being_john_malkovich_1999.jpg"
+      },
+      {
+        "id": "gladiator_2000",
+        "title": "글래디에이터",
+        "meta": "리들리 스콧 감독 · 2000",
+        "awards": "남우주연상(러셀 크로)",
+        "poster": "posters/gladiator_2000.jpg"
+      },
+      {
+        "id": "erin_brockovich_2000",
+        "title": "에린 브로코비치",
+        "meta": "스티븐 소더버그 감독 · 2000",
+        "awards": "여우주연상(줄리아 로버츠)",
+        "poster": "posters/erin_brockovich_2000.jpg"
+      },
+      {
+        "id": "crouching_tiger_hidden_dragon_2000",
+        "title": "와호장룡",
+        "meta": "리안 감독 · 2000",
+        "awards": "외국어영화상",
+        "poster": "posters/crouching_tiger_hidden_dragon_2000.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-01",
+    "title": "01 런던 영화 비평가 협회상",
+    "subtitle": "제22회 런던 영화 비평가 협회상 · 2002.02",
+    "shortTitle": "22회 런던 영화 비평가 협회상",
+    "date": "2002.02",
+    "year": 2001,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "moulin_rouge_2001",
+        "title": "물랑 루즈",
+        "meta": "배즈 루어먼 감독 · 2001",
+        "awards": "작품상 · 여우주연상(니콜 키드먼)",
+        "poster": "posters/moulin_rouge_2001.jpg"
+      },
+      {
+        "id": "amores_perros_2000",
+        "title": "아모레스 페로스",
+        "meta": "알레한드로 곤살레스 이냐리투 감독 · 2000",
+        "awards": "감독상",
+        "poster": "posters/amores_perros_2000.jpg"
+      },
+      {
+        "id": "the_man_who_wasn_t_there_2001",
+        "title": "그 남자는 거기 없었다",
+        "meta": "조엘 코엔 감독 · 2001",
+        "awards": "남우주연상(빌리 밥 손턴)",
+        "poster": "posters/the_man_who_wasn_t_there_2001.jpg"
+      },
+      {
+        "id": "the_others_2001",
+        "title": "디 아더스",
+        "meta": "알레한드로 아메나바르 감독 · 2001",
+        "awards": "여우주연상(니콜 키드먼)",
+        "poster": "posters/the_others_2001.jpg"
+      },
+      {
+        "id": "amelie_2001",
+        "title": "아멜리에",
+        "meta": "장피에르 죄네 감독 · 2001",
+        "awards": "외국어영화상",
+        "poster": "posters/amelie_2001.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-02",
+    "title": "02 런던 영화 비평가 협회상",
+    "subtitle": "제23회 런던 영화 비평가 협회상 · 2003.02",
+    "shortTitle": "23회 런던 영화 비평가 협회상",
+    "date": "2003.02",
+    "year": 2002,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "about_schmidt_2002",
+        "title": "어바웃 슈미트",
+        "meta": "알렉산더 페인 감독 · 2002",
+        "awards": "작품상",
+        "poster": "posters/about_schmidt_2002.jpg"
+      },
+      {
+        "id": "the_quiet_american_2002",
+        "title": "콰이어트 아메리칸",
+        "meta": "필립 노이스 감독 · 2002",
+        "awards": "감독상 · 남우주연상(마이클 케인)",
+        "poster": "posters/the_quiet_american_2002.jpg"
+      },
+      {
+        "id": "rabbit_proof_fence_2002",
+        "title": "토끼 울타리",
+        "meta": "필립 노이스 감독 · 2002",
+        "awards": "감독상",
+        "poster": "posters/rabbit_proof_fence_2002.jpg"
+      },
+      {
+        "id": "the_business_of_strangers_2001",
+        "title": "The Business of Strangers",
+        "meta": "Patrick Stettner 감독 · 2001",
+        "awards": "여우주연상(스토커드 채닝)",
+        "poster": "posters/the_business_of_strangers_2001.jpg"
+      },
+      {
+        "id": "y_tu_mama_tambien_2001",
+        "title": "이 투 마마",
+        "meta": "알폰소 쿠아론 감독 · 2001",
+        "awards": "외국어영화상",
+        "poster": "posters/y_tu_mama_tambien_2001.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-03",
+    "title": "03 런던 영화 비평가 협회상",
+    "subtitle": "제24회 런던 영화 비평가 협회상 · 2004.02",
+    "shortTitle": "24회 런던 영화 비평가 협회상",
+    "date": "2004.02",
+    "year": 2003,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "master_and_commander_the_far_side_of_the_world_2003",
+        "title": "마스터 앤드 커맨더: 위대한 정복자",
+        "meta": "피터 위어 감독 · 2003",
+        "awards": "작품상",
+        "poster": "posters/master_and_commander_the_far_side_of_the_world_2003.jpg"
+      },
+      {
+        "id": "mystic_river_2003",
+        "title": "미스틱 리버",
+        "meta": "클린트 이스트우드 감독 · 2003",
+        "awards": "감독상 · 남우주연상(숀 펜)",
+        "poster": "posters/mystic_river_2003.jpg"
+      },
+      {
+        "id": "far_from_heaven_2002",
+        "title": "파 프롬 헤븐",
+        "meta": "토드 헤인즈 감독 · 2002",
+        "awards": "여우주연상(줄리앤 무어)",
+        "poster": "posters/far_from_heaven_2002.jpg"
+      },
+      {
+        "id": "good_bye_lenin_2003",
+        "title": "굿바이 레닌",
+        "meta": "볼프강 베커 감독 · 2003",
+        "awards": "외국어영화상",
+        "poster": "posters/good_bye_lenin_2003.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-04",
+    "title": "04 런던 영화 비평가 협회상",
+    "subtitle": "제25회 런던 영화 비평가 협회상 · 2005.02",
+    "shortTitle": "25회 런던 영화 비평가 협회상",
+    "date": "2005.02",
+    "year": 2004,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "sideways_2004",
+        "title": "사이드웨이",
+        "meta": "알렉산더 페인 감독 · 2004",
+        "awards": "작품상",
+        "poster": "posters/sideways_2004.jpg"
+      },
+      {
+        "id": "the_aviator_2004",
+        "title": "에비에이터",
+        "meta": "마틴 스코세이지 감독 · 2004",
+        "awards": "감독상",
+        "poster": "posters/the_aviator_2004.jpg"
+      },
+      {
+        "id": "ray_2004",
+        "title": "레이",
+        "meta": "테일러 핵퍼드 감독 · 2004",
+        "awards": "남우주연상(제이미 폭스)",
+        "poster": "posters/ray_2004.jpg"
+      },
+      {
+        "id": "vera_drake_2004",
+        "title": "베라 드레이크",
+        "meta": "마이크 리 감독 · 2004",
+        "awards": "여우주연상(이멜다 스탠턴)",
+        "poster": "posters/vera_drake_2004.jpg"
+      },
+      {
+        "id": "the_motorcycle_diaries_2004",
+        "title": "모터싸이클 다이어리",
+        "meta": "바우테르 살리스 감독 · 2004",
+        "awards": "외국어영화상",
+        "poster": "posters/the_motorcycle_diaries_2004.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-05",
+    "title": "05 런던 영화 비평가 협회상",
+    "subtitle": "제26회 런던 영화 비평가 협회상 · 2006.02",
+    "shortTitle": "26회 런던 영화 비평가 협회상",
+    "date": "2006.02",
+    "year": 2005,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "brokeback_mountain_2005",
+        "title": "브로크백 마운틴",
+        "meta": "리안 감독 · 2005",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/brokeback_mountain_2005.jpg"
+      },
+      {
+        "id": "downfall_2004",
+        "title": "다운폴",
+        "meta": "올리버 히르슈비겔 감독 · 2004",
+        "awards": "남우주연상(브루노 간츠) · 외국어영화상",
+        "poster": "posters/downfall_2004.jpg"
+      },
+      {
+        "id": "king_kong_2005",
+        "title": "킹콩",
+        "meta": "피터 잭슨 감독 · 2005",
+        "awards": "여우주연상(나오미 와츠)",
+        "poster": "posters/king_kong_2005.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-06",
+    "title": "06 런던 영화 비평가 협회상",
+    "subtitle": "제27회 런던 영화 비평가 협회상 · 2007.02",
+    "shortTitle": "27회 런던 영화 비평가 협회상",
+    "date": "2007.02",
+    "year": 2006,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "united_93_2006",
+        "title": "플라이트 93",
+        "meta": "폴 그린그래스 감독 · 2006",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/united_93_2006.jpg"
+      },
+      {
+        "id": "the_last_king_of_scotland_2006",
+        "title": "라스트 킹",
+        "meta": "케빈 맥도널드 감독 · 2006",
+        "awards": "남우주연상(포리스트 휘터커)",
+        "poster": "posters/the_last_king_of_scotland_2006.jpg"
+      },
+      {
+        "id": "the_devil_wears_prada_2006",
+        "title": "악마는 프라다를 입는다",
+        "meta": "데이비드 프랭클 감독 · 2006",
+        "awards": "여우주연상(메릴 스트립)",
+        "poster": "posters/the_devil_wears_prada_2006.jpg"
+      },
+      {
+        "id": "volver_2006",
+        "title": "귀향",
+        "meta": "페드로 알모도바르 감독 · 2006",
+        "awards": "외국어영화상",
+        "poster": "posters/volver_2006.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-07",
+    "title": "07 런던 영화 비평가 협회상",
+    "subtitle": "제28회 런던 영화 비평가 협회상 · 2008.02",
+    "shortTitle": "28회 런던 영화 비평가 협회상",
+    "date": "2008.02",
+    "year": 2007,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "no_country_for_old_men_2007",
+        "title": "노인을 위한 나라는 없다",
+        "meta": "조엘 코엔, 이선 코엔 감독 · 2007",
+        "awards": "작품상",
+        "poster": "posters/no_country_for_old_men_2007.jpg"
+      },
+      {
+        "id": "there_will_be_blood_2007",
+        "title": "데어 윌 비 블러드",
+        "meta": "폴 토머스 앤더슨 감독 · 2007",
+        "awards": "감독상 · 남우주연상(대니얼 데이루이스)",
+        "poster": "posters/there_will_be_blood_2007.jpg"
+      },
+      {
+        "id": "la_vie_en_rose_2007",
+        "title": "라 비 앙 로즈",
+        "meta": "올리비에 다한 감독 · 2007",
+        "awards": "여우주연상(마리옹 코티야르)",
+        "poster": "posters/la_vie_en_rose_2007.jpg"
+      },
+      {
+        "id": "the_lives_of_others_2006",
+        "title": "타인의 삶",
+        "meta": "플로리안 헨켈 폰 도너스마르크 감독 · 2006",
+        "awards": "외국어영화상",
+        "poster": "posters/the_lives_of_others_2006.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-08",
+    "title": "08 런던 영화 비평가 협회상",
+    "subtitle": "제29회 런던 영화 비평가 협회상 · 2009.02",
+    "shortTitle": "29회 런던 영화 비평가 협회상",
+    "date": "2009.02",
+    "year": 2008,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "the_wrestler_2008",
+        "title": "더 레슬러",
+        "meta": "대런 아로노프스키 감독 · 2008",
+        "awards": "작품상 · 남우주연상(미키 루크)",
+        "poster": "posters/the_wrestler_2008.jpg"
+      },
+      {
+        "id": "the_curious_case_of_benjamin_button_2008",
+        "title": "벤자민 버튼의 시간은 거꾸로 간다",
+        "meta": "데이비드 핀처 감독 · 2008",
+        "awards": "감독상",
+        "poster": "posters/the_curious_case_of_benjamin_button_2008.jpg"
+      },
+      {
+        "id": "the_reader_2008",
+        "title": "더 리더: 책 읽어주는 남자",
+        "meta": "스티븐 돌드리 감독 · 2008",
+        "awards": "여우주연상(케이트 윈즐릿)",
+        "poster": "posters/the_reader_2008.jpg"
+      },
+      {
+        "id": "revolutionary_road_2008",
+        "title": "레볼루셔너리 로드",
+        "meta": "샘 멘디스 감독 · 2008",
+        "awards": "여우주연상(케이트 윈즐릿)",
+        "poster": "posters/revolutionary_road_2008.jpg"
+      },
+      {
+        "id": "waltz_with_bashir_2008",
+        "title": "바시르와 왈츠를",
+        "meta": "아리 폴만 감독 · 2008",
+        "awards": "외국어영화상",
+        "poster": "posters/waltz_with_bashir_2008.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-09",
+    "title": "09 런던 영화 비평가 협회상",
+    "subtitle": "제30회 런던 영화 비평가 협회상 · 2010.02",
+    "shortTitle": "30회 런던 영화 비평가 협회상",
+    "date": "2010.02",
+    "year": 2009,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "a_prophet_2009",
+        "title": "예언자",
+        "meta": "자크 오디아르 감독 · 2009",
+        "awards": "작품상",
+        "poster": "posters/a_prophet_2009.jpg"
+      },
+      {
+        "id": "the_hurt_locker_2008",
+        "title": "허트 로커",
+        "meta": "캐스린 비글로 감독 · 2008",
+        "awards": "감독상",
+        "poster": "posters/the_hurt_locker_2008.jpg"
+      },
+      {
+        "id": "inglourious_basterds_2009",
+        "title": "바스터즈: 거친 녀석들",
+        "meta": "쿠엔틴 타란티노 감독 · 2009",
+        "awards": "남우주연상(크리스토프 발츠)",
+        "poster": "posters/inglourious_basterds_2009.jpg"
+      },
+      {
+        "id": "precious_2009",
+        "title": "프레셔스",
+        "meta": "리 대니얼스 감독 · 2009",
+        "awards": "여우주연상(모니크)",
+        "poster": "posters/precious_2009.jpg"
+      },
+      {
+        "id": "let_the_right_one_in_2008",
+        "title": "Let the Right One In",
+        "meta": "Tomas ALFREDSON 감독 · 2008",
+        "awards": "외국어영화상",
+        "poster": "posters/let_the_right_one_in_2008.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-10",
+    "title": "10 런던 영화 비평가 협회상",
+    "subtitle": "제31회 런던 영화 비평가 협회상 · 2011.02",
+    "shortTitle": "31회 런던 영화 비평가 협회상",
+    "date": "2011.02",
+    "year": 2010,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "the_social_network_2010",
+        "title": "소셜 네트워크",
+        "meta": "데이비드 핀처 감독 · 2010",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/the_social_network_2010.jpg"
+      },
+      {
+        "id": "the_king_s_speech_2010",
+        "title": "킹스 스피치",
+        "meta": "톰 후퍼 감독 · 2010",
+        "awards": "남우주연상(콜린 퍼스)",
+        "poster": "posters/the_king_s_speech_2010.jpg"
+      },
+      {
+        "id": "the_kids_are_all_right_2010",
+        "title": "에브리바디 올라잇",
+        "meta": "리사 촐로덴코 감독 · 2010",
+        "awards": "여우주연상(아네트 베닝)",
+        "poster": "posters/the_kids_are_all_right_2010.jpg"
+      },
+      {
+        "id": "of_gods_and_men_2010",
+        "title": "신과 인간",
+        "meta": "그자비에 보부아 감독 · 2010",
+        "awards": "외국어영화상",
+        "poster": "posters/of_gods_and_men_2010.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-11",
+    "title": "11 런던 영화 비평가 협회상",
+    "subtitle": "제32회 런던 영화 비평가 협회상 · 2012.02",
+    "shortTitle": "32회 런던 영화 비평가 협회상",
+    "date": "2012.02",
+    "year": 2011,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "the_artist_2011",
+        "title": "아티스트",
+        "meta": "미셸 하자나비시우스 감독 · 2011",
+        "awards": "작품상 · 감독상 · 남우주연상(장 뒤자르댕)",
+        "poster": "posters/the_artist_2011.jpg"
+      },
+      {
+        "id": "margaret_2011",
+        "title": "마가렛",
+        "meta": "케네스 로너건 감독 · 2011",
+        "awards": "여우주연상(애나 패퀸)",
+        "poster": "posters/margaret_2011.jpg"
+      },
+      {
+        "id": "the_iron_lady_2011",
+        "title": "철의 여인",
+        "meta": "필리다 로이드 감독 · 2011",
+        "awards": "여우주연상(메릴 스트립)",
+        "poster": "posters/the_iron_lady_2011.jpg"
+      },
+      {
+        "id": "a_separation_2011",
+        "title": "씨민과 나데르의 별거",
+        "meta": "아스가르 파르하디 감독 · 2011",
+        "awards": "외국어영화상",
+        "poster": "posters/a_separation_2011.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-12",
+    "title": "12 런던 영화 비평가 협회상",
+    "subtitle": "제33회 런던 영화 비평가 협회상 · 2013.02",
+    "shortTitle": "33회 런던 영화 비평가 협회상",
+    "date": "2013.02",
+    "year": 2012,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "amour_2012",
+        "title": "아무르",
+        "meta": "미하엘 하네케 감독 · 2012",
+        "awards": "작품상 · 여우주연상(에마뉘엘 리바)",
+        "poster": "posters/amour_2012.jpg"
+      },
+      {
+        "id": "life_of_pi_2012",
+        "title": "라이프 오브 파이",
+        "meta": "리안 감독 · 2012",
+        "awards": "감독상",
+        "poster": "posters/life_of_pi_2012.jpg"
+      },
+      {
+        "id": "the_master_2012",
+        "title": "더 마스터",
+        "meta": "폴 토머스 앤더슨 감독 · 2012",
+        "awards": "남우주연상(호아킨 피닉스)",
+        "poster": "posters/the_master_2012.jpg"
+      },
+      {
+        "id": "rust_and_bone_2012",
+        "title": "러스트 앤 본",
+        "meta": "자크 오디아르 감독 · 2012",
+        "awards": "외국어영화상",
+        "poster": "posters/rust_and_bone_2012.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-13",
+    "title": "13 런던 영화 비평가 협회상",
+    "subtitle": "제34회 런던 영화 비평가 협회상 · 2014.02",
+    "shortTitle": "34회 런던 영화 비평가 협회상",
+    "date": "2014.02",
+    "year": 2013,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "12_years_a_slave_2013",
+        "title": "노예 12년",
+        "meta": "스티브 매퀸 감독 · 2013",
+        "awards": "작품상 · 남우주연상(추이텔 에지오포)",
+        "poster": "posters/12_years_a_slave_2013.jpg"
+      },
+      {
+        "id": "gravity_2013",
+        "title": "그래비티",
+        "meta": "알폰소 쿠아론 감독 · 2013",
+        "awards": "감독상",
+        "poster": "posters/gravity_2013.jpg"
+      },
+      {
+        "id": "blue_jasmine_2013",
+        "title": "블루 재스민",
+        "meta": "우디 앨런 감독 · 2013",
+        "awards": "여우주연상(케이트 블란쳇)",
+        "poster": "posters/blue_jasmine_2013.jpg"
+      },
+      {
+        "id": "blue_is_the_warmest_colour_2013",
+        "title": "가장 따뜻한 색, 블루",
+        "meta": "압둘라티프 케시시 감독 · 2013",
+        "awards": "외국어영화상",
+        "poster": "posters/blue_is_the_warmest_colour_2013.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-14",
+    "title": "14 런던 영화 비평가 협회상",
+    "subtitle": "제35회 런던 영화 비평가 협회상 · 2015.02",
+    "shortTitle": "35회 런던 영화 비평가 협회상",
+    "date": "2015.02",
+    "year": 2014,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "boyhood_2014",
+        "title": "보이후드",
+        "meta": "리처드 링클레이터 감독 · 2014",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/boyhood_2014.jpg"
+      },
+      {
+        "id": "birdman_2014",
+        "title": "버드맨",
+        "meta": "알레한드로 곤살레스 이냐리투 감독 · 2014",
+        "awards": "남우주연상(마이클 키튼)",
+        "poster": "posters/birdman_2014.jpg"
+      },
+      {
+        "id": "still_alice_2014",
+        "title": "스틸 앨리스",
+        "meta": "워시 웨스트모얼랜드, 리처드 글랫저 감독 · 2014",
+        "awards": "여우주연상(줄리앤 무어)",
+        "poster": "posters/still_alice_2014.jpg"
+      },
+      {
+        "id": "leviathan_2014",
+        "title": "리바이어던",
+        "meta": "안드레이 즈뱌긴체프 감독 · 2014",
+        "awards": "외국어영화상",
+        "poster": "posters/leviathan_2014.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-15",
+    "title": "15 런던 영화 비평가 협회상",
+    "subtitle": "제36회 런던 영화 비평가 협회상 · 2016.02",
+    "shortTitle": "36회 런던 영화 비평가 협회상",
+    "date": "2016.02",
+    "year": 2015,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "mad_max_fury_road_2015",
+        "title": "매드 맥스: 분노의 도로",
+        "meta": "조지 밀러 감독 · 2015",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/mad_max_fury_road_2015.jpg"
+      },
+      {
+        "id": "45_years_2015",
+        "title": "45년 후",
+        "meta": "앤드루 헤이그 감독 · 2015",
+        "awards": "남우주연상(톰 코트니) · 여우주연상(샬럿 램플링)",
+        "poster": "posters/45_years_2015.jpg"
+      },
+      {
+        "id": "the_look_of_silence_2014",
+        "title": "침묵의 시선",
+        "meta": "조슈아 오펜하이머 감독 · 2014",
+        "awards": "외국어영화상",
+        "poster": "posters/the_look_of_silence_2014.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-16",
+    "title": "16 런던 영화 비평가 협회상",
+    "subtitle": "제37회 런던 영화 비평가 협회상 · 2017.02",
+    "shortTitle": "37회 런던 영화 비평가 협회상",
+    "date": "2017.02",
+    "year": 2016,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "la_la_land_2016",
+        "title": "라라랜드",
+        "meta": "데이미언 셔젤 감독 · 2016",
+        "awards": "작품상",
+        "poster": "posters/la_la_land_2016.jpg"
+      },
+      {
+        "id": "son_of_saul_2015",
+        "title": "사울의 아들",
+        "meta": "네메시 옐레시 라슬로 감독 · 2015",
+        "awards": "감독상",
+        "poster": "posters/son_of_saul_2015.jpg"
+      },
+      {
+        "id": "manchester_by_the_sea_2016",
+        "title": "맨체스터 바이 더 씨",
+        "meta": "케네스 로너건 감독 · 2016",
+        "awards": "남우주연상(케이시 애플렉)",
+        "poster": "posters/manchester_by_the_sea_2016.jpg"
+      },
+      {
+        "id": "things_to_come_2016",
+        "title": "다가오는 것들",
+        "meta": "미아 한센뢰베 감독 · 2016",
+        "awards": "여우주연상(이자벨 위페르)",
+        "poster": "posters/things_to_come_2016.jpg"
+      },
+      {
+        "id": "toni_erdmann_2016",
+        "title": "토니 에르트만",
+        "meta": "마렌 아데 감독 · 2016",
+        "awards": "외국어영화상",
+        "poster": "posters/toni_erdmann_2016.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-17",
+    "title": "17 런던 영화 비평가 협회상",
+    "subtitle": "제38회 런던 영화 비평가 협회상 · 2018.02",
+    "shortTitle": "38회 런던 영화 비평가 협회상",
+    "date": "2018.02",
+    "year": 2017,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "three_billboards_outside_ebbing_missouri_2017",
+        "title": "쓰리 빌보드",
+        "meta": "마틴 맥도나 감독 · 2017",
+        "awards": "작품상 · 여우주연상(프랜시스 맥도먼드)",
+        "poster": "posters/three_billboards_outside_ebbing_missouri_2017.jpg"
+      },
+      {
+        "id": "the_florida_project_2017",
+        "title": "플로리다 프로젝트",
+        "meta": "션 베이커 감독 · 2017",
+        "awards": "감독상",
+        "poster": "posters/the_florida_project_2017.jpg"
+      },
+      {
+        "id": "call_me_by_your_name_2017",
+        "title": "콜 미 바이 유어 네임",
+        "meta": "루카 구아다니노 감독 · 2017",
+        "awards": "남우주연상(티모시 샬라메)",
+        "poster": "posters/call_me_by_your_name_2017.jpg"
+      },
+      {
+        "id": "elle_2016",
+        "title": "엘르",
+        "meta": "파울 페르후번 감독 · 2016",
+        "awards": "외국어영화상",
+        "poster": "posters/elle_2016.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-18",
+    "title": "18 런던 영화 비평가 협회상",
+    "subtitle": "제39회 런던 영화 비평가 협회상 · 2019.02",
+    "shortTitle": "39회 런던 영화 비평가 협회상",
+    "date": "2019.02",
+    "year": 2018,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "roma_2018",
+        "title": "로마",
+        "meta": "알폰소 쿠아론 감독 · 2018",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/roma_2018.jpg"
+      },
+      {
+        "id": "first_reformed_2017",
+        "title": "퍼스트 리폼드",
+        "meta": "폴 슈레이더 감독 · 2017",
+        "awards": "남우주연상(이선 호크)",
+        "poster": "posters/first_reformed_2017.jpg"
+      },
+      {
+        "id": "the_favourite_2018",
+        "title": "더 페이버릿: 여왕의 여자",
+        "meta": "요르고스 란티모스 감독 · 2018",
+        "awards": "여우주연상(올리비아 콜먼)",
+        "poster": "posters/the_favourite_2018.jpg"
+      },
+      {
+        "id": "cold_war_2018",
+        "title": "콜드 워",
+        "meta": "파베우 파블리코프스키 감독 · 2018",
+        "awards": "외국어영화상",
+        "poster": "posters/cold_war_2018.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-19",
+    "title": "19 런던 영화 비평가 협회상",
+    "subtitle": "제40회 런던 영화 비평가 협회상 · 2020.02",
+    "shortTitle": "40회 런던 영화 비평가 협회상",
+    "date": "2020.02",
+    "year": 2019,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "parasite_2019",
+        "title": "기생충",
+        "meta": "봉준호 감독 · 2019",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/parasite_2019.jpg"
+      },
+      {
+        "id": "joker_2019",
+        "title": "조커",
+        "meta": "토드 필립스 감독 · 2019",
+        "awards": "남우주연상(호아킨 피닉스)",
+        "poster": "posters/joker_2019.jpg"
+      },
+      {
+        "id": "judy_2019",
+        "title": "주디",
+        "meta": "루퍼트 굴드 감독 · 2019",
+        "awards": "여우주연상(러네이 젤위거)",
+        "poster": "posters/judy_2019.jpg"
+      },
+      {
+        "id": "portrait_of_a_lady_on_fire_2019",
+        "title": "타오르는 여인의 초상",
+        "meta": "셀린 시아마 감독 · 2019",
+        "awards": "외국어영화상",
+        "poster": "posters/portrait_of_a_lady_on_fire_2019.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-20",
+    "title": "20 런던 영화 비평가 협회상",
+    "subtitle": "제41회 런던 영화 비평가 협회상 · 2021.02",
+    "shortTitle": "41회 런던 영화 비평가 협회상",
+    "date": "2021.02",
+    "year": 2020,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "nomadland_2020",
+        "title": "노마드랜드",
+        "meta": "클로이 자오 감독 · 2020",
+        "awards": "작품상 · 여우주연상(프랜시스 맥도먼드)",
+        "poster": "posters/nomadland_2020.jpg"
+      },
+      {
+        "id": "small_axe_2020",
+        "title": "Small Axe",
+        "meta": "스티브 매퀸 감독 · 2020",
+        "awards": "감독상",
+        "poster": "posters/small_axe_2020.jpg"
+      },
+      {
+        "id": "ma_rainey_s_black_bottom_2020",
+        "title": "마 레이니의 검은 엉덩이",
+        "meta": "조지 C. 울프 감독 · 2020",
+        "awards": "남우주연상(채드윅 보즈먼)",
+        "poster": "posters/ma_rainey_s_black_bottom_2020.jpg"
+      },
+      {
+        "id": "another_round_2020",
+        "title": "어나더 라운드",
+        "meta": "토마스 빈터베르 감독 · 2020",
+        "awards": "외국어영화상",
+        "poster": "posters/another_round_2020.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-21",
+    "title": "21 런던 영화 비평가 협회상",
+    "subtitle": "제42회 런던 영화 비평가 협회상 · 2022.02",
+    "shortTitle": "42회 런던 영화 비평가 협회상",
+    "date": "2022.02",
+    "year": 2021,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "the_power_of_the_dog_2021",
+        "title": "파워 오브 도그",
+        "meta": "제인 캠피언 감독 · 2021",
+        "awards": "작품상 · 감독상 · 남우주연상(베네딕트 컴버배치)",
+        "poster": "posters/the_power_of_the_dog_2021.jpg"
+      },
+      {
+        "id": "the_lost_daughter_2021",
+        "title": "더 로스트 도터",
+        "meta": "매기 질런홀 감독 · 2021",
+        "awards": "여우주연상(올리비아 콜먼)",
+        "poster": "posters/the_lost_daughter_2021.jpg"
+      },
+      {
+        "id": "drive_my_car_2021",
+        "title": "내 차를 운전",
+        "meta": "하마구치 류스케 감독 · 2021",
+        "awards": "외국어영화상",
+        "poster": "posters/drive_my_car_2021.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-22",
+    "title": "22 런던 영화 비평가 협회상",
+    "subtitle": "제43회 런던 영화 비평가 협회상 · 2023.02",
+    "shortTitle": "43회 런던 영화 비평가 협회상",
+    "date": "2023.02",
+    "year": 2022,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "tar_2022",
+        "title": "타르",
+        "meta": "토드 필드 감독 · 2022",
+        "awards": "작품상 · 감독상 · 여우주연상(케이트 블란쳇)",
+        "poster": "posters/tar_2022.jpg"
+      },
+      {
+        "id": "the_banshees_of_inisherin_2022",
+        "title": "더 밴쉬즈 오브 이니셔린",
+        "meta": "마틴 맥도나 감독 · 2022",
+        "awards": "남우주연상(콜린 패럴)",
+        "poster": "posters/the_banshees_of_inisherin_2022.jpg"
+      },
+      {
+        "id": "decision_to_leave_2022",
+        "title": "헤어질 결심",
+        "meta": "박찬욱 감독 · 2022",
+        "awards": "외국어영화상",
+        "poster": "posters/decision_to_leave_2022.jpg"
+      },
+      {
+        "id": "the_quiet_girl_2022",
+        "title": "말없는 소녀",
+        "meta": "Colm Bairéad 감독 · 2022",
+        "awards": "외국어영화상",
+        "poster": "posters/the_quiet_girl_2022.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-23",
+    "title": "23 런던 영화 비평가 협회상",
+    "subtitle": "제44회 런던 영화 비평가 협회상 · 2024.02",
+    "shortTitle": "44회 런던 영화 비평가 협회상",
+    "date": "2024.02",
+    "year": 2023,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "the_zone_of_interest_2023",
+        "title": "더 존 오브 인터레스트",
+        "meta": "조너선 글레이저 감독 · 2023",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/the_zone_of_interest_2023.jpg"
+      },
+      {
+        "id": "all_of_us_strangers_2023",
+        "title": "올 오브 어스 스트레인저스",
+        "meta": "앤드루 헤이그 감독 · 2023",
+        "awards": "남우주연상(앤드루 스콧)",
+        "poster": "posters/all_of_us_strangers_2023.jpg"
+      },
+      {
+        "id": "poor_things_2023",
+        "title": "가여운 것들",
+        "meta": "요르고스 란티모스 감독 · 2023",
+        "awards": "여우주연상(엠마 스톤)",
+        "poster": "posters/poor_things_2023.jpg"
+      },
+      {
+        "id": "past_lives_2023",
+        "title": "전생",
+        "meta": "셀린 송 감독 · 2023",
+        "awards": "외국어영화상",
+        "poster": "posters/past_lives_2023.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-24",
+    "title": "24 런던 영화 비평가 협회상",
+    "subtitle": "제45회 런던 영화 비평가 협회상 · 2025.02",
+    "shortTitle": "45회 런던 영화 비평가 협회상",
+    "date": "2025.02",
+    "year": 2024,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "the_brutalist_2024",
+        "title": "브루탈리스트",
+        "meta": "브레이디 코베이 감독 · 2024",
+        "awards": "작품상",
+        "poster": "posters/the_brutalist_2024.jpg"
+      },
+      {
+        "id": "nickel_boys_2024",
+        "title": "니클의 소년들",
+        "meta": "RaMell Ross 감독 · 2024",
+        "awards": "감독상",
+        "poster": "posters/nickel_boys_2024.jpg"
+      },
+      {
+        "id": "conclave_2024",
+        "title": "콘클라베",
+        "meta": "에드바르트 베르거 감독 · 2024",
+        "awards": "남우주연상(레이프 파인스)",
+        "poster": "posters/conclave_2024.jpg"
+      },
+      {
+        "id": "hard_truths_2024",
+        "title": "하드 트루스",
+        "meta": "마이크 리 감독 · 2024",
+        "awards": "여우주연상(마리애나 장 밥티스트)",
+        "poster": "posters/hard_truths_2024.jpg"
+      },
+      {
+        "id": "all_we_imagine_as_light_2024",
+        "title": "빛으로 상상하는 모든 것",
+        "meta": "파얄 카파디아 감독 · 2024",
+        "awards": "외국어영화상",
+        "poster": "posters/all_we_imagine_as_light_2024.jpg"
+      }
+    ]
+  },
+  {
+    "id": "alfs-25",
+    "title": "25 런던 영화 비평가 협회상",
+    "subtitle": "제46회 런던 영화 비평가 협회상 · 2026.02",
+    "shortTitle": "46회 런던 영화 비평가 협회상",
+    "date": "2026.02",
+    "year": 2025,
+    "trophy": "alfs",
+    "movies": [
+      {
+        "id": "one_battle",
+        "title": "원 배틀 애프터 어나더",
+        "meta": "폴 토마스 앤더슨 감독 · 2025",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/one_battle.jpg"
+      },
+      {
+        "id": "marty_supreme",
+        "title": "마티 슈프림",
+        "meta": "조쉬 사프디 감독 · 2025",
+        "awards": "남우주연상(티모시 샬라메)",
+        "poster": "posters/marty_supreme.jpg"
+      },
+      {
+        "id": "hamnet",
+        "title": "햄넷 (Hamnet)",
+        "meta": "클로이 자오 감독 · 2025",
+        "awards": "여우주연상(제시 버클리)",
+        "poster": "posters/hamnet.jpg"
+      },
+      {
+        "id": "sentimental_value",
+        "title": "센티멘탈 밸류",
+        "meta": "요아킴 트리에 감독 · 2025",
+        "awards": "외국어영화상",
+        "poster": "posters/sentimental_value.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-90",
+    "title": "90 전미 비평가 협회상",
+    "subtitle": "제25회 전미 비평가 협회상 · 1991.01",
+    "shortTitle": "25회 전미 비평가 협회상",
+    "date": "1991.01",
+    "year": 1990,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "goodfellas_1990",
+        "title": "좋은 친구들",
+        "meta": "마틴 스코세이지 감독 · 1990",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/goodfellas_1990.jpg"
+      },
+      {
+        "id": "reversal_of_fortune_1990",
+        "title": "행운의 반전",
+        "meta": "바르베 슈뢰더 감독 · 1990",
+        "awards": "남우주연상(제러미 아이언스)",
+        "poster": "posters/reversal_of_fortune_1990.jpg"
+      },
+      {
+        "id": "the_grifters_1990",
+        "title": "그리프터스",
+        "meta": "스티븐 프리어스 감독 · 1990",
+        "awards": "여우주연상(앤젤리카 휴스턴)",
+        "poster": "posters/the_grifters_1990.jpg"
+      },
+      {
+        "id": "the_witches_1990",
+        "title": "마녀와 루크",
+        "meta": "니컬러스 로그 감독 · 1990",
+        "awards": "여우주연상(앤젤리카 휴스턴)",
+        "poster": "posters/the_witches_1990.jpg"
+      },
+      {
+        "id": "ariel_1988",
+        "title": "아리엘",
+        "meta": "아키 카우리스매키 감독 · 1988",
+        "awards": "외국어영화상",
+        "poster": "posters/ariel_1988.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-91",
+    "title": "91 전미 비평가 협회상",
+    "subtitle": "제26회 전미 비평가 협회상 · 1992.01",
+    "shortTitle": "26회 전미 비평가 협회상",
+    "date": "1992.01",
+    "year": 1991,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "life_is_sweet_1990",
+        "title": "인생은 향기로워",
+        "meta": "마이크 리 감독 · 1990",
+        "awards": "작품상 · 여우주연상(앨리슨 스테드먼)",
+        "poster": "posters/life_is_sweet_1990.jpg"
+      },
+      {
+        "id": "naked_lunch_1991",
+        "title": "네이키드 런치",
+        "meta": "데이비드 크로넌버그 감독 · 1991",
+        "awards": "감독상",
+        "poster": "posters/naked_lunch_1991.jpg"
+      },
+      {
+        "id": "my_own_private_idaho_1991",
+        "title": "아이다호",
+        "meta": "거스 밴샌트 감독 · 1991",
+        "awards": "남우주연상(리버 피닉스)",
+        "poster": "posters/my_own_private_idaho_1991.jpg"
+      },
+      {
+        "id": "the_double_life_of_veronique_1991",
+        "title": "베로니카의 이중 생활",
+        "meta": "크지슈토프 키에실로브스키 감독 · 1991",
+        "awards": "외국어영화상",
+        "poster": "posters/the_double_life_of_veronique_1991.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-92",
+    "title": "92 전미 비평가 협회상",
+    "subtitle": "제27회 전미 비평가 협회상 · 1993.01",
+    "shortTitle": "27회 전미 비평가 협회상",
+    "date": "1993.01",
+    "year": 1992,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "unforgiven_1992",
+        "title": "용서받지 못한 자 (Unforgiven)",
+        "meta": "클린트 이스트우드 감독 · 1992",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/unforgiven_1992.jpg"
+      },
+      {
+        "id": "the_crying_game_1992",
+        "title": "크라잉 게임",
+        "meta": "닐 조던 감독 · 1992",
+        "awards": "남우주연상(스티븐 레아)",
+        "poster": "posters/the_crying_game_1992.jpg"
+      },
+      {
+        "id": "howards_end_1992",
+        "title": "하워즈 엔드",
+        "meta": "제임스 아이보리 감독 · 1992",
+        "awards": "여우주연상(에마 톰프슨)",
+        "poster": "posters/howards_end_1992.jpg"
+      },
+      {
+        "id": "raise_the_red_lantern_1991",
+        "title": "홍등",
+        "meta": "장이머우 감독 · 1991",
+        "awards": "외국어영화상",
+        "poster": "posters/raise_the_red_lantern_1991.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-93",
+    "title": "93 전미 비평가 협회상",
+    "subtitle": "제28회 전미 비평가 협회상 · 1994.01",
+    "shortTitle": "28회 전미 비평가 협회상",
+    "date": "1994.01",
+    "year": 1993,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "schindler_s_list_1993",
+        "title": "쉰들러 리스트",
+        "meta": "스티븐 스필버그 감독 · 1993",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/schindler_s_list_1993.jpg"
+      },
+      {
+        "id": "naked_1993",
+        "title": "네이키드",
+        "meta": "마이크 리 감독 · 1993",
+        "awards": "남우주연상(데이비드 슐리스)",
+        "poster": "posters/naked_1993.jpg"
+      },
+      {
+        "id": "the_piano_1993",
+        "title": "피아노",
+        "meta": "제인 캠피언 감독 · 1993",
+        "awards": "여우주연상(홀리 헌터)",
+        "poster": "posters/the_piano_1993.jpg"
+      },
+      {
+        "id": "the_story_of_qiu_ju_1992",
+        "title": "귀주 이야기",
+        "meta": "장이머우 감독 · 1992",
+        "awards": "외국어영화상",
+        "poster": "posters/the_story_of_qiu_ju_1992.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-94",
+    "title": "94 전미 비평가 협회상",
+    "subtitle": "제29회 전미 비평가 협회상 · 1995.01",
+    "shortTitle": "29회 전미 비평가 협회상",
+    "date": "1995.01",
+    "year": 1994,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "pulp_fiction_1994",
+        "title": "펄프 픽션",
+        "meta": "쿠엔틴 타란티노 감독 · 1994",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/pulp_fiction_1994.jpg"
+      },
+      {
+        "id": "nobody_s_fool_1994",
+        "title": "노스바스의 추억",
+        "meta": "로버트 벤턴 감독 · 1994",
+        "awards": "남우주연상(폴 뉴먼)",
+        "poster": "posters/nobody_s_fool_1994.jpg"
+      },
+      {
+        "id": "mrs_parker_and_the_vicious_circle_1994",
+        "title": "Mrs. Parker and the Vicious Circle",
+        "meta": "앨런 루돌프 감독 · 1994",
+        "awards": "여우주연상(제니퍼 제이슨 리)",
+        "poster": "posters/mrs_parker_and_the_vicious_circle_1994.jpg"
+      },
+      {
+        "id": "three_colours_red_1994",
+        "title": "세 가지 색: 레드",
+        "meta": "크지슈토프 키에실로브스키 감독 · 1994",
+        "awards": "외국어영화상",
+        "poster": "posters/three_colours_red_1994.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-95",
+    "title": "95 전미 비평가 협회상",
+    "subtitle": "제30회 전미 비평가 협회상 · 1996.01",
+    "shortTitle": "30회 전미 비평가 협회상",
+    "date": "1996.01",
+    "year": 1995,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "babe_1995",
+        "title": "꼬마돼지 베이브",
+        "meta": "Chris Noonan 감독 · 1995",
+        "awards": "작품상",
+        "poster": "posters/babe_1995.jpg"
+      },
+      {
+        "id": "leaving_las_vegas_1995",
+        "title": "라스베가스를 떠나며",
+        "meta": "마이크 피기스 감독 · 1995",
+        "awards": "감독상 · 남우주연상(니콜라스 케이지) · 여우주연상(엘리자베스 슈)",
+        "poster": "posters/leaving_las_vegas_1995.jpg"
+      },
+      {
+        "id": "wild_reeds_1994",
+        "title": "야생 갈대",
+        "meta": "앙드레 테시네 감독 · 1994",
+        "awards": "외국어영화상",
+        "poster": "posters/wild_reeds_1994.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-96",
+    "title": "96 전미 비평가 협회상",
+    "subtitle": "제31회 전미 비평가 협회상 · 1997.01",
+    "shortTitle": "31회 전미 비평가 협회상",
+    "date": "1997.01",
+    "year": 1996,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "breaking_the_waves_1996",
+        "title": "브레이킹 더 웨이브",
+        "meta": "라르스 폰 트리에르 감독 · 1996",
+        "awards": "작품상 · 감독상 · 여우주연상(에밀리 왓슨)",
+        "poster": "posters/breaking_the_waves_1996.jpg"
+      },
+      {
+        "id": "the_nutty_professor_1996",
+        "title": "너티 프로세서",
+        "meta": "톰 새디악 감독 · 1996",
+        "awards": "남우주연상(에디 머피)",
+        "poster": "posters/the_nutty_professor_1996.jpg"
+      },
+      {
+        "id": "la_ceremonie_1995",
+        "title": "의식",
+        "meta": "클로드 샤브롤 감독 · 1995",
+        "awards": "외국어영화상",
+        "poster": "posters/la_ceremonie_1995.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-97",
+    "title": "97 전미 비평가 협회상",
+    "subtitle": "제32회 전미 비평가 협회상 · 1998.01",
+    "shortTitle": "32회 전미 비평가 협회상",
+    "date": "1998.01",
+    "year": 1997,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "l_a_confidential_1997",
+        "title": "LA 컨피덴셜",
+        "meta": "커티스 핸슨 감독 · 1997",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/l_a_confidential_1997.jpg"
+      },
+      {
+        "id": "the_apostle_1997",
+        "title": "사도",
+        "meta": "로버트 듀발 감독 · 1997",
+        "awards": "남우주연상(로버트 듀발)",
+        "poster": "posters/the_apostle_1997.jpg"
+      },
+      {
+        "id": "afterglow_1997",
+        "title": "회상",
+        "meta": "앨런 루돌프 감독 · 1997",
+        "awards": "여우주연상(줄리 크리스티)",
+        "poster": "posters/afterglow_1997.jpg"
+      },
+      {
+        "id": "la_promesse_1996",
+        "title": "La Promesse",
+        "meta": "뤼크 다르덴, 장피에르 다르덴 감독 · 1996",
+        "awards": "외국어영화상",
+        "poster": "posters/la_promesse_1996.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-98",
+    "title": "98 전미 비평가 협회상",
+    "subtitle": "제33회 전미 비평가 협회상 · 1999.01",
+    "shortTitle": "33회 전미 비평가 협회상",
+    "date": "1999.01",
+    "year": 1998,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "out_of_sight_1998",
+        "title": "표적",
+        "meta": "스티븐 소더버그 감독 · 1998",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/out_of_sight_1998.jpg"
+      },
+      {
+        "id": "affliction_1997",
+        "title": "어플릭션",
+        "meta": "폴 슈레이더 감독 · 1997",
+        "awards": "남우주연상(닉 놀티)",
+        "poster": "posters/affliction_1997.jpg"
+      },
+      {
+        "id": "high_art_1998",
+        "title": "High Art",
+        "meta": "리사 촐로덴코 감독 · 1998",
+        "awards": "여우주연상(앨리 시디)",
+        "poster": "posters/high_art_1998.jpg"
+      },
+      {
+        "id": "taste_of_cherry_1997",
+        "title": "체리 향기",
+        "meta": "아바스 키아로스타미 감독 · 1997",
+        "awards": "외국어영화상",
+        "poster": "posters/taste_of_cherry_1997.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-99",
+    "title": "99 전미 비평가 협회상",
+    "subtitle": "제34회 전미 비평가 협회상 · 2000.01",
+    "shortTitle": "34회 전미 비평가 협회상",
+    "date": "2000.01",
+    "year": 1999,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "being_john_malkovich_1999",
+        "title": "존 말코비치 되기",
+        "meta": "스파이크 존스 감독 · 1999",
+        "awards": "작품상",
+        "poster": "posters/being_john_malkovich_1999.jpg"
+      },
+      {
+        "id": "topsy_turvy_1999",
+        "title": "뒤죽박죽",
+        "meta": "마이크 리 감독 · 1999",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/topsy_turvy_1999.jpg"
+      },
+      {
+        "id": "the_insider_1999",
+        "title": "인사이더",
+        "meta": "마이클 맨 감독 · 1999",
+        "awards": "남우주연상(러셀 크로)",
+        "poster": "posters/the_insider_1999.jpg"
+      },
+      {
+        "id": "election_1999",
+        "title": "일렉션",
+        "meta": "알렉산더 페인 감독 · 1999",
+        "awards": "여우주연상(리스 위더스푼)",
+        "poster": "posters/election_1999.jpg"
+      },
+      {
+        "id": "autumn_tale_1998",
+        "title": "가을 이야기",
+        "meta": "에리크 로메르 감독 · 1998",
+        "awards": "외국어영화상",
+        "poster": "posters/autumn_tale_1998.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-00",
+    "title": "00 전미 비평가 협회상",
+    "subtitle": "제35회 전미 비평가 협회상 · 2001.01",
+    "shortTitle": "35회 전미 비평가 협회상",
+    "date": "2001.01",
+    "year": 2000,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "yi_yi_2000",
+        "title": "하나 그리고 둘",
+        "meta": "에드워드 양 감독 · 2000",
+        "awards": "작품상",
+        "poster": "posters/yi_yi_2000.jpg"
+      },
+      {
+        "id": "erin_brockovich_2000",
+        "title": "에린 브로코비치",
+        "meta": "스티븐 소더버그 감독 · 2000",
+        "awards": "감독상",
+        "poster": "posters/erin_brockovich_2000.jpg"
+      },
+      {
+        "id": "traffic_2000",
+        "title": "트래픽",
+        "meta": "스티븐 소더버그 감독 · 2000",
+        "awards": "감독상",
+        "poster": "posters/traffic_2000.jpg"
+      },
+      {
+        "id": "before_night_falls_2000",
+        "title": "비포 나잇 폴스",
+        "meta": "줄리언 슈나벨 감독 · 2000",
+        "awards": "남우주연상(하비에르 바르뎀)",
+        "poster": "posters/before_night_falls_2000.jpg"
+      },
+      {
+        "id": "you_can_count_on_me_2000",
+        "title": "유 캔 카운트 온 미",
+        "meta": "케네스 로너건 감독 · 2000",
+        "awards": "여우주연상(로라 리니)",
+        "poster": "posters/you_can_count_on_me_2000.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-01",
+    "title": "01 전미 비평가 협회상",
+    "subtitle": "제36회 전미 비평가 협회상 · 2002.01",
+    "shortTitle": "36회 전미 비평가 협회상",
+    "date": "2002.01",
+    "year": 2001,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "mulholland_drive_2001",
+        "title": "멀홀랜드 드라이브",
+        "meta": "데이비드 린치 감독 · 2001",
+        "awards": "작품상 · 여우주연상(나오미 와츠)",
+        "poster": "posters/mulholland_drive_2001.jpg"
+      },
+      {
+        "id": "gosford_park_2001",
+        "title": "고스포드 파크",
+        "meta": "로버트 올트먼 감독 · 2001",
+        "awards": "감독상",
+        "poster": "posters/gosford_park_2001.jpg"
+      },
+      {
+        "id": "the_royal_tenenbaums_2001",
+        "title": "로얄 테넌바움",
+        "meta": "웨스 앤더슨 감독 · 2001",
+        "awards": "남우주연상(진 해크먼)",
+        "poster": "posters/the_royal_tenenbaums_2001.jpg"
+      },
+      {
+        "id": "in_the_mood_for_love_2000",
+        "title": "화양연화",
+        "meta": "왕가위 감독 · 2000",
+        "awards": "외국어영화상",
+        "poster": "posters/in_the_mood_for_love_2000.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-02",
+    "title": "02 전미 비평가 협회상",
+    "subtitle": "제37회 전미 비평가 협회상 · 2003.01",
+    "shortTitle": "37회 전미 비평가 협회상",
+    "date": "2003.01",
+    "year": 2002,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "the_pianist_2002",
+        "title": "피아니스트 (The Pianist)",
+        "meta": "로만 폴란스키 감독 · 2002",
+        "awards": "작품상 · 감독상 · 남우주연상(에이드리언 브로디)",
+        "poster": "posters/the_pianist_2002.jpg"
+      },
+      {
+        "id": "unfaithful_2002",
+        "title": "언페이스풀",
+        "meta": "에이드리언 라인 감독 · 2002",
+        "awards": "여우주연상(다이앤 레인)",
+        "poster": "posters/unfaithful_2002.jpg"
+      },
+      {
+        "id": "y_tu_mama_tambien_2001",
+        "title": "이 투 마마",
+        "meta": "알폰소 쿠아론 감독 · 2001",
+        "awards": "외국어영화상",
+        "poster": "posters/y_tu_mama_tambien_2001.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-03",
+    "title": "03 전미 비평가 협회상",
+    "subtitle": "제38회 전미 비평가 협회상 · 2004.01",
+    "shortTitle": "38회 전미 비평가 협회상",
+    "date": "2004.01",
+    "year": 2003,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "american_splendor_2003",
+        "title": "아메리칸 스플렌더",
+        "meta": "샤리 스프링어 버만 · 로버트 풀치니 감독 · 2003",
+        "awards": "작품상",
+        "poster": "posters/american_splendor_2003.jpg"
+      },
+      {
+        "id": "mystic_river_2003",
+        "title": "미스틱 리버",
+        "meta": "클린트 이스트우드 감독 · 2003",
+        "awards": "감독상",
+        "poster": "posters/mystic_river_2003.jpg"
+      },
+      {
+        "id": "lost_in_translation_2003",
+        "title": "사랑도 통역이 되나요?",
+        "meta": "소피아 코폴라 감독 · 2003",
+        "awards": "남우주연상(빌 머리)",
+        "poster": "posters/lost_in_translation_2003.jpg"
+      },
+      {
+        "id": "monster_2003",
+        "title": "몬스터",
+        "meta": "패티 젱킨스 감독 · 2003",
+        "awards": "여우주연상(샤를리즈 테론)",
+        "poster": "posters/monster_2003.jpg"
+      },
+      {
+        "id": "the_man_without_a_past_2002",
+        "title": "과거가 없는 남자",
+        "meta": "아키 카우리스매키 감독 · 2002",
+        "awards": "외국어영화상",
+        "poster": "posters/the_man_without_a_past_2002.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-04",
+    "title": "04 전미 비평가 협회상",
+    "subtitle": "제39회 전미 비평가 협회상 · 2005.01",
+    "shortTitle": "39회 전미 비평가 협회상",
+    "date": "2005.01",
+    "year": 2004,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "million_dollar_baby_2004",
+        "title": "밀리언 달러 베이비",
+        "meta": "클린트 이스트우드 감독 · 2004",
+        "awards": "작품상 · 여우주연상(힐러리 스왱크)",
+        "poster": "posters/million_dollar_baby_2004.jpg"
+      },
+      {
+        "id": "hero_2002",
+        "title": "영웅",
+        "meta": "장이머우 감독 · 2002",
+        "awards": "감독상",
+        "poster": "posters/hero_2002.jpg"
+      },
+      {
+        "id": "house_of_flying_daggers_2004",
+        "title": "연인",
+        "meta": "장이머우 감독 · 2004",
+        "awards": "감독상",
+        "poster": "posters/house_of_flying_daggers_2004.jpg"
+      },
+      {
+        "id": "collateral_2004",
+        "title": "콜래트럴",
+        "meta": "마이클 맨 감독 · 2004",
+        "awards": "남우주연상(제이미 폭스)",
+        "poster": "posters/collateral_2004.jpg"
+      },
+      {
+        "id": "ray_2004",
+        "title": "레이",
+        "meta": "테일러 핵퍼드 감독 · 2004",
+        "awards": "남우주연상(제이미 폭스)",
+        "poster": "posters/ray_2004.jpg"
+      },
+      {
+        "id": "vera_drake_2004",
+        "title": "베라 드레이크",
+        "meta": "마이크 리 감독 · 2004",
+        "awards": "여우주연상(이멜다 스탠턴)",
+        "poster": "posters/vera_drake_2004.jpg"
+      },
+      {
+        "id": "moolaade_2004",
+        "title": "물라데",
+        "meta": "우스만 셈벤 감독 · 2004",
+        "awards": "외국어영화상",
+        "poster": "posters/moolaade_2004.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-05",
+    "title": "05 전미 비평가 협회상",
+    "subtitle": "제40회 전미 비평가 협회상 · 2006.01",
+    "shortTitle": "40회 전미 비평가 협회상",
+    "date": "2006.01",
+    "year": 2005,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "capote_2005",
+        "title": "카포티",
+        "meta": "베넷 밀러 감독 · 2005",
+        "awards": "작품상 · 남우주연상(필립 시모어 호프먼)",
+        "poster": "posters/capote_2005.jpg"
+      },
+      {
+        "id": "a_history_of_violence_2005",
+        "title": "폭력의 역사",
+        "meta": "데이비드 크로넌버그 감독 · 2005",
+        "awards": "감독상",
+        "poster": "posters/a_history_of_violence_2005.jpg"
+      },
+      {
+        "id": "walk_the_line_2005",
+        "title": "앙코르",
+        "meta": "제임스 맨골드 감독 · 2005",
+        "awards": "여우주연상(리스 위더스푼)",
+        "poster": "posters/walk_the_line_2005.jpg"
+      },
+      {
+        "id": "head_on_2004",
+        "title": "미치고 싶을 때",
+        "meta": "파티흐 아킨 감독 · 2004",
+        "awards": "외국어영화상",
+        "poster": "posters/head_on_2004.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-06",
+    "title": "06 전미 비평가 협회상",
+    "subtitle": "제41회 전미 비평가 협회상 · 2007.01",
+    "shortTitle": "41회 전미 비평가 협회상",
+    "date": "2007.01",
+    "year": 2006,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "pan_s_labyrinth_2006",
+        "title": "판의 미로",
+        "meta": "기예르모 델 토로 감독 · 2006",
+        "awards": "작품상",
+        "poster": "posters/pan_s_labyrinth_2006.jpg"
+      },
+      {
+        "id": "united_93_2006",
+        "title": "플라이트 93",
+        "meta": "폴 그린그래스 감독 · 2006",
+        "awards": "감독상",
+        "poster": "posters/united_93_2006.jpg"
+      },
+      {
+        "id": "the_last_king_of_scotland_2006",
+        "title": "라스트 킹",
+        "meta": "케빈 맥도널드 감독 · 2006",
+        "awards": "남우주연상(포리스트 휘터커)",
+        "poster": "posters/the_last_king_of_scotland_2006.jpg"
+      },
+      {
+        "id": "the_queen_2006",
+        "title": "더 퀸",
+        "meta": "스티븐 프리어스 감독 · 2006",
+        "awards": "여우주연상(헬렌 미렌)",
+        "poster": "posters/the_queen_2006.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-07",
+    "title": "07 전미 비평가 협회상",
+    "subtitle": "제42회 전미 비평가 협회상 · 2008.01",
+    "shortTitle": "42회 전미 비평가 협회상",
+    "date": "2008.01",
+    "year": 2007,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "there_will_be_blood_2007",
+        "title": "데어 윌 비 블러드",
+        "meta": "폴 토머스 앤더슨 감독 · 2007",
+        "awards": "작품상 · 감독상 · 남우주연상(대니얼 데이루이스)",
+        "poster": "posters/there_will_be_blood_2007.jpg"
+      },
+      {
+        "id": "away_from_her_2006",
+        "title": "어웨이 프롬 허",
+        "meta": "세라 폴리 감독 · 2006",
+        "awards": "여우주연상(줄리 크리스티)",
+        "poster": "posters/away_from_her_2006.jpg"
+      },
+      {
+        "id": "4_months_3_weeks_and_2_days_2007",
+        "title": "4개월, 3주... 그리고 2일",
+        "meta": "크리스티안 문지우 감독 · 2007",
+        "awards": "외국어영화상",
+        "poster": "posters/4_months_3_weeks_and_2_days_2007.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-08",
+    "title": "08 전미 비평가 협회상",
+    "subtitle": "제43회 전미 비평가 협회상 · 2009.01",
+    "shortTitle": "43회 전미 비평가 협회상",
+    "date": "2009.01",
+    "year": 2008,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "waltz_with_bashir_2008",
+        "title": "바시르와 왈츠를",
+        "meta": "아리 폴만 감독 · 2008",
+        "awards": "작품상",
+        "poster": "posters/waltz_with_bashir_2008.jpg"
+      },
+      {
+        "id": "happy_go_lucky_2008",
+        "title": "해피 고 럭키",
+        "meta": "마이크 리 감독 · 2008",
+        "awards": "감독상 · 여우주연상(샐리 호킨스)",
+        "poster": "posters/happy_go_lucky_2008.jpg"
+      },
+      {
+        "id": "milk_2008",
+        "title": "밀크",
+        "meta": "거스 밴샌트 감독 · 2008",
+        "awards": "남우주연상(숀 펜)",
+        "poster": "posters/milk_2008.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-09",
+    "title": "09 전미 비평가 협회상",
+    "subtitle": "제44회 전미 비평가 협회상 · 2010.01",
+    "shortTitle": "44회 전미 비평가 협회상",
+    "date": "2010.01",
+    "year": 2009,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "the_hurt_locker_2008",
+        "title": "허트 로커",
+        "meta": "캐스린 비글로 감독 · 2008",
+        "awards": "작품상 · 감독상 · 남우주연상(제러미 레너)",
+        "poster": "posters/the_hurt_locker_2008.jpg"
+      },
+      {
+        "id": "seraphine_2008",
+        "title": "세라핀",
+        "meta": "마르탱 프로보스트 감독 · 2008",
+        "awards": "여우주연상(욜랑드 모로)",
+        "poster": "posters/seraphine_2008.jpg"
+      },
+      {
+        "id": "summer_hours_2008",
+        "title": "여름의 조각들",
+        "meta": "올리비에 아사야스 감독 · 2008",
+        "awards": "외국어영화상",
+        "poster": "posters/summer_hours_2008.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-10",
+    "title": "10 전미 비평가 협회상",
+    "subtitle": "제45회 전미 비평가 협회상 · 2011.01",
+    "shortTitle": "45회 전미 비평가 협회상",
+    "date": "2011.01",
+    "year": 2010,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "the_social_network_2010",
+        "title": "소셜 네트워크",
+        "meta": "데이비드 핀처 감독 · 2010",
+        "awards": "작품상 · 감독상 · 남우주연상(제시 아이젠버그)",
+        "poster": "posters/the_social_network_2010.jpg"
+      },
+      {
+        "id": "vincere_2009",
+        "title": "Vincere",
+        "meta": "마르코 벨로키오 감독 · 2009",
+        "awards": "여우주연상(조반나 메초조르노)",
+        "poster": "posters/vincere_2009.jpg"
+      },
+      {
+        "id": "carlos_2010",
+        "title": "Carlos",
+        "meta": "올리비에 아사야스 감독 · 2010",
+        "awards": "외국어영화상",
+        "poster": "posters/carlos_2010.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-11",
+    "title": "11 전미 비평가 협회상",
+    "subtitle": "제46회 전미 비평가 협회상 · 2012.01",
+    "shortTitle": "46회 전미 비평가 협회상",
+    "date": "2012.01",
+    "year": 2011,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "melancholia_2011",
+        "title": "멜랑콜리아",
+        "meta": "라르스 폰 트리에르 감독 · 2011",
+        "awards": "작품상 · 여우주연상(커스틴 던스트)",
+        "poster": "posters/melancholia_2011.jpg"
+      },
+      {
+        "id": "the_tree_of_life_2011",
+        "title": "트리 오브 라이프",
+        "meta": "테런스 맬릭 감독 · 2011",
+        "awards": "감독상 · 남우주연상(브래드 피트)",
+        "poster": "posters/the_tree_of_life_2011.jpg"
+      },
+      {
+        "id": "moneyball_2011",
+        "title": "머니볼",
+        "meta": "베넷 밀러 감독 · 2011",
+        "awards": "남우주연상(브래드 피트)",
+        "poster": "posters/moneyball_2011.jpg"
+      },
+      {
+        "id": "a_separation_2011",
+        "title": "씨민과 나데르의 별거",
+        "meta": "아스가르 파르하디 감독 · 2011",
+        "awards": "외국어영화상",
+        "poster": "posters/a_separation_2011.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-12",
+    "title": "12 전미 비평가 협회상",
+    "subtitle": "제47회 전미 비평가 협회상 · 2013.01",
+    "shortTitle": "47회 전미 비평가 협회상",
+    "date": "2013.01",
+    "year": 2012,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "amour_2012",
+        "title": "아무르",
+        "meta": "미하엘 하네케 감독 · 2012",
+        "awards": "작품상 · 감독상 · 여우주연상(에마뉘엘 리바)",
+        "poster": "posters/amour_2012.jpg"
+      },
+      {
+        "id": "lincoln_2012",
+        "title": "링컨",
+        "meta": "스티븐 스필버그 감독 · 2012",
+        "awards": "남우주연상(대니얼 데이루이스)",
+        "poster": "posters/lincoln_2012.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-13",
+    "title": "13 전미 비평가 협회상",
+    "subtitle": "제48회 전미 비평가 협회상 · 2014.01",
+    "shortTitle": "48회 전미 비평가 협회상",
+    "date": "2014.01",
+    "year": 2013,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "inside_llewyn_davis_2013",
+        "title": "인사이드 르윈",
+        "meta": "조엘 코엔, 이선 코엔 감독 · 2013",
+        "awards": "작품상 · 감독상 · 남우주연상(오스카 아이작)",
+        "poster": "posters/inside_llewyn_davis_2013.jpg"
+      },
+      {
+        "id": "blue_jasmine_2013",
+        "title": "블루 재스민",
+        "meta": "우디 앨런 감독 · 2013",
+        "awards": "여우주연상(케이트 블란쳇)",
+        "poster": "posters/blue_jasmine_2013.jpg"
+      },
+      {
+        "id": "blue_is_the_warmest_colour_2013",
+        "title": "가장 따뜻한 색, 블루",
+        "meta": "압둘라티프 케시시 감독 · 2013",
+        "awards": "외국어영화상",
+        "poster": "posters/blue_is_the_warmest_colour_2013.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-14",
+    "title": "14 전미 비평가 협회상",
+    "subtitle": "제49회 전미 비평가 협회상 · 2015.01",
+    "shortTitle": "49회 전미 비평가 협회상",
+    "date": "2015.01",
+    "year": 2014,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "goodbye_to_language_2014",
+        "title": "언어와의 작별",
+        "meta": "장뤼크 고다르 감독 · 2014",
+        "awards": "작품상",
+        "poster": "posters/goodbye_to_language_2014.jpg"
+      },
+      {
+        "id": "boyhood_2014",
+        "title": "보이후드",
+        "meta": "리처드 링클레이터 감독 · 2014",
+        "awards": "감독상",
+        "poster": "posters/boyhood_2014.jpg"
+      },
+      {
+        "id": "mr_turner_2014",
+        "title": "미스터 터너",
+        "meta": "마이크 리 감독 · 2014",
+        "awards": "남우주연상(티머시 스폴)",
+        "poster": "posters/mr_turner_2014.jpg"
+      },
+      {
+        "id": "the_immigrant_2013",
+        "title": "이민자",
+        "meta": "제임스 그레이 감독 · 2013",
+        "awards": "여우주연상(마리옹 코티야르)",
+        "poster": "posters/the_immigrant_2013.jpg"
+      },
+      {
+        "id": "two_days_one_night_2014",
+        "title": "투 데이즈 원 나잇",
+        "meta": "장피에르 다르덴, 뤼크 다르덴 감독 · 2014",
+        "awards": "여우주연상(마리옹 코티야르)",
+        "poster": "posters/two_days_one_night_2014.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-15",
+    "title": "15 전미 비평가 협회상",
+    "subtitle": "제50회 전미 비평가 협회상 · 2016.01",
+    "shortTitle": "50회 전미 비평가 협회상",
+    "date": "2016.01",
+    "year": 2015,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "spotlight_2015",
+        "title": "스포트라이트",
+        "meta": "토머스 매카시 감독 · 2015",
+        "awards": "작품상",
+        "poster": "posters/spotlight_2015.jpg"
+      },
+      {
+        "id": "carol_2015",
+        "title": "캐롤",
+        "meta": "토드 헤인즈 감독 · 2015",
+        "awards": "감독상",
+        "poster": "posters/carol_2015.jpg"
+      },
+      {
+        "id": "creed_2015",
+        "title": "크리드",
+        "meta": "라이언 쿠글러 감독 · 2015",
+        "awards": "남우주연상(마이클 B. 조던)",
+        "poster": "posters/creed_2015.jpg"
+      },
+      {
+        "id": "45_years_2015",
+        "title": "45년 후",
+        "meta": "앤드루 헤이그 감독 · 2015",
+        "awards": "여우주연상(샬럿 램플링)",
+        "poster": "posters/45_years_2015.jpg"
+      },
+      {
+        "id": "timbuktu_2014",
+        "title": "팀북투",
+        "meta": "아브데라만 시사코 감독 · 2014",
+        "awards": "외국어영화상",
+        "poster": "posters/timbuktu_2014.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-16",
+    "title": "16 전미 비평가 협회상",
+    "subtitle": "제51회 전미 비평가 협회상 · 2017.01",
+    "shortTitle": "51회 전미 비평가 협회상",
+    "date": "2017.01",
+    "year": 2016,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "moonlight_2016",
+        "title": "문라이트",
+        "meta": "배리 젱킨스 감독 · 2016",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/moonlight_2016.jpg"
+      },
+      {
+        "id": "manchester_by_the_sea_2016",
+        "title": "맨체스터 바이 더 씨",
+        "meta": "케네스 로너건 감독 · 2016",
+        "awards": "남우주연상(케이시 애플렉)",
+        "poster": "posters/manchester_by_the_sea_2016.jpg"
+      },
+      {
+        "id": "elle_2016",
+        "title": "엘르",
+        "meta": "파울 페르후번 감독 · 2016",
+        "awards": "여우주연상(이자벨 위페르)",
+        "poster": "posters/elle_2016.jpg"
+      },
+      {
+        "id": "things_to_come_2016",
+        "title": "다가오는 것들",
+        "meta": "미아 한센뢰베 감독 · 2016",
+        "awards": "여우주연상(이자벨 위페르)",
+        "poster": "posters/things_to_come_2016.jpg"
+      },
+      {
+        "id": "toni_erdmann_2016",
+        "title": "토니 에르트만",
+        "meta": "마렌 아데 감독 · 2016",
+        "awards": "외국어영화상",
+        "poster": "posters/toni_erdmann_2016.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-17",
+    "title": "17 전미 비평가 협회상",
+    "subtitle": "제52회 전미 비평가 협회상 · 2018.01",
+    "shortTitle": "52회 전미 비평가 협회상",
+    "date": "2018.01",
+    "year": 2017,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "lady_bird_2017",
+        "title": "레이디 버드",
+        "meta": "그레타 거윅 감독 · 2017",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/lady_bird_2017.jpg"
+      },
+      {
+        "id": "get_out_2017",
+        "title": "겟 아웃",
+        "meta": "조던 필 감독 · 2017",
+        "awards": "남우주연상(대니얼 칼루야)",
+        "poster": "posters/get_out_2017.jpg"
+      },
+      {
+        "id": "the_shape_of_water_2017",
+        "title": "셰이프 오브 워터: 사랑의 모양",
+        "meta": "기예르모 델 토로 감독 · 2017",
+        "awards": "여우주연상(샐리 호킨스)",
+        "poster": "posters/the_shape_of_water_2017.jpg"
+      },
+      {
+        "id": "maudie_2016",
+        "title": "내 사랑",
+        "meta": "Aisling Walsh 감독 · 2016",
+        "awards": "여우주연상(샐리 호킨스)",
+        "poster": "posters/maudie_2016.jpg"
+      },
+      {
+        "id": "graduation_2016",
+        "title": "바칼로레아",
+        "meta": "크리스티안 문지우 감독 · 2016",
+        "awards": "외국어영화상",
+        "poster": "posters/graduation_2016.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-18",
+    "title": "18 전미 비평가 협회상",
+    "subtitle": "제53회 전미 비평가 협회상 · 2019.01",
+    "shortTitle": "53회 전미 비평가 협회상",
+    "date": "2019.01",
+    "year": 2018,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "the_rider_2018",
+        "title": "로데오 카우보이",
+        "meta": "클로이 자오 감독 · 2018",
+        "awards": "작품상",
+        "poster": "posters/the_rider_2018.jpg"
+      },
+      {
+        "id": "roma_2018",
+        "title": "로마",
+        "meta": "알폰소 쿠아론 감독 · 2018",
+        "awards": "감독상 · 외국어영화상",
+        "poster": "posters/roma_2018.jpg"
+      },
+      {
+        "id": "first_reformed_2017",
+        "title": "퍼스트 리폼드",
+        "meta": "폴 슈레이더 감독 · 2017",
+        "awards": "남우주연상(이선 호크)",
+        "poster": "posters/first_reformed_2017.jpg"
+      },
+      {
+        "id": "the_favourite_2018",
+        "title": "더 페이버릿: 여왕의 여자",
+        "meta": "요르고스 란티모스 감독 · 2018",
+        "awards": "여우주연상(올리비아 콜먼)",
+        "poster": "posters/the_favourite_2018.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-19",
+    "title": "19 전미 비평가 협회상",
+    "subtitle": "제54회 전미 비평가 협회상 · 2020.01",
+    "shortTitle": "54회 전미 비평가 협회상",
+    "date": "2020.01",
+    "year": 2019,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "parasite_2019",
+        "title": "기생충",
+        "meta": "봉준호 감독 · 2019",
+        "awards": "작품상",
+        "poster": "posters/parasite_2019.jpg"
+      },
+      {
+        "id": "little_women_2019",
+        "title": "작은 아씨들",
+        "meta": "그레타 거윅 감독 · 2019",
+        "awards": "감독상",
+        "poster": "posters/little_women_2019.jpg"
+      },
+      {
+        "id": "pain_and_glory_2019",
+        "title": "페인 앤 글로리",
+        "meta": "페드로 알모도바르 감독 · 2019",
+        "awards": "남우주연상(안토니오 반데라스)",
+        "poster": "posters/pain_and_glory_2019.jpg"
+      },
+      {
+        "id": "diane_2018",
+        "title": "Diane",
+        "meta": "Kent Jones 감독 · 2018",
+        "awards": "여우주연상(메리 케이 플레이스)",
+        "poster": "posters/diane_2018.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-20",
+    "title": "20 전미 비평가 협회상",
+    "subtitle": "제55회 전미 비평가 협회상 · 2021.01",
+    "shortTitle": "55회 전미 비평가 협회상",
+    "date": "2021.01",
+    "year": 2020,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "nomadland_2020",
+        "title": "노마드랜드",
+        "meta": "클로이 자오 감독 · 2020",
+        "awards": "작품상 · 감독상 · 여우주연상(프랜시스 맥도먼드)",
+        "poster": "posters/nomadland_2020.jpg"
+      },
+      {
+        "id": "da_5_bloods_2020",
+        "title": "다 5 블러즈",
+        "meta": "스파이크 리 감독 · 2020",
+        "awards": "남우주연상(델로이 린도)",
+        "poster": "posters/da_5_bloods_2020.jpg"
+      },
+      {
+        "id": "collective_2019",
+        "title": "콜렉티브",
+        "meta": "알레그잔데르 나나우 감독 · 2019",
+        "awards": "외국어영화상",
+        "poster": "posters/collective_2019.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-21",
+    "title": "21 전미 비평가 협회상",
+    "subtitle": "제56회 전미 비평가 협회상 · 2022.01",
+    "shortTitle": "56회 전미 비평가 협회상",
+    "date": "2022.01",
+    "year": 2021,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "drive_my_car_2021",
+        "title": "내 차를 운전",
+        "meta": "하마구치 류스케 감독 · 2021",
+        "awards": "작품상 · 감독상 · 남우주연상(니시지마 히데토시)",
+        "poster": "posters/drive_my_car_2021.jpg"
+      },
+      {
+        "id": "wheel_of_fortune_and_fantasy_2021",
+        "title": "우연과 상상",
+        "meta": "하마구치 류스케 감독 · 2021",
+        "awards": "감독상",
+        "poster": "posters/wheel_of_fortune_and_fantasy_2021.jpg"
+      },
+      {
+        "id": "parallel_mothers_2021",
+        "title": "마드레스 파랄렐라스",
+        "meta": "페드로 알모도바르 감독 · 2021",
+        "awards": "여우주연상(페넬로페 크루스)",
+        "poster": "posters/parallel_mothers_2021.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-22",
+    "title": "22 전미 비평가 협회상",
+    "subtitle": "제57회 전미 비평가 협회상 · 2023.01",
+    "shortTitle": "57회 전미 비평가 협회상",
+    "date": "2023.01",
+    "year": 2022,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "tar_2022",
+        "title": "타르",
+        "meta": "토드 필드 감독 · 2022",
+        "awards": "작품상 · 여우주연상(케이트 블란쳇)",
+        "poster": "posters/tar_2022.jpg"
+      },
+      {
+        "id": "aftersun_2022",
+        "title": "에프터선",
+        "meta": "샬럿 웰스 감독 · 2022",
+        "awards": "감독상",
+        "poster": "posters/aftersun_2022.jpg"
+      },
+      {
+        "id": "after_yang_2021",
+        "title": "애프터 양",
+        "meta": "코고나다 감독 · 2021",
+        "awards": "남우주연상(콜린 패럴)",
+        "poster": "posters/after_yang_2021.jpg"
+      },
+      {
+        "id": "the_banshees_of_inisherin_2022",
+        "title": "더 밴쉬즈 오브 이니셔린",
+        "meta": "마틴 맥도나 감독 · 2022",
+        "awards": "남우주연상(콜린 패럴)",
+        "poster": "posters/the_banshees_of_inisherin_2022.jpg"
+      },
+      {
+        "id": "eo_2022",
+        "title": "EO",
+        "meta": "예지 스콜리모프스키 감독 · 2022",
+        "awards": "외국어영화상",
+        "poster": "posters/eo_2022.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-23",
+    "title": "23 전미 비평가 협회상",
+    "subtitle": "제58회 전미 비평가 협회상 · 2024.01",
+    "shortTitle": "58회 전미 비평가 협회상",
+    "date": "2024.01",
+    "year": 2023,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "past_lives_2023",
+        "title": "전생",
+        "meta": "셀린 송 감독 · 2023",
+        "awards": "작품상",
+        "poster": "posters/past_lives_2023.jpg"
+      },
+      {
+        "id": "the_zone_of_interest_2023",
+        "title": "더 존 오브 인터레스트",
+        "meta": "조너선 글레이저 감독 · 2023",
+        "awards": "감독상 · 여우주연상(잔드라 휠러)",
+        "poster": "posters/the_zone_of_interest_2023.jpg"
+      },
+      {
+        "id": "all_of_us_strangers_2023",
+        "title": "올 오브 어스 스트레인저스",
+        "meta": "앤드루 헤이그 감독 · 2023",
+        "awards": "남우주연상(앤드루 스콧)",
+        "poster": "posters/all_of_us_strangers_2023.jpg"
+      },
+      {
+        "id": "anatomy_of_a_fall_2023",
+        "title": "추락의 해부",
+        "meta": "쥐스틴 트리에 감독 · 2023",
+        "awards": "여우주연상(잔드라 휠러)",
+        "poster": "posters/anatomy_of_a_fall_2023.jpg"
+      },
+      {
+        "id": "fallen_leaves_2023",
+        "title": "사랑은 낙엽을 타고",
+        "meta": "아키 카우리스매키 감독 · 2023",
+        "awards": "외국어영화상",
+        "poster": "posters/fallen_leaves_2023.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-24",
+    "title": "24 전미 비평가 협회상",
+    "subtitle": "제59회 전미 비평가 협회상 · 2025.01",
+    "shortTitle": "59회 전미 비평가 협회상",
+    "date": "2025.01",
+    "year": 2024,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "nickel_boys_2024",
+        "title": "니클의 소년들",
+        "meta": "RaMell Ross 감독 · 2024",
+        "awards": "작품상",
+        "poster": "posters/nickel_boys_2024.jpg"
+      },
+      {
+        "id": "all_we_imagine_as_light_2024",
+        "title": "빛으로 상상하는 모든 것",
+        "meta": "파얄 카파디아 감독 · 2024",
+        "awards": "감독상 · 외국어영화상",
+        "poster": "posters/all_we_imagine_as_light_2024.jpg"
+      },
+      {
+        "id": "sing_sing_2023",
+        "title": "싱싱",
+        "meta": "그레그 퀘다르 감독 · 2023",
+        "awards": "남우주연상(콜먼 도밍고)",
+        "poster": "posters/sing_sing_2023.jpg"
+      },
+      {
+        "id": "hard_truths_2024",
+        "title": "하드 트루스",
+        "meta": "마이크 리 감독 · 2024",
+        "awards": "여우주연상(마리애나 장 밥티스트)",
+        "poster": "posters/hard_truths_2024.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nsfc-25",
+    "title": "25 전미 비평가 협회상",
+    "subtitle": "제60회 전미 비평가 협회상 · 2026.01",
+    "shortTitle": "60회 전미 비평가 협회상",
+    "date": "2026.01",
+    "year": 2025,
+    "trophy": "nsfc",
+    "movies": [
+      {
+        "id": "one_battle",
+        "title": "원 배틀 애프터 어나더",
+        "meta": "폴 토마스 앤더슨 감독 · 2025",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/one_battle.jpg"
+      },
+      {
+        "id": "blue_moon_2025",
+        "title": "Blue Moon",
+        "meta": "리처드 링클레이터 감독 · 2025",
+        "awards": "남우주연상(이선 호크)",
+        "poster": "posters/blue_moon_2025.jpg"
+      },
+      {
+        "id": "familiar_touch_2024",
+        "title": "Familiar Touch",
+        "meta": "Sarah Friedland 감독 · 2024",
+        "awards": "여우주연상(캐슬린 챌펀트)",
+        "poster": "posters/familiar_touch_2024.jpg"
+      },
+      {
+        "id": "the_secret_agent_2025",
+        "title": "The Secret Agent",
+        "meta": "클레베르 멘돈사 필류 감독 · 2025",
+        "awards": "외국어영화상",
+        "poster": "posters/the_secret_agent_2025.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-90",
+    "title": "90 전미 비평가 위원회상",
+    "subtitle": "제62회 전미 비평가 위원회상 · 1990.12",
+    "shortTitle": "62회 전미 비평가 위원회상",
+    "date": "1990.12",
+    "year": 1990,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "dances_with_wolves_1990",
+        "title": "늑대와 춤을",
+        "meta": "케빈 코스트너 감독 · 1990",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/dances_with_wolves_1990.jpg"
+      },
+      {
+        "id": "awakenings_1990",
+        "title": "사랑의 기적",
+        "meta": "페니 마셜 감독 · 1990",
+        "awards": "남우주연상(로버트 드니로 · 로빈 윌리엄스)",
+        "poster": "posters/awakenings_1990.jpg"
+      },
+      {
+        "id": "alice_1990",
+        "title": "중년의 위기",
+        "meta": "우디 앨런 감독 · 1990",
+        "awards": "여우주연상(미아 패로)",
+        "poster": "posters/alice_1990.jpg"
+      },
+      {
+        "id": "cyrano_de_bergerac_1990",
+        "title": "시라노",
+        "meta": "장폴 라프노 감독 · 1990",
+        "awards": "외국어영화상",
+        "poster": "posters/cyrano_de_bergerac_1990.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-91",
+    "title": "91 전미 비평가 위원회상",
+    "subtitle": "제63회 전미 비평가 위원회상 · 1991.12",
+    "shortTitle": "63회 전미 비평가 위원회상",
+    "date": "1991.12",
+    "year": 1991,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "the_silence_of_the_lambs_1991",
+        "title": "양들의 침묵",
+        "meta": "조너선 데미 감독 · 1991",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/the_silence_of_the_lambs_1991.jpg"
+      },
+      {
+        "id": "bugsy_1991",
+        "title": "벅시",
+        "meta": "배리 레빈슨 감독 · 1991",
+        "awards": "남우주연상(워런 비티)",
+        "poster": "posters/bugsy_1991.jpg"
+      },
+      {
+        "id": "thelma_louise_1991",
+        "title": "델마와 루이스",
+        "meta": "리들리 스콧 감독 · 1991",
+        "awards": "여우주연상(지나 데이비스 · 수전 서랜던)",
+        "poster": "posters/thelma_louise_1991.jpg"
+      },
+      {
+        "id": "europa_europa_1990",
+        "title": "유로파 유로파",
+        "meta": "아그니에슈카 홀란트 감독 · 1990",
+        "awards": "외국어영화상",
+        "poster": "posters/europa_europa_1990.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-92",
+    "title": "92 전미 비평가 위원회상",
+    "subtitle": "제64회 전미 비평가 위원회상 · 1992.12",
+    "shortTitle": "64회 전미 비평가 위원회상",
+    "date": "1992.12",
+    "year": 1992,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "howards_end_1992",
+        "title": "하워즈 엔드",
+        "meta": "제임스 아이보리 감독 · 1992",
+        "awards": "작품상 · 감독상 · 여우주연상(에마 톰프슨)",
+        "poster": "posters/howards_end_1992.jpg"
+      },
+      {
+        "id": "glengarry_glen_ross_1992",
+        "title": "글렌게리 글렌 로스",
+        "meta": "제임스 폴리 감독 · 1992",
+        "awards": "남우주연상(잭 레먼)",
+        "poster": "posters/glengarry_glen_ross_1992.jpg"
+      },
+      {
+        "id": "indochine_1992",
+        "title": "인도차이나",
+        "meta": "레지스 바르니에 감독 · 1992",
+        "awards": "외국어영화상",
+        "poster": "posters/indochine_1992.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-93",
+    "title": "93 전미 비평가 위원회상",
+    "subtitle": "제65회 전미 비평가 위원회상 · 1993.12",
+    "shortTitle": "65회 전미 비평가 위원회상",
+    "date": "1993.12",
+    "year": 1993,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "schindler_s_list_1993",
+        "title": "쉰들러 리스트",
+        "meta": "스티븐 스필버그 감독 · 1993",
+        "awards": "작품상",
+        "poster": "posters/schindler_s_list_1993.jpg"
+      },
+      {
+        "id": "the_age_of_innocence_1993",
+        "title": "순수의 시대",
+        "meta": "마틴 스코세이지 감독 · 1993",
+        "awards": "감독상",
+        "poster": "posters/the_age_of_innocence_1993.jpg"
+      },
+      {
+        "id": "the_remains_of_the_day_1993",
+        "title": "남아있는 나날",
+        "meta": "제임스 아이보리 감독 · 1993",
+        "awards": "남우주연상(앤서니 홉킨스)",
+        "poster": "posters/the_remains_of_the_day_1993.jpg"
+      },
+      {
+        "id": "shadowlands_1993",
+        "title": "샤도우랜드",
+        "meta": "리처드 애튼버러 감독 · 1993",
+        "awards": "남우주연상(앤서니 홉킨스)",
+        "poster": "posters/shadowlands_1993.jpg"
+      },
+      {
+        "id": "the_piano_1993",
+        "title": "피아노",
+        "meta": "제인 캠피언 감독 · 1993",
+        "awards": "여우주연상(홀리 헌터)",
+        "poster": "posters/the_piano_1993.jpg"
+      },
+      {
+        "id": "farewell_my_concubine_1993",
+        "title": "패왕별희",
+        "meta": "천카이거 감독 · 1993",
+        "awards": "외국어영화상",
+        "poster": "posters/farewell_my_concubine_1993.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-94",
+    "title": "94 전미 비평가 위원회상",
+    "subtitle": "제66회 전미 비평가 위원회상 · 1994.12",
+    "shortTitle": "66회 전미 비평가 위원회상",
+    "date": "1994.12",
+    "year": 1994,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "forrest_gump_1994",
+        "title": "포레스트 검프",
+        "meta": "로버트 저메키스 감독 · 1994",
+        "awards": "작품상 · 남우주연상(톰 행크스)",
+        "poster": "posters/forrest_gump_1994.jpg"
+      },
+      {
+        "id": "pulp_fiction_1994",
+        "title": "펄프 픽션",
+        "meta": "쿠엔틴 타란티노 감독 · 1994",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/pulp_fiction_1994.jpg"
+      },
+      {
+        "id": "tom_and_viv_1994",
+        "title": "Tom & Viv",
+        "meta": "브라이언 길버트 감독 · 1994",
+        "awards": "여우주연상(미란다 리처드슨)",
+        "poster": "posters/tom_and_viv_1994.jpg"
+      },
+      {
+        "id": "eat_drink_man_woman_1994",
+        "title": "음식남녀",
+        "meta": "리안 감독 · 1994",
+        "awards": "외국어영화상",
+        "poster": "posters/eat_drink_man_woman_1994.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-95",
+    "title": "95 전미 비평가 위원회상",
+    "subtitle": "제67회 전미 비평가 위원회상 · 1995.12",
+    "shortTitle": "67회 전미 비평가 위원회상",
+    "date": "1995.12",
+    "year": 1995,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "sense_and_sensibility_1995",
+        "title": "센스 앤 센서빌리티",
+        "meta": "리안 감독 · 1995",
+        "awards": "작품상 · 감독상 · 여우주연상(에마 톰프슨)",
+        "poster": "posters/sense_and_sensibility_1995.jpg"
+      },
+      {
+        "id": "leaving_las_vegas_1995",
+        "title": "라스베가스를 떠나며",
+        "meta": "마이크 피기스 감독 · 1995",
+        "awards": "남우주연상(니콜라스 케이지)",
+        "poster": "posters/leaving_las_vegas_1995.jpg"
+      },
+      {
+        "id": "shanghai_triad_1995",
+        "title": "트라이어드",
+        "meta": "장이머우 감독 · 1995",
+        "awards": "외국어영화상",
+        "poster": "posters/shanghai_triad_1995.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-96",
+    "title": "96 전미 비평가 위원회상",
+    "subtitle": "제68회 전미 비평가 위원회상 · 1996.12",
+    "shortTitle": "68회 전미 비평가 위원회상",
+    "date": "1996.12",
+    "year": 1996,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "shine_1996",
+        "title": "샤인",
+        "meta": "스콧 힉스 감독 · 1996",
+        "awards": "작품상",
+        "poster": "posters/shine_1996.jpg"
+      },
+      {
+        "id": "fargo_1996",
+        "title": "파고",
+        "meta": "조엘 코엔 · 이선 코엔 감독 · 1996",
+        "awards": "감독상 · 여우주연상(프랜시스 맥도먼드)",
+        "poster": "posters/fargo_1996.jpg"
+      },
+      {
+        "id": "jerry_maguire_1996",
+        "title": "제리 맥과이어",
+        "meta": "캐머런 크로 감독 · 1996",
+        "awards": "남우주연상(톰 크루즈)",
+        "poster": "posters/jerry_maguire_1996.jpg"
+      },
+      {
+        "id": "ridicule_1996",
+        "title": "리디큘",
+        "meta": "파트리스 르콩트 감독 · 1996",
+        "awards": "외국어영화상",
+        "poster": "posters/ridicule_1996.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-97",
+    "title": "97 전미 비평가 위원회상",
+    "subtitle": "제69회 전미 비평가 위원회상 · 1997.12",
+    "shortTitle": "69회 전미 비평가 위원회상",
+    "date": "1997.12",
+    "year": 1997,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "l_a_confidential_1997",
+        "title": "LA 컨피덴셜",
+        "meta": "커티스 핸슨 감독 · 1997",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/l_a_confidential_1997.jpg"
+      },
+      {
+        "id": "as_good_as_it_gets_1997",
+        "title": "이보다 더 좋을 순 없다",
+        "meta": "제임스 L. 브룩스 감독 · 1997",
+        "awards": "남우주연상(잭 니콜슨)",
+        "poster": "posters/as_good_as_it_gets_1997.jpg"
+      },
+      {
+        "id": "the_wings_of_the_dove_1997",
+        "title": "도브",
+        "meta": "이언 소프틀리 감독 · 1997",
+        "awards": "여우주연상(헬레나 보넘 카터)",
+        "poster": "posters/the_wings_of_the_dove_1997.jpg"
+      },
+      {
+        "id": "shall_we_dance_1996",
+        "title": "쉘 위 댄스",
+        "meta": "스오 마사유키 감독 · 1996",
+        "awards": "외국어영화상",
+        "poster": "posters/shall_we_dance_1996.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-98",
+    "title": "98 전미 비평가 위원회상",
+    "subtitle": "제70회 전미 비평가 위원회상 · 1998.12",
+    "shortTitle": "70회 전미 비평가 위원회상",
+    "date": "1998.12",
+    "year": 1998,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "gods_and_monsters_1998",
+        "title": "갓 앤 몬스터",
+        "meta": "빌 콘던 감독 · 1998",
+        "awards": "작품상 · 남우주연상(이언 매켈런)",
+        "poster": "posters/gods_and_monsters_1998.jpg"
+      },
+      {
+        "id": "elizabeth_1998",
+        "title": "엘리자베스",
+        "meta": "세자르 카푸르 감독 · 1998",
+        "awards": "감독상",
+        "poster": "posters/elizabeth_1998.jpg"
+      },
+      {
+        "id": "central_station_1998",
+        "title": "중앙역",
+        "meta": "바우테르 살리스 감독 · 1998",
+        "awards": "여우주연상(페르난다 몬테네그루) · 외국어영화상",
+        "poster": "posters/central_station_1998.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-99",
+    "title": "99 전미 비평가 위원회상",
+    "subtitle": "제71회 전미 비평가 위원회상 · 1999.12",
+    "shortTitle": "71회 전미 비평가 위원회상",
+    "date": "1999.12",
+    "year": 1999,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "american_beauty_1999",
+        "title": "아메리칸 뷰티",
+        "meta": "샘 멘디스 감독 · 1999",
+        "awards": "작품상",
+        "poster": "posters/american_beauty_1999.jpg"
+      },
+      {
+        "id": "the_talented_mr_ripley_1999",
+        "title": "리플리",
+        "meta": "앤서니 밍겔라 감독 · 1999",
+        "awards": "감독상",
+        "poster": "posters/the_talented_mr_ripley_1999.jpg"
+      },
+      {
+        "id": "the_insider_1999",
+        "title": "인사이더",
+        "meta": "마이클 맨 감독 · 1999",
+        "awards": "남우주연상(러셀 크로)",
+        "poster": "posters/the_insider_1999.jpg"
+      },
+      {
+        "id": "tumbleweeds_1999",
+        "title": "Tumbleweeds",
+        "meta": "개빈 오코너 감독 · 1999",
+        "awards": "여우주연상(재닛 맥티어)",
+        "poster": "posters/tumbleweeds_1999.jpg"
+      },
+      {
+        "id": "all_about_my_mother_1999",
+        "title": "내 어머니의 모든 것",
+        "meta": "페드로 알모도바르 감독 · 1999",
+        "awards": "외국어영화상",
+        "poster": "posters/all_about_my_mother_1999.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-00",
+    "title": "00 전미 비평가 위원회상",
+    "subtitle": "제72회 전미 비평가 위원회상 · 2000.12",
+    "shortTitle": "72회 전미 비평가 위원회상",
+    "date": "2000.12",
+    "year": 2000,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "quills_2000",
+        "title": "퀼스",
+        "meta": "필립 코프먼 감독 · 2000",
+        "awards": "작품상",
+        "poster": "posters/quills_2000.jpg"
+      },
+      {
+        "id": "erin_brockovich_2000",
+        "title": "에린 브로코비치",
+        "meta": "스티븐 소더버그 감독 · 2000",
+        "awards": "감독상 · 여우주연상(줄리아 로버츠)",
+        "poster": "posters/erin_brockovich_2000.jpg"
+      },
+      {
+        "id": "traffic_2000",
+        "title": "트래픽",
+        "meta": "스티븐 소더버그 감독 · 2000",
+        "awards": "감독상",
+        "poster": "posters/traffic_2000.jpg"
+      },
+      {
+        "id": "before_night_falls_2000",
+        "title": "비포 나잇 폴스",
+        "meta": "줄리언 슈나벨 감독 · 2000",
+        "awards": "남우주연상(하비에르 바르뎀)",
+        "poster": "posters/before_night_falls_2000.jpg"
+      },
+      {
+        "id": "crouching_tiger_hidden_dragon_2000",
+        "title": "와호장룡",
+        "meta": "리안 감독 · 2000",
+        "awards": "외국어영화상",
+        "poster": "posters/crouching_tiger_hidden_dragon_2000.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-01",
+    "title": "01 전미 비평가 위원회상",
+    "subtitle": "제73회 전미 비평가 위원회상 · 2001.12",
+    "shortTitle": "73회 전미 비평가 위원회상",
+    "date": "2001.12",
+    "year": 2001,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "moulin_rouge_2001",
+        "title": "물랑 루즈",
+        "meta": "배즈 루어먼 감독 · 2001",
+        "awards": "작품상",
+        "poster": "posters/moulin_rouge_2001.jpg"
+      },
+      {
+        "id": "in_the_bedroom_2001",
+        "title": "침실에서",
+        "meta": "토드 필드 감독 · 2001",
+        "awards": "감독상",
+        "poster": "posters/in_the_bedroom_2001.jpg"
+      },
+      {
+        "id": "bandits_2001",
+        "title": "밴디츠",
+        "meta": "배리 레빈슨 감독 · 2001",
+        "awards": "남우주연상(빌리 밥 손턴)",
+        "poster": "posters/bandits_2001.jpg"
+      },
+      {
+        "id": "the_man_who_wasn_t_there_2001",
+        "title": "그 남자는 거기 없었다",
+        "meta": "조엘 코엔 감독 · 2001",
+        "awards": "남우주연상(빌리 밥 손턴)",
+        "poster": "posters/the_man_who_wasn_t_there_2001.jpg"
+      },
+      {
+        "id": "monster_s_ball_2001",
+        "title": "몬스터 볼",
+        "meta": "마르크 포르스터 감독 · 2001",
+        "awards": "남우주연상(빌리 밥 손턴) · 여우주연상(핼리 베리)",
+        "poster": "posters/monster_s_ball_2001.jpg"
+      },
+      {
+        "id": "amores_perros_2000",
+        "title": "아모레스 페로스",
+        "meta": "알레한드로 곤살레스 이냐리투 감독 · 2000",
+        "awards": "외국어영화상",
+        "poster": "posters/amores_perros_2000.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-02",
+    "title": "02 전미 비평가 위원회상",
+    "subtitle": "제74회 전미 비평가 위원회상 · 2002.12",
+    "shortTitle": "74회 전미 비평가 위원회상",
+    "date": "2002.12",
+    "year": 2002,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "the_hours_2002",
+        "title": "디 아워스",
+        "meta": "스티븐 돌드리 감독 · 2002",
+        "awards": "작품상",
+        "poster": "posters/the_hours_2002.jpg"
+      },
+      {
+        "id": "the_quiet_american_2002",
+        "title": "콰이어트 아메리칸",
+        "meta": "필립 노이스 감독 · 2002",
+        "awards": "감독상",
+        "poster": "posters/the_quiet_american_2002.jpg"
+      },
+      {
+        "id": "rabbit_proof_fence_2002",
+        "title": "토끼 울타리",
+        "meta": "필립 노이스 감독 · 2002",
+        "awards": "감독상",
+        "poster": "posters/rabbit_proof_fence_2002.jpg"
+      },
+      {
+        "id": "roger_dodger_2002",
+        "title": "Roger Dodger",
+        "meta": "딜런 키드 감독 · 2002",
+        "awards": "남우주연상(캠벨 스콧)",
+        "poster": "posters/roger_dodger_2002.jpg"
+      },
+      {
+        "id": "far_from_heaven_2002",
+        "title": "파 프롬 헤븐",
+        "meta": "토드 헤인즈 감독 · 2002",
+        "awards": "여우주연상(줄리앤 무어)",
+        "poster": "posters/far_from_heaven_2002.jpg"
+      },
+      {
+        "id": "talk_to_her_2002",
+        "title": "그녀에게",
+        "meta": "페드로 알모도바르 감독 · 2002",
+        "awards": "외국어영화상",
+        "poster": "posters/talk_to_her_2002.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-03",
+    "title": "03 전미 비평가 위원회상",
+    "subtitle": "제75회 전미 비평가 위원회상 · 2003.12",
+    "shortTitle": "75회 전미 비평가 위원회상",
+    "date": "2003.12",
+    "year": 2003,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "mystic_river_2003",
+        "title": "미스틱 리버",
+        "meta": "클린트 이스트우드 감독 · 2003",
+        "awards": "작품상 · 남우주연상(숀 펜)",
+        "poster": "posters/mystic_river_2003.jpg"
+      },
+      {
+        "id": "the_last_samurai_2003",
+        "title": "라스트 사무라이",
+        "meta": "에드워드 즈윅 감독 · 2003",
+        "awards": "감독상",
+        "poster": "posters/the_last_samurai_2003.jpg"
+      },
+      {
+        "id": "something_s_gotta_give_2003",
+        "title": "사랑할 때 버려야 할 아까운 것들",
+        "meta": "낸시 마이어스 감독 · 2003",
+        "awards": "여우주연상(다이앤 키튼)",
+        "poster": "posters/something_s_gotta_give_2003.jpg"
+      },
+      {
+        "id": "the_barbarian_invasions_2003",
+        "title": "야만적 침략",
+        "meta": "드니 아르캉 감독 · 2003",
+        "awards": "외국어영화상",
+        "poster": "posters/the_barbarian_invasions_2003.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-04",
+    "title": "04 전미 비평가 위원회상",
+    "subtitle": "제76회 전미 비평가 위원회상 · 2004.12",
+    "shortTitle": "76회 전미 비평가 위원회상",
+    "date": "2004.12",
+    "year": 2004,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "finding_neverland_2004",
+        "title": "네버랜드를 찾아서",
+        "meta": "마르크 포르스터 감독 · 2004",
+        "awards": "작품상",
+        "poster": "posters/finding_neverland_2004.jpg"
+      },
+      {
+        "id": "collateral_2004",
+        "title": "콜래트럴",
+        "meta": "마이클 맨 감독 · 2004",
+        "awards": "감독상",
+        "poster": "posters/collateral_2004.jpg"
+      },
+      {
+        "id": "ray_2004",
+        "title": "레이",
+        "meta": "테일러 핵퍼드 감독 · 2004",
+        "awards": "남우주연상(제이미 폭스)",
+        "poster": "posters/ray_2004.jpg"
+      },
+      {
+        "id": "being_julia_2004",
+        "title": "빙 줄리아",
+        "meta": "이스트반 자보 감독 · 2004",
+        "awards": "여우주연상(아네트 베닝)",
+        "poster": "posters/being_julia_2004.jpg"
+      },
+      {
+        "id": "the_sea_inside_2004",
+        "title": "씨 인사이드",
+        "meta": "알레한드로 아메나바르 감독 · 2004",
+        "awards": "외국어영화상",
+        "poster": "posters/the_sea_inside_2004.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-05",
+    "title": "05 전미 비평가 위원회상",
+    "subtitle": "제77회 전미 비평가 위원회상 · 2005.12",
+    "shortTitle": "77회 전미 비평가 위원회상",
+    "date": "2005.12",
+    "year": 2005,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "good_night_and_good_luck_2005",
+        "title": "굿 나잇 앤 굿 럭",
+        "meta": "조지 클루니 감독 · 2005",
+        "awards": "작품상",
+        "poster": "posters/good_night_and_good_luck_2005.jpg"
+      },
+      {
+        "id": "brokeback_mountain_2005",
+        "title": "브로크백 마운틴",
+        "meta": "리안 감독 · 2005",
+        "awards": "감독상",
+        "poster": "posters/brokeback_mountain_2005.jpg"
+      },
+      {
+        "id": "capote_2005",
+        "title": "카포티",
+        "meta": "베넷 밀러 감독 · 2005",
+        "awards": "남우주연상(필립 시모어 호프먼)",
+        "poster": "posters/capote_2005.jpg"
+      },
+      {
+        "id": "transamerica_2005",
+        "title": "트랜스아메리카",
+        "meta": "던컨 터커 감독 · 2005",
+        "awards": "여우주연상(펠리시티 허프만)",
+        "poster": "posters/transamerica_2005.jpg"
+      },
+      {
+        "id": "paradise_now_2005",
+        "title": "천국을 향하여",
+        "meta": "하니 아부아사드 감독 · 2005",
+        "awards": "외국어영화상",
+        "poster": "posters/paradise_now_2005.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-06",
+    "title": "06 전미 비평가 위원회상",
+    "subtitle": "제78회 전미 비평가 위원회상 · 2006.12",
+    "shortTitle": "78회 전미 비평가 위원회상",
+    "date": "2006.12",
+    "year": 2006,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "letters_from_iwo_jima_2006",
+        "title": "이오지마에서 온 편지",
+        "meta": "클린트 이스트우드 감독 · 2006",
+        "awards": "작품상",
+        "poster": "posters/letters_from_iwo_jima_2006.jpg"
+      },
+      {
+        "id": "the_departed_2006",
+        "title": "디파티드",
+        "meta": "마틴 스코세이지 감독 · 2006",
+        "awards": "감독상",
+        "poster": "posters/the_departed_2006.jpg"
+      },
+      {
+        "id": "the_last_king_of_scotland_2006",
+        "title": "라스트 킹",
+        "meta": "케빈 맥도널드 감독 · 2006",
+        "awards": "남우주연상(포리스트 휘터커)",
+        "poster": "posters/the_last_king_of_scotland_2006.jpg"
+      },
+      {
+        "id": "the_queen_2006",
+        "title": "더 퀸",
+        "meta": "스티븐 프리어스 감독 · 2006",
+        "awards": "여우주연상(헬렌 미렌)",
+        "poster": "posters/the_queen_2006.jpg"
+      },
+      {
+        "id": "volver_2006",
+        "title": "귀향",
+        "meta": "페드로 알모도바르 감독 · 2006",
+        "awards": "외국어영화상",
+        "poster": "posters/volver_2006.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-07",
+    "title": "07 전미 비평가 위원회상",
+    "subtitle": "제79회 전미 비평가 위원회상 · 2007.12",
+    "shortTitle": "79회 전미 비평가 위원회상",
+    "date": "2007.12",
+    "year": 2007,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "no_country_for_old_men_2007",
+        "title": "노인을 위한 나라는 없다",
+        "meta": "조엘 코엔, 이선 코엔 감독 · 2007",
+        "awards": "작품상",
+        "poster": "posters/no_country_for_old_men_2007.jpg"
+      },
+      {
+        "id": "sweeney_todd_the_demon_barber_of_fleet_street_2007",
+        "title": "스위니 토드: 어느 잔혹한 이발사 이야기",
+        "meta": "팀 버턴 감독 · 2007",
+        "awards": "감독상",
+        "poster": "posters/sweeney_todd_the_demon_barber_of_fleet_street_2007.jpg"
+      },
+      {
+        "id": "michael_clayton_2007",
+        "title": "마이클 클레이튼",
+        "meta": "토니 길로이 감독 · 2007",
+        "awards": "남우주연상(조지 클루니)",
+        "poster": "posters/michael_clayton_2007.jpg"
+      },
+      {
+        "id": "away_from_her_2006",
+        "title": "어웨이 프롬 허",
+        "meta": "세라 폴리 감독 · 2006",
+        "awards": "여우주연상(줄리 크리스티)",
+        "poster": "posters/away_from_her_2006.jpg"
+      },
+      {
+        "id": "the_diving_bell_and_the_butterfly_2007",
+        "title": "잠수종과 나비",
+        "meta": "줄리언 슈나벨 감독 · 2007",
+        "awards": "외국어영화상",
+        "poster": "posters/the_diving_bell_and_the_butterfly_2007.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-08",
+    "title": "08 전미 비평가 위원회상",
+    "subtitle": "제80회 전미 비평가 위원회상 · 2008.12",
+    "shortTitle": "80회 전미 비평가 위원회상",
+    "date": "2008.12",
+    "year": 2008,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "slumdog_millionaire_2008",
+        "title": "슬럼독 밀리어네어",
+        "meta": "대니 보일, Loveleen Tandan 감독 · 2008",
+        "awards": "작품상",
+        "poster": "posters/slumdog_millionaire_2008.jpg"
+      },
+      {
+        "id": "the_curious_case_of_benjamin_button_2008",
+        "title": "벤자민 버튼의 시간은 거꾸로 간다",
+        "meta": "데이비드 핀처 감독 · 2008",
+        "awards": "감독상",
+        "poster": "posters/the_curious_case_of_benjamin_button_2008.jpg"
+      },
+      {
+        "id": "gran_torino_2008",
+        "title": "그랜 토리노",
+        "meta": "클린트 이스트우드 감독 · 2008",
+        "awards": "남우주연상(클린트 이스트우드)",
+        "poster": "posters/gran_torino_2008.jpg"
+      },
+      {
+        "id": "rachel_getting_married_2008",
+        "title": "레이첼, 결혼하다",
+        "meta": "조너선 데미 감독 · 2008",
+        "awards": "여우주연상(앤 해서웨이)",
+        "poster": "posters/rachel_getting_married_2008.jpg"
+      },
+      {
+        "id": "mongol_2007",
+        "title": "몽골",
+        "meta": "세르게이 보드로프 감독 · 2007",
+        "awards": "외국어영화상",
+        "poster": "posters/mongol_2007.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-09",
+    "title": "09 전미 비평가 위원회상",
+    "subtitle": "제81회 전미 비평가 위원회상 · 2009.12",
+    "shortTitle": "81회 전미 비평가 위원회상",
+    "date": "2009.12",
+    "year": 2009,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "up_in_the_air_2009",
+        "title": "인 디 에어",
+        "meta": "제이슨 라이트먼 감독 · 2009",
+        "awards": "작품상 · 남우주연상(조지 클루니)",
+        "poster": "posters/up_in_the_air_2009.jpg"
+      },
+      {
+        "id": "invictus_2009",
+        "title": "우리가 꿈꾸는 기적: 인빅터스",
+        "meta": "클린트 이스트우드 감독 · 2009",
+        "awards": "감독상 · 남우주연상(모건 프리먼)",
+        "poster": "posters/invictus_2009.jpg"
+      },
+      {
+        "id": "an_education_2009",
+        "title": "언 애듀케이션",
+        "meta": "로네 셰르피 감독 · 2009",
+        "awards": "여우주연상(케리 멀리건)",
+        "poster": "posters/an_education_2009.jpg"
+      },
+      {
+        "id": "a_prophet_2009",
+        "title": "예언자",
+        "meta": "자크 오디아르 감독 · 2009",
+        "awards": "외국어영화상",
+        "poster": "posters/a_prophet_2009.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-10",
+    "title": "10 전미 비평가 위원회상",
+    "subtitle": "제82회 전미 비평가 위원회상 · 2010.12",
+    "shortTitle": "82회 전미 비평가 위원회상",
+    "date": "2010.12",
+    "year": 2010,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "the_social_network_2010",
+        "title": "소셜 네트워크",
+        "meta": "데이비드 핀처 감독 · 2010",
+        "awards": "작품상 · 감독상 · 남우주연상(제시 아이젠버그)",
+        "poster": "posters/the_social_network_2010.jpg"
+      },
+      {
+        "id": "another_year_2010",
+        "title": "어나더 이어",
+        "meta": "마이크 리 감독 · 2010",
+        "awards": "여우주연상(레슬리 맨빌)",
+        "poster": "posters/another_year_2010.jpg"
+      },
+      {
+        "id": "of_gods_and_men_2010",
+        "title": "신과 인간",
+        "meta": "그자비에 보부아 감독 · 2010",
+        "awards": "외국어영화상",
+        "poster": "posters/of_gods_and_men_2010.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-11",
+    "title": "11 전미 비평가 위원회상",
+    "subtitle": "제83회 전미 비평가 위원회상 · 2011.12",
+    "shortTitle": "83회 전미 비평가 위원회상",
+    "date": "2011.12",
+    "year": 2011,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "hugo_2011",
+        "title": "휴고",
+        "meta": "마틴 스코세이지 감독 · 2011",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/hugo_2011.jpg"
+      },
+      {
+        "id": "the_descendants_2011",
+        "title": "디센던트",
+        "meta": "알렉산더 페인 감독 · 2011",
+        "awards": "남우주연상(조지 클루니)",
+        "poster": "posters/the_descendants_2011.jpg"
+      },
+      {
+        "id": "we_need_to_talk_about_kevin_2011",
+        "title": "케빈에 대하여",
+        "meta": "린 램지 감독 · 2011",
+        "awards": "여우주연상(틸다 스윈턴)",
+        "poster": "posters/we_need_to_talk_about_kevin_2011.jpg"
+      },
+      {
+        "id": "a_separation_2011",
+        "title": "씨민과 나데르의 별거",
+        "meta": "아스가르 파르하디 감독 · 2011",
+        "awards": "외국어영화상",
+        "poster": "posters/a_separation_2011.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-12",
+    "title": "12 전미 비평가 위원회상",
+    "subtitle": "제84회 전미 비평가 위원회상 · 2012.12",
+    "shortTitle": "84회 전미 비평가 위원회상",
+    "date": "2012.12",
+    "year": 2012,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "zero_dark_thirty_2012",
+        "title": "빈라덴 암살작전 - 제로 다크 서티",
+        "meta": "캐스린 비글로 감독 · 2012",
+        "awards": "작품상 · 감독상 · 여우주연상(제시카 채스테인)",
+        "poster": "posters/zero_dark_thirty_2012.jpg"
+      },
+      {
+        "id": "silver_linings_playbook_2012",
+        "title": "실버 라이닝스 플레이북",
+        "meta": "데이비드 O. 러셀 감독 · 2012",
+        "awards": "남우주연상(브래들리 쿠퍼)",
+        "poster": "posters/silver_linings_playbook_2012.jpg"
+      },
+      {
+        "id": "amour_2012",
+        "title": "아무르",
+        "meta": "미하엘 하네케 감독 · 2012",
+        "awards": "외국어영화상",
+        "poster": "posters/amour_2012.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-13",
+    "title": "13 전미 비평가 위원회상",
+    "subtitle": "제85회 전미 비평가 위원회상 · 2013.12",
+    "shortTitle": "85회 전미 비평가 위원회상",
+    "date": "2013.12",
+    "year": 2013,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "her_2013",
+        "title": "허",
+        "meta": "스파이크 존스 감독 · 2013",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/her_2013.jpg"
+      },
+      {
+        "id": "nebraska_2013",
+        "title": "네브래스카",
+        "meta": "알렉산더 페인 감독 · 2013",
+        "awards": "남우주연상(브루스 던)",
+        "poster": "posters/nebraska_2013.jpg"
+      },
+      {
+        "id": "saving_mr_banks_2013",
+        "title": "세이빙 미스터 뱅크스",
+        "meta": "존 리 행콕 감독 · 2013",
+        "awards": "여우주연상(에마 톰프슨)",
+        "poster": "posters/saving_mr_banks_2013.jpg"
+      },
+      {
+        "id": "the_past_2013",
+        "title": "아무도 머물지 않았다",
+        "meta": "아스가르 파르하디 감독 · 2013",
+        "awards": "외국어영화상",
+        "poster": "posters/the_past_2013.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-14",
+    "title": "14 전미 비평가 위원회상",
+    "subtitle": "제86회 전미 비평가 위원회상 · 2014.12",
+    "shortTitle": "86회 전미 비평가 위원회상",
+    "date": "2014.12",
+    "year": 2014,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "a_most_violent_year_2014",
+        "title": "모스트 바이어런트",
+        "meta": "J.C. 챈더 감독 · 2014",
+        "awards": "작품상 · 남우주연상(오스카 아이작)",
+        "poster": "posters/a_most_violent_year_2014.jpg"
+      },
+      {
+        "id": "american_sniper_2014",
+        "title": "아메리칸 스나이퍼",
+        "meta": "클린트 이스트우드 감독 · 2014",
+        "awards": "감독상",
+        "poster": "posters/american_sniper_2014.jpg"
+      },
+      {
+        "id": "birdman_2014",
+        "title": "버드맨",
+        "meta": "알레한드로 곤살레스 이냐리투 감독 · 2014",
+        "awards": "남우주연상(마이클 키튼)",
+        "poster": "posters/birdman_2014.jpg"
+      },
+      {
+        "id": "still_alice_2014",
+        "title": "스틸 앨리스",
+        "meta": "워시 웨스트모얼랜드, 리처드 글랫저 감독 · 2014",
+        "awards": "여우주연상(줄리앤 무어)",
+        "poster": "posters/still_alice_2014.jpg"
+      },
+      {
+        "id": "wild_tales_2014",
+        "title": "나에게 일어날 여섯가지 복수: 와일드 테일즈",
+        "meta": "데미안 스지프론 감독 · 2014",
+        "awards": "외국어영화상",
+        "poster": "posters/wild_tales_2014.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-15",
+    "title": "15 전미 비평가 위원회상",
+    "subtitle": "제87회 전미 비평가 위원회상 · 2015.12",
+    "shortTitle": "87회 전미 비평가 위원회상",
+    "date": "2015.12",
+    "year": 2015,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "mad_max_fury_road_2015",
+        "title": "매드 맥스: 분노의 도로",
+        "meta": "조지 밀러 감독 · 2015",
+        "awards": "작품상",
+        "poster": "posters/mad_max_fury_road_2015.jpg"
+      },
+      {
+        "id": "the_martian_2015",
+        "title": "마션",
+        "meta": "리들리 스콧 감독 · 2015",
+        "awards": "감독상 · 남우주연상(맷 데이먼)",
+        "poster": "posters/the_martian_2015.jpg"
+      },
+      {
+        "id": "room_2015",
+        "title": "룸",
+        "meta": "레니 에이브러햄슨 감독 · 2015",
+        "awards": "여우주연상(브리 라슨)",
+        "poster": "posters/room_2015.jpg"
+      },
+      {
+        "id": "son_of_saul_2015",
+        "title": "사울의 아들",
+        "meta": "네메시 옐레시 라슬로 감독 · 2015",
+        "awards": "외국어영화상",
+        "poster": "posters/son_of_saul_2015.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-16",
+    "title": "16 전미 비평가 위원회상",
+    "subtitle": "제88회 전미 비평가 위원회상 · 2016.12",
+    "shortTitle": "88회 전미 비평가 위원회상",
+    "date": "2016.12",
+    "year": 2016,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "manchester_by_the_sea_2016",
+        "title": "맨체스터 바이 더 씨",
+        "meta": "케네스 로너건 감독 · 2016",
+        "awards": "작품상 · 남우주연상(케이시 애플렉)",
+        "poster": "posters/manchester_by_the_sea_2016.jpg"
+      },
+      {
+        "id": "moonlight_2016",
+        "title": "문라이트",
+        "meta": "배리 젱킨스 감독 · 2016",
+        "awards": "감독상",
+        "poster": "posters/moonlight_2016.jpg"
+      },
+      {
+        "id": "arrival_2016",
+        "title": "컨택트",
+        "meta": "드니 빌뇌브 감독 · 2016",
+        "awards": "여우주연상(에이미 애덤스)",
+        "poster": "posters/arrival_2016.jpg"
+      },
+      {
+        "id": "the_salesman_2016",
+        "title": "세일즈맨",
+        "meta": "아스가르 파르하디 감독 · 2016",
+        "awards": "외국어영화상",
+        "poster": "posters/the_salesman_2016.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-17",
+    "title": "17 전미 비평가 위원회상",
+    "subtitle": "제89회 전미 비평가 위원회상 · 2017.12",
+    "shortTitle": "89회 전미 비평가 위원회상",
+    "date": "2017.12",
+    "year": 2017,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "the_post_2017",
+        "title": "더 포스트",
+        "meta": "스티븐 스필버그 감독 · 2017",
+        "awards": "작품상 · 남우주연상(톰 행크스) · 여우주연상(메릴 스트립)",
+        "poster": "posters/the_post_2017.jpg"
+      },
+      {
+        "id": "lady_bird_2017",
+        "title": "레이디 버드",
+        "meta": "그레타 거윅 감독 · 2017",
+        "awards": "감독상",
+        "poster": "posters/lady_bird_2017.jpg"
+      },
+      {
+        "id": "foxtrot_2017",
+        "title": "폭스트롯",
+        "meta": "사무엘 마오즈 감독 · 2017",
+        "awards": "외국어영화상",
+        "poster": "posters/foxtrot_2017.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-18",
+    "title": "18 전미 비평가 위원회상",
+    "subtitle": "제90회 전미 비평가 위원회상 · 2018.12",
+    "shortTitle": "90회 전미 비평가 위원회상",
+    "date": "2018.12",
+    "year": 2018,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "green_book_2018",
+        "title": "그린 북",
+        "meta": "피터 패럴리 감독 · 2018",
+        "awards": "작품상 · 남우주연상(비고 모텐슨)",
+        "poster": "posters/green_book_2018.jpg"
+      },
+      {
+        "id": "a_star_is_born_2018",
+        "title": "스타 이즈 본",
+        "meta": "브래들리 쿠퍼 감독 · 2018",
+        "awards": "감독상 · 여우주연상(레이디 가가)",
+        "poster": "posters/a_star_is_born_2018.jpg"
+      },
+      {
+        "id": "cold_war_2018",
+        "title": "콜드 워",
+        "meta": "파베우 파블리코프스키 감독 · 2018",
+        "awards": "외국어영화상",
+        "poster": "posters/cold_war_2018.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-19",
+    "title": "19 전미 비평가 위원회상",
+    "subtitle": "제91회 전미 비평가 위원회상 · 2019.12",
+    "shortTitle": "91회 전미 비평가 위원회상",
+    "date": "2019.12",
+    "year": 2019,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "the_irishman_2019",
+        "title": "아이리시맨",
+        "meta": "마틴 스코세이지 감독 · 2019",
+        "awards": "작품상",
+        "poster": "posters/the_irishman_2019.jpg"
+      },
+      {
+        "id": "once_upon_a_time_in_hollywood_2019",
+        "title": "원스 어폰 어 타임 인 할리우드",
+        "meta": "쿠엔틴 타란티노 감독 · 2019",
+        "awards": "감독상",
+        "poster": "posters/once_upon_a_time_in_hollywood_2019.jpg"
+      },
+      {
+        "id": "uncut_gems_2019",
+        "title": "언컷 젬스",
+        "meta": "베니 샤프디, 조쉬 사프디 감독 · 2019",
+        "awards": "남우주연상(애덤 샌들러)",
+        "poster": "posters/uncut_gems_2019.jpg"
+      },
+      {
+        "id": "judy_2019",
+        "title": "주디",
+        "meta": "루퍼트 굴드 감독 · 2019",
+        "awards": "여우주연상(러네이 젤위거)",
+        "poster": "posters/judy_2019.jpg"
+      },
+      {
+        "id": "parasite_2019",
+        "title": "기생충",
+        "meta": "봉준호 감독 · 2019",
+        "awards": "외국어영화상",
+        "poster": "posters/parasite_2019.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-20",
+    "title": "20 전미 비평가 위원회상",
+    "subtitle": "제92회 전미 비평가 위원회상 · 2020.12",
+    "shortTitle": "92회 전미 비평가 위원회상",
+    "date": "2020.12",
+    "year": 2020,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "da_5_bloods_2020",
+        "title": "다 5 블러즈",
+        "meta": "스파이크 리 감독 · 2020",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/da_5_bloods_2020.jpg"
+      },
+      {
+        "id": "sound_of_metal_2019",
+        "title": "사운드 오브 메탈",
+        "meta": "데리어스 마더 감독 · 2019",
+        "awards": "남우주연상(리즈 아메드)",
+        "poster": "posters/sound_of_metal_2019.jpg"
+      },
+      {
+        "id": "promising_young_woman_2020",
+        "title": "프로미싱 영 우먼",
+        "meta": "에머럴드 피넬 감독 · 2020",
+        "awards": "여우주연상(케리 멀리건)",
+        "poster": "posters/promising_young_woman_2020.jpg"
+      },
+      {
+        "id": "la_llorona_2019",
+        "title": "La Llorona",
+        "meta": "자이로 부스타만테 감독 · 2019",
+        "awards": "외국어영화상",
+        "poster": "posters/la_llorona_2019.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-21",
+    "title": "21 전미 비평가 위원회상",
+    "subtitle": "제93회 전미 비평가 위원회상 · 2021.12",
+    "shortTitle": "93회 전미 비평가 위원회상",
+    "date": "2021.12",
+    "year": 2021,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "licorice_pizza_2021",
+        "title": "리커리쉬 피자",
+        "meta": "폴 토머스 앤더슨 감독 · 2021",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/licorice_pizza_2021.jpg"
+      },
+      {
+        "id": "king_richard_2021",
+        "title": "킹 리차드",
+        "meta": "Reinaldo Marcus Green 감독 · 2021",
+        "awards": "남우주연상(윌 스미스)",
+        "poster": "posters/king_richard_2021.jpg"
+      },
+      {
+        "id": "west_side_story_2021",
+        "title": "웨스트 사이드 스토리",
+        "meta": "스티븐 스필버그 감독 · 2021",
+        "awards": "여우주연상(레이철 제글러)",
+        "poster": "posters/west_side_story_2021.jpg"
+      },
+      {
+        "id": "a_hero_2021",
+        "title": "어 히어로",
+        "meta": "아스가르 파르하디 감독 · 2021",
+        "awards": "외국어영화상",
+        "poster": "posters/a_hero_2021.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-22",
+    "title": "22 전미 비평가 위원회상",
+    "subtitle": "제94회 전미 비평가 위원회상 · 2022.12",
+    "shortTitle": "94회 전미 비평가 위원회상",
+    "date": "2022.12",
+    "year": 2022,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "top_gun_maverick_2022",
+        "title": "탑건: 매버릭",
+        "meta": "조지프 코신스키 감독 · 2022",
+        "awards": "작품상",
+        "poster": "posters/top_gun_maverick_2022.jpg"
+      },
+      {
+        "id": "the_fabelmans_2022",
+        "title": "더 파벨만스",
+        "meta": "스티븐 스필버그 감독 · 2022",
+        "awards": "감독상",
+        "poster": "posters/the_fabelmans_2022.jpg"
+      },
+      {
+        "id": "the_banshees_of_inisherin_2022",
+        "title": "더 밴쉬즈 오브 이니셔린",
+        "meta": "마틴 맥도나 감독 · 2022",
+        "awards": "남우주연상(콜린 패럴)",
+        "poster": "posters/the_banshees_of_inisherin_2022.jpg"
+      },
+      {
+        "id": "everything_everywhere_all_at_once_2022",
+        "title": "에브리씽 에브리웨어 올 앤 원스",
+        "meta": "대니얼 콴, 대니얼 샤이너트 감독 · 2022",
+        "awards": "여우주연상(양자경)",
+        "poster": "posters/everything_everywhere_all_at_once_2022.jpg"
+      },
+      {
+        "id": "close_2022",
+        "title": "클로즈",
+        "meta": "뤼카스 돈트 감독 · 2022",
+        "awards": "외국어영화상",
+        "poster": "posters/close_2022.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-23",
+    "title": "23 전미 비평가 위원회상",
+    "subtitle": "제95회 전미 비평가 위원회상 · 2023.12",
+    "shortTitle": "95회 전미 비평가 위원회상",
+    "date": "2023.12",
+    "year": 2023,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "killers_of_the_flower_moon_2023",
+        "title": "플라워 킬링 문",
+        "meta": "마틴 스코세이지 감독 · 2023",
+        "awards": "작품상 · 감독상 · 여우주연상(릴리 글래드스턴)",
+        "poster": "posters/killers_of_the_flower_moon_2023.jpg"
+      },
+      {
+        "id": "the_holdovers_2023",
+        "title": "더 홀드오버스",
+        "meta": "알렉산더 페인 감독 · 2023",
+        "awards": "남우주연상(폴 지어마티)",
+        "poster": "posters/the_holdovers_2023.jpg"
+      },
+      {
+        "id": "anatomy_of_a_fall_2023",
+        "title": "추락의 해부",
+        "meta": "쥐스틴 트리에 감독 · 2023",
+        "awards": "외국어영화상",
+        "poster": "posters/anatomy_of_a_fall_2023.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-24",
+    "title": "24 전미 비평가 위원회상",
+    "subtitle": "제96회 전미 비평가 위원회상 · 2024.12",
+    "shortTitle": "96회 전미 비평가 위원회상",
+    "date": "2024.12",
+    "year": 2024,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "wicked_2024",
+        "title": "위키드",
+        "meta": "존 추 감독 · 2024",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/wicked_2024.jpg"
+      },
+      {
+        "id": "queer_2024",
+        "title": "퀴어",
+        "meta": "루카 구아다니노 감독 · 2024",
+        "awards": "남우주연상(대니얼 크레이그)",
+        "poster": "posters/queer_2024.jpg"
+      },
+      {
+        "id": "babygirl_2024",
+        "title": "베이비걸",
+        "meta": "할리나 레인 감독 · 2024",
+        "awards": "여우주연상(니콜 키드먼)",
+        "poster": "posters/babygirl_2024.jpg"
+      },
+      {
+        "id": "the_seed_of_the_sacred_fig_2024",
+        "title": "신성한 나무의 씨앗",
+        "meta": "Mohammad Rasoulof 감독 · 2024",
+        "awards": "외국어영화상",
+        "poster": "posters/the_seed_of_the_sacred_fig_2024.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-25",
+    "title": "25 전미 비평가 위원회상",
+    "subtitle": "제97회 전미 비평가 위원회상 · 2025.12",
+    "shortTitle": "97회 전미 비평가 위원회상",
+    "date": "2025.12",
+    "year": 2025,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "one_battle",
+        "title": "원 배틀 애프터 어나더",
+        "meta": "폴 토마스 앤더슨 감독 · 2025",
+        "awards": "작품상 · 감독상 · 남우주연상(레오나르도 디카프리오)",
+        "poster": "posters/one_battle.jpg"
+      },
+      {
+        "id": "if_i_had_legs_i_d_kick_you_2025",
+        "title": "다리가 있다면 너를 걷어찰거야",
+        "meta": "메리 브론스타인 감독 · 2025",
+        "awards": "여우주연상(로즈 번)",
+        "poster": "posters/if_i_had_legs_i_d_kick_you_2025.jpg"
+      },
+      {
+        "id": "it_was_just_an_accident_2025",
+        "title": "It Was Just an Accident",
+        "meta": "자파르 파나히 감독 · 2025",
+        "awards": "외국어영화상",
+        "poster": "posters/it_was_just_an_accident_2025.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nbr-26",
+    "title": "26 전미 비평가 위원회상",
+    "subtitle": "제98회 전미 비평가 위원회상 · 2026.12",
+    "shortTitle": "98회 전미 비평가 위원회상",
+    "date": "2026.12",
+    "year": 2026,
+    "trophy": "nbr",
+    "movies": [
+      {
+        "id": "project_hail_mary_2026",
+        "title": "프로젝트 헤일메리",
+        "meta": "필 로드, Christopher Miller 감독 · 2026",
+        "awards": "작품상 · 감독상",
+        "poster": "posters/project_hail_mary_2026.jpg"
+      },
+      {
+        "id": "wild_horse_nine_2026",
+        "title": "와일드 호스 나인 (Wild Horse Nine)",
+        "meta": "마틴 맥도나 감독 · 2026",
+        "awards": "남우주연상(존 말코비치)",
+        "poster": "posters/wild_horse_nine_2026.jpg"
+      },
+      {
+        "id": "rose",
+        "title": "로즈 (Rose)",
+        "meta": "마르쿠스 슐라인처 감독 · 2026",
+        "awards": "여우주연상(잔드라 휠러)",
+        "poster": "posters/rose.jpg"
+      },
+      {
+        "id": "minotaur",
+        "title": "미노타우로스 (Minotaure)",
+        "meta": "안드레이 즈비아긴체프 감독 · 2026",
+        "awards": "외국어영화상",
+        "poster": "posters/minotaur.jpg"
+      }
+    ]
   }
+
 ];
 
 export function getFestival(id: string): Festival | undefined {
