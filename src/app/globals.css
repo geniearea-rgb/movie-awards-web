@@ -52,6 +52,13 @@ body {
   display: flex;
   flex-direction: column;
 }
+/* body 가 세로 플렉스 컨테이너가 되면서 좌우 auto 마진을 가진 main(.wrap = margin: 0 auto)이
+   shrink-to-fit 으로 내용 폭만큼 줄어드는 문제를 막는다.
+   2026-12-24 /watched 「본 영화」가 모바일·데스크톱 모두 /me 보다 좁아 보이던 원인 —
+   main 은 항상 뷰포트 폭 100%(max-width: var(--content) 로 상한)를 유지한다. */
+body > main {
+  width: 100%;
+}
 a {
   color: inherit;
 }
@@ -6572,8 +6579,10 @@ button {
   grid-template-columns: 1.6fr 1fr;
 }
 @media (max-width: 900px) {
+  /* 모바일·좁은 화면 — 「100% 완주 회차」 카드도 「본 영화」 카드와 같은 전체 너비로 쌓는다
+     (2026-12-24 윤 캡처: 반폭으로 left-aligned 되어 보이던 카드) */
   .me-kpi-strip.is-watched {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
   .me-kpi-strip.is-watched .me-kpi-main {
     grid-column: 1 / -1;
