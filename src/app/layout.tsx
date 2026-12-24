@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import MovieOriginTracker from "@/components/MovieOriginTracker";
 import NavigationProgress from "@/components/NavigationProgress";
+import SiteFooter from "@/components/SiteFooter";
 import "./globals.css";
 
 const SITE_URL = "https://www.awardseen.com";
@@ -90,6 +91,7 @@ export default function RootLayout({
         </Suspense>
         <MovieOriginTracker />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

@@ -45,6 +45,13 @@ body {
   overflow-wrap: break-word;
   -webkit-tap-highlight-color: transparent;
 }
+/* 짧은 페이지(/about · /privacy 등)에서도 공통 푸터가 화면 맨 아래에 붙도록 세로 플렉스 */
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
 a {
   color: inherit;
 }
@@ -8183,5 +8190,210 @@ button {
   .actor-stats {
     margin-top: 6px;
     font-size: 13.5px;
+  }
+}
+
+/* ============================================================
+   공통 공식 푸터 · 소개(/about) · 개인정보처리방침(/privacy)
+   - 다크 미니멀(#0b0b0b · #0f0f0f), 작고 은은한 회색 글자, 넉넉한 여백
+   ============================================================ */
+.site-footer {
+  background: #0b0b0b;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin-top: auto;
+}
+.site-footer-inner {
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 26px 24px calc(28px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  text-align: center;
+}
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+}
+.site-footer-link {
+  color: #8a8a8a;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 140ms ease-out;
+}
+.site-footer-link:hover {
+  color: #d0d0d0;
+}
+.site-footer-link:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.site-footer-dot {
+  color: #3a3a3a;
+  user-select: none;
+}
+.site-footer-copy {
+  margin: 0;
+  color: #5c5c5c;
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+}
+@media (max-width: 420px) {
+  .site-footer-inner {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .site-footer-links {
+    gap: 4px 8px;
+    font-size: 12px;
+  }
+}
+
+.legal-wrap {
+  max-width: 760px;
+  padding-top: 44px;
+}
+.legal-title {
+  margin: 0;
+  color: #f5f5f5;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.legal-updated {
+  margin: 10px 0 0;
+  color: #6f6f6f;
+  font-size: 12.5px;
+  letter-spacing: -0.01em;
+}
+.legal-lead {
+  margin: 22px 0 0;
+  color: #cfcfcf;
+  font-size: 16px;
+  line-height: 1.75;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.legal-facts {
+  margin: 30px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.legal-fact {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.legal-fact dt {
+  margin: 0;
+  color: #6f6f6f;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.6;
+}
+.legal-fact dd {
+  margin: 0;
+  color: #d6d6d6;
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.legal-link {
+  color: #f0f0f0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  transition: color 140ms ease-out, text-decoration-color 140ms ease-out;
+}
+.legal-link:hover {
+  color: #ffffff;
+  text-decoration-color: rgba(255, 255, 255, 0.7);
+}
+.legal-link:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.legal-section {
+  margin-top: 32px;
+}
+.legal-section h2 {
+  margin: 0 0 10px;
+  color: #f5f5f5;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+.legal-section p {
+  margin: 0;
+  color: #b5b5b5;
+  font-size: 14px;
+  line-height: 1.75;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.legal-section ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.legal-section li {
+  position: relative;
+  padding-left: 12px;
+  color: #b5b5b5;
+  font-size: 14px;
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.legal-section li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.74em;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #4a4a4a;
+}
+@media (max-width: 560px) {
+  .legal-wrap {
+    padding-top: 32px;
+  }
+  .legal-title {
+    font-size: 26px;
+  }
+  .legal-lead {
+    margin-top: 18px;
+    font-size: 15px;
+  }
+  .legal-fact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 13px 0;
+  }
+  .legal-section {
+    margin-top: 28px;
   }
 }

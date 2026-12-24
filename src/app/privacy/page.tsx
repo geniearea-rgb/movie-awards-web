@@ -1,0 +1,112 @@
+import type { Metadata } from "next";
+import FloatingBackButton from "@/components/FloatingBackButton";
+import PageTopbar from "@/components/PageTopbar";
+import ScrollToTopButton from "@/components/ScrollToTopButton";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "개인정보처리방침 · AWARDSEEN",
+  description:
+    "AWARDSEEN 개인정보처리방침 — 수집하는 정보, 이용 목적, 보관과 파기, 쿠키·분석·광고, 이용자의 권리를 안내합니다.",
+  alternates: { canonical: "/privacy" },
+};
+
+export default function PrivacyPage() {
+  return (
+    <>
+      <PageTopbar />
+
+      <main className="wrap legal-wrap">
+        <h1 className="legal-title">개인정보처리방침</h1>
+        <p className="legal-updated">시행일 2026-12-24</p>
+
+        <section className="legal-section">
+          <h2>1. 수집하는 정보</h2>
+          <ul>
+            <li>
+              Google 로그인 시: 이메일 주소, 이름(닉네임), 프로필 사진
+            </li>
+            <li>
+              서비스 이용 과정에서: 본 영화, 별점, 한줄평, 보고싶은 영화 목록
+            </li>
+            <li>
+              방문·이용 통계: 쿠키를 통한 페이지 방문, 체류 시간, 기기·브라우저
+              정보
+            </li>
+          </ul>
+        </section>
+
+        <section className="legal-section">
+          <h2>2. 이용 목적</h2>
+          <ul>
+            <li>로그인한 사용자 구분과 관람 기록 저장</li>
+            <li>서비스 이용 현황 분석과 품질 개선</li>
+            <li>광고 게재 시 이용자에게 맞는 광고 표시</li>
+          </ul>
+        </section>
+
+        <section className="legal-section">
+          <h2>3. 보관 및 파기</h2>
+          <p>
+            수집한 정보는 Supabase에 저장되며, Google 계정으로 본인을 구분합니다.
+            삭제를 요청하면 지체 없이 파기합니다. 요청처:{" "}
+            <a href="mailto:master@awardseen.com" className="legal-link">
+              master@awardseen.com
+            </a>
+          </p>
+        </section>
+
+        <section className="legal-section">
+          <h2>4. 제3자 제공 및 처리 위탁</h2>
+          <p>
+            수집한 정보를 제3자에게 판매하거나 제공하지 않습니다. 서비스 운영을
+            위해 Supabase(로그인·데이터 저장), Vercel(호스팅), Google(로그인)을
+            이용합니다.
+          </p>
+        </section>
+
+        <section className="legal-section">
+          <h2>5. 쿠키·분석·광고</h2>
+          <ul>
+            <li>
+              Google 애널리틱스(GA4)로 방문·이용 통계를 수집합니다.
+            </li>
+            <li>
+              Google AdSense 광고를 게재할 수 있으며, Google을 포함한 제3자
+              광고 사업자가 광고 쿠키를 사용할 수 있습니다.
+            </li>
+            <li>
+              맞춤 광고는 Google 광고 설정(adssettings.google.com)에서 끌 수
+              있습니다.
+            </li>
+          </ul>
+        </section>
+
+        <section className="legal-section">
+          <h2>6. 이용자의 권리</h2>
+          <p>
+            자신의 정보를 열람·정정·삭제하거나 처리 정지를 요청할 수 있습니다.{" "}
+            <a href="mailto:master@awardseen.com" className="legal-link">
+              master@awardseen.com
+            </a>
+            로 요청해 주세요.
+          </p>
+        </section>
+
+        <section className="legal-section">
+          <h2>7. 문의처</h2>
+          <p>
+            이메일:{" "}
+            <a href="mailto:master@awardseen.com" className="legal-link">
+              master@awardseen.com
+            </a>
+          </p>
+        </section>
+      </main>
+
+      <ScrollToTopButton />
+      <FloatingBackButton />
+    </>
+  );
+}

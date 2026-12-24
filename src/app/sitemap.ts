@@ -7,7 +7,7 @@ import { getAllMovieIds } from "@/lib/movies";
 /**
  * sitemap.xml — 검색엔진에 알리는 공개 페이지 목록.
  *
- * 정적 핵심 페이지(홈·본 영화·보고싶은 영화) + 데이터 기반 동적 페이지
+ * 정적 핵심 페이지(홈·본 영화·보고싶은 영화·소개·개인정보처리방침) + 데이터 기반 동적 페이지
  * (영화제 시리즈 24 · 영화제 회차 835 · 감독 1,631 · 영화 상세 2,248) = 약 4,741 URL.
  * `/admin`, `/login`, `/me` 등 개인/비공개 페이지는 넣지 않는다.
  */
@@ -34,6 +34,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 0.5,
+    },
+    {
+      url: `${BASE_URL}/about`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+    {
+      url: `${BASE_URL}/privacy`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.3,
     },
   ];
 
