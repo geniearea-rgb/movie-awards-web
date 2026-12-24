@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { FESTIVALS } from "@/data/festivals";
+import { ACTORS } from "@/lib/actors";
 import { DIRECTORS } from "@/lib/directors";
 import { FESTIVAL_SERIES } from "@/lib/festival-series";
 import { getAllMovieIds } from "@/lib/movies";
@@ -8,7 +9,7 @@ import { getAllMovieIds } from "@/lib/movies";
  * sitemap.xml — 검색엔진에 알리는 공개 페이지 목록.
  *
  * 정적 핵심 페이지(홈·본 영화·보고싶은 영화·소개·개인정보처리방침) + 데이터 기반 동적 페이지
- * (영화제 시리즈 24 · 영화제 회차 835 · 감독 1,631 · 영화 상세 2,248) = 약 4,741 URL.
+ * (영화제 시리즈 · 영화제 회차 · 감독 · 배우(출연 수상작 2편 이상) · 영화 상세).
  * `/admin`, `/login`, `/me` 등 개인/비공개 페이지는 넣지 않는다.
  */
 const BASE_URL = "https://www.awardseen.com";
@@ -71,6 +72,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
+  // 배우 페이지(`/actor/[name]`) — 경로 값이 배우 이름 그대로라 이름도 퍼센트 인코딩한다.
+  const actorPages: MetadataRoute.Sitemap = ACTORS.map((actor) => ({
+    url: `${BASE_URL}/actor/${encodeURIComponent(actor.name)}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.4,
+  }));
+
   // 영화 상세 페이지 1,837편 — 기존 movie.id 를 그대로 경로에 쓴다.
   const moviePages: MetadataRoute.Sitemap = getAllMovieIds().map((id) => ({
     url: `${BASE_URL}/movie/${encodeURIComponent(id)}`,
@@ -84,6 +93,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...seriesPages,
     ...festivalPages,
     ...directorPages,
+    ...actorPages,
     ...moviePages,
   ];
 }

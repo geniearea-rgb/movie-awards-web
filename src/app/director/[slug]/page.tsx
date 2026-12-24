@@ -18,6 +18,9 @@ import {
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
+const BASE_URL = "https://www.awardseen.com";
+const FALLBACK_OG_IMAGE = `${BASE_URL}/og-image.png`;
+
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
@@ -27,16 +30,38 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const director = getDirectorBySlug(slug);
-  if (!director) return { title: "AWARDSEEN" };
+  // 없는 감독은 page 에서 notFound() 로 404 를 내려보낸다.
+  // (loading 경계가 있으면 스켈레톤이 먼저 스트리밍돼 HTTP 200 + noindex 소프트 404 가 된다)
+  if (!director) return { title: "감독을 찾을 수 없어요 | AWARDSEEN", robots: { index: false, follow: false } };
   const span =
     director.years.length > 0
       ? `${director.years[director.years.length - 1]}~${director.years[0]} `
       : "";
+  const title = `${director.name} — 감독 수상 이력 | AWARDSEEN`;
+  const description = `${span}${director.name} 감독의 영화제 수상작 ${director.total}편을 연도별로 모아 보고 본 영화를 체크하세요.`;
+  const canonical = `${BASE_URL}/director/${encodeURIComponent(director.slug)}`;
+  const imageUrl = FALLBACK_OG_IMAGE;
+  const imageAlt = "AWARDSEEN — 세계 17대 영화제 수상작, 내가 몇 편 봤을까?";
+
   return {
-    title: `${director.name} 감독 · AWARDSEEN`,
-    description: `${span}${director.name} 감독의 수상작 ${director.total}편을 연도별로 모아 보고 본 영화를 체크하세요.`,
-    alternates: {
-      canonical: `/director/${encodeURIComponent(director.slug)}`,
+    title,
+    description,
+    alternates: { canonical },
+    robots: { index: true, follow: true },
+    openGraph: {
+      type: "website",
+      locale: "ko_KR",
+      siteName: "AWARDSEEN",
+      title,
+      description,
+      url: canonical,
+      images: [{ url: imageUrl, alt: imageAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [imageUrl],
     },
   };
 }
