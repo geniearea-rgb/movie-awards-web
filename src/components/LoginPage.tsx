@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { startOAuthLogin } from "@/lib/auth-client";
+import { providerLabel, startOAuthLogin, type OAuthProvider } from "@/lib/auth-client";
 import { SUPABASE_CONFIG_HELP } from "@/lib/supabase/config";
-import { ArrowLeftIcon, GoldTrophyIcon, GoogleIcon } from "./icons";
+import { ArrowLeftIcon, GoldTrophyIcon, GoogleIcon, KakaoIcon } from "./icons";
 import TopNav from "./TopNav";
 
 type Notice = { kind: "config" } | { kind: "error"; text: string } | null;
@@ -16,12 +16,14 @@ export default function LoginPage({
   useCustomGoogleOAuth?: boolean;
 }) {
   const router = useRouter();
-  const [busy, setBusy] = useState(false);
+  // 지금 로그인 창으로 이동 중인 제공자 (null 이면 아무 버튼도 누르지 않은 상태)
+  const [busyProvider, setBusyProvider] = useState<OAuthProvider | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
+  const busy = busyProvider !== null;
 
   // OAuth 페이지에서 뒤로 돌아왔을 때 버튼이 잠긴 채 남지 않도록
   useEffect(() => {
-    const onPageShow = () => setBusy(false);
+    const onPageShow = () => setBusyProvider(null);
     window.addEventListener("pageshow", onPageShow);
     return () => window.removeEventListener("pageshow", onPageShow);
   }, []);
@@ -34,35 +36,43 @@ export default function LoginPage({
     }
   }
 
-  async function handleGoogleLogin() {
-    if (busy) return;
+  async function handleProviderLogin(provider: OAuthProvider) {
+    if (busyProvider) return;
     setNotice(null);
-    setBusy(true);
+    setBusyProvider(provider);
 
-    if (useCustomGoogleOAuth) {
+    if (provider === "google" && useCustomGoogleOAuth) {
       // 자체 Google OAuth: Google 동의 화면에 www.awardseen.com 이 표시된다.
       // /api/auth/google → Google 로그인 → /api/auth/google/callback → / (메인) 흐름.
       window.location.assign("/api/auth/google");
       return;
     }
 
-    // 환경변수가 아직 없으면 기존 Supabase OAuth로 폴백.
-    const result = await startOAuthLogin("google");
+    // Supabase OAuth(Google은 환경변수가 없을 때 폴백, Kakao는 항상 이 경로).
+    // 성공 후 /auth/callback → / (메인) 흐름.
+    const result = await startOAuthLogin(provider);
     if (result.ok) {
-      // 브라우저가 Google 로그인 화면으로 이동한다. 성공 후 /auth/callback → / (메인) 흐름.
+      // 브라우저가 해당 로그인 화면으로 이동한다.
       return;
     }
 
-    setBusy(false);
+    setBusyProvider(null);
     if (result.reason === "not_configured") {
       setNotice({ kind: "config" });
     } else {
       setNotice({
         kind: "error",
-        text: `로그인 창을 열지 못했어요. Supabase Authentication에서 Google 로그인이 켜져 있는지 확인해 주세요. (${result.message})`,
+        text: `로그인 창을 열지 못했어요. Supabase Authentication에서 ${providerLabel(provider)} 로그인이 켜져 있는지 확인해 주세요. (${result.message})`,
       });
     }
   }
+
+  const progressText =
+    busyProvider === "kakao"
+      ? "카카오 로그인 창으로 이동하는 중..."
+      : busyProvider === "google"
+        ? "Google 로그인 창으로 이동하는 중..."
+        : "";
 
   return (
     <>
@@ -103,19 +113,31 @@ export default function LoginPage({
             타인의 평가에 휘둘리지 않는, 나만의 영화 기록.
           </h1>
 
-          <button
-            type="button"
-            className="google-btn"
-            onClick={handleGoogleLogin}
-            disabled={busy}
-          >
-            <GoogleIcon />
-            <span>Google 로그인</span>
-          </button>
+          <div className="login-buttons">
+            <button
+              type="button"
+              className="google-btn"
+              onClick={() => handleProviderLogin("google")}
+              disabled={busy}
+            >
+              <GoogleIcon />
+              <span>Google 로그인</span>
+            </button>
 
-          {busy && (
+            <button
+              type="button"
+              className="kakao-btn"
+              onClick={() => handleProviderLogin("kakao")}
+              disabled={busy}
+            >
+              <KakaoIcon />
+              <span>카카오 로그인</span>
+            </button>
+          </div>
+
+          {busyProvider && (
             <p className="login-progress" role="status">
-              Google 로그인 창으로 이동하는 중...
+              {progressText}
             </p>
           )}
 

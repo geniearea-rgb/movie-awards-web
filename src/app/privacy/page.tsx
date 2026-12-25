@@ -19,13 +19,17 @@ export default function PrivacyPage() {
 
       <main className="wrap legal-wrap">
         <h1 className="legal-title">개인정보처리방침</h1>
-        <p className="legal-updated">시행일 2026-12-24</p>
+        <p className="legal-updated">시행일 2026-12-25</p>
 
         <section className="legal-section">
           <h2>1. 수집하는 정보</h2>
           <ul>
             <li>
               Google 로그인 시: 이메일 주소, 이름(닉네임), 프로필 사진
+            </li>
+            <li>
+              Kakao 로그인 시: 닉네임, 프로필 사진, 선택적 이메일(카카오 계정에
+              연결된 경우)
             </li>
             <li>
               서비스 이용 과정에서: 본 영화, 별점, 한줄평, 보고싶은 영화 목록
@@ -49,7 +53,8 @@ export default function PrivacyPage() {
         <section className="legal-section">
           <h2>3. 보관 및 파기</h2>
           <p>
-            수집한 정보는 Supabase에 저장되며, Google 계정으로 본인을 구분합니다.
+            수집한 정보는 Supabase에 저장되며, Google·Kakao 계정으로 본인을
+            구분합니다.
             삭제를 요청하면 지체 없이 파기합니다. 요청처:{" "}
             <a href="mailto:master@awardseen.com" className="legal-link">
               master@awardseen.com
@@ -61,7 +66,7 @@ export default function PrivacyPage() {
           <h2>4. 제3자 제공 및 처리 위탁</h2>
           <p>
             수집한 정보를 제3자에게 판매하거나 제공하지 않습니다. 서비스 운영을
-            위해 Supabase(로그인·데이터 저장), Vercel(호스팅), Google(로그인)을
+            위해 Supabase(로그인·데이터 저장), Vercel(호스팅), Google·Kakao(로그인)를
             이용합니다.
           </p>
         </section>

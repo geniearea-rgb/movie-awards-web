@@ -43,10 +43,10 @@ export async function getWatchedMovieIds(
   }
 }
 
-/** 상단 프로필에 보여 줄 Google 프로필 사진 주소. 없으면 null. */
+/** 상단 프로필에 보여 줄 프로필 사진 주소(Google·Kakao). 없으면 null. */
 export function getUserAvatarUrl(user: User): string | null {
   const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
-  const candidates = [meta.avatar_url, meta.picture];
+  const candidates = [meta.avatar_url, meta.picture, meta.profile_image_url];
   for (const candidate of candidates) {
     if (typeof candidate === "string" && candidate.trim().length > 0) {
       return candidate.trim();
@@ -55,7 +55,7 @@ export function getUserAvatarUrl(user: User): string | null {
   return null;
 }
 
-/** 화면에 보여 줄 이름(Google 이름 / 이메일 앞부분). */
+/** 화면에 보여 줄 이름(Google·Kakao 닉네임 / 이메일 앞부분). 이메일이 없는 Kakao 계정도 닉네임으로 표시된다. */
 export function getUserDisplayName(user: User): string {
   const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
   const candidates = [

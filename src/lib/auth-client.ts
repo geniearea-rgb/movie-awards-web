@@ -5,8 +5,8 @@ import {
 } from "./supabase/config";
 import { getSupabaseBrowserClient } from "./supabase/client";
 
-/** 로그인은 Google만 지원한다. */
-export type OAuthProvider = "google";
+/** 로그인은 Google과 Kakao를 지원한다. */
+export type OAuthProvider = "google" | "kakao";
 
 export type StartLoginResult =
   | { ok: true }
@@ -40,7 +40,7 @@ export function clearPendingMovie(): void {
   document.cookie = `${PENDING_MOVIE_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`;
 }
 
-/** Google OAuth 로그인 시작. 성공하면 브라우저가 Google 로그인 화면으로 이동한다. */
+/** OAuth 로그인 시작(Google·Kakao 모두 Supabase OAuth). 성공하면 브라우저가 해당 로그인 화면으로 이동한다. */
 export async function startOAuthLogin(
   provider: OAuthProvider = "google"
 ): Promise<StartLoginResult> {
@@ -72,5 +72,5 @@ export async function startOAuthLogin(
 }
 
 export function providerLabel(provider: OAuthProvider): string {
-  return provider === "google" ? "Google" : provider;
+  return provider === "google" ? "Google" : "Kakao";
 }

@@ -283,6 +283,18 @@ export function VolumeOnIcon({ className }: IconProps) {
   );
 }
 
+/** 카카오톡 말풍선 심볼 — 카카오 로그인 버튼용 (노란 배경 위 검은 심볼) */
+export function KakaoIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M12 3C6.477 3 2 6.591 2 11.017c0 2.842 1.89 5.343 4.727 6.765-.219.98-.786 3.036-.95 3.572-.204.67.236.662.49.48.198-.143 3.117-2.113 4.24-2.87.48.07.973.106 1.493.106 5.523 0 10-3.591 10-8.053C22 6.59 17.523 3 12 3z"
+      />
+    </svg>
+  );
+}
+
 export function GoogleIcon() {
   return (
     <svg viewBox="0 0 48 48" aria-hidden="true">

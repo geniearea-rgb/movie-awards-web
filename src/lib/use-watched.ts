@@ -154,7 +154,7 @@ export function useWatched(initialWatched: string[], isLoggedIn: boolean) {
 
   async function toggleWatched(movieId: string) {
     if (!isLoggedIn) {
-      // 방금 누른 영화를 기억해 두고 로그인 페이지로 이동 → Google 로그인 → /auth/callback에서 자동 저장
+      // 방금 누른 영화를 기억해 두고 로그인 페이지로 이동 → Google·Kakao 로그인 → /auth/callback에서 자동 저장
       rememberPendingMovie(movieId);
       router.push("/login");
       return;

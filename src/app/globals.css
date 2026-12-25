@@ -3284,19 +3284,25 @@ button {
   overflow-wrap: break-word;
   text-wrap: balance;
 }
-.google-btn {
+.login-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 40px;
+}
+.google-btn,
+.kakao-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
   min-width: 340px;
   min-height: 58px;
-  margin-top: 40px;
   padding: 0 30px;
   border: 0;
   border-radius: 999px;
-  background: #ffffff;
-  color: #111214;
   font-family: inherit;
   font-size: 17px;
   font-weight: 700;
@@ -3304,17 +3310,31 @@ button {
   cursor: pointer;
   transition: transform 120ms ease-out, background-color 150ms ease-out;
 }
+.google-btn {
+  background: #ffffff;
+  color: #111214;
+}
 .google-btn:hover {
   background: #f1f1f1;
 }
-.google-btn:active {
+.kakao-btn {
+  background: #fee500;
+  color: rgba(0, 0, 0, 0.85);
+}
+.kakao-btn:hover {
+  background: #f6dc00;
+}
+.google-btn:active,
+.kakao-btn:active {
   transform: scale(0.98);
 }
-.google-btn:disabled {
+.google-btn:disabled,
+.kakao-btn:disabled {
   opacity: 0.65;
   cursor: default;
 }
-.google-btn svg {
+.google-btn svg,
+.kakao-btn svg {
   width: 22px;
   height: 22px;
   flex-shrink: 0;
@@ -3368,12 +3388,16 @@ button {
     margin-top: 24px;
     font-size: 16px;
   }
-  .google-btn {
+  .login-buttons {
+    margin-top: 32px;
+    gap: 10px;
+  }
+  .google-btn,
+  .kakao-btn {
     min-width: 0;
     width: 100%;
     max-width: 340px;
     min-height: 54px;
-    margin-top: 32px;
     font-size: 16px;
   }
 }

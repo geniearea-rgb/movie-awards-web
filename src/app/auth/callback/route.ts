@@ -11,7 +11,7 @@ import {
 export const dynamic = "force-dynamic";
 
 /**
- * Google 로그인 인증이 끝나 돌아오는 콜백.
+ * Supabase OAuth(Google·Kakao) 로그인 인증이 끝나 돌아오는 콜백.
  * 1) code → 세션 교환
  * 2) 로그인 전에 눌렀던 영화(ma_pending_movie 쿠키)가 있으면 watched_movies에 자동 저장
  * 3) / (메인 페이지) 로 이동 — 상단 프로필/관람달성률 위젯을 누르면 /me 내 기록으로 이동
