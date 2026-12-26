@@ -10,7 +10,7 @@ import {
  * 영화제 "시리즈"(연도별 회차를 묶은 하나의 영화제) 도우미.
  *
  * `src/data/festivals.ts` 의 FESTIVALS 는 회차 단위(예: "bluedragon-26", "bluedragon-25")라서
- * 홈 상단의 27개 영화제 스트립과 영화제별 연도 페이지(`/award/[series]`)에서는
+ * 홈 상단의 30개 영화제 스트립과 영화제별 연도 페이지(`/award/[series]`)에서는
  * 같은 trophy 키를 쓰는 회차들을 하나의 시리즈로 묶어 보여 준다.
  * 기존 영화·영화제 ID 는 그대로 두고 읽기만 한다.
  */
@@ -22,7 +22,7 @@ export type FestivalSeriesMeta = {
   trophy: TrophyKey;
   /** 상세 페이지 제목·접근성 라벨에 쓰는 이름 */
   name: string;
-  /** 홈 27개 한 줄 스트립에 쓰는 짧은 이름 */
+  /** 홈 30개 한 줄 스트립에 쓰는 짧은 이름 */
   shortLabel: string;
   /** 영화제 회차(`/festival/[id]`)·시리즈(`/award/[series]`) 페이지 상단 한 줄 소개 */
   description: string;
@@ -219,6 +219,27 @@ export const FESTIVAL_SERIES_META: FestivalSeriesMeta[] = [
     shortLabel: "애니상",
     description: "미국 애니메이션 협회(ASIFA-Hollywood)가 주최하는 애니메이션 시상식, 통칭 애니 어워드",
   },
+  {
+    slug: "goldenhorse",
+    trophy: "goldenhorse",
+    name: "금마장 시상식",
+    shortLabel: "금마장",
+    description: "대만에서 열리는 중화권 최고 권위의 영화상, 작품상·감독상·남녀주연상 등 주요 수상작",
+  },
+  {
+    slug: "jpacademy",
+    trophy: "jpacademy",
+    name: "일본아카데미상",
+    shortLabel: "일본아카데미",
+    description: "일본 영화 아카데미가 수여하는 일본 대표 영화상, 최우수 작품상·감독상·남녀주연상 등",
+  },
+  {
+    slug: "cesar",
+    trophy: "cesar",
+    name: "세자르상",
+    shortLabel: "세자르",
+    description: "프랑스 영화예술아카데미가 수여하는 프랑스 대표 영화상, 작품상·감독상·남녀주연상 등",
+  },
 ];
 
 export type FestivalSeries = FestivalSeriesMeta & {
@@ -269,7 +290,7 @@ const SERIES_BY_TROPHY = new Map(
   ALL_SERIES.map((series) => [series.trophy, series] as const)
 );
 
-/** 홈 스트립용 — 27개 영화제 시리즈 (고정 순서) */
+/** 홈 스트립용 — 30개 영화제 시리즈 (고정 순서) */
 export const FESTIVAL_SERIES: FestivalSeries[] = ALL_SERIES;
 
 /** 슬러그로 시리즈 찾기 (`/award/[series]`) */

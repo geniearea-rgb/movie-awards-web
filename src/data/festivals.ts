@@ -1,4 +1,4 @@
-// 영화제별 수상작 데이터 (1990~2026, 27개 영화제)
+// 영화제별 수상작 데이터 (1990~2026, 30개 영화제)
 // - 영화·영화제 ID는 변경 금지(Supabase watched_movies 호환). 기존 ID는 그대로 두고 새 수상작만 덧붙였다.
 // - 2025~2026: 원본 mini-apps/movie-awards/data.js (수기 정리 데이터)
 // - 2000~2024: 위키백과(한국어·영어) 수상자 목록과 위키데이터(감독·개봉연도)를 대조해 생성한 실제 수상 기록.
@@ -20,6 +20,11 @@
 //     · BIAF: 2015년 제17회부터 장편 경쟁(대상·심사위원상·우수상·관객상·심사위원 특별언급). 17~24회는 한국어 위키백과 회차 문서, 25~28회는 BIAF 공식 수상 발표·보도.
 //     · 애니상: 장편애니메이션상(1992~)·독립장편상(2015~)·감독상(1996~)·각본상(1996~). 위키백과 부문별 수상자 목록(1990~2026) + 회차 문서 날짜(1992~2001년 11월, 2003년 이후 이듬해 초).
 //     · 데이터 출처: 영문·한국어·프랑스어 위키백과와 Wikidata. 크레딧·포스터는 위키데이터·위키백과 문서 이미지(비-TMDB).
+//   · 국제 주요 영화상 3종(2026-12-27 추가): 금마장(타이베이 금마장 시상식, goldenhorse, 27~63회=1990~2026)·일본아카데미상(jpacademy, 13~49회=1990~2026)·세자르상(cesar, 15~51회=1990~2026)
+//     · 금마장: 최우수작품상·감독상·남우주연상·여우주연상 (제46회 2009 남우주연상 장가휘·황보 공동, 제53회 2016 여우주연상 저우둥위·마쓰춘 공동)
+//     · 일본아카데미상: 최우수작품상·최우수감독상·최우수남우주연상·최우수여우주연상·최우수애니메이션작품상(제30회 2007~ · 한 사람이 여러 작품으로 받은 회차는 해당 작품 모두에 기재)
+//     · 세자르상: 작품상·감독상·남우주연상·여우주연상·외국어영화상·애니메이션상(제36회 2011~ · 제22회 1997 감독상 공동)
+//     · 데이터 출처: 영문·일본어·중국어 위키백과 회차별 수상자 목록과 인포박스, 크레딧·포스터는 위키데이터·위키백과 문서 이미지(비-TMDB).
 // - 1990~1999: 위키백과(한국어·영어) 수상자 목록 기반 추가. 청룡은 1990~99년 12월 개최, 대종상은 1998년 IMF로 미개최(제36회는 1999.4), 부산은 1996년 창설(제1회)부터, 부일영화상은 휴지기(1974~2007)로 없음.
 //   · 아카데미·골든글로브·BAFTA에는 장편애니메이션상 수상작을 추가했다(아카데미 2001~, 골든글로브·BAFTA 2006~ / 이미 수상 목록에 있는 작품은 awards에 항목만 덧붙임).
 // - 포스터: public/posters/ 로컬 JPEG. 2025~2026 주요 작품은 가로 400px, 그 외 200~320px JPEG.
@@ -62,7 +67,10 @@ export type TrophyKey =
   | "nbr"
   | "annecy"
   | "biaf"
-  | "annie";
+  | "annie"
+  | "goldenhorse"
+  | "jpacademy"
+  | "cesar";
 
 export type Festival = {
   id: string;
@@ -113,6 +121,9 @@ export const TROPHY_IMAGES: Record<
   annecy: { src: "/trophies/annecy.png", alt: "안시 크리스탈 트로피" },
   biaf: { src: "/trophies/biaf.png", alt: "부천국제애니메이션페스티벌 트로피" },
   annie: { src: "/trophies/annie.png", alt: "애니상 트로피" },
+  goldenhorse: { src: "/trophies/goldenhorse.png", alt: "금마장 트로피" },
+  jpacademy: { src: "/trophies/jpacademy.png", alt: "일본아카데미상 트로피" },
+  cesar: { src: "/trophies/cesar.png", alt: "세자르 트로피" },
 };
 
 export const FESTIVALS: Festival[] = [
@@ -36033,6 +36044,3874 @@ export const FESTIVALS: Festival[] = [
         "meta": "위고 비앵브뉘 감독 · 2025",
         "awards": "독립장편상",
         "poster": "posters/arco_2025.jpg"
+      }
+    ]
+  },
+  // ---- 2026-12-27 추가: 국제 주요 영화상 3종(금마장 · 일본아카데미상 · 세자르상) ----
+  {
+    "id": "goldenhorse-90",
+    "title": "90 금마장 시상식",
+    "subtitle": "제27회 금마장 시상식 · 1990.12",
+    "shortTitle": "27회 금마장",
+    "date": "1990.12",
+    "year": 1990,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "red_dust_1990",
+        "title": "붉은사랑",
+        "meta": "Yim Ho 감독 · 1990",
+        "poster": "posters/red_dust_1990.jpg",
+        "awards": "최우수작품상 · 감독상 · 여우주연상(임청하)"
+      },
+      {
+        "id": "farewell_china_1990",
+        "title": "Farewell China",
+        "meta": "클라라 로 감독 · 1990",
+        "poster": "posters/farewell_china_1990.jpg",
+        "awards": "남우주연상(양가휘)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-91",
+    "title": "91 금마장 시상식",
+    "subtitle": "제28회 금마장 시상식 · 1991.12",
+    "shortTitle": "28회 금마장",
+    "date": "1991.12",
+    "year": 1991,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "a_brighter_summer_day_1991",
+        "title": "고령가 소년 살인 사건",
+        "meta": "에드워드 양 감독 · 1991",
+        "poster": "posters/a_brighter_summer_day_1991.jpg",
+        "awards": "최우수작품상"
+      },
+      {
+        "id": "days_of_being_wild_1990",
+        "title": "아비정전",
+        "meta": "왕가위 감독 · 1990",
+        "poster": "posters/days_of_being_wild_1990.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "pushing_hands_1991",
+        "title": "쿵후 선생",
+        "meta": "리안 감독 · 1991",
+        "poster": "posters/pushing_hands_1991.jpg",
+        "awards": "남우주연상(랑슝)"
+      },
+      {
+        "id": "center_stage_1992",
+        "title": "롼링위",
+        "meta": "관금붕 감독 · 1992",
+        "poster": "posters/center_stage_1992.jpg",
+        "awards": "여우주연상(장만옥)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-92",
+    "title": "92 금마장 시상식",
+    "subtitle": "제29회 금마장 시상식 · 1992.12",
+    "shortTitle": "29회 금마장",
+    "date": "1992.12",
+    "year": 1992,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "hill_of_no_return_1992",
+        "title": "Hill of No Return",
+        "meta": "왕퉁 감독 · 1992",
+        "poster": "posters/hill_of_no_return_1992.jpg",
+        "awards": "최우수작품상 · 감독상"
+      },
+      {
+        "id": "supercop_1992",
+        "title": "폴리스 스토리 3/초급경찰",
+        "meta": "당계례 감독 · 1992",
+        "poster": "posters/supercop_1992.jpg",
+        "awards": "남우주연상(성룡)"
+      },
+      {
+        "id": "to_live_1992",
+        "title": "To Live",
+        "meta": "Evans Chan 감독 · 1992",
+        "poster": "",
+        "awards": "여우주연상(Lindzay Chan)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-93",
+    "title": "93 금마장 시상식",
+    "subtitle": "제30회 금마장 시상식 · 1993.12",
+    "shortTitle": "30회 금마장",
+    "date": "1993.12",
+    "year": 1993,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "the_wedding_banquet_1993",
+        "title": "결혼 피로연",
+        "meta": "리안 감독 · 1993",
+        "poster": "posters/the_wedding_banquet_1993.jpg",
+        "awards": "최우수작품상 · 감독상"
+      },
+      {
+        "id": "crime_story_1993",
+        "title": "중안조",
+        "meta": "황지강 · 성룡 · 1993",
+        "poster": "posters/crime_story_1993.jpg",
+        "awards": "남우주연상(성룡)"
+      },
+      {
+        "id": "remains_of_a_woman_1993",
+        "title": "Remains of a Woman",
+        "meta": "곽요량 감독 · 1993",
+        "poster": "",
+        "awards": "여우주연상(오가려)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-94",
+    "title": "94 금마장 시상식",
+    "subtitle": "제31회 금마장 시상식 · 1994.12",
+    "shortTitle": "31회 금마장",
+    "date": "1994.12",
+    "year": 1994,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "vive_l_amour_1994",
+        "title": "애정만세",
+        "meta": "차이밍량 감독 · 1994",
+        "poster": "posters/vive_l_amour_1994.jpg",
+        "awards": "최우수작품상 · 감독상"
+      },
+      {
+        "id": "chungking_express_1994",
+        "title": "중경삼림",
+        "meta": "왕가위 감독 · 1994",
+        "poster": "posters/chungking_express_1994.jpg",
+        "awards": "남우주연상(양조위)"
+      },
+      {
+        "id": "red_rose_white_rose_1994",
+        "title": "레드 로즈 화이트 로즈",
+        "meta": "관금붕 감독 · 1994",
+        "poster": "posters/red_rose_white_rose_1994.jpg",
+        "awards": "여우주연상(진충)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-95",
+    "title": "95 금마장 시상식",
+    "subtitle": "제32회 금마장 시상식 · 1995.12",
+    "shortTitle": "32회 금마장",
+    "date": "1995.12",
+    "year": 1995,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "summer_snow_1995",
+        "title": "여인사십",
+        "meta": "허안화 감독 · 1995",
+        "poster": "posters/summer_snow_1995.jpg",
+        "awards": "최우수작품상 · 여우주연상(샤오팡팡)"
+      },
+      {
+        "id": "good_men_good_women_1995",
+        "title": "호남호녀",
+        "meta": "허우샤오셴 감독 · 1995",
+        "poster": "posters/good_men_good_women_1995.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "super_citizen_ko_1995",
+        "title": "슈퍼 국민 코",
+        "meta": "Wan Jen 감독 · 1995",
+        "poster": "posters/super_citizen_ko_1995.jpg",
+        "awards": "남우주연상(Lin Yang)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-96",
+    "title": "96 금마장 시상식",
+    "subtitle": "제33회 금마장 시상식 · 1996.12",
+    "shortTitle": "33회 금마장",
+    "date": "1996.12",
+    "year": 1996,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "in_the_heat_of_the_sun_1994",
+        "title": "햇빛 쏟아지던 날들",
+        "meta": "장원 감독 · 1994",
+        "poster": "posters/in_the_heat_of_the_sun_1994.jpg",
+        "awards": "최우수작품상 · 감독상 · 남우주연상(샤위)"
+      },
+      {
+        "id": "hu_du_men_1996",
+        "title": "Hu-Du-Men",
+        "meta": "Shu Kei 감독 · 1996",
+        "poster": "posters/hu_du_men_1996.jpg",
+        "awards": "여우주연상(샤오팡팡)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-97",
+    "title": "97 금마장 시상식",
+    "subtitle": "제34회 금마장 시상식 · 1997.12",
+    "shortTitle": "34회 금마장",
+    "date": "1997.12",
+    "year": 1997,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "comrades_almost_a_love_story_1996",
+        "title": "첨밀밀",
+        "meta": "천커신 감독 · 1996",
+        "poster": "posters/comrades_almost_a_love_story_1996.jpg",
+        "awards": "최우수작품상 · 여우주연상(장만옥)"
+      },
+      {
+        "id": "made_in_hong_kong_1997",
+        "title": "메이드 인 홍콩",
+        "meta": "찬궈 감독 · 1997",
+        "poster": "posters/made_in_hong_kong_1997.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "the_mad_phoenix_1997",
+        "title": "The Mad Phoenix",
+        "meta": "고지삼 감독 · 1997",
+        "poster": "posters/the_mad_phoenix_1997.jpg",
+        "awards": "남우주연상(사군호)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-98",
+    "title": "98 금마장 시상식",
+    "subtitle": "제35회 금마장 시상식 · 1998.12",
+    "shortTitle": "35회 금마장",
+    "date": "1998.12",
+    "year": 1998,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "xiu_xiu_the_sent_down_girl_1998",
+        "title": "슈슈",
+        "meta": "진충 감독 · 1998",
+        "poster": "posters/xiu_xiu_the_sent_down_girl_1998.jpg",
+        "awards": "최우수작품상 · 감독상 · 남우주연상(Lobsang Chompel) · 여우주연상(리샤오루)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-99",
+    "title": "99 금마장 시상식",
+    "subtitle": "제36회 금마장 시상식 · 1999.12",
+    "shortTitle": "36회 금마장",
+    "date": "1999.12",
+    "year": 1999,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "ordinary_heroes_1999",
+        "title": "Ordinary Heroes",
+        "meta": "허안화 감독 · 1999",
+        "poster": "posters/ordinary_heroes_1999.jpg",
+        "awards": "최우수작품상 · 감독상 · 여우주연상(이려진)"
+      },
+      {
+        "id": "generation_pendragon_1999",
+        "title": "Generation Pendragon",
+        "meta": "커쥔슝 · 우마 · 1999",
+        "poster": "",
+        "awards": "남우주연상(커쥔슝)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-00",
+    "title": "00 금마장 시상식",
+    "subtitle": "제37회 금마장 시상식 · 2000.12",
+    "shortTitle": "37회 금마장",
+    "date": "2000.12",
+    "year": 2000,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "crouching_tiger_hidden_dragon_2000",
+        "title": "와호장룡",
+        "meta": "리안 감독 · 2000",
+        "poster": "posters/crouching_tiger_hidden_dragon_2000.jpg",
+        "awards": "최우수작품상"
+      },
+      {
+        "id": "the_mission_1999",
+        "title": "미션",
+        "meta": "두기봉 감독 · 1999",
+        "poster": "posters/the_mission_1999.jpg",
+        "awards": "감독상 · 남우주연상(우전위)"
+      },
+      {
+        "id": "in_the_mood_for_love_2000",
+        "title": "화양연화",
+        "meta": "왕가위 감독 · 2000",
+        "poster": "posters/in_the_mood_for_love_2000.jpg",
+        "awards": "여우주연상(장만옥)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-01",
+    "title": "01 금마장 시상식",
+    "subtitle": "제38회 금마장 시상식 · 2001.12",
+    "shortTitle": "38회 금마장",
+    "date": "2001.12",
+    "year": 2001,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "durian_durian_2000",
+        "title": "두리안 두리안",
+        "meta": "찬궈 감독 · 2000",
+        "poster": "posters/durian_durian_2000.jpg",
+        "awards": "최우수작품상 · 여우주연상(친하이루)"
+      },
+      {
+        "id": "lan_yu_2001",
+        "title": "란유",
+        "meta": "관금붕 감독 · 2001",
+        "poster": "posters/lan_yu_2001.jpg",
+        "awards": "감독상 · 남우주연상(류예)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-02",
+    "title": "02 금마장 시상식",
+    "subtitle": "제39회 금마장 시상식 · 2002.11",
+    "shortTitle": "39회 금마장",
+    "date": "2002.11",
+    "year": 2002,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "the_best_of_times_2002",
+        "title": "The Best of Times",
+        "meta": "Chang Tso-chi 감독 · 2002",
+        "poster": "posters/the_best_of_times_2002.jpg",
+        "awards": "최우수작품상"
+      },
+      {
+        "id": "hollywood_hong_kong_2001",
+        "title": "할리우드 홍콩",
+        "meta": "찬궈 감독 · 2001",
+        "poster": "posters/hollywood_hong_kong_2001.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "three_2002",
+        "title": "쓰리",
+        "meta": "김지운 · 천커신 · Nonzee Nimibutr · 2002",
+        "poster": "posters/three_2002.jpg",
+        "awards": "남우주연상(여명)"
+      },
+      {
+        "id": "the_eye_2002",
+        "title": "디 아이",
+        "meta": "Danny Pang Phat · Oxide Pang Chun · 2002",
+        "poster": "posters/the_eye_2002.jpg",
+        "awards": "여우주연상(리신지에)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-03",
+    "title": "03 금마장 시상식",
+    "subtitle": "제40회 금마장 시상식 · 2003.12",
+    "shortTitle": "40회 금마장",
+    "date": "2003.12",
+    "year": 2003,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "infernal_affairs_2002",
+        "title": "무간도",
+        "meta": "유위강 · 맥조휘 · 2002",
+        "poster": "posters/infernal_affairs_2002.jpg",
+        "awards": "최우수작품상 · 감독상 · 남우주연상(양조위)"
+      },
+      {
+        "id": "golden_chicken_2002",
+        "title": "Golden Chicken",
+        "meta": "Samson Chiu 감독 · 2002",
+        "poster": "posters/golden_chicken_2002.jpg",
+        "awards": "여우주연상(오군여)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-04",
+    "title": "04 금마장 시상식",
+    "subtitle": "제41회 금마장 시상식 · 2004.12",
+    "shortTitle": "41회 금마장",
+    "date": "2004.12",
+    "year": 2004,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "mountain_patrol_kekexili_2004",
+        "title": "마운틴 패트롤",
+        "meta": "루추안 감독 · 2004",
+        "poster": "posters/mountain_patrol_kekexili_2004.jpg",
+        "awards": "최우수작품상"
+      },
+      {
+        "id": "breaking_news_2004",
+        "title": "대사건",
+        "meta": "두기봉 감독 · 2004",
+        "poster": "posters/breaking_news_2004.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "infernal_affairs_iii_2003",
+        "title": "무간도 III: 종극무간",
+        "meta": "유위강 · 맥조휘 · 2003",
+        "poster": "posters/infernal_affairs_iii_2003.jpg",
+        "awards": "남우주연상(유덕화)"
+      },
+      {
+        "id": "the_moon_also_rises_2005",
+        "title": "The Moon Also Rises",
+        "meta": "Lin Cheng-Sheng 감독 · 2005",
+        "poster": "",
+        "awards": "여우주연상(양구이메이)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-05",
+    "title": "05 금마장 시상식",
+    "subtitle": "제42회 금마장 시상식 · 2005.11",
+    "shortTitle": "42회 금마장",
+    "date": "2005.11",
+    "year": 2005,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "kung_fu_hustle_2004",
+        "title": "쿵푸 허슬",
+        "meta": "주성치 감독 · 2004",
+        "poster": "posters/kung_fu_hustle_2004.jpg",
+        "awards": "최우수작품상 · 감독상"
+      },
+      {
+        "id": "divergence_2005",
+        "title": "Divergence",
+        "meta": "Benny Chan 감독 · 2005",
+        "poster": "posters/divergence_2005.jpg",
+        "awards": "남우주연상(곽부성)"
+      },
+      {
+        "id": "three_times_2005",
+        "title": "쓰리 타임즈",
+        "meta": "허우샤오셴 감독 · 2005",
+        "poster": "posters/three_times_2005.jpg",
+        "awards": "여우주연상(서기)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-06",
+    "title": "06 금마장 시상식",
+    "subtitle": "제43회 금마장 시상식 · 2006.11",
+    "shortTitle": "43회 금마장",
+    "date": "2006.11",
+    "year": 2006,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "after_this_our_exile_2006",
+        "title": "아버지와 아들",
+        "meta": "Patrick Tam 감독 · 2006",
+        "poster": "posters/after_this_our_exile_2006.jpg",
+        "awards": "최우수작품상 · 남우주연상(곽부성)"
+      },
+      {
+        "id": "perhaps_love_2005",
+        "title": "퍼햅스 러브",
+        "meta": "천커신 감독 · 2005",
+        "poster": "posters/perhaps_love_2005.jpg",
+        "awards": "감독상 · 여우주연상(저우쉰)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-07",
+    "title": "07 금마장 시상식",
+    "subtitle": "제44회 금마장 시상식 · 2007.12",
+    "shortTitle": "44회 금마장",
+    "date": "2007.12",
+    "year": 2007,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "lust_caution_2007",
+        "title": "색, 계",
+        "meta": "리안 감독 · 2007",
+        "poster": "posters/lust_caution_2007.jpg",
+        "awards": "최우수작품상 · 감독상 · 남우주연상(양조위)"
+      },
+      {
+        "id": "the_home_song_stories_2007",
+        "title": "홈 송 스토리",
+        "meta": "Tony Ayres 감독 · 2007",
+        "poster": "posters/the_home_song_stories_2007.jpg",
+        "awards": "여우주연상(진충)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-08",
+    "title": "08 금마장 시상식",
+    "subtitle": "제45회 금마장 시상식 · 2008.12",
+    "shortTitle": "45회 금마장",
+    "date": "2008.12",
+    "year": 2008,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "the_warlords_2007",
+        "title": "명장",
+        "meta": "천커신 감독 · 2007",
+        "poster": "posters/the_warlords_2007.jpg",
+        "awards": "최우수작품상 · 감독상"
+      },
+      {
+        "id": "assembly_2007",
+        "title": "집결호",
+        "meta": "펑샤오강 감독 · 2007",
+        "poster": "posters/assembly_2007.jpg",
+        "awards": "남우주연상(장한위)"
+      },
+      {
+        "id": "true_women_for_sale_2008",
+        "title": "True Women for Sale",
+        "meta": "구예도 감독 · 2008",
+        "poster": "posters/true_women_for_sale_2008.jpg",
+        "awards": "여우주연상(류메이쥔)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-09",
+    "title": "09 금마장 시상식",
+    "subtitle": "제46회 금마장 시상식 · 2009.11",
+    "shortTitle": "46회 금마장",
+    "date": "2009.11",
+    "year": 2009,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "cannot_live_without_you_2009",
+        "title": "너 없인 살 수 없어",
+        "meta": "대립인 감독 · 2009",
+        "poster": "posters/cannot_live_without_you_2009.jpg",
+        "awards": "최우수작품상 · 감독상"
+      },
+      {
+        "id": "beast_stalker_2008",
+        "title": "비스트 스토커",
+        "meta": "임초현 감독 · 2008",
+        "poster": "posters/beast_stalker_2008.jpg",
+        "awards": "남우주연상(장가휘) (공동)"
+      },
+      {
+        "id": "cow_2009",
+        "title": "Cow",
+        "meta": "Guan Hu 감독 · 2009",
+        "poster": "posters/cow_2009.jpg",
+        "awards": "남우주연상(황보) (공동)"
+      },
+      {
+        "id": "the_message_2009",
+        "title": "바람의 소리",
+        "meta": "Chen Kuo-Fu · 고군서 · 2009",
+        "poster": "posters/the_message_2009.jpg",
+        "awards": "여우주연상(리빙빙)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-10",
+    "title": "10 금마장 시상식",
+    "subtitle": "제47회 금마장 시상식 · 2010.11",
+    "shortTitle": "47회 금마장",
+    "date": "2010.11",
+    "year": 2010,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "when_love_comes_2010",
+        "title": "When Love Comes",
+        "meta": "Chang Tso-chi 감독 · 2010",
+        "poster": "posters/when_love_comes_2010.jpg",
+        "awards": "최우수작품상"
+      },
+      {
+        "id": "the_fourth_portrait_2010",
+        "title": "The Fourth Portrait",
+        "meta": "중멍훙 감독 · 2010",
+        "poster": "posters/the_fourth_portrait_2010.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "monga_2010",
+        "title": "맹갑",
+        "meta": "뉴청쩌 감독 · 2010",
+        "poster": "posters/monga_2010.jpg",
+        "awards": "남우주연상(원경천)"
+      },
+      {
+        "id": "city_monkey_2010",
+        "title": "City Monkey",
+        "meta": "Lingchen Kong 감독 · 2010",
+        "poster": "",
+        "awards": "여우주연상(뤼리핑)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-11",
+    "title": "11 금마장 시상식",
+    "subtitle": "제48회 금마장 시상식 · 2011.11",
+    "shortTitle": "48회 금마장",
+    "date": "2011.11",
+    "year": 2011,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "warriors_of_the_rainbow_seediq_bale_2011",
+        "title": "시디그 발레",
+        "meta": "웨이더성 감독 · 2011",
+        "poster": "posters/warriors_of_the_rainbow_seediq_bale_2011.jpg",
+        "awards": "최우수작품상"
+      },
+      {
+        "id": "a_simple_life_2011",
+        "title": "심플 라이프",
+        "meta": "허안화 감독 · 2011",
+        "poster": "posters/a_simple_life_2011.jpg",
+        "awards": "감독상 · 남우주연상(유덕화) · 여우주연상(엽덕한)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-12",
+    "title": "12 금마장 시상식",
+    "subtitle": "제49회 금마장 시상식 · 2012.11",
+    "shortTitle": "49회 금마장",
+    "date": "2012.11",
+    "year": 2012,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "beijing_blues_2012",
+        "title": "Beijing Blues",
+        "meta": "고군서 감독 · 2012",
+        "poster": "posters/beijing_blues_2012.jpg",
+        "awards": "최우수작품상"
+      },
+      {
+        "id": "life_without_principle_2011",
+        "title": "탈명금: 사라진 천만 달러의 행방",
+        "meta": "두기봉 감독 · 2011",
+        "poster": "posters/life_without_principle_2011.jpg",
+        "awards": "감독상 · 남우주연상(류칭윈)"
+      },
+      {
+        "id": "girlfriend_boyfriend_2012",
+        "title": "여친·남친",
+        "meta": "양야체 감독 · 2012",
+        "poster": "posters/girlfriend_boyfriend_2012.jpg",
+        "awards": "여우주연상(계륜미)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-13",
+    "title": "13 금마장 시상식",
+    "subtitle": "제50회 금마장 시상식 · 2013.11",
+    "shortTitle": "50회 금마장",
+    "date": "2013.11",
+    "year": 2013,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "ilo_ilo_2013",
+        "title": "일로 일로",
+        "meta": "앤서니 첸 감독 · 2013",
+        "poster": "posters/ilo_ilo_2013.jpg",
+        "awards": "최우수작품상"
+      },
+      {
+        "id": "stray_dogs_2013",
+        "title": "떠돌이 개",
+        "meta": "차이밍량 감독 · 2013",
+        "poster": "posters/stray_dogs_2013.jpg",
+        "awards": "감독상 · 남우주연상(리캉성)"
+      },
+      {
+        "id": "the_grandmaster_2013",
+        "title": "일대종사",
+        "meta": "왕가위 감독 · 2013",
+        "poster": "posters/the_grandmaster_2013.jpg",
+        "awards": "여우주연상(장쯔이)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-14",
+    "title": "14 금마장 시상식",
+    "subtitle": "제51회 금마장 시상식 · 2014.11",
+    "shortTitle": "51회 금마장",
+    "date": "2014.11",
+    "year": 2014,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "blind_massage_2014",
+        "title": "블라인드 마사지",
+        "meta": "러우예 감독 · 2014",
+        "poster": "posters/blind_massage_2014.jpg",
+        "awards": "최우수작품상"
+      },
+      {
+        "id": "the_golden_era_2014",
+        "title": "황금시대",
+        "meta": "허안화 감독 · 2014",
+        "poster": "posters/the_golden_era_2014.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "a_fool_2015",
+        "title": "A Fool",
+        "meta": "천젠빈 감독 · 2015",
+        "poster": "posters/a_fool_2015.jpg",
+        "awards": "남우주연상(천젠빈)"
+      },
+      {
+        "id": "exit_2014",
+        "title": "EXIT エグジット",
+        "meta": "Chienn Hsiang 감독 · 2014",
+        "poster": "posters/exit_2014.jpg",
+        "awards": "여우주연상(친샹치)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-15",
+    "title": "15 금마장 시상식",
+    "subtitle": "제52회 금마장 시상식 · 2015.11",
+    "shortTitle": "52회 금마장",
+    "date": "2015.11",
+    "year": 2015,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "the_assassin_2015",
+        "title": "자객 섭은낭",
+        "meta": "허우샤오셴 감독 · 2015",
+        "poster": "posters/the_assassin_2015.jpg",
+        "awards": "최우수작품상 · 감독상"
+      },
+      {
+        "id": "mr_six_2015",
+        "title": "노포아",
+        "meta": "Guan Hu 감독 · 2015",
+        "poster": "posters/mr_six_2015.jpg",
+        "awards": "남우주연상(펑샤오강)"
+      },
+      {
+        "id": "zinnia_flower_2015",
+        "title": "Zinnia flower",
+        "meta": "Tom Lin Shu-yu 감독 · 2015",
+        "poster": "posters/zinnia_flower_2015.jpg",
+        "awards": "여우주연상(임가흔)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-16",
+    "title": "16 금마장 시상식",
+    "subtitle": "제53회 금마장 시상식 · 2016.11",
+    "shortTitle": "53회 금마장",
+    "date": "2016.11",
+    "year": 2016,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "the_summer_is_gone_2016",
+        "title": "The Summer Is Gone",
+        "meta": "Zhang Dalei 감독 · 2016",
+        "poster": "posters/the_summer_is_gone_2016.jpg",
+        "awards": "최우수작품상"
+      },
+      {
+        "id": "i_am_not_madame_bovary_2016",
+        "title": "아부시반금련",
+        "meta": "펑샤오강 감독 · 2016",
+        "poster": "posters/i_am_not_madame_bovary_2016.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "mr_no_problem_2016",
+        "title": "Mr No Problem",
+        "meta": "Mei Feng 감독 · 2016",
+        "poster": "posters/mr_no_problem_2016.jpg",
+        "awards": "남우주연상(판웨이)"
+      },
+      {
+        "id": "soul_mate_2016",
+        "title": "안녕, 나의 소울메이트",
+        "meta": "정궈샹 감독 · 2016",
+        "poster": "posters/soul_mate_2016.jpg",
+        "awards": "여우주연상(저우둥위 · 마쓰춘) (공동)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-17",
+    "title": "17 금마장 시상식",
+    "subtitle": "제54회 금마장 시상식 · 2017.11",
+    "shortTitle": "54회 금마장",
+    "date": "2017.11",
+    "year": 2017,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "the_bold_the_corrupt_and_the_beautiful_2017",
+        "title": "대담하거나, 타락하거나, 아름다운",
+        "meta": "양야체 감독 · 2017",
+        "poster": "posters/the_bold_the_corrupt_and_the_beautiful_2017.jpg",
+        "awards": "최우수작품상 · 여우주연상(후이잉훙)"
+      },
+      {
+        "id": "angels_wear_white_2017",
+        "title": "Angels Wear White",
+        "meta": "Vivian Qu 감독 · 2017",
+        "poster": "posters/angels_wear_white_2017.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "old_beast_2017",
+        "title": "Old Beast",
+        "meta": "저우쯔양 감독 · 2017",
+        "poster": "posters/old_beast_2017.jpg",
+        "awards": "남우주연상(투먼)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-18",
+    "title": "18 금마장 시상식",
+    "subtitle": "제55회 금마장 시상식 · 2018.11",
+    "shortTitle": "55회 금마장",
+    "date": "2018.11",
+    "year": 2018,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "an_elephant_sitting_still_2018",
+        "title": "코끼리는 그곳에 있어",
+        "meta": "후보 감독 · 2018",
+        "poster": "posters/an_elephant_sitting_still_2018.jpg",
+        "awards": "최우수작품상"
+      },
+      {
+        "id": "shadow_2018",
+        "title": "삼국: 무영자",
+        "meta": "장이머우 감독 · 2018",
+        "poster": "posters/shadow_2018.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "dying_to_survive_2018",
+        "title": "나는 약신이 아니다",
+        "meta": "문목야 · Jianv Han · 2018",
+        "poster": "posters/dying_to_survive_2018.jpg",
+        "awards": "남우주연상(쉬정)"
+      },
+      {
+        "id": "dear_ex_2018",
+        "title": "나의 Ex",
+        "meta": "슈위팅 · Chih-yen Hsu · 2018",
+        "poster": "posters/dear_ex_2018.jpg",
+        "awards": "여우주연상(Hsieh Ying-xuan)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-19",
+    "title": "19 금마장 시상식",
+    "subtitle": "제56회 금마장 시상식 · 2019.11",
+    "shortTitle": "56회 금마장",
+    "date": "2019.11",
+    "year": 2019,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "a_sun_2019",
+        "title": "A Sun",
+        "meta": "중멍훙 감독 · 2019",
+        "poster": "posters/a_sun_2019.jpg",
+        "awards": "최우수작품상 · 감독상 · 남우주연상(천이원)"
+      },
+      {
+        "id": "wet_season_2019",
+        "title": "Wet Season",
+        "meta": "앤서니 첸 감독 · 2019",
+        "poster": "posters/wet_season_2019.jpg",
+        "awards": "여우주연상(여얀얀)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-20",
+    "title": "20 금마장 시상식",
+    "subtitle": "제57회 금마장 시상식 · 2020.11",
+    "shortTitle": "57회 금마장",
+    "date": "2020.11",
+    "year": 2020,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "my_missing_valentine_2020",
+        "title": "마이 미씽 발렌타인",
+        "meta": "Chen Yu-hsun 감독 · 2020",
+        "poster": "posters/my_missing_valentine_2020.jpg",
+        "awards": "최우수작품상 · 감독상"
+      },
+      {
+        "id": "dear_tenant_2020",
+        "title": "Dear tenant",
+        "meta": "Cheng Yu-chieh 감독 · 2020",
+        "poster": "posters/dear_tenant_2020.jpg",
+        "awards": "남우주연상(모쯔이)"
+      },
+      {
+        "id": "little_big_women_2020",
+        "title": "Little Big Women",
+        "meta": "Joseph Chen-Chieh Hsu 감독 · 2020",
+        "poster": "posters/little_big_women_2020.jpg",
+        "awards": "여우주연상(Chen Shu-fang)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-21",
+    "title": "21 금마장 시상식",
+    "subtitle": "제58회 금마장 시상식 · 2021.11",
+    "shortTitle": "58회 금마장",
+    "date": "2021.11",
+    "year": 2021,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "the_falls_2021",
+        "title": "폭포",
+        "meta": "중멍훙 감독 · 2021",
+        "poster": "posters/the_falls_2021.jpg",
+        "awards": "최우수작품상 · 여우주연상(자징원)"
+      },
+      {
+        "id": "drifting_petals_2021",
+        "title": "Drifting Petals",
+        "meta": "클라라 로 감독 · 2021",
+        "poster": "",
+        "awards": "감독상"
+      },
+      {
+        "id": "the_soul_2021",
+        "title": "The Soul",
+        "meta": "청웨이하오 감독 · 2021",
+        "poster": "posters/the_soul_2021.jpg",
+        "awards": "남우주연상(장첸)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-22",
+    "title": "22 금마장 시상식",
+    "subtitle": "제59회 금마장 시상식 · 2022.11",
+    "shortTitle": "59회 금마장",
+    "date": "2022.11",
+    "year": 2022,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "coo_coo_043_2022",
+        "title": "Coo-Coo 043",
+        "meta": "Chan Ching-lin 감독 · 2022",
+        "poster": "posters/coo_coo_043_2022.jpg",
+        "awards": "최우수작품상"
+      },
+      {
+        "id": "gaga_2022",
+        "title": "Gaga",
+        "meta": "Laha Mebow 감독 · 2022",
+        "poster": "posters/gaga_2022.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "the_sunny_side_of_the_street_2022",
+        "title": "The Sunny Side of the Street",
+        "meta": "Kok Rui Lau 감독 · 2022",
+        "poster": "posters/the_sunny_side_of_the_street_2022.jpg",
+        "awards": "남우주연상(황추생)"
+      },
+      {
+        "id": "a_light_never_goes_out_2023",
+        "title": "A Light Never Goes Out",
+        "meta": "Anastasia Tsang 감독 · 2023",
+        "poster": "posters/a_light_never_goes_out_2023.jpg",
+        "awards": "여우주연상(실비아 창)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-23",
+    "title": "23 금마장 시상식",
+    "subtitle": "제60회 금마장 시상식 · 2023.11",
+    "shortTitle": "60회 금마장",
+    "date": "2023.11",
+    "year": 2023,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "stonewalling_2022",
+        "title": "Stonewalling",
+        "meta": "Huang Ji · Ryuji Otsuka · 2022",
+        "poster": "posters/stonewalling_2022.jpg",
+        "awards": "최우수작품상"
+      },
+      {
+        "id": "old_fox_2023",
+        "title": "Old Fox",
+        "meta": "Hsiao Ya-chuan 감독 · 2023",
+        "poster": "posters/old_fox_2023.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "abang_adik_2023",
+        "title": "Abang Adik",
+        "meta": "Jin Ong 감독 · 2023",
+        "poster": "posters/abang_adik_2023.jpg",
+        "awards": "남우주연상(오강인)"
+      },
+      {
+        "id": "trouble_girl_2023",
+        "title": "Trouble Girl",
+        "meta": "Chia-Hua Chin 감독 · 2023",
+        "poster": "posters/trouble_girl_2023.jpg",
+        "awards": "여우주연상(Audrey Lin)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-24",
+    "title": "24 금마장 시상식",
+    "subtitle": "제61회 금마장 시상식 · 2024.11",
+    "shortTitle": "61회 금마장",
+    "date": "2024.11",
+    "year": 2024,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "an_unfinished_film_2024",
+        "title": "An Unfinished Film",
+        "meta": "러우예 감독 · 2024",
+        "poster": "posters/an_unfinished_film_2024.jpg",
+        "awards": "최우수작품상 · 감독상"
+      },
+      {
+        "id": "bel_ami_2025",
+        "title": "Bel Ami",
+        "meta": "겅쥔 감독 · 2025",
+        "poster": "",
+        "awards": "남우주연상(Zhang Zhiyong)"
+      },
+      {
+        "id": "the_way_we_talk_2025",
+        "title": "The Way We Talk",
+        "meta": "Adam Wong Sau Ping 감독 · 2025",
+        "poster": "posters/the_way_we_talk_2025.jpg",
+        "awards": "여우주연상(Chung Suet Ying)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-25",
+    "title": "25 금마장 시상식",
+    "subtitle": "제62회 금마장 시상식 · 2025.11",
+    "shortTitle": "62회 금마장",
+    "date": "2025.11",
+    "year": 2025,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "a_foggy_tale_2025",
+        "title": "A Foggy Tale",
+        "meta": "Chen Yu-hsun 감독 · 2025",
+        "poster": "posters/a_foggy_tale_2025.jpg",
+        "awards": "최우수작품상"
+      },
+      {
+        "id": "queerpanorama_2025",
+        "title": "Queerpanorama",
+        "meta": "Jun Li 감독 · 2025",
+        "poster": "posters/queerpanorama_2025.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "lucky_lu_2025",
+        "title": "Lucky Lu",
+        "meta": "Lloyd Lee Choi 감독 · 2025",
+        "poster": "posters/lucky_lu_2025.jpg",
+        "awards": "남우주연상(장첸)"
+      },
+      {
+        "id": "mother_bhumi_2025",
+        "title": "Mother Bhumi",
+        "meta": "Chong Keat Aun 감독 · 2025",
+        "poster": "posters/mother_bhumi_2025.jpg",
+        "awards": "여우주연상(판빙빙)"
+      }
+    ]
+  },
+  {
+    "id": "goldenhorse-26",
+    "title": "26 금마장 시상식",
+    "subtitle": "제63회 금마장 시상식 · 2026.11",
+    "shortTitle": "63회 금마장",
+    "date": "2026.11",
+    "year": 2026,
+    "trophy": "goldenhorse",
+    "movies": [
+      {
+        "id": "we_are_born_good_2026",
+        "title": "We Are Born Good",
+        "meta": "Yeung Leung Chuen 감독 · 2026",
+        "poster": "posters/we_are_born_good_2026.jpg",
+        "awards": "최우수작품상"
+      },
+      {
+        "id": "double_happiness_2026",
+        "title": "Double Happiness",
+        "meta": "Joseph Chen-Chieh Hsu 감독 · 2026",
+        "poster": "posters/double_happiness_2026.jpg",
+        "awards": "감독상 · 남우주연상(류관팅)"
+      },
+      {
+        "id": "afterpiece_2026",
+        "title": "Afterpiece",
+        "meta": "Wang Dejian 감독 · 2026",
+        "poster": "",
+        "awards": "여우주연상(윈라이람)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-90",
+    "title": "90 일본아카데미상",
+    "subtitle": "제13회 일본아카데미상 · 1990.02",
+    "shortTitle": "13회 일본아카데미상",
+    "date": "1990.02",
+    "year": 1990,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "black_rain_1989",
+        "title": "검은 비",
+        "meta": "이마무라 쇼헤이 감독 · 1989",
+        "poster": "posters/black_rain_1989.jpg",
+        "awards": "최우수작품상 · 최우수감독상 · 최우수여우주연상(다나카 요시코)"
+      },
+      {
+        "id": "tsuribaka_nisshi_1988",
+        "title": "낚시바보일지",
+        "meta": "쿠리야마 토미오 감독 · 1988",
+        "poster": "posters/tsuribaka_nisshi_1988.jpg",
+        "awards": "최우수남우주연상(미쿠니 렌타로)"
+      },
+      {
+        "id": "rikyu_1989",
+        "title": "리큐",
+        "meta": "데시가하라 히로시 감독 · 1989",
+        "poster": "posters/rikyu_1989.jpg",
+        "awards": "최우수남우주연상(미쿠니 렌타로)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-91",
+    "title": "91 일본아카데미상",
+    "subtitle": "제14회 일본아카데미상 · 1991.03",
+    "shortTitle": "14회 일본아카데미상",
+    "date": "1991.03",
+    "year": 1991,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "childhood_days_1990",
+        "title": "소년시대",
+        "meta": "시노다 마사히로 감독 · 1990",
+        "poster": "posters/childhood_days_1990.jpg",
+        "awards": "최우수작품상 · 최우수감독상"
+      },
+      {
+        "id": "the_sting_of_death_1990",
+        "title": "죽음의 가시",
+        "meta": "오구리 코헤이 감독 · 1990",
+        "poster": "posters/the_sting_of_death_1990.jpg",
+        "awards": "최우수남우주연상(기시베 잇토쿠) · 최우수여우주연상(마쓰자카 게이코)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-92",
+    "title": "92 일본아카데미상",
+    "subtitle": "제15회 일본아카데미상 · 1992.03",
+    "shortTitle": "15회 일본아카데미상",
+    "date": "1992.03",
+    "year": 1992,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "my_sons_1991",
+        "title": "My Sons",
+        "meta": "야마다 요지 감독 · 1991",
+        "poster": "posters/my_sons_1991.jpg",
+        "awards": "최우수작품상 · 최우수남우주연상(미쿠니 렌타로)"
+      },
+      {
+        "id": "rainbow_kids_1991",
+        "title": "대유괴",
+        "meta": "오카모토 기하치 감독 · 1991",
+        "poster": "posters/rainbow_kids_1991.jpg",
+        "awards": "최우수감독상 · 최우수여우주연상(기타바야시 다니에)"
+      },
+      {
+        "id": "tsuribaka_nisshi_4_1991",
+        "title": "낚시바보일지 4",
+        "meta": "쿠리야마 토미오 감독 · 1991",
+        "poster": "posters/tsuribaka_nisshi_4_1991.jpg",
+        "awards": "최우수남우주연상(미쿠니 렌타로)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-93",
+    "title": "93 일본아카데미상",
+    "subtitle": "제16회 일본아카데미상 · 1993.03",
+    "shortTitle": "16회 일본아카데미상",
+    "date": "1993.03",
+    "year": 1993,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "sumo_do_sumo_dont_1992",
+        "title": "으랏차차 스모부",
+        "meta": "스오 마사유키 감독 · 1992",
+        "poster": "posters/sumo_do_sumo_dont_1992.jpg",
+        "awards": "최우수작품상 · 최우수감독상 · 최우수남우주연상(모토키 마사히로)"
+      },
+      {
+        "id": "t_ki_rakujitsu_1992",
+        "title": "Tōki Rakujitsu",
+        "meta": "코야마 세이지로 감독 · 1992",
+        "poster": "posters/t_ki_rakujitsu_1992.jpg",
+        "awards": "최우수여우주연상(미타 요시코)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-94",
+    "title": "94 일본아카데미상",
+    "subtitle": "제17회 일본아카데미상 · 1994.03",
+    "shortTitle": "17회 일본아카데미상",
+    "date": "1994.03",
+    "year": 1994,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "a_class_to_remember_1993",
+        "title": "학교",
+        "meta": "야마다 요지 감독 · 1993",
+        "poster": "posters/a_class_to_remember_1993.jpg",
+        "awards": "최우수작품상 · 최우수감독상 · 최우수남우주연상(니시다 도시유키)"
+      },
+      {
+        "id": "tora_sans_matchmaker_1993",
+        "title": "남자는 괴로워 46",
+        "meta": "야마다 요지 감독 · 1993",
+        "poster": "posters/tora_sans_matchmaker_1993.jpg",
+        "awards": "최우수감독상"
+      },
+      {
+        "id": "tsuribaka_nisshi_6_1993",
+        "title": "낚시바보일지 6",
+        "meta": "쿠리야마 토미오 감독 · 1993",
+        "poster": "posters/tsuribaka_nisshi_6_1993.jpg",
+        "awards": "최우수남우주연상(니시다 도시유키)"
+      },
+      {
+        "id": "rainbow_bridge_1993",
+        "title": "Rainbow Bridge",
+        "meta": "마츠야마 젠조 감독 · 1993",
+        "poster": "",
+        "awards": "최우수여우주연상(와쿠이 에미)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-95",
+    "title": "95 일본아카데미상",
+    "subtitle": "제18회 일본아카데미상 · 1995.03",
+    "shortTitle": "18회 일본아카데미상",
+    "date": "1995.03",
+    "year": 1995,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "crest_of_betrayal_1994",
+        "title": "추신구라외전 요츠야괴담",
+        "meta": "후카사쿠 긴지 감독 · 1994",
+        "poster": "posters/crest_of_betrayal_1994.jpg",
+        "awards": "최우수작품상 · 최우수감독상 · 최우수남우주연상(사토 코이치) · 최우수여우주연상(타카오카 사키)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-96",
+    "title": "96 일본아카데미상",
+    "subtitle": "제19회 일본아카데미상 · 1996.03",
+    "shortTitle": "19회 일본아카데미상",
+    "date": "1996.03",
+    "year": 1996,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "a_last_note_1995",
+        "title": "오후의 유언장",
+        "meta": "신도 가네토 감독 · 1995",
+        "poster": "posters/a_last_note_1995.jpg",
+        "awards": "최우수작품상 · 최우수감독상"
+      },
+      {
+        "id": "mitabi_no_kaiky_1995",
+        "title": "Mitabi no kaikyô",
+        "meta": "코야마 세이지로 감독 · 1995",
+        "poster": "",
+        "awards": "최우수남우주연상(미쿠니 렌타로)"
+      },
+      {
+        "id": "kura_1995",
+        "title": "Kura",
+        "meta": "후루하타 야스오 감독 · 1995",
+        "poster": "posters/kura_1995.jpg",
+        "awards": "최우수여우주연상(아사노 유코)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-97",
+    "title": "97 일본아카데미상",
+    "subtitle": "제20회 일본아카데미상 · 1997.03",
+    "shortTitle": "20회 일본아카데미상",
+    "date": "1997.03",
+    "year": 1997,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "shall_we_dance_1996",
+        "title": "쉘 위 댄스",
+        "meta": "스오 마사유키 감독 · 1996",
+        "poster": "posters/shall_we_dance_1996.jpg",
+        "awards": "최우수작품상 · 최우수감독상 · 최우수남우주연상(야쿠쇼 코지) · 최우수여우주연상(쿠사카리 타미요)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-98",
+    "title": "98 일본아카데미상",
+    "subtitle": "제21회 일본아카데미상 · 1998.03",
+    "shortTitle": "21회 일본아카데미상",
+    "date": "1998.03",
+    "year": 1998,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "princess_mononoke_1997",
+        "title": "모노노케 히메",
+        "meta": "미야자키 하야오 감독 · 1997",
+        "poster": "posters/princess_mononoke_1997.jpg",
+        "awards": "최우수작품상"
+      },
+      {
+        "id": "the_eel_1997",
+        "title": "우나기",
+        "meta": "이마무라 쇼헤이 감독 · 1997",
+        "poster": "posters/the_eel_1997.jpg",
+        "awards": "최우수감독상 · 최우수남우주연상(야쿠쇼 코지)"
+      },
+      {
+        "id": "lost_paradise_1997",
+        "title": "실락원",
+        "meta": "모리타 요시미쓰 감독 · 1997",
+        "poster": "posters/lost_paradise_1997.jpg",
+        "awards": "최우수여우주연상(구로키 히토미)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-99",
+    "title": "99 일본아카데미상",
+    "subtitle": "제22회 일본아카데미상 · 1999.03",
+    "shortTitle": "22회 일본아카데미상",
+    "date": "1999.03",
+    "year": 1999,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "begging_for_love_1998",
+        "title": "사랑을 청하는 사람",
+        "meta": "히라야마 히데유키 감독 · 1998",
+        "poster": "posters/begging_for_love_1998.jpg",
+        "awards": "최우수작품상 · 최우수감독상 · 최우수여우주연상(하라다 미에코)"
+      },
+      {
+        "id": "dr_akagi_1998",
+        "title": "간장 선생",
+        "meta": "이마무라 쇼헤이 감독 · 1998",
+        "poster": "posters/dr_akagi_1998.jpg",
+        "awards": "최우수남우주연상(에모토 아키라)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-00",
+    "title": "00 일본아카데미상",
+    "subtitle": "제23회 일본아카데미상 · 2000.03",
+    "shortTitle": "23회 일본아카데미상",
+    "date": "2000.03",
+    "year": 2000,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "poppoya_1999",
+        "title": "철도원",
+        "meta": "후루하타 야스오 감독 · 1999",
+        "poster": "posters/poppoya_1999.jpg",
+        "awards": "최우수작품상 · 최우수감독상 · 최우수남우주연상(다카쿠라 겐) · 최우수여우주연상(오타케 시노부)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-01",
+    "title": "01 일본아카데미상",
+    "subtitle": "제24회 일본아카데미상 · 2001.03",
+    "shortTitle": "24회 일본아카데미상",
+    "date": "2001.03",
+    "year": 2001,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "after_the_rain_1999",
+        "title": "비 그치다",
+        "meta": "고이즈미 다카시 감독 · 1999",
+        "poster": "posters/after_the_rain_1999.jpg",
+        "awards": "최우수작품상 · 최우수남우주연상(데라오 아키라)"
+      },
+      {
+        "id": "face_2000",
+        "title": "얼굴",
+        "meta": "사카모토 준지 감독 · 2000",
+        "poster": "posters/face_2000.jpg",
+        "awards": "최우수감독상"
+      },
+      {
+        "id": "nagasaki_burabura_bushi_2000",
+        "title": "Nagasaki burabura bushi",
+        "meta": "후카마치 유키오 감독 · 2000",
+        "poster": "",
+        "awards": "최우수여우주연상(요시나가 사유리)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-02",
+    "title": "02 일본아카데미상",
+    "subtitle": "제25회 일본아카데미상 · 2002.03",
+    "shortTitle": "25회 일본아카데미상",
+    "date": "2002.03",
+    "year": 2002,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "spirited_away_2001",
+        "title": "센과 치히로의 행방불명",
+        "meta": "미야자키 하야오 감독 · 2001",
+        "poster": "posters/spirited_away_2001.jpg",
+        "awards": "최우수작품상"
+      },
+      {
+        "id": "go_2001",
+        "title": "고",
+        "meta": "유키사다 이사오 감독 · 2001",
+        "poster": "posters/go_2001.jpg",
+        "awards": "최우수감독상 · 최우수남우주연상(구보즈카 요스케)"
+      },
+      {
+        "id": "kah_chan_2001",
+        "title": "Kah-chan",
+        "meta": "이치카와 곤 감독 · 2001",
+        "poster": "",
+        "awards": "최우수여우주연상(키시 케이코)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-03",
+    "title": "03 일본아카데미상",
+    "subtitle": "제26회 일본아카데미상 · 2003.03",
+    "shortTitle": "26회 일본아카데미상",
+    "date": "2003.03",
+    "year": 2003,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "the_twilight_samurai_2002",
+        "title": "황혼의 사무라이",
+        "meta": "야마다 요지 감독 · 2002",
+        "poster": "posters/the_twilight_samurai_2002.jpg",
+        "awards": "최우수작품상 · 최우수감독상 · 최우수남우주연상(사나다 히로유키) · 최우수여우주연상(미야자와 리에)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-04",
+    "title": "04 일본아카데미상",
+    "subtitle": "제27회 일본아카데미상 · 2004.02",
+    "shortTitle": "27회 일본아카데미상",
+    "date": "2004.02",
+    "year": 2004,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "when_the_last_sword_is_drawn_2002",
+        "title": "바람의 검 신선조",
+        "meta": "다키타 요지로 감독 · 2002",
+        "poster": "posters/when_the_last_sword_is_drawn_2002.jpg",
+        "awards": "최우수작품상 · 최우수남우주연상(나카이 기이치)"
+      },
+      {
+        "id": "like_asura_2003",
+        "title": "아수라의 고토쿠",
+        "meta": "모리타 요시미쓰 감독 · 2003",
+        "poster": "posters/like_asura_2003.jpg",
+        "awards": "최우수감독상"
+      },
+      {
+        "id": "akame_48_waterfalls_2003",
+        "title": "아카메 48 폭포 자살미수",
+        "meta": "아라토 겐지로 감독 · 2003",
+        "poster": "posters/akame_48_waterfalls_2003.jpg",
+        "awards": "최우수여우주연상(데라지마 시노부)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-05",
+    "title": "05 일본아카데미상",
+    "subtitle": "제28회 일본아카데미상 · 2005.02",
+    "shortTitle": "28회 일본아카데미상",
+    "date": "2005.02",
+    "year": 2005,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "half_a_confession_2004",
+        "title": "사라진 이틀",
+        "meta": "사사베 키요시 감독 · 2004",
+        "poster": "posters/half_a_confession_2004.jpg",
+        "awards": "최우수작품상 · 최우수남우주연상(데라오 아키라)"
+      },
+      {
+        "id": "blood_and_bones_2004",
+        "title": "피와 뼈",
+        "meta": "최양일 감독 · 2004",
+        "poster": "posters/blood_and_bones_2004.jpg",
+        "awards": "최우수감독상 · 최우수여우주연상(스즈키 교카)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-06",
+    "title": "06 일본아카데미상",
+    "subtitle": "제29회 일본아카데미상 · 2006.03",
+    "shortTitle": "29회 일본아카데미상",
+    "date": "2006.03",
+    "year": 2006,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "always_sanch_me_no_y_hi_2005",
+        "title": "올웨이즈 3번가의 석양",
+        "meta": "야마자키 다카시 감독 · 2005",
+        "poster": "posters/always_sanch_me_no_y_hi_2005.jpg",
+        "awards": "최우수작품상 · 최우수감독상 · 최우수남우주연상(요시오카 히데타카)"
+      },
+      {
+        "id": "year_one_in_the_north_2005",
+        "title": "북의 영년",
+        "meta": "유키사다 이사오 감독 · 2005",
+        "poster": "",
+        "awards": "최우수여우주연상(요시나가 사유리)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-07",
+    "title": "07 일본아카데미상",
+    "subtitle": "제30회 일본아카데미상 · 2007.02",
+    "shortTitle": "30회 일본아카데미상",
+    "date": "2007.02",
+    "year": 2007,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "hula_girls_2006",
+        "title": "훌라 걸스",
+        "meta": "이상일 감독 · 2006",
+        "poster": "posters/hula_girls_2006.jpg",
+        "awards": "최우수작품상 · 최우수감독상"
+      },
+      {
+        "id": "the_girl_who_leapt_through_time_2006",
+        "title": "시간을 달리는 소녀",
+        "meta": "호소다 마모루 감독 · 2006",
+        "poster": "posters/the_girl_who_leapt_through_time_2006.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "memories_of_tomorrow_2006",
+        "title": "내일의 기억",
+        "meta": "쓰쓰미 유키히코 감독 · 2006",
+        "poster": "posters/memories_of_tomorrow_2006.jpg",
+        "awards": "최우수남우주연상(와타나베 겐)"
+      },
+      {
+        "id": "memories_of_matsuko_2006",
+        "title": "혐오스런 마츠코의 일생",
+        "meta": "나카시마 데쓰야 감독 · 2006",
+        "poster": "posters/memories_of_matsuko_2006.jpg",
+        "awards": "최우수여우주연상(나카타니 미키)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-08",
+    "title": "08 일본아카데미상",
+    "subtitle": "제31회 일본아카데미상 · 2008.02",
+    "shortTitle": "31회 일본아카데미상",
+    "date": "2008.02",
+    "year": 2008,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "tokyo_tower_mom_and_me_and_sometimes_dad_2007",
+        "title": "오다기리 조의 도쿄 타워",
+        "meta": "마쓰오카 조지 감독 · 2007",
+        "poster": "posters/tokyo_tower_mom_and_me_and_sometimes_dad_2007.jpg",
+        "awards": "최우수작품상 · 최우수감독상 · 최우수여우주연상(기키 기린)"
+      },
+      {
+        "id": "tekkonkinkreet_2006",
+        "title": "철콘 근크리트",
+        "meta": "마이클 아리아스 감독 · 2006",
+        "poster": "posters/tekkonkinkreet_2006.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "always_zoku_sanch_me_no_y_hi_2007",
+        "title": "올웨이즈 3번가의 석양 속편",
+        "meta": "야마자키 다카시 감독 · 2007",
+        "poster": "posters/always_zoku_sanch_me_no_y_hi_2007.jpg",
+        "awards": "최우수남우주연상(요시오카 히데타카)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-09",
+    "title": "09 일본아카데미상",
+    "subtitle": "제32회 일본아카데미상 · 2009.02",
+    "shortTitle": "32회 일본아카데미상",
+    "date": "2009.02",
+    "year": 2009,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "departures_2008",
+        "title": "굿바이",
+        "meta": "다키타 요지로 감독 · 2008",
+        "poster": "posters/departures_2008.jpg",
+        "awards": "최우수작품상 · 최우수감독상 · 최우수남우주연상(모토키 마사히로)"
+      },
+      {
+        "id": "ponyo_2008",
+        "title": "벼랑 위의 포뇨",
+        "meta": "미야자키 하야오 감독 · 2008",
+        "poster": "posters/ponyo_2008.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "gururi_no_koto_2008",
+        "title": "나를 둘러싼 것들",
+        "meta": "하시구치 료스케 감독 · 2008",
+        "poster": "posters/gururi_no_koto_2008.jpg",
+        "awards": "최우수여우주연상(기무라 다에)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-10",
+    "title": "10 일본아카데미상",
+    "subtitle": "제33회 일본아카데미상 · 2010.03",
+    "shortTitle": "33회 일본아카데미상",
+    "date": "2010.03",
+    "year": 2010,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "shizumanu_taiy_2009",
+        "title": "지지 않는 태양",
+        "meta": "와카마츠 세츠로 감독 · 2009",
+        "poster": "posters/shizumanu_taiy_2009.jpg",
+        "awards": "최우수작품상 · 최우수남우주연상(와타나베 겐)"
+      },
+      {
+        "id": "summer_wars_2009",
+        "title": "썸머 워즈",
+        "meta": "호소다 마모루 감독 · 2009",
+        "poster": "posters/summer_wars_2009.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "mt_tsurugidake_2009",
+        "title": "츠루기다케 점의 기록",
+        "meta": "기무라 다이사쿠 감독 · 2009",
+        "poster": "posters/mt_tsurugidake_2009.jpg",
+        "awards": "최우수감독상"
+      },
+      {
+        "id": "villons_wife_2009",
+        "title": "비욘의 아내",
+        "meta": "네기시 기치타로 감독 · 2009",
+        "poster": "posters/villons_wife_2009.jpg",
+        "awards": "최우수여우주연상(마쓰 다카코)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-11",
+    "title": "11 일본아카데미상",
+    "subtitle": "제34회 일본아카데미상 · 2011.02",
+    "shortTitle": "34회 일본아카데미상",
+    "date": "2011.02",
+    "year": 2011,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "confessions_2010",
+        "title": "Confessions",
+        "meta": "NAKASHIMA Tetsuya 감독 · 2010",
+        "poster": "posters/confessions_2010.jpg",
+        "awards": "최우수작품상 · 최우수감독상"
+      },
+      {
+        "id": "arrietty_2010",
+        "title": "마루 밑 아리에티",
+        "meta": "요네바야시 히로마사 감독 · 2010",
+        "poster": "posters/arrietty_2010.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "villain_2010",
+        "title": "악인",
+        "meta": "이상일 감독 · 2010",
+        "poster": "posters/villain_2010.jpg",
+        "awards": "최우수남우주연상(쓰마부키 사토시) · 최우수여우주연상(후카쓰 에리)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-12",
+    "title": "12 일본아카데미상",
+    "subtitle": "제35회 일본아카데미상 · 2012.03",
+    "shortTitle": "35회 일본아카데미상",
+    "date": "2012.03",
+    "year": 2012,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "rebirth_2011",
+        "title": "8일째 매미",
+        "meta": "나루시마 이즈루 감독 · 2011",
+        "poster": "posters/rebirth_2011.jpg",
+        "awards": "최우수작품상 · 최우수감독상 · 최우수여우주연상(이노우에 마오)"
+      },
+      {
+        "id": "from_up_on_poppy_hill_2011",
+        "title": "코쿠리코 언덕에서",
+        "meta": "미야자키 고로 감독 · 2011",
+        "poster": "posters/from_up_on_poppy_hill_2011.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "someday_2011",
+        "title": "오시카 마을 소동기",
+        "meta": "사카모토 준지 감독 · 2011",
+        "poster": "posters/someday_2011.jpg",
+        "awards": "최우수남우주연상(하라다 요시오)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-13",
+    "title": "13 일본아카데미상",
+    "subtitle": "제36회 일본아카데미상 · 2013.03",
+    "shortTitle": "36회 일본아카데미상",
+    "date": "2013.03",
+    "year": 2013,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "the_kirishima_thing_2012",
+        "title": "키리시마가 동아리활동 그만둔대",
+        "meta": "요시다 다이하치 감독 · 2012",
+        "poster": "posters/the_kirishima_thing_2012.jpg",
+        "awards": "최우수작품상 · 최우수감독상"
+      },
+      {
+        "id": "wolf_children_ame_and_yuki_2012",
+        "title": "늑대아이",
+        "meta": "호소다 마모루 감독 · 2012",
+        "poster": "posters/wolf_children_ame_and_yuki_2012.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "thermae_romae_2012",
+        "title": "테르마이 로마이",
+        "meta": "타케우치 히데키 감독 · 2012",
+        "poster": "posters/thermae_romae_2012.jpg",
+        "awards": "최우수남우주연상(아베 히로시)"
+      },
+      {
+        "id": "chronicle_of_my_mother_2011",
+        "title": "Chronicle of My Mother",
+        "meta": "하라다 마사토 감독 · 2011",
+        "poster": "posters/chronicle_of_my_mother_2011.jpg",
+        "awards": "최우수여우주연상(기키 기린)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-14",
+    "title": "14 일본아카데미상",
+    "subtitle": "제37회 일본아카데미상 · 2014.03",
+    "shortTitle": "37회 일본아카데미상",
+    "date": "2014.03",
+    "year": 2014,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "the_great_passage_2013",
+        "title": "행복한 사전",
+        "meta": "이시이 유야 감독 · 2013",
+        "poster": "posters/the_great_passage_2013.jpg",
+        "awards": "최우수작품상 · 최우수감독상 · 최우수남우주연상(마쓰다 류헤이)"
+      },
+      {
+        "id": "the_wind_rises_2013",
+        "title": "바람이 분다",
+        "meta": "미야자키 하야오 감독 · 2013",
+        "poster": "posters/the_wind_rises_2013.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "the_ravine_of_goodbye_2008",
+        "title": "안녕 계곡",
+        "meta": "오모리 타츠시 감독 · 2008",
+        "poster": "posters/the_ravine_of_goodbye_2008.jpg",
+        "awards": "최우수여우주연상(마키 요코)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-15",
+    "title": "15 일본아카데미상",
+    "subtitle": "제38회 일본아카데미상 · 2015.02",
+    "shortTitle": "38회 일본아카데미상",
+    "date": "2015.02",
+    "year": 2015,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "the_eternal_zero_2013",
+        "title": "영원의 제로",
+        "meta": "야마자키 다카시 감독 · 2013",
+        "poster": "posters/the_eternal_zero_2013.jpg",
+        "awards": "최우수작품상 · 최우수감독상 · 최우수남우주연상(오카다 준이치)"
+      },
+      {
+        "id": "stand_by_me_doraemon_2014",
+        "title": "도라에몽: 스탠바이미",
+        "meta": "야마자키 다카시 감독 · 2014",
+        "poster": "posters/stand_by_me_doraemon_2014.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "pale_moon_film_2014",
+        "title": "Pale Moon (film)",
+        "meta": "요시다 다이하치 감독 · 2014",
+        "poster": "posters/pale_moon_film_2014.jpg",
+        "awards": "최우수여우주연상(미야자와 리에)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-16",
+    "title": "16 일본아카데미상",
+    "subtitle": "제39회 일본아카데미상 · 2016.03",
+    "shortTitle": "39회 일본아카데미상",
+    "date": "2016.03",
+    "year": 2016,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "our_little_sister_2015",
+        "title": "바닷마을 다이어리",
+        "meta": "고레에다 히로카즈 감독 · 2015",
+        "poster": "posters/our_little_sister_2015.jpg",
+        "awards": "최우수작품상 · 최우수감독상"
+      },
+      {
+        "id": "the_boy_and_the_beast_2015",
+        "title": "괴물의 아이",
+        "meta": "호소다 마모루 감독 · 2015",
+        "poster": "posters/the_boy_and_the_beast_2015.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "haha_to_kuraseba_2015",
+        "title": "어머니와 살면",
+        "meta": "야마다 요지 감독 · 2015",
+        "poster": "posters/haha_to_kuraseba_2015.jpg",
+        "awards": "최우수남우주연상(니노미야 카즈나리)"
+      },
+      {
+        "id": "100_yen_love_2014",
+        "title": "백엔의 사랑",
+        "meta": "다케 마사하루 감독 · 2014",
+        "poster": "posters/100_yen_love_2014.jpg",
+        "awards": "최우수여우주연상(안도 사쿠라)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-17",
+    "title": "17 일본아카데미상",
+    "subtitle": "제40회 일본아카데미상 · 2017.03",
+    "shortTitle": "40회 일본아카데미상",
+    "date": "2017.03",
+    "year": 2017,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "shin_godzilla_2016",
+        "title": "신 고질라",
+        "meta": "안노 히데아키 감독 · 2016",
+        "poster": "posters/shin_godzilla_2016.jpg",
+        "awards": "최우수작품상 · 최우수감독상"
+      },
+      {
+        "id": "in_this_corner_of_the_world_2016",
+        "title": "이 세상의 한구석에",
+        "meta": "카타부치 스나오 감독 · 2016",
+        "poster": "posters/in_this_corner_of_the_world_2016.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "64_2016",
+        "title": "64: 파트 1",
+        "meta": "제제 다카히사 감독 · 2016",
+        "poster": "posters/64_2016.jpg",
+        "awards": "최우수남우주연상(사토 코이치)"
+      },
+      {
+        "id": "her_love_boils_bathwater_2016",
+        "title": "행복 목욕탕",
+        "meta": "나카노 료타 감독 · 2016",
+        "poster": "posters/her_love_boils_bathwater_2016.jpg",
+        "awards": "최우수여우주연상(미야자와 리에)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-18",
+    "title": "18 일본아카데미상",
+    "subtitle": "제41회 일본아카데미상 · 2018.03",
+    "shortTitle": "41회 일본아카데미상",
+    "date": "2018.03",
+    "year": 2018,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "the_third_murder_2017",
+        "title": "세 번째 살인",
+        "meta": "고레에다 히로카즈 감독 · 2017",
+        "poster": "posters/the_third_murder_2017.jpg",
+        "awards": "최우수작품상 · 최우수감독상"
+      },
+      {
+        "id": "night_is_short_walk_on_girl_2017",
+        "title": "밤은 짧아 걸어 아가씨야",
+        "meta": "유아사 마사아키 감독 · 2017",
+        "poster": "posters/night_is_short_walk_on_girl_2017.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "wilderness_2017",
+        "title": "아, 황야",
+        "meta": "키시 요시유키 감독 · 2017",
+        "poster": "posters/wilderness_2017.jpg",
+        "awards": "최우수남우주연상(스다 마사키)"
+      },
+      {
+        "id": "birds_without_names_2017",
+        "title": "이름없는 새",
+        "meta": "시라이시 가즈야 감독 · 2017",
+        "poster": "posters/birds_without_names_2017.jpg",
+        "awards": "최우수여우주연상(아오이 유)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-19",
+    "title": "19 일본아카데미상",
+    "subtitle": "제42회 일본아카데미상 · 2019.03",
+    "shortTitle": "42회 일본아카데미상",
+    "date": "2019.03",
+    "year": 2019,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "shoplifters_2018",
+        "title": "어느 가족",
+        "meta": "고레에다 히로카즈 감독 · 2018",
+        "poster": "posters/shoplifters_2018.jpg",
+        "awards": "최우수작품상 · 최우수감독상 · 최우수여우주연상(안도 사쿠라)"
+      },
+      {
+        "id": "mirai_2018",
+        "title": "미래의 미라이",
+        "meta": "호소다 마모루 감독 · 2018",
+        "poster": "posters/mirai_2018.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "the_blood_of_wolves_2018",
+        "title": "고독한 늑대의 피",
+        "meta": "시라이시 가즈야 감독 · 2018",
+        "poster": "posters/the_blood_of_wolves_2018.jpg",
+        "awards": "최우수남우주연상(야쿠쇼 코지)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-20",
+    "title": "20 일본아카데미상",
+    "subtitle": "제43회 일본아카데미상 · 2020.03",
+    "shortTitle": "43회 일본아카데미상",
+    "date": "2020.03",
+    "year": 2020,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "the_journalist_2019",
+        "title": "신문기자",
+        "meta": "후지이 미치히토 감독 · 2019",
+        "poster": "posters/the_journalist_2019.jpg",
+        "awards": "최우수작품상 · 최우수남우주연상(마츠자카 토리) · 최우수여우주연상(심은경)"
+      },
+      {
+        "id": "weathering_with_you_2019",
+        "title": "날씨의 아이",
+        "meta": "신카이 마코토 감독 · 2019",
+        "poster": "posters/weathering_with_you_2019.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "fly_me_to_the_saitama_2018",
+        "title": "날아라 사이타마",
+        "meta": "타케우치 히데키 감독 · 2018",
+        "poster": "posters/fly_me_to_the_saitama_2018.jpg",
+        "awards": "최우수감독상"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-21",
+    "title": "21 일본아카데미상",
+    "subtitle": "제44회 일본아카데미상 · 2021.03",
+    "shortTitle": "44회 일본아카데미상",
+    "date": "2021.03",
+    "year": 2021,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "midnight_swan_2020",
+        "title": "미드나잇 스완",
+        "meta": "우치다 에이지 감독 · 2020",
+        "poster": "posters/midnight_swan_2020.jpg",
+        "awards": "최우수작품상 · 최우수남우주연상(쿠사나기 츠요시)"
+      },
+      {
+        "id": "demon_slayer_kimetsu_no_yaiba_the_movie_mugen_train_2020",
+        "title": "극장판 귀멸의 칼날 무한열차 편",
+        "meta": "소토자키 하루오 감독 · 2020",
+        "poster": "posters/demon_slayer_kimetsu_no_yaiba_the_movie_mugen_train_2020.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "fukushima_50_2020",
+        "title": "후쿠시마 50",
+        "meta": "와카마츠 세츠로 감독 · 2020",
+        "poster": "posters/fukushima_50_2020.jpg",
+        "awards": "최우수감독상"
+      },
+      {
+        "id": "mother_2020",
+        "title": "마더",
+        "meta": "오모리 타츠시 감독 · 2020",
+        "poster": "posters/mother_2020.jpg",
+        "awards": "최우수여우주연상(나가사와 마사미)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-22",
+    "title": "22 일본아카데미상",
+    "subtitle": "제45회 일본아카데미상 · 2022.03",
+    "shortTitle": "45회 일본아카데미상",
+    "date": "2022.03",
+    "year": 2022,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "drive_my_car_2021",
+        "title": "내 차를 운전",
+        "meta": "하마구치 류스케 감독 · 2021",
+        "poster": "posters/drive_my_car_2021.jpg",
+        "awards": "최우수작품상 · 최우수감독상 · 최우수남우주연상(니시지마 히데토시)"
+      },
+      {
+        "id": "evangelion_3_0_1_0_thrice_upon_a_time_2021",
+        "title": "신 에반게리온 극장판",
+        "meta": "안노 히데아키 · 마에다 마히로 · 나카야마 카츠이치 · 쓰루마키 가즈야 · 2021",
+        "poster": "posters/evangelion_3_0_1_0_thrice_upon_a_time_2021.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "we_made_a_beautiful_bouquet_2021",
+        "title": "꽃다발 같은 사랑을 했다",
+        "meta": "도이 노부히로 감독 · 2021",
+        "poster": "posters/we_made_a_beautiful_bouquet_2021.jpg",
+        "awards": "최우수여우주연상(아리무라 가스미)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-23",
+    "title": "23 일본아카데미상",
+    "subtitle": "제46회 일본아카데미상 · 2023.03",
+    "shortTitle": "46회 일본아카데미상",
+    "date": "2023.03",
+    "year": 2023,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "a_man_2022",
+        "title": "한 남자",
+        "meta": "이시카와 케이 감독 · 2022",
+        "poster": "posters/a_man_2022.jpg",
+        "awards": "최우수작품상 · 최우수감독상 · 최우수남우주연상(쓰마부키 사토시)"
+      },
+      {
+        "id": "the_first_slam_dunk_2022",
+        "title": "더 퍼스트 슬램덩크",
+        "meta": "이노우에 다케히코 감독 · 2022",
+        "poster": "posters/the_first_slam_dunk_2022.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "small_slow_but_steady_2022",
+        "title": "너의 눈을 들여다보면",
+        "meta": "미야케 쇼 감독 · 2022",
+        "poster": "",
+        "awards": "최우수여우주연상(키시이 유키노)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-24",
+    "title": "24 일본아카데미상",
+    "subtitle": "제47회 일본아카데미상 · 2024.03",
+    "shortTitle": "47회 일본아카데미상",
+    "date": "2024.03",
+    "year": 2024,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "godzilla_minus_one_2023",
+        "title": "고지라-1.0",
+        "meta": "야마자키 다카시 감독 · 2023",
+        "poster": "posters/godzilla_minus_one_2023.jpg",
+        "awards": "최우수작품상"
+      },
+      {
+        "id": "the_boy_and_the_heron_2023",
+        "title": "그대들은 어떻게 살 것인가",
+        "meta": "미야자키 하야오 감독 · 2023",
+        "poster": "posters/the_boy_and_the_heron_2023.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "perfect_days_2023",
+        "title": "퍼펙트 데이즈",
+        "meta": "빔 벤더스 감독 · 2023",
+        "poster": "posters/perfect_days_2023.jpg",
+        "awards": "최우수감독상 · 최우수남우주연상(야쿠쇼 코지)"
+      },
+      {
+        "id": "monster_2023",
+        "title": "괴물",
+        "meta": "고레에다 히로카즈 감독 · 2023",
+        "poster": "posters/monster_2023.jpg",
+        "awards": "최우수여우주연상(안도 사쿠라)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-25",
+    "title": "25 일본아카데미상",
+    "subtitle": "제48회 일본아카데미상 · 2025.03",
+    "shortTitle": "48회 일본아카데미상",
+    "date": "2025.03",
+    "year": 2025,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "a_samurai_in_time_2024",
+        "title": "A Samurai in Time",
+        "meta": "야스다 준이치 감독 · 2024",
+        "poster": "posters/a_samurai_in_time_2024.jpg",
+        "awards": "최우수작품상"
+      },
+      {
+        "id": "look_back_2024",
+        "title": "룩백",
+        "meta": "오시야마 키요타카 감독 · 2024",
+        "poster": "posters/look_back_2024.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "faceless_2024",
+        "title": "정체",
+        "meta": "후지이 미치히토 감독 · 2024",
+        "poster": "",
+        "awards": "최우수감독상 · 최우수남우주연상(요코하마 류세이)"
+      },
+      {
+        "id": "a_girl_named_ann_2024",
+        "title": "A Girl Named Ann",
+        "meta": "이리에 유 감독 · 2024",
+        "poster": "posters/a_girl_named_ann_2024.jpg",
+        "awards": "최우수여우주연상(카와이 유미)"
+      }
+    ]
+  },
+  {
+    "id": "jpacademy-26",
+    "title": "26 일본아카데미상",
+    "subtitle": "제49회 일본아카데미상 · 2026.03",
+    "shortTitle": "49회 일본아카데미상",
+    "date": "2026.03",
+    "year": 2026,
+    "trophy": "jpacademy",
+    "movies": [
+      {
+        "id": "kokuho_2025",
+        "title": "국보",
+        "meta": "이상일 감독 · 2025",
+        "poster": "posters/kokuho_2025.jpg",
+        "awards": "최우수작품상 · 최우수감독상 · 최우수남우주연상(요시자와 료)"
+      },
+      {
+        "id": "demon_slayer_kimetsu_no_yaiba_infinity_castle_2025",
+        "title": "극장판 귀멸의 칼날: 무한성편",
+        "meta": "소토자키 하루오 감독 · 2025",
+        "poster": "posters/demon_slayer_kimetsu_no_yaiba_infinity_castle_2025.jpg",
+        "awards": "최우수애니메이션작품상"
+      },
+      {
+        "id": "tokyo_taxi_2025",
+        "title": "도쿄 택시",
+        "meta": "야마다 요지 감독 · 2025",
+        "poster": "posters/tokyo_taxi_2025.jpg",
+        "awards": "최우수여우주연상(바이쇼 치에코)"
+      }
+    ]
+  },
+  {
+    "id": "cesar-90",
+    "title": "90 세자르상",
+    "subtitle": "제15회 세자르상 · 1990.03",
+    "shortTitle": "15회 세자르상",
+    "date": "1990.03",
+    "year": 1990,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "too_beautiful_for_you_1989",
+        "title": "내겐 너무 이쁜 당신",
+        "meta": "베르트랑 블리에 감독 · 1989",
+        "poster": "posters/too_beautiful_for_you_1989.jpg",
+        "awards": "작품상 · 감독상 · 여우주연상(카롤 부케)"
+      },
+      {
+        "id": "life_and_nothing_but_1989",
+        "title": "라이프 앤 낫씽 벗",
+        "meta": "베르트랑 타베르니에 감독 · 1989",
+        "poster": "posters/life_and_nothing_but_1989.jpg",
+        "awards": "남우주연상(필리프 누아레)"
+      },
+      {
+        "id": "dangerous_liaisons_1988",
+        "title": "위험한 관계",
+        "meta": "스티븐 프리어스 감독 · 1988",
+        "poster": "posters/dangerous_liaisons_1988.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-91",
+    "title": "91 세자르상",
+    "subtitle": "제16회 세자르상 · 1991.03",
+    "shortTitle": "16회 세자르상",
+    "date": "1991.03",
+    "year": 1991,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "cyrano_de_bergerac_1990",
+        "title": "시라노",
+        "meta": "장폴 라프노 감독 · 1990",
+        "poster": "posters/cyrano_de_bergerac_1990.jpg",
+        "awards": "작품상 · 감독상 · 남우주연상(제라르 드파르디외)"
+      },
+      {
+        "id": "nikita_1990",
+        "title": "니키타",
+        "meta": "뤼크 베송 감독 · 1990",
+        "poster": "posters/nikita_1990.jpg",
+        "awards": "여우주연상(안 파리요)"
+      },
+      {
+        "id": "dead_poets_society_1989",
+        "title": "죽은 시인의 사회",
+        "meta": "피터 위어 감독 · 1989",
+        "poster": "posters/dead_poets_society_1989.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-92",
+    "title": "92 세자르상",
+    "subtitle": "제17회 세자르상 · 1992.02",
+    "shortTitle": "17회 세자르상",
+    "date": "1992.02",
+    "year": 1992,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "tous_les_matins_du_monde_1991",
+        "title": "세상의 모든 아침",
+        "meta": "알랭 코르노 감독 · 1991",
+        "poster": "posters/tous_les_matins_du_monde_1991.jpg",
+        "awards": "작품상 · 감독상"
+      },
+      {
+        "id": "van_gogh_1991",
+        "title": "반 고호",
+        "meta": "모리스 피알라 감독 · 1991",
+        "poster": "posters/van_gogh_1991.jpg",
+        "awards": "남우주연상(자크 뒤트롱)"
+      },
+      {
+        "id": "the_old_lady_who_walked_in_the_sea_1991",
+        "title": "The Old Lady Who Walked in the Sea",
+        "meta": "로랑 아인느만 감독 · 1991",
+        "poster": "posters/the_old_lady_who_walked_in_the_sea_1991.jpg",
+        "awards": "여우주연상(잔 모로)"
+      },
+      {
+        "id": "toto_the_hero_1991",
+        "title": "토토의 천국",
+        "meta": "자코 반도르말 감독 · 1991",
+        "poster": "posters/toto_the_hero_1991.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-93",
+    "title": "93 세자르상",
+    "subtitle": "제18회 세자르상 · 1993.03",
+    "shortTitle": "18회 세자르상",
+    "date": "1993.03",
+    "year": 1993,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "savage_nights_1992",
+        "title": "사베지 나이트",
+        "meta": "시릴 콜라 드 감독 · 1992",
+        "poster": "posters/savage_nights_1992.jpg",
+        "awards": "작품상"
+      },
+      {
+        "id": "a_heart_in_winter_1992",
+        "title": "금지된 사랑",
+        "meta": "클로드 소테 감독 · 1992",
+        "poster": "posters/a_heart_in_winter_1992.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "the_supper_1992",
+        "title": "The Supper",
+        "meta": "에두아르 몰리나로 감독 · 1992",
+        "poster": "posters/the_supper_1992.jpg",
+        "awards": "남우주연상(클로드 리슈)"
+      },
+      {
+        "id": "indochine_1992",
+        "title": "인도차이나",
+        "meta": "레지스 바르니에 감독 · 1992",
+        "poster": "posters/indochine_1992.jpg",
+        "awards": "여우주연상(카트린 드뇌브)"
+      },
+      {
+        "id": "high_heels_1991",
+        "title": "하이힐",
+        "meta": "페드로 알모도바르 감독 · 1991",
+        "poster": "posters/high_heels_1991.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-94",
+    "title": "94 세자르상",
+    "subtitle": "제19회 세자르상 · 1994.02",
+    "shortTitle": "19회 세자르상",
+    "date": "1994.02",
+    "year": 1994,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "smoking_no_smoking_1993",
+        "title": "스모킹/노스모킹",
+        "meta": "알랭 레네 감독 · 1993",
+        "poster": "posters/smoking_no_smoking_1993.jpg",
+        "awards": "작품상 · 감독상 · 남우주연상(피에르 아르디티)"
+      },
+      {
+        "id": "three_colours_blue_1993",
+        "title": "세 가지 색: 블루",
+        "meta": "크지슈토프 키에실로브스키 감독 · 1993",
+        "poster": "posters/three_colours_blue_1993.jpg",
+        "awards": "여우주연상(쥘리에트 비노슈)"
+      },
+      {
+        "id": "the_piano_1993",
+        "title": "피아노",
+        "meta": "제인 캠피언 감독 · 1993",
+        "poster": "posters/the_piano_1993.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-95",
+    "title": "95 세자르상",
+    "subtitle": "제20회 세자르상 · 1995.02",
+    "shortTitle": "20회 세자르상",
+    "date": "1995.02",
+    "year": 1995,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "wild_reeds_1994",
+        "title": "야생 갈대",
+        "meta": "앙드레 테시네 감독 · 1994",
+        "poster": "posters/wild_reeds_1994.jpg",
+        "awards": "작품상 · 감독상"
+      },
+      {
+        "id": "the_favourite_son_1994",
+        "title": "The Favourite Son",
+        "meta": "니콜 가르시아 감독 · 1994",
+        "poster": "posters/the_favourite_son_1994.jpg",
+        "awards": "남우주연상(제라르 랑뱅)"
+      },
+      {
+        "id": "la_reine_margot_1994",
+        "title": "여왕 마고",
+        "meta": "파트리스 셰로 감독 · 1994",
+        "poster": "posters/la_reine_margot_1994.jpg",
+        "awards": "여우주연상(이자벨 아자니)"
+      },
+      {
+        "id": "four_weddings_and_a_funeral_1994",
+        "title": "네 번의 결혼식과 한 번의 장례식",
+        "meta": "마이크 뉴웰 감독 · 1994",
+        "poster": "posters/four_weddings_and_a_funeral_1994.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-96",
+    "title": "96 세자르상",
+    "subtitle": "제21회 세자르상 · 1996.02",
+    "shortTitle": "21회 세자르상",
+    "date": "1996.02",
+    "year": 1996,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "la_haine_1995",
+        "title": "증오",
+        "meta": "마티외 카소비츠 감독 · 1995",
+        "poster": "posters/la_haine_1995.jpg",
+        "awards": "작품상"
+      },
+      {
+        "id": "nelly_and_mr_arnaud_1995",
+        "title": "넬리 앤 아르노",
+        "meta": "클로드 소테 감독 · 1995",
+        "poster": "posters/nelly_and_mr_arnaud_1995.jpg",
+        "awards": "감독상 · 남우주연상(미셸 세로)"
+      },
+      {
+        "id": "la_ceremonie_1995",
+        "title": "의식",
+        "meta": "클로드 샤브롤 감독 · 1995",
+        "poster": "posters/la_ceremonie_1995.jpg",
+        "awards": "여우주연상(이자벨 위페르)"
+      },
+      {
+        "id": "land_and_freedom_1995",
+        "title": "랜드 앤 프리덤",
+        "meta": "켄 로치 감독 · 1995",
+        "poster": "posters/land_and_freedom_1995.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-97",
+    "title": "97 세자르상",
+    "subtitle": "제22회 세자르상 · 1997.02",
+    "shortTitle": "22회 세자르상",
+    "date": "1997.02",
+    "year": 1997,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "ridicule_1996",
+        "title": "리디큘",
+        "meta": "파트리스 르콩트 감독 · 1996",
+        "poster": "posters/ridicule_1996.jpg",
+        "awards": "작품상 · 감독상 (공동)"
+      },
+      {
+        "id": "captain_conan_1996",
+        "title": "캡틴 코낭",
+        "meta": "베르트랑 타베르니에 감독 · 1996",
+        "poster": "posters/captain_conan_1996.jpg",
+        "awards": "감독상 (공동) · 남우주연상(필립 토레톤)"
+      },
+      {
+        "id": "p_dale_douce_1996",
+        "title": "Pédale douce",
+        "meta": "Gabriel Aghion 감독 · 1996",
+        "poster": "posters/p_dale_douce_1996.jpg",
+        "awards": "여우주연상(파니 아르당)"
+      },
+      {
+        "id": "breaking_the_waves_1996",
+        "title": "브레이킹 더 웨이브",
+        "meta": "라르스 폰 트리에르 감독 · 1996",
+        "poster": "posters/breaking_the_waves_1996.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-98",
+    "title": "98 세자르상",
+    "subtitle": "제23회 세자르상 · 1998.02",
+    "shortTitle": "23회 세자르상",
+    "date": "1998.02",
+    "year": 1998,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "same_old_song_1997",
+        "title": "우리들은 그 노래를 알고 있다",
+        "meta": "알랭 레네 감독 · 1997",
+        "poster": "posters/same_old_song_1997.jpg",
+        "awards": "작품상 · 남우주연상(앙드레 뒤솔리에)"
+      },
+      {
+        "id": "the_fifth_element_1997",
+        "title": "제5원소",
+        "meta": "뤼크 베송 감독 · 1997",
+        "poster": "posters/the_fifth_element_1997.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "marius_and_jeannette_1997",
+        "title": "마리우스와 자넷",
+        "meta": "로베르 게디기앙 감독 · 1997",
+        "poster": "posters/marius_and_jeannette_1997.jpg",
+        "awards": "여우주연상(아리안 아스카리드)"
+      },
+      {
+        "id": "brassed_off_1996",
+        "title": "브래스드 오프",
+        "meta": "Mark Herman 감독 · 1996",
+        "poster": "posters/brassed_off_1996.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-99",
+    "title": "99 세자르상",
+    "subtitle": "제24회 세자르상 · 1999.03",
+    "shortTitle": "24회 세자르상",
+    "date": "1999.03",
+    "year": 1999,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "the_dreamlife_of_angels_1998",
+        "title": "천사들이 꿈꾸는 세상",
+        "meta": "에릭 존카 감독 · 1998",
+        "poster": "posters/the_dreamlife_of_angels_1998.jpg",
+        "awards": "작품상 · 여우주연상(엘로디 부셰즈)"
+      },
+      {
+        "id": "those_who_love_me_can_take_the_train_1998",
+        "title": "Those Who Love Me Can Take the Train",
+        "meta": "파트리스 셰로 감독 · 1998",
+        "poster": "posters/those_who_love_me_can_take_the_train_1998.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "le_d_ner_de_cons_1998",
+        "title": "바보들의 저녁식사",
+        "meta": "프랑시스 베베르 감독 · 1998",
+        "poster": "posters/le_d_ner_de_cons_1998.jpg",
+        "awards": "남우주연상(자크 빌레렛)"
+      },
+      {
+        "id": "life_is_beautiful_1997",
+        "title": "인생은 아름다워 (Life Is Beautiful)",
+        "meta": "로베르토 베니니 감독 · 1997",
+        "poster": "posters/life_is_beautiful_1997.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-00",
+    "title": "00 세자르상",
+    "subtitle": "제25회 세자르상 · 2000.02",
+    "shortTitle": "25회 세자르상",
+    "date": "2000.02",
+    "year": 2000,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "venus_beauty_institute_1999",
+        "title": "비너스 보떼",
+        "meta": "토니 마셜 감독 · 1999",
+        "poster": "posters/venus_beauty_institute_1999.jpg",
+        "awards": "작품상 · 감독상"
+      },
+      {
+        "id": "girl_on_the_bridge_1999",
+        "title": "걸 온 더 브릿지",
+        "meta": "파트리스 르콩트 감독 · 1999",
+        "poster": "posters/girl_on_the_bridge_1999.jpg",
+        "awards": "남우주연상(다니엘 오퇴유)"
+      },
+      {
+        "id": "haut_les_c_urs_1999",
+        "title": "Haut les cœurs!",
+        "meta": "솔베이그 안스팍 감독 · 1999",
+        "poster": "posters/haut_les_c_urs_1999.jpg",
+        "awards": "여우주연상(카린 비아르)"
+      },
+      {
+        "id": "all_about_my_mother_1999",
+        "title": "내 어머니의 모든 것",
+        "meta": "페드로 알모도바르 감독 · 1999",
+        "poster": "posters/all_about_my_mother_1999.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-01",
+    "title": "01 세자르상",
+    "subtitle": "제26회 세자르상 · 2001.02",
+    "shortTitle": "26회 세자르상",
+    "date": "2001.02",
+    "year": 2001,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "the_taste_of_others_2000",
+        "title": "타인의 취향",
+        "meta": "아녜스 자우이 감독 · 2000",
+        "poster": "posters/the_taste_of_others_2000.jpg",
+        "awards": "작품상"
+      },
+      {
+        "id": "harry_hes_here_to_help_2000",
+        "title": "당신의 영원한 친구 해리",
+        "meta": "도미니크 몰 감독 · 2000",
+        "poster": "posters/harry_hes_here_to_help_2000.jpg",
+        "awards": "감독상 · 남우주연상(세르지 로페스)"
+      },
+      {
+        "id": "stand_by_2000",
+        "title": "Stand-by",
+        "meta": "Roch Stéphanik 감독 · 2000",
+        "poster": "",
+        "awards": "여우주연상(도미니크 블랑)"
+      },
+      {
+        "id": "in_the_mood_for_love_2000",
+        "title": "화양연화",
+        "meta": "왕가위 감독 · 2000",
+        "poster": "posters/in_the_mood_for_love_2000.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-02",
+    "title": "02 세자르상",
+    "subtitle": "제27회 세자르상 · 2002.03",
+    "shortTitle": "27회 세자르상",
+    "date": "2002.03",
+    "year": 2002,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "amelie_2001",
+        "title": "아멜리에",
+        "meta": "장피에르 죄네 감독 · 2001",
+        "poster": "posters/amelie_2001.jpg",
+        "awards": "작품상 · 감독상"
+      },
+      {
+        "id": "how_i_killed_my_father_2001",
+        "title": "How I Killed My Father",
+        "meta": "안 퐁텐 감독 · 2001",
+        "poster": "posters/how_i_killed_my_father_2001.jpg",
+        "awards": "남우주연상(미셀 부케)"
+      },
+      {
+        "id": "read_my_lips_2001",
+        "title": "내 마음을 읽어 봐",
+        "meta": "자크 오디아르 감독 · 2001",
+        "poster": "posters/read_my_lips_2001.jpg",
+        "awards": "여우주연상(에마뉘엘 드보스)"
+      },
+      {
+        "id": "mulholland_drive_2001",
+        "title": "멀홀랜드 드라이브",
+        "meta": "데이비드 린치 감독 · 2001",
+        "poster": "posters/mulholland_drive_2001.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-03",
+    "title": "03 세자르상",
+    "subtitle": "제28회 세자르상 · 2003.02",
+    "shortTitle": "28회 세자르상",
+    "date": "2003.02",
+    "year": 2003,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "the_pianist_2002",
+        "title": "피아니스트 (The Pianist)",
+        "meta": "로만 폴란스키 감독 · 2002",
+        "poster": "posters/the_pianist_2002.jpg",
+        "awards": "작품상 · 감독상 · 남우주연상(에이드리언 브로디)"
+      },
+      {
+        "id": "beautiful_memories_2001",
+        "title": "Beautiful Memories",
+        "meta": "자부 브레이트만 감독 · 2001",
+        "poster": "posters/beautiful_memories_2001.jpg",
+        "awards": "여우주연상(이자벨 카레)"
+      },
+      {
+        "id": "bowling_for_columbine_2002",
+        "title": "볼링 포 콜럼바인",
+        "meta": "마이클 무어 감독 · 2002",
+        "poster": "posters/bowling_for_columbine_2002.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-04",
+    "title": "04 세자르상",
+    "subtitle": "제29회 세자르상 · 2004.02",
+    "shortTitle": "29회 세자르상",
+    "date": "2004.02",
+    "year": 2004,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "the_barbarian_invasions_2003",
+        "title": "야만적 침략",
+        "meta": "드니 아르캉 감독 · 2003",
+        "poster": "posters/the_barbarian_invasions_2003.jpg",
+        "awards": "작품상 · 감독상"
+      },
+      {
+        "id": "monsieur_ibrahim_2003",
+        "title": "메시어 이브라임",
+        "meta": "프랑수와즈 듀페이롱 감독 · 2003",
+        "poster": "posters/monsieur_ibrahim_2003.jpg",
+        "awards": "남우주연상(오마 샤리프)"
+      },
+      {
+        "id": "fear_and_trembling_2003",
+        "title": "Fear and Trembling",
+        "meta": "알랭 코르노 감독 · 2003",
+        "poster": "posters/fear_and_trembling_2003.jpg",
+        "awards": "여우주연상(실비 테스튀)"
+      },
+      {
+        "id": "mystic_river_2003",
+        "title": "미스틱 리버",
+        "meta": "클린트 이스트우드 감독 · 2003",
+        "poster": "posters/mystic_river_2003.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-05",
+    "title": "05 세자르상",
+    "subtitle": "제30회 세자르상 · 2005.02",
+    "shortTitle": "30회 세자르상",
+    "date": "2005.02",
+    "year": 2005,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "games_of_love_and_chance_2003",
+        "title": "게임스 오브 러브 앤 찬스",
+        "meta": "압둘라티프 케시시 감독 · 2003",
+        "poster": "posters/games_of_love_and_chance_2003.jpg",
+        "awards": "작품상 · 감독상"
+      },
+      {
+        "id": "kings_and_queen_2004",
+        "title": "킹스 앤 퀸",
+        "meta": "아르노 데플레생 감독 · 2004",
+        "poster": "posters/kings_and_queen_2004.jpg",
+        "awards": "남우주연상(마티외 아말릭)"
+      },
+      {
+        "id": "when_the_sea_rises_2004",
+        "title": "When the Sea Rises",
+        "meta": "욜랑드 모로 · Gilles Porte · 2004",
+        "poster": "posters/when_the_sea_rises_2004.jpg",
+        "awards": "여우주연상(욜랑드 모로)"
+      },
+      {
+        "id": "lost_in_translation_2003",
+        "title": "사랑도 통역이 되나요?",
+        "meta": "소피아 코폴라 감독 · 2003",
+        "poster": "posters/lost_in_translation_2003.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-06",
+    "title": "06 세자르상",
+    "subtitle": "제31회 세자르상 · 2006.02",
+    "shortTitle": "31회 세자르상",
+    "date": "2006.02",
+    "year": 2006,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "the_beat_that_my_heart_skipped_2005",
+        "title": "내 심장이 건너뛴 박동",
+        "meta": "자크 오디아르 감독 · 2005",
+        "poster": "posters/the_beat_that_my_heart_skipped_2005.jpg",
+        "awards": "작품상 · 감독상"
+      },
+      {
+        "id": "the_last_mitterrand_2004",
+        "title": "The Last Mitterrand",
+        "meta": "로베르 게디기앙 감독 · 2004",
+        "poster": "posters/the_last_mitterrand_2004.jpg",
+        "awards": "남우주연상(미셀 부케)"
+      },
+      {
+        "id": "the_young_lieutenant_2005",
+        "title": "The Young Lieutenant",
+        "meta": "그자비에 보부아 감독 · 2005",
+        "poster": "posters/the_young_lieutenant_2005.jpg",
+        "awards": "여우주연상(나탈리 바이)"
+      },
+      {
+        "id": "million_dollar_baby_2004",
+        "title": "밀리언 달러 베이비",
+        "meta": "클린트 이스트우드 감독 · 2004",
+        "poster": "posters/million_dollar_baby_2004.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-07",
+    "title": "07 세자르상",
+    "subtitle": "제32회 세자르상 · 2007.02",
+    "shortTitle": "32회 세자르상",
+    "date": "2007.02",
+    "year": 2007,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "lady_chatterley_2006",
+        "title": "레이디 채털리",
+        "meta": "파스칼 페랑 감독 · 2006",
+        "poster": "posters/lady_chatterley_2006.jpg",
+        "awards": "작품상 · 여우주연상(마리나 핸즈)"
+      },
+      {
+        "id": "tell_no_one_2006",
+        "title": "텔 노 원",
+        "meta": "기욤 카네 감독 · 2006",
+        "poster": "posters/tell_no_one_2006.jpg",
+        "awards": "감독상 · 남우주연상(프랑수아 클뤼제)"
+      },
+      {
+        "id": "little_miss_sunshine_2006",
+        "title": "미스 리틀 선샤인",
+        "meta": "발레리 페리스 · Jonathan Dayton 감독 · 2006",
+        "poster": "posters/little_miss_sunshine_2006.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-08",
+    "title": "08 세자르상",
+    "subtitle": "제33회 세자르상 · 2008.02",
+    "shortTitle": "33회 세자르상",
+    "date": "2008.02",
+    "year": 2008,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "the_secret_of_the_grain_2007",
+        "title": "생선 쿠스쿠스",
+        "meta": "압둘라티프 케시시 감독 · 2007",
+        "poster": "posters/the_secret_of_the_grain_2007.jpg",
+        "awards": "작품상 · 감독상"
+      },
+      {
+        "id": "the_diving_bell_and_the_butterfly_2007",
+        "title": "잠수종과 나비",
+        "meta": "줄리언 슈나벨 감독 · 2007",
+        "poster": "posters/the_diving_bell_and_the_butterfly_2007.jpg",
+        "awards": "남우주연상(마티외 아말릭)"
+      },
+      {
+        "id": "la_vie_en_rose_2007",
+        "title": "라 비 앙 로즈",
+        "meta": "올리비에 다한 감독 · 2007",
+        "poster": "posters/la_vie_en_rose_2007.jpg",
+        "awards": "여우주연상(마리옹 코티야르)"
+      },
+      {
+        "id": "the_lives_of_others_2006",
+        "title": "타인의 삶",
+        "meta": "플로리안 헨켈 폰 도너스마르크 감독 · 2006",
+        "poster": "posters/the_lives_of_others_2006.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-09",
+    "title": "09 세자르상",
+    "subtitle": "제34회 세자르상 · 2009.02",
+    "shortTitle": "34회 세자르상",
+    "date": "2009.02",
+    "year": 2009,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "seraphine_2008",
+        "title": "세라핀",
+        "meta": "마르탱 프로보스트 감독 · 2008",
+        "poster": "posters/seraphine_2008.jpg",
+        "awards": "작품상 · 여우주연상(욜랑드 모로)"
+      },
+      {
+        "id": "mesrine_2008",
+        "title": "퍼블릭 에너미 넘버원",
+        "meta": "장프랑수아 리셰 감독 · 2008",
+        "poster": "posters/mesrine_2008.jpg",
+        "awards": "감독상 · 남우주연상(뱅상 카셀)"
+      },
+      {
+        "id": "waltz_with_bashir_2008",
+        "title": "바시르와 왈츠를",
+        "meta": "아리 폴만 감독 · 2008",
+        "poster": "posters/waltz_with_bashir_2008.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-10",
+    "title": "10 세자르상",
+    "subtitle": "제35회 세자르상 · 2010.02",
+    "shortTitle": "35회 세자르상",
+    "date": "2010.02",
+    "year": 2010,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "a_prophet_2009",
+        "title": "예언자",
+        "meta": "자크 오디아르 감독 · 2009",
+        "poster": "posters/a_prophet_2009.jpg",
+        "awards": "작품상 · 감독상 · 남우주연상(타하르 라힘)"
+      },
+      {
+        "id": "la_journ_e_de_la_jupe_2008",
+        "title": "La journée de la jupe",
+        "meta": "장 폴 리렐펠드 감독 · 2008",
+        "poster": "posters/la_journ_e_de_la_jupe_2008.jpg",
+        "awards": "여우주연상(이자벨 아자니)"
+      },
+      {
+        "id": "gran_torino_2008",
+        "title": "그랜 토리노",
+        "meta": "클린트 이스트우드 감독 · 2008",
+        "poster": "posters/gran_torino_2008.jpg",
+        "awards": "외국어영화상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-11",
+    "title": "11 세자르상",
+    "subtitle": "제36회 세자르상 · 2011.02",
+    "shortTitle": "36회 세자르상",
+    "date": "2011.02",
+    "year": 2011,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "of_gods_and_men_2010",
+        "title": "신과 인간",
+        "meta": "그자비에 보부아 감독 · 2010",
+        "poster": "posters/of_gods_and_men_2010.jpg",
+        "awards": "작품상"
+      },
+      {
+        "id": "the_ghost_writer_2010",
+        "title": "유령 작가",
+        "meta": "로만 폴란스키 감독 · 2010",
+        "poster": "posters/the_ghost_writer_2010.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "gainsbourg_2010",
+        "title": "세르주 갱스부르",
+        "meta": "조안 스파르 감독 · 2010",
+        "poster": "posters/gainsbourg_2010.jpg",
+        "awards": "남우주연상(에릭 엘모스니노)"
+      },
+      {
+        "id": "the_names_of_love_2010",
+        "title": "The Names of Love",
+        "meta": "미셸 르클레르크 감독 · 2010",
+        "poster": "posters/the_names_of_love_2010.jpg",
+        "awards": "여우주연상(사라 포레스티에)"
+      },
+      {
+        "id": "the_social_network_2010",
+        "title": "소셜 네트워크",
+        "meta": "데이비드 핀처 감독 · 2010",
+        "poster": "posters/the_social_network_2010.jpg",
+        "awards": "외국어영화상"
+      },
+      {
+        "id": "the_illusionist_2010",
+        "title": "일루셔니스트",
+        "meta": "실뱅 쇼메 감독 · 2010",
+        "poster": "posters/the_illusionist_2010.jpg",
+        "awards": "애니메이션상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-12",
+    "title": "12 세자르상",
+    "subtitle": "제37회 세자르상 · 2012.02",
+    "shortTitle": "37회 세자르상",
+    "date": "2012.02",
+    "year": 2012,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "the_artist_2011",
+        "title": "아티스트",
+        "meta": "미셸 하자나비시우스 감독 · 2011",
+        "poster": "posters/the_artist_2011.jpg",
+        "awards": "작품상 · 감독상 · 여우주연상(베레니스 베조)"
+      },
+      {
+        "id": "the_intouchables_2011",
+        "title": "언터처블: 1%의 우정",
+        "meta": "올리비에 나카슈 · 에릭 토레다노 감독 · 2011",
+        "poster": "posters/the_intouchables_2011.jpg",
+        "awards": "남우주연상(오마르 시)"
+      },
+      {
+        "id": "a_separation_2011",
+        "title": "씨민과 나데르의 별거",
+        "meta": "아스가르 파르하디 감독 · 2011",
+        "poster": "posters/a_separation_2011.jpg",
+        "awards": "외국어영화상"
+      },
+      {
+        "id": "the_rabbis_cat_2011",
+        "title": "The Rabbi's Cat",
+        "meta": "조안 스파르 · 앙트완 델레스보스 · 2011",
+        "poster": "posters/the_rabbis_cat_2011.jpg",
+        "awards": "애니메이션상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-13",
+    "title": "13 세자르상",
+    "subtitle": "제38회 세자르상 · 2013.02",
+    "shortTitle": "38회 세자르상",
+    "date": "2013.02",
+    "year": 2013,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "amour_2012",
+        "title": "아무르",
+        "meta": "미하엘 하네케 감독 · 2012",
+        "poster": "posters/amour_2012.jpg",
+        "awards": "작품상 · 감독상 · 남우주연상(장루이 트랭티냥) · 여우주연상(에마뉘엘 리바)"
+      },
+      {
+        "id": "argo_2012",
+        "title": "아르고",
+        "meta": "벤 애플렉 감독 · 2012",
+        "poster": "posters/argo_2012.jpg",
+        "awards": "외국어영화상"
+      },
+      {
+        "id": "ernest_and_celestine_2012",
+        "title": "어네스트와 셀레스틴",
+        "meta": "스테판 오비에 · 벵자맹 레네 · 뱅상 파타르 · 2012",
+        "poster": "posters/ernest_and_celestine_2012.jpg",
+        "awards": "애니메이션상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-14",
+    "title": "14 세자르상",
+    "subtitle": "제39회 세자르상 · 2014.02",
+    "shortTitle": "39회 세자르상",
+    "date": "2014.02",
+    "year": 2014,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "me_myself_and_mum_2013",
+        "title": "엄마와 나 그리고 나의 커밍아웃",
+        "meta": "기욤 갈리엔 감독 · 2013",
+        "poster": "posters/me_myself_and_mum_2013.jpg",
+        "awards": "작품상 · 남우주연상(기욤 갈리엔)"
+      },
+      {
+        "id": "venus_in_fur_2013",
+        "title": "모피를 입은 비너스",
+        "meta": "로만 폴란스키 감독 · 2013",
+        "poster": "posters/venus_in_fur_2013.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "neuf_mois_ferme_2013",
+        "title": "Neuf mois ferme",
+        "meta": "알베르 뒤퐁텔 감독 · 2013",
+        "poster": "posters/neuf_mois_ferme_2013.jpg",
+        "awards": "여우주연상(상드린 키베를랭)"
+      },
+      {
+        "id": "the_broken_circle_breakdown_2012",
+        "title": "브로큰 서클",
+        "meta": "펠릭스 판흐루닝언 감독 · 2012",
+        "poster": "posters/the_broken_circle_breakdown_2012.jpg",
+        "awards": "외국어영화상"
+      },
+      {
+        "id": "wolfy_the_incredible_secret_2013",
+        "title": "Wolfy, the Incredible Secret",
+        "meta": "Éric Omond 감독 · 2013",
+        "poster": "posters/wolfy_the_incredible_secret_2013.jpg",
+        "awards": "애니메이션상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-15",
+    "title": "15 세자르상",
+    "subtitle": "제40회 세자르상 · 2015.02",
+    "shortTitle": "40회 세자르상",
+    "date": "2015.02",
+    "year": 2015,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "timbuktu_2014",
+        "title": "팀북투",
+        "meta": "아브데라만 시사코 감독 · 2014",
+        "poster": "posters/timbuktu_2014.jpg",
+        "awards": "작품상 · 감독상"
+      },
+      {
+        "id": "yves_saint_laurent_2014",
+        "title": "이브 생로랑",
+        "meta": "Jalil Lespert 감독 · 2014",
+        "poster": "posters/yves_saint_laurent_2014.jpg",
+        "awards": "남우주연상(피에르 니네이)"
+      },
+      {
+        "id": "love_at_first_fight_2014",
+        "title": "싸우는 사람들",
+        "meta": "토마스 카일리 감독 · 2014",
+        "poster": "posters/love_at_first_fight_2014.jpg",
+        "awards": "여우주연상(아델 에넬)"
+      },
+      {
+        "id": "mommy_2014",
+        "title": "마미",
+        "meta": "그자비에 돌란 감독 · 2014",
+        "poster": "posters/mommy_2014.jpg",
+        "awards": "외국어영화상"
+      },
+      {
+        "id": "minuscule_valley_of_the_lost_ants_2013",
+        "title": "슈퍼미니",
+        "meta": "엘렌 지로 · 토마 사보 · 2013",
+        "poster": "posters/minuscule_valley_of_the_lost_ants_2013.jpg",
+        "awards": "애니메이션상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-16",
+    "title": "16 세자르상",
+    "subtitle": "제41회 세자르상 · 2016.02",
+    "shortTitle": "41회 세자르상",
+    "date": "2016.02",
+    "year": 2016,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "fatima_2014",
+        "title": "파티마",
+        "meta": "필립 포우콘 감독 · 2014",
+        "poster": "posters/fatima_2014.jpg",
+        "awards": "작품상"
+      },
+      {
+        "id": "my_golden_years_2015",
+        "title": "마이 골든 데이즈",
+        "meta": "아르노 데플레생 감독 · 2015",
+        "poster": "posters/my_golden_years_2015.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "the_measure_of_a_man_2015",
+        "title": "아버지의 초상",
+        "meta": "스테판 브리제 감독 · 2015",
+        "poster": "posters/the_measure_of_a_man_2015.jpg",
+        "awards": "남우주연상(뱅상 랭동)"
+      },
+      {
+        "id": "marguerite_2015",
+        "title": "마가렛트 여사의 숨길 수 없는 비밀",
+        "meta": "그자비에 자놀리 감독 · 2015",
+        "poster": "posters/marguerite_2015.jpg",
+        "awards": "여우주연상(카트린 프로)"
+      },
+      {
+        "id": "birdman_2014",
+        "title": "버드맨",
+        "meta": "알레한드로 곤살레스 이냐리투 감독 · 2014",
+        "poster": "posters/birdman_2014.jpg",
+        "awards": "외국어영화상"
+      },
+      {
+        "id": "the_little_prince_2015",
+        "title": "어린 왕자",
+        "meta": "마크 오스본 감독 · 2015",
+        "poster": "posters/the_little_prince_2015.jpg",
+        "awards": "애니메이션상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-17",
+    "title": "17 세자르상",
+    "subtitle": "제42회 세자르상 · 2017.02",
+    "shortTitle": "42회 세자르상",
+    "date": "2017.02",
+    "year": 2017,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "elle_2016",
+        "title": "엘르",
+        "meta": "파울 페르후번 감독 · 2016",
+        "poster": "posters/elle_2016.jpg",
+        "awards": "작품상 · 여우주연상(이자벨 위페르)"
+      },
+      {
+        "id": "it_s_only_the_end_of_the_world_2016",
+        "title": "단지 세상의 끝",
+        "meta": "그자비에 돌란 감독 · 2016",
+        "poster": "posters/it_s_only_the_end_of_the_world_2016.jpg",
+        "awards": "감독상 · 남우주연상(가스파르 윌리엘)"
+      },
+      {
+        "id": "i_daniel_blake_2016",
+        "title": "나, 다니엘 블레이크",
+        "meta": "켄 로치 감독 · 2016",
+        "poster": "posters/i_daniel_blake_2016.jpg",
+        "awards": "외국어영화상"
+      },
+      {
+        "id": "my_life_as_a_zucchini_2016",
+        "title": "내 이름은 꾸제트",
+        "meta": "Claude Barras 감독 · 2016",
+        "poster": "posters/my_life_as_a_zucchini_2016.jpg",
+        "awards": "애니메이션상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-18",
+    "title": "18 세자르상",
+    "subtitle": "제43회 세자르상 · 2018.03",
+    "shortTitle": "43회 세자르상",
+    "date": "2018.03",
+    "year": 2018,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "bpm_beats_per_minute_2017_2",
+        "title": "BPM (Beats per Minute)",
+        "meta": "로뱅 캉피요 감독 · 2017",
+        "poster": "posters/bpm_beats_per_minute_2017_2.jpg",
+        "awards": "작품상"
+      },
+      {
+        "id": "see_you_up_there_2017",
+        "title": "맨 오브 마스크",
+        "meta": "알베르 뒤퐁텔 감독 · 2017",
+        "poster": "posters/see_you_up_there_2017.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "bloody_milk_2017",
+        "title": "Bloody Milk",
+        "meta": "위베르 샤뤼엘 감독 · 2017",
+        "poster": "posters/bloody_milk_2017.jpg",
+        "awards": "남우주연상(스완 아를로)"
+      },
+      {
+        "id": "barbara_2017",
+        "title": "샹송가수 바르바라",
+        "meta": "마티외 아말릭 감독 · 2017",
+        "poster": "posters/barbara_2017.jpg",
+        "awards": "여우주연상(잔 발리바르)"
+      },
+      {
+        "id": "loveless_2017",
+        "title": "러브리스",
+        "meta": "안드레이 즈뱌긴체프 감독 · 2017",
+        "poster": "posters/loveless_2017.jpg",
+        "awards": "외국어영화상"
+      },
+      {
+        "id": "the_big_bad_fox_and_other_tales_2017",
+        "title": "빅 배드 폭스",
+        "meta": "벵자맹 레네 · Patrick Imbert · 2017",
+        "poster": "posters/the_big_bad_fox_and_other_tales_2017.jpg",
+        "awards": "애니메이션상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-19",
+    "title": "19 세자르상",
+    "subtitle": "제44회 세자르상 · 2019.02",
+    "shortTitle": "44회 세자르상",
+    "date": "2019.02",
+    "year": 2019,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "custody_2017",
+        "title": "아직 끝나지 않았다",
+        "meta": "그자비에 르그랑 감독 · 2017",
+        "poster": "posters/custody_2017.jpg",
+        "awards": "작품상 · 여우주연상(레아 드뤼케르)"
+      },
+      {
+        "id": "the_sisters_brothers_2018",
+        "title": "시스터스 브라더스",
+        "meta": "자크 오디아르 감독 · 2018",
+        "poster": "posters/the_sisters_brothers_2018.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "guy_2018",
+        "title": "Guy",
+        "meta": "알렉스 뤼츠 감독 · 2018",
+        "poster": "posters/guy_2018.jpg",
+        "awards": "남우주연상(알렉스 뤼츠)"
+      },
+      {
+        "id": "shoplifters_2018",
+        "title": "어느 가족",
+        "meta": "고레에다 히로카즈 감독 · 2018",
+        "poster": "posters/shoplifters_2018.jpg",
+        "awards": "외국어영화상"
+      },
+      {
+        "id": "dilili_in_paris_2018",
+        "title": "파리의 딜릴리",
+        "meta": "미셸 오슬로 감독 · 2018",
+        "poster": "posters/dilili_in_paris_2018.jpg",
+        "awards": "애니메이션상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-20",
+    "title": "20 세자르상",
+    "subtitle": "제45회 세자르상 · 2020.02",
+    "shortTitle": "45회 세자르상",
+    "date": "2020.02",
+    "year": 2020,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "les_mis_rables_2019",
+        "title": "레 미제라블",
+        "meta": "라지 리 감독 · 2019",
+        "poster": "posters/les_mis_rables_2019.jpg",
+        "awards": "작품상"
+      },
+      {
+        "id": "an_officer_and_a_spy_2019",
+        "title": "장교와 스파이",
+        "meta": "로만 폴란스키 감독 · 2019",
+        "poster": "posters/an_officer_and_a_spy_2019.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "oh_mercy_2019",
+        "title": "Oh Mercy!",
+        "meta": "아르노 데플레생 감독 · 2019",
+        "poster": "posters/oh_mercy_2019.jpg",
+        "awards": "남우주연상(로슈디 젬)"
+      },
+      {
+        "id": "alice_and_the_mayor_2019",
+        "title": "Alice and the Mayor",
+        "meta": "니콜라 파리제 감독 · 2019",
+        "poster": "posters/alice_and_the_mayor_2019.jpg",
+        "awards": "여우주연상(아나이스 드무스티에)"
+      },
+      {
+        "id": "parasite_2019",
+        "title": "기생충",
+        "meta": "봉준호 감독 · 2019",
+        "poster": "posters/parasite_2019.jpg",
+        "awards": "외국어영화상"
+      },
+      {
+        "id": "i_lost_my_body_2019",
+        "title": "내 몸이 사라졌다",
+        "meta": "제레미 클라팽 감독 · 2019",
+        "poster": "posters/i_lost_my_body_2019.jpg",
+        "awards": "애니메이션상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-21",
+    "title": "21 세자르상",
+    "subtitle": "제46회 세자르상 · 2021.03",
+    "shortTitle": "46회 세자르상",
+    "date": "2021.03",
+    "year": 2021,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "bye_bye_morons_2020",
+        "title": "아듀",
+        "meta": "알베르 뒤퐁텔 감독 · 2020",
+        "poster": "posters/bye_bye_morons_2020.jpg",
+        "awards": "작품상 · 감독상"
+      },
+      {
+        "id": "a_son_2019",
+        "title": "A Son",
+        "meta": "메흐디 바르사우이 감독 · 2019",
+        "poster": "",
+        "awards": "남우주연상(사미 부아질라)"
+      },
+      {
+        "id": "my_donkey_my_lover_and_i_2020",
+        "title": "My Donkey, My Lover & I",
+        "meta": "Caroline Vignal 감독 · 2020",
+        "poster": "posters/my_donkey_my_lover_and_i_2020.jpg",
+        "awards": "여우주연상(로르 칼라미)"
+      },
+      {
+        "id": "another_round_2020",
+        "title": "어나더 라운드",
+        "meta": "토마스 빈터베르 감독 · 2020",
+        "poster": "posters/another_round_2020.jpg",
+        "awards": "외국어영화상"
+      },
+      {
+        "id": "josep_2020",
+        "title": "Josep",
+        "meta": "오렐 감독 · 2020",
+        "poster": "posters/josep_2020.jpg",
+        "awards": "애니메이션상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-22",
+    "title": "22 세자르상",
+    "subtitle": "제47회 세자르상 · 2022.02",
+    "shortTitle": "47회 세자르상",
+    "date": "2022.02",
+    "year": 2022,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "lost_illusions_2021",
+        "title": "Lost Illusions",
+        "meta": "그자비에 자놀리 감독 · 2021",
+        "poster": "posters/lost_illusions_2021.jpg",
+        "awards": "작품상"
+      },
+      {
+        "id": "annette_2021",
+        "title": "아네트",
+        "meta": "레오스 카락스 감독 · 2021",
+        "poster": "posters/annette_2021.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "peaceful_2021",
+        "title": "Peaceful",
+        "meta": "에마뉘엘 베르코 감독 · 2021",
+        "poster": "posters/peaceful_2021.jpg",
+        "awards": "남우주연상(브누아 마지멜)"
+      },
+      {
+        "id": "aline_2020",
+        "title": "Aline",
+        "meta": "발레리 르메르시 감독 · 2020",
+        "poster": "posters/aline_2020.jpg",
+        "awards": "여우주연상(발레리 르메르시)"
+      },
+      {
+        "id": "the_father_2020",
+        "title": "더 파더",
+        "meta": "플로리앙 젤레르 감독 · 2020",
+        "poster": "posters/the_father_2020.jpg",
+        "awards": "외국어영화상"
+      },
+      {
+        "id": "the_summit_of_the_gods_2021",
+        "title": "The Summit of the Gods",
+        "meta": "Patrick Imbert 감독 · 2021",
+        "poster": "posters/the_summit_of_the_gods_2021.jpg",
+        "awards": "애니메이션상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-23",
+    "title": "23 세자르상",
+    "subtitle": "제48회 세자르상 · 2023.02",
+    "shortTitle": "48회 세자르상",
+    "date": "2023.02",
+    "year": 2023,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "the_night_of_the_12th_2022",
+        "title": "The Night of the 12th",
+        "meta": "도미니크 몰 감독 · 2022",
+        "poster": "posters/the_night_of_the_12th_2022.jpg",
+        "awards": "작품상 · 감독상"
+      },
+      {
+        "id": "pacifiction_2022",
+        "title": "퍼시픽션",
+        "meta": "알베르트 세라 감독 · 2022",
+        "poster": "posters/pacifiction_2022.jpg",
+        "awards": "남우주연상(브누아 마지멜)"
+      },
+      {
+        "id": "paris_memories_2022",
+        "title": "파리 메모리즈",
+        "meta": "앨리스 위노코 감독 · 2022",
+        "poster": "posters/paris_memories_2022.jpg",
+        "awards": "여우주연상(비르지니 에피라)"
+      },
+      {
+        "id": "the_beasts_2022",
+        "title": "The Beasts",
+        "meta": "로드리고 소로고옌 감독 · 2022",
+        "poster": "posters/the_beasts_2022.jpg",
+        "awards": "외국어영화상"
+      },
+      {
+        "id": "my_sunny_maad_2021",
+        "title": "마이 써니 마드 (My Sunny Maad)",
+        "meta": "미카엘라 파블라토바 감독 · 2021",
+        "poster": "posters/my_sunny_maad_2021.jpg",
+        "awards": "애니메이션상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-24",
+    "title": "24 세자르상",
+    "subtitle": "제49회 세자르상 · 2024.02",
+    "shortTitle": "49회 세자르상",
+    "date": "2024.02",
+    "year": 2024,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "anatomy_of_a_fall_2023",
+        "title": "추락의 해부",
+        "meta": "쥐스틴 트리에 감독 · 2023",
+        "poster": "posters/anatomy_of_a_fall_2023.jpg",
+        "awards": "작품상 · 감독상 · 여우주연상(잔드라 휠러)"
+      },
+      {
+        "id": "the_goldman_trial_2023",
+        "title": "The Goldman Trial",
+        "meta": "세드리크 칸 감독 · 2023",
+        "poster": "posters/the_goldman_trial_2023.jpg",
+        "awards": "남우주연상(아리 보르탈테르)"
+      },
+      {
+        "id": "the_nature_of_love_2023",
+        "title": "The Nature of Love",
+        "meta": "모니아 초크리 감독 · 2023",
+        "poster": "posters/the_nature_of_love_2023.jpg",
+        "awards": "외국어영화상"
+      },
+      {
+        "id": "chicken_for_linda_2023",
+        "title": "치킨 포 린다! (Chicken for Linda!)",
+        "meta": "Chiara Malta · Sébastien Laudenbach · 2023",
+        "poster": "posters/chicken_for_linda_2023.jpg",
+        "awards": "애니메이션상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-25",
+    "title": "25 세자르상",
+    "subtitle": "제50회 세자르상 · 2025.02",
+    "shortTitle": "50회 세자르상",
+    "date": "2025.02",
+    "year": 2025,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "emilia_perez_2024",
+        "title": "에밀리아 페레스",
+        "meta": "자크 오디아르 감독 · 2024",
+        "poster": "posters/emilia_perez_2024.jpg",
+        "awards": "작품상 · 감독상"
+      },
+      {
+        "id": "le_roman_de_jim_2024",
+        "title": "Le Roman de Jim",
+        "meta": "아르노 라리오 · 장 마리 라리오 · 2024",
+        "poster": "posters/le_roman_de_jim_2024.jpg",
+        "awards": "남우주연상(카림 레클루)"
+      },
+      {
+        "id": "borgo_2023",
+        "title": "Borgo",
+        "meta": "Stéphane Demoustier 감독 · 2023",
+        "poster": "posters/borgo_2023.jpg",
+        "awards": "여우주연상(하프시아 헤르지)"
+      },
+      {
+        "id": "the_zone_of_interest_2023",
+        "title": "더 존 오브 인터레스트",
+        "meta": "조너선 글레이저 감독 · 2023",
+        "poster": "posters/the_zone_of_interest_2023.jpg",
+        "awards": "외국어영화상"
+      },
+      {
+        "id": "flow_2024",
+        "title": "플로우",
+        "meta": "긴츠 질발로디스 감독 · 2024",
+        "poster": "posters/flow_2024.jpg",
+        "awards": "애니메이션상"
+      }
+    ]
+  },
+  {
+    "id": "cesar-26",
+    "title": "26 세자르상",
+    "subtitle": "제51회 세자르상 · 2026.02",
+    "shortTitle": "51회 세자르상",
+    "date": "2026.02",
+    "year": 2026,
+    "trophy": "cesar",
+    "movies": [
+      {
+        "id": "the_ties_that_bind_us_2024",
+        "title": "The Ties That Bind Us",
+        "meta": "카린느 타르디유 감독 · 2024",
+        "poster": "posters/the_ties_that_bind_us_2024.jpg",
+        "awards": "작품상"
+      },
+      {
+        "id": "nouvelle_vague_2025",
+        "title": "누벨 바그",
+        "meta": "리처드 링클레이터 감독 · 2025",
+        "poster": "posters/nouvelle_vague_2025.jpg",
+        "awards": "감독상"
+      },
+      {
+        "id": "the_richest_woman_in_the_world_2025",
+        "title": "The Richest Woman in the World",
+        "meta": "Thierry Klifa 감독 · 2025",
+        "poster": "",
+        "awards": "남우주연상(로랑 라피트)"
+      },
+      {
+        "id": "case_137_2025",
+        "title": "Case 137",
+        "meta": "도미니크 몰 감독 · 2025",
+        "poster": "posters/case_137_2025.jpg",
+        "awards": "여우주연상(레아 드뤼케르)"
+      },
+      {
+        "id": "one_battle",
+        "title": "원 배틀 애프터 어나더",
+        "meta": "폴 토마스 앤더슨 감독 · 2025",
+        "poster": "posters/one_battle.jpg",
+        "awards": "외국어영화상"
+      },
+      {
+        "id": "arco_2025",
+        "title": "아르코",
+        "meta": "위고 비앵브뉘 감독 · 2025",
+        "poster": "posters/arco_2025.jpg",
+        "awards": "애니메이션상"
       }
     ]
   }

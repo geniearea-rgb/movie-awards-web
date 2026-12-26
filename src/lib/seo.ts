@@ -76,6 +76,9 @@ const TROPHY_ORDER: TrophyKey[] = [
   "berlin",
   "bafta",
   "globes",
+  "cesar",
+  "goldenhorse",
+  "jpacademy",
   "locarno",
   "annecy",
   "annie",
@@ -124,6 +127,9 @@ const SERIES_ALIAS: Record<string, string> = {
   annecy: "안시 애니메이션 영화제",
   biaf: "부천 애니메이션 영화제",
   annie: "애니 어워드",
+  goldenhorse: "금마장 영화제",
+  jpacademy: "일본 아카데미상",
+  cesar: "세자르 영화상",
 };
 
 /* -------------------------------------------------------------------------- */
