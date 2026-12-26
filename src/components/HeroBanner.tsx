@@ -122,6 +122,110 @@ function isModifiedClick(event: {
   );
 }
 
+/** 히어로 포스터 이미지 재시도 — 일시적 네트워크 오류로 깨진 이미지가 남지 않게 한다 */
+const HERO_IMG_MAX_RETRIES = 2;
+const HERO_IMG_RETRY_DELAYS_MS = [400, 1200];
+
+/** n번째 재시도(1·2)에만 쿼리 파라미터를 붙여, 실패가 캐시된 항목을 다시 쓰지 않게 한다 */
+function heroImgSrc(src: string, retry: number): string {
+  if (retry <= 0) return src;
+  const separator = src.includes("?") ? "&" : "?";
+  return `${src}${separator}r=${retry}`;
+}
+
+type HeroImgProps = {
+  src: string;
+  alt: string;
+  className: string;
+  /** 재시도 대기·전체 실패 동안 깔아 둘 은은한 어두운 카드 표면을 보여 줄지 */
+  surface?: boolean;
+  ariaHidden?: boolean;
+  draggable?: boolean;
+};
+
+/**
+ * 히어로 이미지 — 로드 실패 시 400ms → 1200ms 간격으로 최대 2번 재시도(?r=1, ?r=2)한다.
+ * 실패한 동안에는 깨진 이미지 아이콘·alt 글자가 보이지 않게 숨기고(레이아웃·크기는 그대로),
+ * surface 카드면 어두운 카드 표면을 대신 보여 준다. 모든 재시도가 실패하면 이미지를 내린다.
+ */
+function HeroImg({
+  src,
+  alt,
+  className,
+  surface = false,
+  ariaHidden,
+  draggable,
+}: HeroImgProps) {
+  const [attempt, setAttempt] = useState(0);
+  const [broken, setBroken] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const retryTimerRef = useRef<number | null>(null);
+  const aliveRef = useRef(true);
+
+  useEffect(() => {
+    aliveRef.current = true;
+    return () => {
+      aliveRef.current = false;
+      if (retryTimerRef.current !== null) {
+        window.clearTimeout(retryTimerRef.current);
+        retryTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  // 재마운트 없이 src만 바뀌는 경우에도 재시도 상태를 초기화한다
+  useEffect(() => {
+    setAttempt(0);
+    setBroken(false);
+    setFailed(false);
+    if (retryTimerRef.current !== null) {
+      window.clearTimeout(retryTimerRef.current);
+      retryTimerRef.current = null;
+    }
+  }, [src]);
+
+  const handleError = () => {
+    setBroken(true);
+    if (attempt >= HERO_IMG_MAX_RETRIES) {
+      setFailed(true);
+      return;
+    }
+    if (retryTimerRef.current !== null) {
+      window.clearTimeout(retryTimerRef.current);
+    }
+    const delay = HERO_IMG_RETRY_DELAYS_MS[attempt] ?? 1200;
+    retryTimerRef.current = window.setTimeout(() => {
+      retryTimerRef.current = null;
+      if (!aliveRef.current) return;
+      setAttempt((value) => value + 1);
+    }, delay);
+  };
+
+  const handleLoad = () => {
+    setBroken((value) => (value ? false : value));
+  };
+
+  return (
+    <>
+      {(broken || failed) && surface && (
+        <span className="hero-card-fallback" aria-hidden="true" />
+      )}
+      {!failed && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          className={`${className}${broken ? " is-broken" : ""}`}
+          src={heroImgSrc(src, attempt)}
+          alt={broken ? "" : alt}
+          aria-hidden={ariaHidden || broken ? true : undefined}
+          draggable={draggable}
+          onError={handleError}
+          onLoad={handleLoad}
+        />
+      )}
+    </>
+  );
+}
+
 type Props = {
   watched: Set<string>;
   pendingIds: Set<string>;
@@ -347,21 +451,21 @@ export default function HeroBanner({
       <div className="hero-bg" aria-hidden="true">
         <div className="hero-backdrop-stage">
           {previous && (
-            <img
+            <HeroImg
               key={`prev-bg-${previous.movieId}`}
               className="hero-backdrop is-out"
               src={previous.posterSrc}
               alt=""
-              aria-hidden="true"
+              ariaHidden
             />
           )}
           {current && (
-            <img
+            <HeroImg
               key={`cur-bg-${current.movieId}`}
               className="hero-backdrop is-in"
               src={current.posterSrc}
               alt=""
-              aria-hidden="true"
+              ariaHidden
             />
           )}
         </div>
@@ -482,13 +586,13 @@ export default function HeroBanner({
                           }) — 누르면 이 작품으로 전환`
                     }
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <HeroImg
                       className="hero-card-img"
                       src={entry.posterSrc}
                       alt={isCenter ? `${entry.title} 포스터` : ""}
-                      aria-hidden={isCenter ? undefined : true}
+                      ariaHidden={!isCenter}
                       draggable={false}
+                      surface
                     />
                   </Link>
                 );
@@ -500,11 +604,12 @@ export default function HeroBanner({
                   data-slot={slot}
                   aria-hidden="true"
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <HeroImg
                     className="hero-card-img"
                     src={entry.posterSrc}
                     alt=""
+                    ariaHidden
+                    surface
                   />
                 </div>
               ))}

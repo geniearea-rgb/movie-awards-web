@@ -112,7 +112,7 @@ export const TRAILERS: Record<string, string> = {
   "decision_to_leave_2022": "i50tT8n9fp8",
   "default_2018": "vk9NsxK-a6g",
   "delta_boijeu_2016": "F2HBPNPwTzE",
-  "die_beautiful_2016": "Y1mJc6if2E0",
+  "die_beautiful_2016": "FJ0ERN2rZ7g",
   "dj_ahmet_2025": "5FqTXcYAmaA",
   "dokyoui_kureudeujok_2022": "ABIZnajWkTY",
   "dongju_the_portrait_of_a_poet_2016": "cNN57YGqF0A",

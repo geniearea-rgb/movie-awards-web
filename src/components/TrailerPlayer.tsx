@@ -34,6 +34,8 @@ const LOAD_GUESS_DELAY_MS = 900;
 const FADE_IN_FALLBACK_MS = 8_000;
 /** YouTube 위젯(IFrame API)에 listening 을 보냈는데 응답이 없을 때 한 번 더 보내는 간격 */
 const LISTEN_RETRY_MS = 400;
+/** PLAYING(1) 확인 뒤 CC 자막 모듈을 한 번 더 내려 보는 지연 — captions 모듈이 늦게 로드되는 경우 대비 */
+const CAPTIONS_RECHECK_MS = 450;
 
 
 /**
@@ -319,8 +321,10 @@ export function TrailerHoverArea({
   const apiRespondedRef = useRef(false);
   /** YouTube 위젯이 실제 재생 상태(playerState)를 알려 줬는지 */
   const stateSeenRef = useRef(false);
-  /** CC 자막 모듈 unloadModule 을 이 iframe 로드에서 이미 보냈는지 (infoDelivery 가 반복돼도 한 번만) */
-  const captionsClearedRef = useRef(false);
+  /** 직전에 받은 YouTube 재생 상태 — PLAYING(1) 으로 전환되는 순간을 잡는다 */
+  const lastStateRef = useRef<number | null>(null);
+  /** PLAYING 뒤 CC 자막 재확인 타이머 */
+  const captionRecheckRef = useRef<number | null>(null);
   /** 'hidden' 대기 · 'pending' PLAYING 후 페이드인 예약 · 'shown' 드러 내는 중/드러남 */
   const phaseRef = useRef<"hidden" | "pending" | "shown">("hidden");
 
@@ -360,6 +364,10 @@ export function TrailerHoverArea({
       window.clearTimeout(listenRetryRef.current);
       listenRetryRef.current = null;
     }
+    if (captionRecheckRef.current !== null) {
+      window.clearTimeout(captionRecheckRef.current);
+      captionRecheckRef.current = null;
+    }
     clearRevealTimers();
   }, [clearRevealTimers]);
 
@@ -371,12 +379,32 @@ export function TrailerHoverArea({
     setReady(false);
   }, [clearRevealTimers]);
 
+  /** YouTube IFrame API 위젯에 명령(mute·unMute·setVolume 등)을 보낸다 — iframe 은 그대로 둔다 */
+  const postPlayerCommand = useCallback((func: string, args: unknown[] = []) => {
+    iframeRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ event: "command", func, args }),
+      "*"
+    );
+  }, []);
+
+  /** YouTube CC 자막을 끈다 — 2026-12-23 윤 요청: 미리보기(음소거 자동재생) 중
+   *  검은 박스 흰 글씨 자막이 뜨지 않도록 iframe URL 의 cc_load_policy=0 과 함께 보조 호출.
+   *  captions 모듈은 onReady 직후에는 아직 없을 수 있어 onReady·onApiChange·PLAYING 전환·드러내기 직전마다
+   *  다시 호출한다(unloadModule + track 비우기). (영상에 구워진 하드코딩 자막은 막을 수 없다) */
+  const disablePreviewCaptions = useCallback(() => {
+    postPlayerCommand("unloadModule", ["captions"]);
+    postPlayerCommand("unloadModule", ["cc"]);
+    postPlayerCommand("setOption", ["captions", "track", {}]);
+    postPlayerCommand("setOption", ["cc", "track", {}]);
+  }, [postPlayerCommand]);
+
   /** PLAYING 확인 뒤 delayMs(기본 PLAYING_HOLD_MS)만큼 더 숨겨 두었다가 — 직전 PRE_FADE_MS 동안
    *  도트 그리드를 페이드아웃한 뒤 — .is-ready 로 1000ms 페이드인한다. 이미 예약·표시 상태면 무시 */
   const scheduleReveal = useCallback(
     (delayMs: number) => {
       if (phaseRef.current !== "hidden") return;
       phaseRef.current = "pending";
+      disablePreviewCaptions();
       if (guessRef.current !== null) {
         window.clearTimeout(guessRef.current);
         guessRef.current = null;
@@ -388,18 +416,20 @@ export function TrailerHoverArea({
       preFadeRef.current = window.setTimeout(
         () => {
           preFadeRef.current = null;
+          disablePreviewCaptions();
           setFading(true);
         },
         Math.max(0, delayMs - PRE_FADE_MS)
       );
       fadeRef.current = window.setTimeout(() => {
         fadeRef.current = null;
+        disablePreviewCaptions();
         phaseRef.current = "shown";
         setFading(false);
         setReady(true);
       }, delayMs);
     },
-    []
+    [disablePreviewCaptions]
   );
 
   const stop = useCallback(() => {
@@ -407,7 +437,7 @@ export function TrailerHoverArea({
     phaseRef.current = "hidden";
     apiRespondedRef.current = false;
     stateSeenRef.current = false;
-    captionsClearedRef.current = false;
+    lastStateRef.current = null;
     setPreviewing(false);
     setIframeOn(false);
     setReady(false);
@@ -429,22 +459,6 @@ export function TrailerHoverArea({
       "*"
     );
   }, [videoId]);
-
-  /** YouTube IFrame API 위젯에 명령(mute·unMute·setVolume 등)을 보낸다 — iframe 은 그대로 둔다 */
-  const postPlayerCommand = useCallback((func: string, args: unknown[] = []) => {
-    iframeRef.current?.contentWindow?.postMessage(
-      JSON.stringify({ event: "command", func, args }),
-      "*"
-    );
-  }, []);
-
-  /** YouTube CC 자막 모듈을 내린다 — 2026-12-23 윤 요청: 미리보기(음소거 자동재생) 중
-   *  검은 박스 흰 글씨 자막이 뜨지 않도록 iframe URL 의 cc_load_policy=0 과 함께 보조 호출.
-   *  (영상에 구워진 하드코딩 자막은 막을 수 없다) */
-  const disablePreviewCaptions = useCallback(() => {
-    postPlayerCommand("unloadModule", ["captions"]);
-    postPlayerCommand("unloadModule", ["cc"]);
-  }, [postPlayerCommand]);
 
   /** 우측 하단 스피커 버튼 — 기본 꺼짐(음소거) ↔ 켜짐. 클릭이 카드 링크 이동·미리보기 종료로
    *  새지 않도록 preventDefault·stopPropagation 을 여기서 처리한다 */
@@ -468,7 +482,7 @@ export function TrailerHoverArea({
   const handleIframeLoad = useCallback(() => {
     apiRespondedRef.current = false;
     stateSeenRef.current = false;
-    captionsClearedRef.current = false;
+    lastStateRef.current = null;
     if (fallbackRef.current !== null) {
       window.clearTimeout(fallbackRef.current);
       fallbackRef.current = null;
@@ -508,10 +522,14 @@ export function TrailerHoverArea({
       const message = payload as { event?: unknown; info?: unknown };
       if (message.event === "onReady") {
         apiRespondedRef.current = true;
-        if (!captionsClearedRef.current) {
-          captionsClearedRef.current = true;
-          disablePreviewCaptions();
-        }
+        // captions 모듈이 아직 초기화되기 전일 수 있으므로 여기서 잠그지 않고 매번 다시 내려 보낸다
+        disablePreviewCaptions();
+        return;
+      }
+      if (message.event === "onApiChange") {
+        // YouTube 가 captions 등 모듈을 뒤늦게 로드한 순간 — 이때 다시 내려 보낸다
+        apiRespondedRef.current = true;
+        disablePreviewCaptions();
         return;
       }
       if (message.event === "onError") {
@@ -535,12 +553,21 @@ export function TrailerHoverArea({
       }
       if (state === null) return;
       apiRespondedRef.current = true;
+      const prevState = lastStateRef.current;
+      lastStateRef.current = state;
       if (state === 1) {
         // PLAYING — 재생 시작. 초기 ◀ ❚❚ ▶ 버튼이 사라질 때까지 PLAYING_HOLD_MS(3.9초) 더 숨긴 뒤 드러낸다
         stateSeenRef.current = true;
-        if (!captionsClearedRef.current) {
-          captionsClearedRef.current = true;
+        if (prevState !== 1) {
           disablePreviewCaptions();
+          // captions 모듈이 재생 시작 뒤에 늦게 붙는 경우까지 한 번 더 내려 보낸다
+          if (captionRecheckRef.current !== null) {
+            window.clearTimeout(captionRecheckRef.current);
+          }
+          captionRecheckRef.current = window.setTimeout(() => {
+            captionRecheckRef.current = null;
+            if (iframeRef.current?.contentWindow) disablePreviewCaptions();
+          }, CAPTIONS_RECHECK_MS);
         }
         scheduleReveal(PLAYING_HOLD_MS);
       } else if (
@@ -575,6 +602,7 @@ export function TrailerHoverArea({
     phaseRef.current = "hidden";
     apiRespondedRef.current = false;
     stateSeenRef.current = false;
+    lastStateRef.current = null;
     setIframeOn(false);
     setReady(false);
     setFading(false);
