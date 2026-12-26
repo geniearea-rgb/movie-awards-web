@@ -10,7 +10,7 @@ import {
  * 영화제 "시리즈"(연도별 회차를 묶은 하나의 영화제) 도우미.
  *
  * `src/data/festivals.ts` 의 FESTIVALS 는 회차 단위(예: "bluedragon-26", "bluedragon-25")라서
- * 홈 상단의 24개 영화제 스트립과 영화제별 연도 페이지(`/award/[series]`)에서는
+ * 홈 상단의 27개 영화제 스트립과 영화제별 연도 페이지(`/award/[series]`)에서는
  * 같은 trophy 키를 쓰는 회차들을 하나의 시리즈로 묶어 보여 준다.
  * 기존 영화·영화제 ID 는 그대로 두고 읽기만 한다.
  */
@@ -22,7 +22,7 @@ export type FestivalSeriesMeta = {
   trophy: TrophyKey;
   /** 상세 페이지 제목·접근성 라벨에 쓰는 이름 */
   name: string;
-  /** 홈 24개 한 줄 스트립에 쓰는 짧은 이름 */
+  /** 홈 27개 한 줄 스트립에 쓰는 짧은 이름 */
   shortLabel: string;
   /** 영화제 회차(`/festival/[id]`)·시리즈(`/award/[series]`) 페이지 상단 한 줄 소개 */
   description: string;
@@ -198,6 +198,27 @@ export const FESTIVAL_SERIES_META: FestivalSeriesMeta[] = [
     shortLabel: "NBR",
     description: "1909년 설립된 미국 최초의 영화 비평 단체가 주는 상",
   },
+  {
+    slug: "annecy",
+    trophy: "annecy",
+    name: "안시 국제애니메이션영화제",
+    shortLabel: "안시",
+    description: "프랑스 안시에서 열리는 세계 최고 권위의 애니메이션 영화제, 최고상은 크리스탈 장편상",
+  },
+  {
+    slug: "biaf",
+    trophy: "biaf",
+    name: "부천국제애니메이션페스티벌",
+    shortLabel: "BIAF",
+    description: "경기도 부천에서 열리는 국제 애니메이션 영화제, 아카데미 공인 영화제",
+  },
+  {
+    slug: "annie",
+    trophy: "annie",
+    name: "애니상",
+    shortLabel: "애니상",
+    description: "미국 애니메이션 협회(ASIFA-Hollywood)가 주최하는 애니메이션 시상식, 통칭 애니 어워드",
+  },
 ];
 
 export type FestivalSeries = FestivalSeriesMeta & {
@@ -248,7 +269,7 @@ const SERIES_BY_TROPHY = new Map(
   ALL_SERIES.map((series) => [series.trophy, series] as const)
 );
 
-/** 홈 스트립용 — 24개 영화제 시리즈 (고정 순서) */
+/** 홈 스트립용 — 27개 영화제 시리즈 (고정 순서) */
 export const FESTIVAL_SERIES: FestivalSeries[] = ALL_SERIES;
 
 /** 슬러그로 시리즈 찾기 (`/award/[series]`) */

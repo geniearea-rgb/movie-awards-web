@@ -1,4 +1,4 @@
-// 영화제별 수상작 데이터 (1990~2026, 24개 영화제)
+// 영화제별 수상작 데이터 (1990~2026, 27개 영화제)
 // - 영화·영화제 ID는 변경 금지(Supabase watched_movies 호환). 기존 ID는 그대로 두고 새 수상작만 덧붙였다.
 // - 2025~2026: 원본 mini-apps/movie-awards/data.js (수기 정리 데이터)
 // - 2000~2024: 위키백과(한국어·영어) 수상자 목록과 위키데이터(감독·개봉연도)를 대조해 생성한 실제 수상 기록.
@@ -15,6 +15,11 @@
 //   · 1차 핵심 비평가상 6종(2026-12-23 추가): 한국영화평론가협회상(영평상, 제10회 1990~제46회 2026)·뉴욕 영화 비평가 협회상(NYFCC, 제56~92회)·LA 영화 비평가 협회상(LAFCA, 제16~52회)·런던 영화 비평가 협회상(ALFS, 제11~46회)·전미 비평가 협회상(NSFC, 제25~60회)·전미 비평가 위원회상(NBR, 제62~98회)
 //     · 국제 비평가 5부문: 작품상·감독상·남우주연상·여우주연상·외국어영화상 (LAFCA 2022~2026은 성중립 '주연상', NSFC 외국어영화상은 미수상 연도 있음) / 영평상 5부문: 최우수작품상·감독상·남우주연상·여우주연상·각본상 (1997 감독상·2006 여우주연상 등 원문에 없는 회차는 비움)
 //     · 비평가상 데이터 출처: 영문·한국어 위키백과 부문별 수상자 목록(1990~2026) + 연간 문서(LAFCA 2022~2026 연기 부문·ALFS 2025 연간 문서). 크레딧·포스터는 위키데이터·위키백과 문서 이미지(비-TMDB).
+//   · 애니메이션 영화제·시상식 3종(2026-12-26 추가): 안시 국제애니메이션영화제(annecy, 18~50회=1991~2026 · 2000년 제24회는 장편상 없음)·부천국제애니메이션페스티벌(BIAF, 17~28회=2015~2026)·애니상(annie, 20~53회=1992~2001·2003~2026)
+//     · 안시: 크리스탈 장편상·심사위원상·관객상·심사위원 특별언급 (2010~2026은 프랑스어 위키백과 회차 문서의 Longs métrages 팔마레스 표, 1991~2009는 크리스탈 장편상만 · 2009년 메리와 맥스·코렐라인 공동 크리스탈)
+//     · BIAF: 2015년 제17회부터 장편 경쟁(대상·심사위원상·우수상·관객상·심사위원 특별언급). 17~24회는 한국어 위키백과 회차 문서, 25~28회는 BIAF 공식 수상 발표·보도.
+//     · 애니상: 장편애니메이션상(1992~)·독립장편상(2015~)·감독상(1996~)·각본상(1996~). 위키백과 부문별 수상자 목록(1990~2026) + 회차 문서 날짜(1992~2001년 11월, 2003년 이후 이듬해 초).
+//     · 데이터 출처: 영문·한국어·프랑스어 위키백과와 Wikidata. 크레딧·포스터는 위키데이터·위키백과 문서 이미지(비-TMDB).
 // - 1990~1999: 위키백과(한국어·영어) 수상자 목록 기반 추가. 청룡은 1990~99년 12월 개최, 대종상은 1998년 IMF로 미개최(제36회는 1999.4), 부산은 1996년 창설(제1회)부터, 부일영화상은 휴지기(1974~2007)로 없음.
 //   · 아카데미·골든글로브·BAFTA에는 장편애니메이션상 수상작을 추가했다(아카데미 2001~, 골든글로브·BAFTA 2006~ / 이미 수상 목록에 있는 작품은 awards에 항목만 덧붙임).
 // - 포스터: public/posters/ 로컬 JPEG. 2025~2026 주요 작품은 가로 400px, 그 외 200~320px JPEG.
@@ -54,7 +59,10 @@ export type TrophyKey =
   | "lafca"
   | "alfs"
   | "nsfc"
-  | "nbr";
+  | "nbr"
+  | "annecy"
+  | "biaf"
+  | "annie";
 
 export type Festival = {
   id: string;
@@ -102,6 +110,9 @@ export const TROPHY_IMAGES: Record<
   alfs: { src: "/trophies/alfs.png", alt: "런던 영화 비평가 협회상 트로피" },
   nsfc: { src: "/trophies/nsfc.png", alt: "전미 비평가 협회상 트로피" },
   nbr: { src: "/trophies/nbr.png", alt: "전미 비평가 위원회상 트로피" },
+  annecy: { src: "/trophies/annecy.png", alt: "안시 크리스탈 트로피" },
+  biaf: { src: "/trophies/biaf.png", alt: "부천국제애니메이션페스티벌 트로피" },
+  annie: { src: "/trophies/annie.png", alt: "애니상 트로피" },
 };
 
 export const FESTIVALS: Festival[] = [
@@ -34015,6 +34026,2013 @@ export const FESTIVALS: Festival[] = [
         "meta": "안드레이 즈비아긴체프 감독 · 2026",
         "awards": "외국어영화상",
         "poster": "posters/minotaur.jpg"
+      }
+    ]
+  },
+  // ---- 2026-12-26 추가: 애니메이션 영화제·시상식 3종(안시 국제애니메이션영화제·부천국제애니메이션페스티벌 · 애니상) ----
+  {
+    "id": "annecy-91",
+    "title": "91 안시 국제애니메이션영화제",
+    "subtitle": "제18회 안시 국제애니메이션영화제 · 1991.06",
+    "shortTitle": "18회 안시 국제애니메이션영화제",
+    "date": "1991.06",
+    "year": 1991,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "robinson_co_1991",
+        "title": "Robinson & Co.",
+        "meta": "Jacques Colombat 감독 · 1991",
+        "awards": "크리스탈 장편상",
+        "poster": ""
+      }
+    ]
+  },
+  {
+    "id": "annecy-93",
+    "title": "93 안시 국제애니메이션영화제",
+    "subtitle": "제19회 안시 국제애니메이션영화제 · 1993.06",
+    "shortTitle": "19회 안시 국제애니메이션영화제",
+    "date": "1993.06",
+    "year": 1993,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "porco_rosso_1992",
+        "title": "붉은 돼지",
+        "meta": "미야자키 하야오 감독 · 1992",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/porco_rosso_1992.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-95",
+    "title": "95 안시 국제애니메이션영화제",
+    "subtitle": "제20회 안시 국제애니메이션영화제 · 1995.06",
+    "shortTitle": "20회 안시 국제애니메이션영화제",
+    "date": "1995.06",
+    "year": 1995,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "pom_poko_1994",
+        "title": "폼포코 너구리 대작전",
+        "meta": "다카하타 이사오 감독 · 1994",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/pom_poko_1994.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-97",
+    "title": "97 안시 국제애니메이션영화제",
+    "subtitle": "제21회 안시 국제애니메이션영화제 · 1997.06",
+    "shortTitle": "21회 안시 국제애니메이션영화제",
+    "date": "1997.06",
+    "year": 1997,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "james_and_the_giant_peach_1996",
+        "title": "제임스와 거대한 복숭아",
+        "meta": "헨리 셀릭 감독 · 1996",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/james_and_the_giant_peach_1996.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-98",
+    "title": "98 안시 국제애니메이션영화제",
+    "subtitle": "제22회 안시 국제애니메이션영화제 · 1998.06",
+    "shortTitle": "22회 안시 국제애니메이션영화제",
+    "date": "1998.06",
+    "year": 1998,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "i_married_a_strange_person_1997",
+        "title": "I Married a Strange Person!",
+        "meta": "빌 플림턴 감독 · 1997",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/i_married_a_strange_person_1997.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-99",
+    "title": "99 안시 국제애니메이션영화제",
+    "subtitle": "제23회 안시 국제애니메이션영화제 · 1999.06",
+    "shortTitle": "23회 안시 국제애니메이션영화제",
+    "date": "1999.06",
+    "year": 1999,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "kirikou_and_the_sorceress_1998",
+        "title": "키리쿠와 마녀",
+        "meta": "미셸 오슬로 감독 · 1998",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/kirikou_and_the_sorceress_1998.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-01",
+    "title": "01 안시 국제애니메이션영화제",
+    "subtitle": "제25회 안시 국제애니메이션영화제 · 2001.06",
+    "shortTitle": "25회 안시 국제애니메이션영화제",
+    "date": "2001.06",
+    "year": 2001,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "mutant_aliens_2001",
+        "title": "Mutant Aliens",
+        "meta": "빌 플림턴 감독 · 2001",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/mutant_aliens_2001.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-02",
+    "title": "02 안시 국제애니메이션영화제",
+    "subtitle": "제26회 안시 국제애니메이션영화제 · 2002.06",
+    "shortTitle": "26회 안시 국제애니메이션영화제",
+    "date": "2002.06",
+    "year": 2002,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "my_beautiful_girl_mari_2002",
+        "title": "마리이야기",
+        "meta": "이성강 감독 · 2002",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/my_beautiful_girl_mari_2002.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-03",
+    "title": "03 안시 국제애니메이션영화제",
+    "subtitle": "제27회 안시 국제애니메이션영화제 · 2003.06",
+    "shortTitle": "27회 안시 국제애니메이션영화제",
+    "date": "2003.06",
+    "year": 2003,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "my_life_as_mcdull_2001",
+        "title": "My Life as McDull",
+        "meta": "Toe Yuen 감독 · 2001",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/my_life_as_mcdull_2001.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-04",
+    "title": "04 안시 국제애니메이션영화제",
+    "subtitle": "제28회 안시 국제애니메이션영화제 · 2004.06",
+    "shortTitle": "28회 안시 국제애니메이션영화제",
+    "date": "2004.06",
+    "year": 2004,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "oseam_2003",
+        "title": "오세암",
+        "meta": "성백엽 감독 · 2003",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/oseam_2003.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-05",
+    "title": "05 안시 국제애니메이션영화제",
+    "subtitle": "제29회 안시 국제애니메이션영화제 · 2005.06",
+    "shortTitle": "29회 안시 국제애니메이션영화제",
+    "date": "2005.06",
+    "year": 2005,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "the_district_2004",
+        "title": "The District!",
+        "meta": "Áron Gauder 감독 · 2004",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/the_district_2004.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-06",
+    "title": "06 안시 국제애니메이션영화제",
+    "subtitle": "제30회 안시 국제애니메이션영화제 · 2006.06",
+    "shortTitle": "30회 안시 국제애니메이션영화제",
+    "date": "2006.06",
+    "year": 2006,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "renaissance_2006",
+        "title": "르네상스",
+        "meta": "크리스티앙 볼크망 감독 · 2006",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/renaissance_2006.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-07",
+    "title": "07 안시 국제애니메이션영화제",
+    "subtitle": "제31회 안시 국제애니메이션영화제 · 2007.06",
+    "shortTitle": "31회 안시 국제애니메이션영화제",
+    "date": "2007.06",
+    "year": 2007,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "free_jimmy_2006",
+        "title": "Free Jimmy",
+        "meta": "Christopher Nielsen 감독 · 2006",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/free_jimmy_2006.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-08",
+    "title": "08 안시 국제애니메이션영화제",
+    "subtitle": "제32회 안시 국제애니메이션영화제 · 2008.06",
+    "shortTitle": "32회 안시 국제애니메이션영화제",
+    "date": "2008.06",
+    "year": 2008,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "sita_sings_the_blues_2008",
+        "title": "블루스를 부르는 시타",
+        "meta": "니나 페일리 감독 · 2008",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/sita_sings_the_blues_2008.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-09",
+    "title": "09 안시 국제애니메이션영화제",
+    "subtitle": "제33회 안시 국제애니메이션영화제 · 2009.06",
+    "shortTitle": "33회 안시 국제애니메이션영화제",
+    "date": "2009.06",
+    "year": 2009,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "mary_and_max_2009",
+        "title": "메리와 맥스",
+        "meta": "Adam Elliot 감독 · 2009",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/mary_and_max_2009.jpg"
+      },
+      {
+        "id": "coraline_2009",
+        "title": "코렐라인: 비밀의 문",
+        "meta": "헨리 셀릭 감독 · 2009",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/coraline_2009.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-10",
+    "title": "10 안시 국제애니메이션영화제",
+    "subtitle": "제34회 안시 국제애니메이션영화제 · 2010.06",
+    "shortTitle": "34회 안시 국제애니메이션영화제",
+    "date": "2010.06",
+    "year": 2010,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "fantastic_mr_fox_2009",
+        "title": "판타스틱 Mr. 폭스",
+        "meta": "웨스 앤더슨 감독 · 2009",
+        "awards": "크리스탈 장편상 · 관객상",
+        "poster": "posters/fantastic_mr_fox_2009.jpg"
+      },
+      {
+        "id": "eleanors_secret_2009",
+        "title": "Eleanor's Secret",
+        "meta": "Dominique Monféry 감독 · 2009",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/eleanors_secret_2009.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-11",
+    "title": "11 안시 국제애니메이션영화제",
+    "subtitle": "제35회 안시 국제애니메이션영화제 · 2011.06",
+    "shortTitle": "35회 안시 국제애니메이션영화제",
+    "date": "2011.06",
+    "year": 2011,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "the_rabbis_cat_2011",
+        "title": "The Rabbi's Cat",
+        "meta": "조안 스파르 · 앙트완 델레스보스 · 2011",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/the_rabbis_cat_2011.jpg"
+      },
+      {
+        "id": "colorful_2010",
+        "title": "컬러풀",
+        "meta": "하라 케이이치 감독 · 2010",
+        "awards": "관객상 · 심사위원 특별언급",
+        "poster": "posters/colorful_2010.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-12",
+    "title": "12 안시 국제애니메이션영화제",
+    "subtitle": "제36회 안시 국제애니메이션영화제 · 2012.06",
+    "shortTitle": "36회 안시 국제애니메이션영화제",
+    "date": "2012.06",
+    "year": 2012,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "crulic_the_path_to_beyond_2011",
+        "title": "Crulic: The Path to Beyond",
+        "meta": "안카 다미안 감독 · 2011",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/crulic_the_path_to_beyond_2011.jpg"
+      },
+      {
+        "id": "approved_for_adoption_2012",
+        "title": "피부색깔=꿀색",
+        "meta": "Laurent Boileau 감독 · 2012",
+        "awards": "관객상",
+        "poster": "posters/approved_for_adoption_2012.jpg"
+      },
+      {
+        "id": "wrinkles_2011",
+        "title": "Wrinkles",
+        "meta": "Ignacio Ferreras 감독 · 2011",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/wrinkles_2011.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-13",
+    "title": "13 안시 국제애니메이션영화제",
+    "subtitle": "제37회 안시 국제애니메이션영화제 · 2013.06",
+    "shortTitle": "37회 안시 국제애니메이션영화제",
+    "date": "2013.06",
+    "year": 2013,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "rio_2096_a_story_of_love_and_fury_2013",
+        "title": "Rio 2096: A Story of Love and Fury",
+        "meta": "Luiz Bolognesi 감독 · 2013",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/rio_2096_a_story_of_love_and_fury_2013.jpg"
+      },
+      {
+        "id": "the_apostle_2012",
+        "title": "The Apostle",
+        "meta": "Fernando Cortizo 감독 · 2012",
+        "awards": "관객상",
+        "poster": "posters/the_apostle_2012.jpg"
+      },
+      {
+        "id": "my_mommy_is_in_america_and_she_met_buffalo_bill_2013",
+        "title": "My Mommy Is in America and She Met Buffalo Bill",
+        "meta": "Thibaut Chatel · Marc Boréal · 2013",
+        "awards": "심사위원 특별언급",
+        "poster": ""
+      }
+    ]
+  },
+  {
+    "id": "annecy-14",
+    "title": "14 안시 국제애니메이션영화제",
+    "subtitle": "제38회 안시 국제애니메이션영화제 · 2014.06",
+    "shortTitle": "38회 안시 국제애니메이션영화제",
+    "date": "2014.06",
+    "year": 2014,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "boy_and_the_world_2013",
+        "title": "소년, 세상을 만나다",
+        "meta": "Alê Abreu 감독 · 2013",
+        "awards": "크리스탈 장편상 · 관객상",
+        "poster": "posters/boy_and_the_world_2013.jpg"
+      },
+      {
+        "id": "cheatin_2013",
+        "title": "Cheatin'",
+        "meta": "빌 플림턴 감독 · 2013",
+        "awards": "심사위원상",
+        "poster": "posters/cheatin_2013.jpg"
+      },
+      {
+        "id": "giovannis_island_2014",
+        "title": "은하철도의 꿈",
+        "meta": "니시쿠보 미즈호 감독 · 2014",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/giovannis_island_2014.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-15",
+    "title": "15 안시 국제애니메이션영화제",
+    "subtitle": "제39회 안시 국제애니메이션영화제 · 2015.06",
+    "shortTitle": "39회 안시 국제애니메이션영화제",
+    "date": "2015.06",
+    "year": 2015,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "april_and_the_extraordinary_world_2015",
+        "title": "아브릴과 조작된 세계",
+        "meta": "Christian Desmares · Franck Ekinci · 2015",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/april_and_the_extraordinary_world_2015.jpg"
+      },
+      {
+        "id": "miss_hokusai_2015",
+        "title": "미스 호쿠사이 (Miss Hokusai)",
+        "meta": "하라 케이이치 감독 · 2015",
+        "awards": "심사위원상",
+        "poster": ""
+      },
+      {
+        "id": "long_way_north_2015",
+        "title": "사샤의 북극 대모험",
+        "meta": "Rémi Chayé 감독 · 2015",
+        "awards": "관객상",
+        "poster": "posters/long_way_north_2015.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-16",
+    "title": "16 안시 국제애니메이션영화제",
+    "subtitle": "제40회 안시 국제애니메이션영화제 · 2016.06",
+    "shortTitle": "40회 안시 국제애니메이션영화제",
+    "date": "2016.06",
+    "year": 2016,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "my_life_as_a_zucchini_2016",
+        "title": "내 이름은 꾸제트",
+        "meta": "Claude Barras 감독 · 2016",
+        "awards": "크리스탈 장편상 · 관객상",
+        "poster": "posters/my_life_as_a_zucchini_2016.jpg"
+      },
+      {
+        "id": "the_girl_without_hands_2016",
+        "title": "The Girl Without Hands",
+        "meta": "Sébastien Laudenbach 감독 · 2016",
+        "awards": "심사위원상",
+        "poster": "posters/the_girl_without_hands_2016.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-17",
+    "title": "17 안시 국제애니메이션영화제",
+    "subtitle": "제41회 안시 국제애니메이션영화제 · 2017.06",
+    "shortTitle": "41회 안시 국제애니메이션영화제",
+    "date": "2017.06",
+    "year": 2017,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "lu_over_the_wall_2017",
+        "title": "새벽을 알리는 루의 노래",
+        "meta": "유아사 마사아키 감독 · 2017",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/lu_over_the_wall_2017.jpg"
+      },
+      {
+        "id": "in_this_corner_of_the_world_2016",
+        "title": "이 세상의 한구석에",
+        "meta": "카타부치 스나오 감독 · 2016",
+        "awards": "심사위원상",
+        "poster": "posters/in_this_corner_of_the_world_2016.jpg"
+      },
+      {
+        "id": "loving_vincent_2017",
+        "title": "러빙 빈센트",
+        "meta": "Dorota Kobiela · Hugh Welchman · 2017",
+        "awards": "관객상",
+        "poster": "posters/loving_vincent_2017.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-18",
+    "title": "18 안시 국제애니메이션영화제",
+    "subtitle": "제42회 안시 국제애니메이션영화제 · 2018.06",
+    "shortTitle": "42회 안시 국제애니메이션영화제",
+    "date": "2018.06",
+    "year": 2018,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "funan_2018",
+        "title": "Funan",
+        "meta": "Denis Do 감독 · 2018",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/funan_2018.jpg"
+      },
+      {
+        "id": "the_breadwinner_2017",
+        "title": "더 브레드위너",
+        "meta": "노라 투메이 감독 · 2017",
+        "awards": "심사위원상 · 관객상",
+        "poster": "posters/the_breadwinner_2017.jpg"
+      },
+      {
+        "id": "the_wolf_house_2018",
+        "title": "늑대의 집",
+        "meta": "Joaquín Cociña · Cristobal León · 2018",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/the_wolf_house_2018.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-19",
+    "title": "19 안시 국제애니메이션영화제",
+    "subtitle": "제43회 안시 국제애니메이션영화제 · 2019.06",
+    "shortTitle": "43회 안시 국제애니메이션영화제",
+    "date": "2019.06",
+    "year": 2019,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "i_lost_my_body_2019",
+        "title": "내 몸이 사라졌다",
+        "meta": "제레미 클라팽 감독 · 2019",
+        "awards": "크리스탈 장편상 · 관객상",
+        "poster": "posters/i_lost_my_body_2019.jpg"
+      },
+      {
+        "id": "bunuel_in_the_labyrinth_of_the_turtles_2018",
+        "title": "Buñuel in the Labyrinth of the Turtles",
+        "meta": "Salvador Simó 감독 · 2018",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/bunuel_in_the_labyrinth_of_the_turtles_2018.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-20",
+    "title": "20 안시 국제애니메이션영화제",
+    "subtitle": "제44회 안시 국제애니메이션영화제 · 2020.06",
+    "shortTitle": "44회 안시 국제애니메이션영화제",
+    "date": "2020.06",
+    "year": 2020,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "calamity_a_childhood_of_martha_jane_cannary_2020",
+        "title": "캘러미티 제인 (Calamity, a Childhood of Martha Jane Cannary)",
+        "meta": "Rémi Chayé 감독 · 2020",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/calamity_a_childhood_of_martha_jane_cannary_2020.jpg"
+      },
+      {
+        "id": "the_nose_or_the_conspiracy_of_mavericks_2020",
+        "title": "The Nose or the Conspiracy of Mavericks",
+        "meta": "안드레이 흐르자놉스키 감독 · 2020",
+        "awards": "심사위원상",
+        "poster": "posters/the_nose_or_the_conspiracy_of_mavericks_2020.jpg"
+      },
+      {
+        "id": "kill_it_and_leave_this_town_2020",
+        "title": "Kill It and Leave This Town",
+        "meta": "Mariusz Wilczyński 감독 · 2020",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/kill_it_and_leave_this_town_2020.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-21",
+    "title": "21 안시 국제애니메이션영화제",
+    "subtitle": "제45회 안시 국제애니메이션영화제 · 2021.06",
+    "shortTitle": "45회 안시 국제애니메이션영화제",
+    "date": "2021.06",
+    "year": 2021,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "flee_2021",
+        "title": "나의 집은 어디인가",
+        "meta": "Jonas Poher Rasmussen 감독 · 2021",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/flee_2021.jpg"
+      },
+      {
+        "id": "my_sunny_maad_2021",
+        "title": "마이 써니 마드 (My Sunny Maad)",
+        "meta": "미카엘라 파블라토바 감독 · 2021",
+        "awards": "심사위원상",
+        "poster": "posters/my_sunny_maad_2021.jpg"
+      },
+      {
+        "id": "the_crossing_2021",
+        "title": "남매의 경계선 (The Crossing)",
+        "meta": "Florence Miailhe 감독 · 2021",
+        "awards": "심사위원 특별언급",
+        "poster": ""
+      }
+    ]
+  },
+  {
+    "id": "annecy-22",
+    "title": "22 안시 국제애니메이션영화제",
+    "subtitle": "제46회 안시 국제애니메이션영화제 · 2022.06",
+    "shortTitle": "46회 안시 국제애니메이션영화제",
+    "date": "2022.06",
+    "year": 2022,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "little_nicholas_happy_as_can_be_2022",
+        "title": "꼬마 니콜라 (Little Nicholas: Happy As Can Be)",
+        "meta": "Amandine Fredon · Benjamin Massoubre · 2022",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/little_nicholas_happy_as_can_be_2022.jpg"
+      },
+      {
+        "id": "no_dogs_or_italians_allowed_2022",
+        "title": "개와 이탈리아 사람은 출입할 수 없음 (No Dogs or Italians Allowed)",
+        "meta": "Alain Ughetto 감독 · 2022",
+        "awards": "심사위원상",
+        "poster": "posters/no_dogs_or_italians_allowed_2022.jpg"
+      },
+      {
+        "id": "my_love_affair_with_marriage_2022",
+        "title": "My Love Affair with Marriage",
+        "meta": "Signe Baumane 감독 · 2022",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/my_love_affair_with_marriage_2022.jpg"
+      },
+      {
+        "id": "blind_willow_sleeping_woman_2022",
+        "title": "Blind Willow, Sleeping Woman",
+        "meta": "Pierre Földes 감독 · 2022",
+        "awards": "심사위원 특별언급",
+        "poster": "posters/blind_willow_sleeping_woman_2022.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-23",
+    "title": "23 안시 국제애니메이션영화제",
+    "subtitle": "제47회 안시 국제애니메이션영화제 · 2023.06",
+    "shortTitle": "47회 안시 국제애니메이션영화제",
+    "date": "2023.06",
+    "year": 2023,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "chicken_for_linda_2023",
+        "title": "치킨 포 린다! (Chicken for Linda!)",
+        "meta": "Chiara Malta · Sébastien Laudenbach · 2023",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/chicken_for_linda_2023.jpg"
+      },
+      {
+        "id": "four_souls_of_coyote_2023",
+        "title": "Four Souls of Coyote",
+        "meta": "Áron Gauder 감독 · 2023",
+        "awards": "심사위원상",
+        "poster": "posters/four_souls_of_coyote_2023.jpg"
+      },
+      {
+        "id": "sirocco_and_the_kingdom_of_the_winds_2023",
+        "title": "시로코와 바람의 왕국 (Sirocco and the Kingdom of the Winds)",
+        "meta": "브누아 슈 감독 · 2023",
+        "awards": "관객상",
+        "poster": "posters/sirocco_and_the_kingdom_of_the_winds_2023.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-24",
+    "title": "24 안시 국제애니메이션영화제",
+    "subtitle": "제48회 안시 국제애니메이션영화제 · 2024.06",
+    "shortTitle": "48회 안시 국제애니메이션영화제",
+    "date": "2024.06",
+    "year": 2024,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "memoir_of_a_snail_2024",
+        "title": "달팽이의 회고록",
+        "meta": "Adam Elliot 감독 · 2024",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/memoir_of_a_snail_2024.jpg"
+      },
+      {
+        "id": "flow_2024",
+        "title": "플로우",
+        "meta": "긴츠 질발로디스 감독 · 2024",
+        "awards": "심사위원상 · 관객상 · 장편애니메이션상",
+        "poster": "posters/flow_2024.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-25",
+    "title": "25 안시 국제애니메이션영화제",
+    "subtitle": "제49회 안시 국제애니메이션영화제 · 2025.06",
+    "shortTitle": "49회 안시 국제애니메이션영화제",
+    "date": "2025.06",
+    "year": 2025,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "arco_2025",
+        "title": "아르코",
+        "meta": "위고 비앵브뉘 감독 · 2025",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/arco_2025.jpg"
+      },
+      {
+        "id": "chao_2025",
+        "title": "ChaO",
+        "meta": "Yasuhiro Aoki 감독 · 2025",
+        "awards": "심사위원상",
+        "poster": "posters/chao_2025.jpg"
+      },
+      {
+        "id": "little_amelie_or_the_character_of_rain_2025",
+        "title": "리틀 아멜리 (Little Amélie or the Character of Rain)",
+        "meta": "Maïlys Vallade · Liane-Cho Han · 2025",
+        "awards": "관객상",
+        "poster": "posters/little_amelie_or_the_character_of_rain_2025.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annecy-26",
+    "title": "26 안시 국제애니메이션영화제",
+    "subtitle": "제50회 안시 국제애니메이션영화제 · 2026.06",
+    "shortTitle": "50회 안시 국제애니메이션영화제",
+    "date": "2026.06",
+    "year": 2026,
+    "trophy": "annecy",
+    "movies": [
+      {
+        "id": "the_violinist_2026",
+        "title": "The Violinist",
+        "meta": "Ervin Han · Raúl García · 2026",
+        "awards": "크리스탈 장편상",
+        "poster": "posters/the_violinist_2026.jpg"
+      },
+      {
+        "id": "iron_boy_2026",
+        "title": "Iron Boy",
+        "meta": "루이 클리시 감독 · 2026",
+        "awards": "심사위원상 · 관객상",
+        "poster": "posters/iron_boy_2026.jpg"
+      }
+    ]
+  },
+  {
+    "id": "biaf-15",
+    "title": "15 부천국제애니메이션페스티벌",
+    "subtitle": "제17회 부천국제애니메이션페스티벌 · 2015.10",
+    "shortTitle": "17회 부천국제애니메이션페스티벌",
+    "date": "2015.10",
+    "year": 2015,
+    "trophy": "biaf",
+    "movies": [
+      {
+        "id": "miss_hokusai_2015",
+        "title": "미스 호쿠사이 (Miss Hokusai)",
+        "meta": "하라 케이이치 감독 · 2015",
+        "awards": "대상",
+        "poster": ""
+      },
+      {
+        "id": "eden_s_edge_2014",
+        "title": "에덴의 끝 (Eden's Edge)",
+        "meta": "Gerhard Treml · Leo Calice · 2014",
+        "awards": "심사위원상",
+        "poster": ""
+      },
+      {
+        "id": "phantom_boy_2015",
+        "title": "팬텀 보이 (Phantom Boy)",
+        "meta": "Jean-Loup Felicioli · Alain Gagnol · 2015",
+        "awards": "우수상",
+        "poster": "posters/phantom_boy_2015.jpg"
+      },
+      {
+        "id": "yowamushi_pedal_the_movie_2015",
+        "title": "겁쟁이 페달: 더 무비 (Yowamushi Pedal: The Movie)",
+        "meta": "나베시마 오사무 감독 · 2015",
+        "awards": "관객상",
+        "poster": ""
+      }
+    ]
+  },
+  {
+    "id": "biaf-16",
+    "title": "16 부천국제애니메이션페스티벌",
+    "subtitle": "제18회 부천국제애니메이션페스티벌 · 2016.10",
+    "shortTitle": "18회 부천국제애니메이션페스티벌",
+    "date": "2016.10",
+    "year": 2016,
+    "trophy": "biaf",
+    "movies": [
+      {
+        "id": "the_girl_without_hands_2016",
+        "title": "The Girl Without Hands",
+        "meta": "Sébastien Laudenbach 감독 · 2016",
+        "awards": "대상",
+        "poster": "posters/the_girl_without_hands_2016.jpg"
+      },
+      {
+        "id": "window_horses_2016",
+        "title": "Window Horses",
+        "meta": "Ann Marie Fleming 감독 · 2016",
+        "awards": "심사위원상",
+        "poster": "posters/window_horses_2016.jpg"
+      },
+      {
+        "id": "your_name_2016",
+        "title": "너의 이름은.",
+        "meta": "신카이 마코토 감독 · 2016",
+        "awards": "우수상 · 관객상",
+        "poster": "posters/your_name_2016.jpg"
+      }
+    ]
+  },
+  {
+    "id": "biaf-17",
+    "title": "17 부천국제애니메이션페스티벌",
+    "subtitle": "제19회 부천국제애니메이션페스티벌 · 2017.10",
+    "shortTitle": "19회 부천국제애니메이션페스티벌",
+    "date": "2017.10",
+    "year": 2017,
+    "trophy": "biaf",
+    "movies": [
+      {
+        "id": "in_this_corner_of_the_world_2016",
+        "title": "이 세상의 한구석에",
+        "meta": "카타부치 스나오 감독 · 2016",
+        "awards": "대상",
+        "poster": "posters/in_this_corner_of_the_world_2016.jpg"
+      },
+      {
+        "id": "ethel_ernest_2016",
+        "title": "에델과 어니스트",
+        "meta": "Roger Mainwood 감독 · 2016",
+        "awards": "심사위원상",
+        "poster": "posters/ethel_ernest_2016.jpg"
+      },
+      {
+        "id": "revengeance_2016",
+        "title": "Revengeance",
+        "meta": "빌 플림턴 · Jim Lujan · 2016",
+        "awards": "우수상",
+        "poster": "posters/revengeance_2016.jpg"
+      }
+    ]
+  },
+  {
+    "id": "biaf-18",
+    "title": "18 부천국제애니메이션페스티벌",
+    "subtitle": "제20회 부천국제애니메이션페스티벌 · 2018.10",
+    "shortTitle": "20회 부천국제애니메이션페스티벌",
+    "date": "2018.10",
+    "year": 2018,
+    "trophy": "biaf",
+    "movies": [
+      {
+        "id": "this_magnificent_cake_2018",
+        "title": "This Magnificent Cake!",
+        "meta": "Marc James Roels · Emma De Swaef · 2018",
+        "awards": "대상",
+        "poster": "posters/this_magnificent_cake_2018.jpg"
+      },
+      {
+        "id": "funan_2018",
+        "title": "Funan",
+        "meta": "Denis Do 감독 · 2018",
+        "awards": "심사위원상",
+        "poster": "posters/funan_2018.jpg"
+      },
+      {
+        "id": "okkos_inn_2018",
+        "title": "옷코는 초등학생 사장님!",
+        "meta": "고사카 기타로 감독 · 2018",
+        "awards": "우수상 · 관객상",
+        "poster": ""
+      }
+    ]
+  },
+  {
+    "id": "biaf-19",
+    "title": "19 부천국제애니메이션페스티벌",
+    "subtitle": "제21회 부천국제애니메이션페스티벌 · 2019.10",
+    "shortTitle": "21회 부천국제애니메이션페스티벌",
+    "date": "2019.10",
+    "year": 2019,
+    "trophy": "biaf",
+    "movies": [
+      {
+        "id": "maronas_fantastic_tale_2019",
+        "title": "환상의 마로나",
+        "meta": "안카 다미안 감독 · 2019",
+        "awards": "대상 · 관객상",
+        "poster": "posters/maronas_fantastic_tale_2019.jpg"
+      },
+      {
+        "id": "the_swallows_of_kabul_2019",
+        "title": "The Swallows of Kabul",
+        "meta": "자부 브레이트만 · Éléa Gobbé-Mévellec · 2019",
+        "awards": "심사위원상",
+        "poster": "posters/the_swallows_of_kabul_2019.jpg"
+      },
+      {
+        "id": "checkered_ninja_2018",
+        "title": "Checkered Ninja",
+        "meta": "Thorbjørn Christoffersen · 안데르스 마테센 · 2018",
+        "awards": "우수상",
+        "poster": "posters/checkered_ninja_2018.jpg"
+      }
+    ]
+  },
+  {
+    "id": "biaf-20",
+    "title": "20 부천국제애니메이션페스티벌",
+    "subtitle": "제22회 부천국제애니메이션페스티벌 · 2020.10",
+    "shortTitle": "22회 부천국제애니메이션페스티벌",
+    "date": "2020.10",
+    "year": 2020,
+    "trophy": "biaf",
+    "movies": [
+      {
+        "id": "children_of_the_sea_2019",
+        "title": "해수의 아이",
+        "meta": "와타나베 아유무 감독 · 2019",
+        "awards": "대상",
+        "poster": "posters/children_of_the_sea_2019.jpg"
+      },
+      {
+        "id": "calamity_a_childhood_of_martha_jane_cannary_2020",
+        "title": "캘러미티 제인 (Calamity, a Childhood of Martha Jane Cannary)",
+        "meta": "Rémi Chayé 감독 · 2020",
+        "awards": "심사위원상",
+        "poster": "posters/calamity_a_childhood_of_martha_jane_cannary_2020.jpg"
+      },
+      {
+        "id": "my_favorite_war_2020",
+        "title": "My Favorite War",
+        "meta": "Ilze Burkovska Jacobsen 감독 · 2020",
+        "awards": "우수상",
+        "poster": "posters/my_favorite_war_2020.jpg"
+      },
+      {
+        "id": "true_north_2020",
+        "title": "True North",
+        "meta": "Eiji Han Shimizu 감독 · 2020",
+        "awards": "우수상",
+        "poster": "posters/true_north_2020.jpg"
+      },
+      {
+        "id": "promare_2019",
+        "title": "프로메어",
+        "meta": "이마이시 히로유키 감독 · 2019",
+        "awards": "관객상",
+        "poster": "posters/promare_2019.jpg"
+      }
+    ]
+  },
+  {
+    "id": "biaf-21",
+    "title": "21 부천국제애니메이션페스티벌",
+    "subtitle": "제23회 부천국제애니메이션페스티벌 · 2021.10",
+    "shortTitle": "23회 부천국제애니메이션페스티벌",
+    "date": "2021.10",
+    "year": 2021,
+    "trophy": "biaf",
+    "movies": [
+      {
+        "id": "the_crossing_2021",
+        "title": "남매의 경계선 (The Crossing)",
+        "meta": "Florence Miailhe 감독 · 2021",
+        "awards": "대상 · 관객상",
+        "poster": ""
+      },
+      {
+        "id": "my_sunny_maad_2021",
+        "title": "마이 써니 마드 (My Sunny Maad)",
+        "meta": "미카엘라 파블라토바 감독 · 2021",
+        "awards": "심사위원상",
+        "poster": "posters/my_sunny_maad_2021.jpg"
+      },
+      {
+        "id": "inu_oh_2021",
+        "title": "견왕",
+        "meta": "유아사 마사아키 감독 · 2021",
+        "awards": "우수상",
+        "poster": "posters/inu_oh_2021.jpg"
+      },
+      {
+        "id": "archipelago_2021",
+        "title": "Archipelago",
+        "meta": "Félix Dufour-Laperrière 감독 · 2021",
+        "awards": "우수상",
+        "poster": ""
+      }
+    ]
+  },
+  {
+    "id": "biaf-22",
+    "title": "22 부천국제애니메이션페스티벌",
+    "subtitle": "제24회 부천국제애니메이션페스티벌 · 2022.10",
+    "shortTitle": "24회 부천국제애니메이션페스티벌",
+    "date": "2022.10",
+    "year": 2022,
+    "trophy": "biaf",
+    "movies": [
+      {
+        "id": "no_dogs_or_italians_allowed_2022",
+        "title": "개와 이탈리아 사람은 출입할 수 없음 (No Dogs or Italians Allowed)",
+        "meta": "Alain Ughetto 감독 · 2022",
+        "awards": "대상",
+        "poster": "posters/no_dogs_or_italians_allowed_2022.jpg"
+      },
+      {
+        "id": "dozens_of_norths_2022",
+        "title": "북쪽 나라에서 (Dozens of Norths)",
+        "meta": "야마무라 코지 감독 · 2022",
+        "awards": "심사위원상",
+        "poster": ""
+      },
+      {
+        "id": "my_love_affair_with_marriage_2022",
+        "title": "My Love Affair with Marriage",
+        "meta": "Signe Baumane 감독 · 2022",
+        "awards": "우수상",
+        "poster": "posters/my_love_affair_with_marriage_2022.jpg"
+      },
+      {
+        "id": "perlimps_2022",
+        "title": "반딧불이의 숲",
+        "meta": "Alê Abreu 감독 · 2022",
+        "awards": "우수상",
+        "poster": "posters/perlimps_2022.jpg"
+      },
+      {
+        "id": "little_nicholas_happy_as_can_be_2022",
+        "title": "꼬마 니콜라 (Little Nicholas: Happy As Can Be)",
+        "meta": "Amandine Fredon · Benjamin Massoubre · 2022",
+        "awards": "관객상",
+        "poster": "posters/little_nicholas_happy_as_can_be_2022.jpg"
+      }
+    ]
+  },
+  {
+    "id": "biaf-23",
+    "title": "23 부천국제애니메이션페스티벌",
+    "subtitle": "제25회 부천국제애니메이션페스티벌 · 2023.10",
+    "shortTitle": "25회 부천국제애니메이션페스티벌",
+    "date": "2023.10",
+    "year": 2023,
+    "trophy": "biaf",
+    "movies": [
+      {
+        "id": "chicken_for_linda_2023",
+        "title": "치킨 포 린다! (Chicken for Linda!)",
+        "meta": "Chiara Malta · Sébastien Laudenbach · 2023",
+        "awards": "대상",
+        "poster": "posters/chicken_for_linda_2023.jpg"
+      },
+      {
+        "id": "the_siren_2023",
+        "title": "사이렌 (The Siren)",
+        "meta": "Sepideh Farsi 감독 · 2023",
+        "awards": "심사위원상",
+        "poster": "posters/the_siren_2023.jpg"
+      },
+      {
+        "id": "sirocco_and_the_kingdom_of_the_winds_2023",
+        "title": "시로코와 바람의 왕국 (Sirocco and the Kingdom of the Winds)",
+        "meta": "브누아 슈 감독 · 2023",
+        "awards": "우수상",
+        "poster": "posters/sirocco_and_the_kingdom_of_the_winds_2023.jpg"
+      },
+      {
+        "id": "mars_express_2023",
+        "title": "마스 익스프레스 (Mars Express)",
+        "meta": "Jérémie Périn 감독 · 2023",
+        "awards": "우수상",
+        "poster": "posters/mars_express_2023.jpg"
+      },
+      {
+        "id": "robot_dreams_2023",
+        "title": "로봇 드림",
+        "meta": "Pablo Berger 감독 · 2023",
+        "awards": "관객상",
+        "poster": "posters/robot_dreams_2023.jpg"
+      }
+    ]
+  },
+  {
+    "id": "biaf-24",
+    "title": "24 부천국제애니메이션페스티벌",
+    "subtitle": "제26회 부천국제애니메이션페스티벌 · 2024.10",
+    "shortTitle": "26회 부천국제애니메이션페스티벌",
+    "date": "2024.10",
+    "year": 2024,
+    "trophy": "biaf",
+    "movies": [
+      {
+        "id": "memoir_of_a_snail_2024",
+        "title": "달팽이의 회고록",
+        "meta": "Adam Elliot 감독 · 2024",
+        "awards": "대상",
+        "poster": "posters/memoir_of_a_snail_2024.jpg"
+      },
+      {
+        "id": "your_letter_2024",
+        "title": "연의 편지",
+        "meta": "김용환 감독 · 2024",
+        "awards": "심사위원상",
+        "poster": "posters/your_letter_2024.jpg"
+      },
+      {
+        "id": "a_boat_in_the_garden_2024",
+        "title": "정원의 보트 (A Boat in the Garden)",
+        "meta": "Jean-François Laguionie 감독 · 2024",
+        "awards": "우수상",
+        "poster": "posters/a_boat_in_the_garden_2024.jpg"
+      },
+      {
+        "id": "trapezium_2024",
+        "title": "트라페지움 (Trapezium)",
+        "meta": "Masahiro Shinohara 감독 · 2024",
+        "awards": "우수상",
+        "poster": ""
+      },
+      {
+        "id": "gridman_universe_2023",
+        "title": "그리드맨 유니버스",
+        "meta": "Akira Amemiya 감독 · 2023",
+        "awards": "관객상",
+        "poster": "posters/gridman_universe_2023.jpg"
+      }
+    ]
+  },
+  {
+    "id": "biaf-25",
+    "title": "25 부천국제애니메이션페스티벌",
+    "subtitle": "제27회 부천국제애니메이션페스티벌 · 2025.10",
+    "shortTitle": "27회 부천국제애니메이션페스티벌",
+    "date": "2025.10",
+    "year": 2025,
+    "trophy": "biaf",
+    "movies": [
+      {
+        "id": "little_amelie_or_the_character_of_rain_2025",
+        "title": "리틀 아멜리 (Little Amélie or the Character of Rain)",
+        "meta": "Maïlys Vallade · Liane-Cho Han · 2025",
+        "awards": "대상",
+        "poster": "posters/little_amelie_or_the_character_of_rain_2025.jpg"
+      },
+      {
+        "id": "dandelions_odyssey_2025",
+        "title": "민들레의 오디세이 (Dandelion's Odyssey)",
+        "meta": "Momoko Seto 감독 · 2025",
+        "awards": "심사위원상",
+        "poster": ""
+      },
+      {
+        "id": "a_story_about_fire_2025",
+        "title": "불의 원숭이, 란비와 (A Story About Fire)",
+        "meta": "Li Wenyu 감독 · 2025",
+        "awards": "우수상",
+        "poster": "posters/a_story_about_fire_2025.jpg"
+      },
+      {
+        "id": "zombie_land_saga_yumeginga_paradise_2025",
+        "title": "좀비 랜드 사가: 유메긴가 파라다이스",
+        "meta": "우다 고노스케 · 사토 다케루 · 이시다 다카후미 · 2025",
+        "awards": "관객상",
+        "poster": "posters/zombie_land_saga_yumeginga_paradise_2025.jpg"
+      }
+    ]
+  },
+  {
+    "id": "biaf-26",
+    "title": "26 부천국제애니메이션페스티벌",
+    "subtitle": "제28회 부천국제애니메이션페스티벌 · 2026.10",
+    "shortTitle": "28회 부천국제애니메이션페스티벌",
+    "date": "2026.10",
+    "year": 2026,
+    "trophy": "biaf",
+    "movies": [
+      {
+        "id": "tangles_2026",
+        "title": "탱글스 (Tangles)",
+        "meta": "Leah Nelson 감독 · 2026",
+        "awards": "대상",
+        "poster": "posters/tangles_2026.jpg"
+      },
+      {
+        "id": "heart_of_darkness_2025",
+        "title": "암흑의 핵심 (Heart of Darkness)",
+        "meta": "Rogério Nunes 감독 · 2025",
+        "awards": "심사위원상",
+        "poster": ""
+      },
+      {
+        "id": "blaise_2026",
+        "title": "블레즈 (Blaise)",
+        "meta": "Jean-Paul Guigue · Dimitri Planchon · 2026",
+        "awards": "우수상",
+        "poster": ""
+      },
+      {
+        "id": "sound_euphonium_the_final_movie_2026",
+        "title": "최종악장 울려라! 유포니엄",
+        "meta": "오가와 타이치 감독 · 2026",
+        "awards": "관객상",
+        "poster": ""
+      },
+      {
+        "id": "chimney_town_frozen_in_time_2026",
+        "title": "굴뚝마을의 푸펠: 약속의 시계탑 (Chimney Town: Frozen in Time)",
+        "meta": "히로타 유스케 감독 · 2026",
+        "awards": "심사위원 특별언급",
+        "poster": ""
+      }
+    ]
+  },
+  {
+    "id": "annie-92",
+    "title": "92 애니상",
+    "subtitle": "제20회 애니상 · 1992.11",
+    "shortTitle": "20회 애니상",
+    "date": "1992.11",
+    "year": 1992,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "beauty_and_the_beast_1991",
+        "title": "미녀와 야수",
+        "meta": "커크 와이즈 · 게리 트러스데일 감독 · 1991",
+        "awards": "장편애니메이션상",
+        "poster": "posters/beauty_and_the_beast_1991.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-93",
+    "title": "93 애니상",
+    "subtitle": "제21회 애니상 · 1993.11",
+    "shortTitle": "21회 애니상",
+    "date": "1993.11",
+    "year": 1993,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "aladdin_1992",
+        "title": "알라딘",
+        "meta": "존 머스커 · 론 클레먼츠 · 1992",
+        "awards": "장편애니메이션상",
+        "poster": "posters/aladdin_1992.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-94",
+    "title": "94 애니상",
+    "subtitle": "제22회 애니상 · 1994.11",
+    "shortTitle": "22회 애니상",
+    "date": "1994.11",
+    "year": 1994,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "the_lion_king_1994",
+        "title": "라이온 킹",
+        "meta": "로저 알러스 · 롭 민코프 감독 · 1994",
+        "awards": "장편애니메이션상",
+        "poster": "posters/the_lion_king_1994.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-95",
+    "title": "95 애니상",
+    "subtitle": "제23회 애니상 · 1995.11",
+    "shortTitle": "23회 애니상",
+    "date": "1995.11",
+    "year": 1995,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "pocahontas_1995",
+        "title": "포카혼타스",
+        "meta": "Mike Gabriel · 에릭 골드버그 · 1995",
+        "awards": "장편애니메이션상",
+        "poster": "posters/pocahontas_1995.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-96",
+    "title": "96 애니상",
+    "subtitle": "제24회 애니상 · 1996.11",
+    "shortTitle": "24회 애니상",
+    "date": "1996.11",
+    "year": 1996,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "toy_story_1995",
+        "title": "토이 스토리",
+        "meta": "존 래시터 감독 · 1995",
+        "awards": "장편애니메이션상 · 감독상 · 각본상",
+        "poster": "posters/toy_story_1995.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-97",
+    "title": "97 애니상",
+    "subtitle": "제25회 애니상 · 1997.11",
+    "shortTitle": "25회 애니상",
+    "date": "1997.11",
+    "year": 1997,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "cats_dont_dance_1997",
+        "title": "고양이 댄스",
+        "meta": "마크 딘달 감독 · 1997",
+        "awards": "장편애니메이션상",
+        "poster": "posters/cats_dont_dance_1997.jpg"
+      },
+      {
+        "id": "hercules_1997",
+        "title": "헤라클레스",
+        "meta": "존 머스커 · 론 클레먼츠 · 1997",
+        "awards": "감독상",
+        "poster": "posters/hercules_1997.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-98",
+    "title": "98 애니상",
+    "subtitle": "제26회 애니상 · 1998.11",
+    "shortTitle": "26회 애니상",
+    "date": "1998.11",
+    "year": 1998,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "mulan_1998",
+        "title": "뮬란",
+        "meta": "배리 쿡 · Tony Bancroft · 1998",
+        "awards": "장편애니메이션상 · 감독상 · 각본상",
+        "poster": "posters/mulan_1998.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-99",
+    "title": "99 애니상",
+    "subtitle": "제27회 애니상 · 1999.11",
+    "shortTitle": "27회 애니상",
+    "date": "1999.11",
+    "year": 1999,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "the_iron_giant_1999",
+        "title": "아이언 자이언트",
+        "meta": "브래드 버드 감독 · 1999",
+        "awards": "장편애니메이션상 · 감독상 · 각본상",
+        "poster": "posters/the_iron_giant_1999.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-00",
+    "title": "00 애니상",
+    "subtitle": "제28회 애니상 · 2000.11",
+    "shortTitle": "28회 애니상",
+    "date": "2000.11",
+    "year": 2000,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "toy_story_2_1999",
+        "title": "토이 스토리 2",
+        "meta": "존 래시터, 리 언크리치, 애쉬 브래넌 감독 · 1999",
+        "awards": "장편애니메이션상 · 감독상 · 각본상",
+        "poster": "posters/toy_story_2_1999.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-01",
+    "title": "01 애니상",
+    "subtitle": "제29회 애니상 · 2001.11",
+    "shortTitle": "29회 애니상",
+    "date": "2001.11",
+    "year": 2001,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "shrek_2001",
+        "title": "슈렉",
+        "meta": "앤드루 애덤슨 · 비키 젠슨 감독 · 2001",
+        "awards": "장편애니메이션상 · 감독상 · 각본상",
+        "poster": "posters/shrek_2001.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-03",
+    "title": "03 애니상",
+    "subtitle": "제30회 애니상 · 2003.02",
+    "shortTitle": "30회 애니상",
+    "date": "2003.02",
+    "year": 2003,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "spirited_away_2001",
+        "title": "센과 치히로의 행방불명",
+        "meta": "미야자키 하야오 감독 · 2001",
+        "awards": "장편애니메이션상 · 감독상 · 각본상",
+        "poster": "posters/spirited_away_2001.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-04",
+    "title": "04 애니상",
+    "subtitle": "제31회 애니상 · 2004.02",
+    "shortTitle": "31회 애니상",
+    "date": "2004.02",
+    "year": 2004,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "finding_nemo_2003",
+        "title": "니모를 찾아서",
+        "meta": "앤드루 스탠턴 · 리 언크리치 감독 · 2003",
+        "awards": "장편애니메이션상 · 감독상 · 각본상",
+        "poster": "posters/finding_nemo_2003.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-05",
+    "title": "05 애니상",
+    "subtitle": "제32회 애니상 · 2005.01",
+    "shortTitle": "32회 애니상",
+    "date": "2005.01",
+    "year": 2005,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "the_incredibles_2004",
+        "title": "인크레더블",
+        "meta": "브래드 버드 감독 · 2004",
+        "awards": "장편애니메이션상 · 감독상 · 각본상",
+        "poster": "posters/the_incredibles_2004.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-06",
+    "title": "06 애니상",
+    "subtitle": "제33회 애니상 · 2006.02",
+    "shortTitle": "33회 애니상",
+    "date": "2006.02",
+    "year": 2006,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "wallace_gromit_the_curse_of_the_were_rabbit_2005",
+        "title": "월리스와 그로밋: 거대 토끼의 저주",
+        "meta": "닉 파크 · Steve Box 감독 · 2005",
+        "awards": "장편애니메이션상 · 감독상 · 각본상",
+        "poster": "posters/wallace_gromit_the_curse_of_the_were_rabbit_2005.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-07",
+    "title": "07 애니상",
+    "subtitle": "제34회 애니상 · 2007.02",
+    "shortTitle": "34회 애니상",
+    "date": "2007.02",
+    "year": 2007,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "cars_2006",
+        "title": "카",
+        "meta": "존 래시터 · 조 랜프트 감독 · 2006",
+        "awards": "장편애니메이션상",
+        "poster": "posters/cars_2006.jpg"
+      },
+      {
+        "id": "over_the_hedge_2006",
+        "title": "헷지",
+        "meta": "팀 존슨 · 캐리 커크패트릭 · 2006",
+        "awards": "감독상",
+        "poster": "posters/over_the_hedge_2006.jpg"
+      },
+      {
+        "id": "flushed_away_2006",
+        "title": "플러쉬",
+        "meta": "데이비드 바워스 · 샘 펠 · 2006",
+        "awards": "각본상",
+        "poster": "posters/flushed_away_2006.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-08",
+    "title": "08 애니상",
+    "subtitle": "제35회 애니상 · 2008.02",
+    "shortTitle": "35회 애니상",
+    "date": "2008.02",
+    "year": 2008,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "ratatouille_2007",
+        "title": "라따뚜이",
+        "meta": "브래드 버드 · 얀 핀카바 감독 · 2007",
+        "awards": "장편애니메이션상 · 감독상 · 각본상",
+        "poster": "posters/ratatouille_2007.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-09",
+    "title": "09 애니상",
+    "subtitle": "제36회 애니상 · 2009.01",
+    "shortTitle": "36회 애니상",
+    "date": "2009.01",
+    "year": 2009,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "kung_fu_panda_2008",
+        "title": "쿵푸 팬더",
+        "meta": "존 스티븐슨 · 마크 오스본 · 2008",
+        "awards": "장편애니메이션상 · 감독상 · 각본상",
+        "poster": "posters/kung_fu_panda_2008.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-10",
+    "title": "10 애니상",
+    "subtitle": "제37회 애니상 · 2010.02",
+    "shortTitle": "37회 애니상",
+    "date": "2010.02",
+    "year": 2010,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "up_2009",
+        "title": "업",
+        "meta": "피트 닥터 · 밥 피터슨 감독 · 2009",
+        "awards": "장편애니메이션상 · 감독상",
+        "poster": "posters/up_2009.jpg"
+      },
+      {
+        "id": "fantastic_mr_fox_2009",
+        "title": "판타스틱 Mr. 폭스",
+        "meta": "웨스 앤더슨 감독 · 2009",
+        "awards": "각본상",
+        "poster": "posters/fantastic_mr_fox_2009.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-11",
+    "title": "11 애니상",
+    "subtitle": "제38회 애니상 · 2011.02",
+    "shortTitle": "38회 애니상",
+    "date": "2011.02",
+    "year": 2011,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "how_to_train_your_dragon_2010",
+        "title": "드래곤 길들이기",
+        "meta": "딘 드블로와 · 크리스 샌더스 · 2010",
+        "awards": "장편애니메이션상 · 감독상 · 각본상",
+        "poster": "posters/how_to_train_your_dragon_2010.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-12",
+    "title": "12 애니상",
+    "subtitle": "제39회 애니상 · 2012.02",
+    "shortTitle": "39회 애니상",
+    "date": "2012.02",
+    "year": 2012,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "rango_2011",
+        "title": "랭고",
+        "meta": "고어 버빈스키 감독 · 2011",
+        "awards": "장편애니메이션상 · 각본상",
+        "poster": "posters/rango_2011.jpg"
+      },
+      {
+        "id": "kung_fu_panda_2_2011",
+        "title": "쿵푸 팬더 2",
+        "meta": "여인영 감독 · 2011",
+        "awards": "감독상",
+        "poster": "posters/kung_fu_panda_2_2011.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-13",
+    "title": "13 애니상",
+    "subtitle": "제40회 애니상 · 2013.02",
+    "shortTitle": "40회 애니상",
+    "date": "2013.02",
+    "year": 2013,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "wreck_it_ralph_2012",
+        "title": "주먹왕 랄프",
+        "meta": "리치 무어 감독 · 2012",
+        "awards": "장편애니메이션상 · 감독상 · 각본상",
+        "poster": "posters/wreck_it_ralph_2012.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-14",
+    "title": "14 애니상",
+    "subtitle": "제41회 애니상 · 2014.02",
+    "shortTitle": "41회 애니상",
+    "date": "2014.02",
+    "year": 2014,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "frozen_2013",
+        "title": "겨울왕국",
+        "meta": "크리스 벅 · 제니퍼 리 감독 · 2013",
+        "awards": "장편애니메이션상 · 감독상",
+        "poster": "posters/frozen_2013.jpg"
+      },
+      {
+        "id": "the_wind_rises_2013",
+        "title": "바람이 분다",
+        "meta": "미야자키 하야오 감독 · 2013",
+        "awards": "각본상",
+        "poster": "posters/the_wind_rises_2013.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-15",
+    "title": "15 애니상",
+    "subtitle": "제42회 애니상 · 2015.01",
+    "shortTitle": "42회 애니상",
+    "date": "2015.01",
+    "year": 2015,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "how_to_train_your_dragon_2_2014",
+        "title": "드래곤 길들이기 2",
+        "meta": "딘 드블로와 감독 · 2014",
+        "awards": "장편애니메이션상 · 감독상",
+        "poster": "posters/how_to_train_your_dragon_2_2014.jpg"
+      },
+      {
+        "id": "the_lego_movie_2014",
+        "title": "레고 무비",
+        "meta": "필 로드 · Christopher Miller 감독 · 2014",
+        "awards": "각본상",
+        "poster": "posters/the_lego_movie_2014.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-16",
+    "title": "16 애니상",
+    "subtitle": "제43회 애니상 · 2016.02",
+    "shortTitle": "43회 애니상",
+    "date": "2016.02",
+    "year": 2016,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "inside_out_2015",
+        "title": "인사이드 아웃",
+        "meta": "피트 닥터 · 로니 델카르멘 감독 · 2015",
+        "awards": "장편애니메이션상 · 감독상 · 각본상",
+        "poster": "posters/inside_out_2015.jpg"
+      },
+      {
+        "id": "boy_and_the_world_2013",
+        "title": "소년, 세상을 만나다",
+        "meta": "Alê Abreu 감독 · 2013",
+        "awards": "독립장편상",
+        "poster": "posters/boy_and_the_world_2013.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-17",
+    "title": "17 애니상",
+    "subtitle": "제44회 애니상 · 2017.02",
+    "shortTitle": "44회 애니상",
+    "date": "2017.02",
+    "year": 2017,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "zootopia_2016",
+        "title": "주토피아",
+        "meta": "바이런 하워드 · 리치 무어 · 재러드 부시 감독 · 2016",
+        "awards": "장편애니메이션상 · 감독상 · 각본상",
+        "poster": "posters/zootopia_2016.jpg"
+      },
+      {
+        "id": "the_red_turtle_2016",
+        "title": "붉은 거북",
+        "meta": "미하엘 뒤독 더빗 감독 · 2016",
+        "awards": "독립장편상",
+        "poster": "posters/the_red_turtle_2016.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-18",
+    "title": "18 애니상",
+    "subtitle": "제45회 애니상 · 2018.02",
+    "shortTitle": "45회 애니상",
+    "date": "2018.02",
+    "year": 2018,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "coco_2017",
+        "title": "코코",
+        "meta": "리 언크리치 · 에이드리언 몰리나 감독 · 2017",
+        "awards": "장편애니메이션상 · 감독상 · 각본상",
+        "poster": "posters/coco_2017.jpg"
+      },
+      {
+        "id": "the_breadwinner_2017",
+        "title": "더 브레드위너",
+        "meta": "노라 투메이 감독 · 2017",
+        "awards": "독립장편상",
+        "poster": "posters/the_breadwinner_2017.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-19",
+    "title": "19 애니상",
+    "subtitle": "제46회 애니상 · 2019.02",
+    "shortTitle": "46회 애니상",
+    "date": "2019.02",
+    "year": 2019,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "spider_man_into_the_spider_verse_2018",
+        "title": "스파이더맨: 뉴 유니버스",
+        "meta": "피터 램지 · 로드니 로스먼 · Bob Persichetti 감독 · 2018",
+        "awards": "장편애니메이션상 · 감독상 · 각본상",
+        "poster": "posters/spider_man_into_the_spider_verse_2018.jpg"
+      },
+      {
+        "id": "mirai_2018",
+        "title": "미래의 미라이",
+        "meta": "호소다 마모루 감독 · 2018",
+        "awards": "독립장편상",
+        "poster": "posters/mirai_2018.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-20",
+    "title": "20 애니상",
+    "subtitle": "제47회 애니상 · 2020.01",
+    "shortTitle": "47회 애니상",
+    "date": "2020.01",
+    "year": 2020,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "klaus_2019",
+        "title": "클라우스",
+        "meta": "Sergio Pablos 감독 · 2019",
+        "awards": "장편애니메이션상 · 감독상",
+        "poster": "posters/klaus_2019.jpg"
+      },
+      {
+        "id": "i_lost_my_body_2019",
+        "title": "내 몸이 사라졌다",
+        "meta": "제레미 클라팽 감독 · 2019",
+        "awards": "독립장편상 · 각본상",
+        "poster": "posters/i_lost_my_body_2019.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-21",
+    "title": "21 애니상",
+    "subtitle": "제48회 애니상 · 2021.04",
+    "shortTitle": "48회 애니상",
+    "date": "2021.04",
+    "year": 2021,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "soul_2020",
+        "title": "소울",
+        "meta": "피트 닥터 감독 · 2020",
+        "awards": "장편애니메이션상 · 각본상",
+        "poster": "posters/soul_2020.jpg"
+      },
+      {
+        "id": "wolfwalkers_2020",
+        "title": "울프워커스",
+        "meta": "톰 무어 · Ross Stewart · 2020",
+        "awards": "독립장편상 · 감독상",
+        "poster": "posters/wolfwalkers_2020.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-22",
+    "title": "22 애니상",
+    "subtitle": "제49회 애니상 · 2022.03",
+    "shortTitle": "49회 애니상",
+    "date": "2022.03",
+    "year": 2022,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "the_mitchells_vs_the_machines_2021",
+        "title": "미첼 가족과 기계 전쟁",
+        "meta": "Mike Rianda · Jeff Rowe · 2021",
+        "awards": "장편애니메이션상 · 감독상 · 각본상",
+        "poster": "posters/the_mitchells_vs_the_machines_2021.jpg"
+      },
+      {
+        "id": "flee_2021",
+        "title": "나의 집은 어디인가",
+        "meta": "Jonas Poher Rasmussen 감독 · 2021",
+        "awards": "독립장편상",
+        "poster": "posters/flee_2021.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-23",
+    "title": "23 애니상",
+    "subtitle": "제50회 애니상 · 2023.02",
+    "shortTitle": "50회 애니상",
+    "date": "2023.02",
+    "year": 2023,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "guillermo_del_toro_s_pinocchio_2022",
+        "title": "피노키오",
+        "meta": "기예르모 델 토로 · 마크 거스태프슨 감독 · 2022",
+        "awards": "장편애니메이션상 · 감독상",
+        "poster": "posters/guillermo_del_toro_s_pinocchio_2022.jpg"
+      },
+      {
+        "id": "marcel_the_shell_with_shoes_on_2021",
+        "title": "마르셀, 신발 신은 조개",
+        "meta": "Dean Fleischer Camp 감독 · 2021",
+        "awards": "독립장편상 · 각본상",
+        "poster": "posters/marcel_the_shell_with_shoes_on_2021.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-24",
+    "title": "24 애니상",
+    "subtitle": "제51회 애니상 · 2024.02",
+    "shortTitle": "51회 애니상",
+    "date": "2024.02",
+    "year": 2024,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "spider_man_across_the_spider_verse_2023",
+        "title": "스파이더맨: 어크로스 더 스파이더버스",
+        "meta": "조아킹 두스산투스 · Kemp Powers · Justin K. Thompson · 2023",
+        "awards": "장편애니메이션상 · 감독상",
+        "poster": "posters/spider_man_across_the_spider_verse_2023.jpg"
+      },
+      {
+        "id": "robot_dreams_2023",
+        "title": "로봇 드림",
+        "meta": "Pablo Berger 감독 · 2023",
+        "awards": "독립장편상",
+        "poster": "posters/robot_dreams_2023.jpg"
+      },
+      {
+        "id": "nimona_2023",
+        "title": "니모나",
+        "meta": "Nick Bruno · Troy Quane · 2023",
+        "awards": "각본상",
+        "poster": "posters/nimona_2023.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-25",
+    "title": "25 애니상",
+    "subtitle": "제52회 애니상 · 2025.02",
+    "shortTitle": "52회 애니상",
+    "date": "2025.02",
+    "year": 2025,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "the_wild_robot_2024",
+        "title": "와일드 로봇",
+        "meta": "크리스 샌더스 감독 · 2024",
+        "awards": "장편애니메이션상 · 감독상",
+        "poster": "posters/the_wild_robot_2024.jpg"
+      },
+      {
+        "id": "flow_2024",
+        "title": "플로우",
+        "meta": "긴츠 질발로디스 감독 · 2024",
+        "awards": "독립장편상 · 각본상",
+        "poster": "posters/flow_2024.jpg"
+      }
+    ]
+  },
+  {
+    "id": "annie-26",
+    "title": "26 애니상",
+    "subtitle": "제53회 애니상 · 2026.02",
+    "shortTitle": "53회 애니상",
+    "date": "2026.02",
+    "year": 2026,
+    "trophy": "annie",
+    "movies": [
+      {
+        "id": "kpop_demon",
+        "title": "케이팝 데몬 헌터스",
+        "meta": "매기 강 · 크리스 애펠한스 · 2025",
+        "awards": "장편애니메이션상 · 감독상 · 각본상",
+        "poster": "posters/kpop_demon.jpg"
+      },
+      {
+        "id": "arco_2025",
+        "title": "아르코",
+        "meta": "위고 비앵브뉘 감독 · 2025",
+        "awards": "독립장편상",
+        "poster": "posters/arco_2025.jpg"
       }
     ]
   }
