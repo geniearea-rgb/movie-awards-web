@@ -1,11 +1,19 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import SeriesDetail from "@/components/SeriesDetail";
 import { getAllMovieIds } from "@/data/festivals";
 import { isAdminEmail } from "@/lib/admin";
 import { getSeries } from "@/lib/festival-series";
 import { getMovieRatings } from "@/lib/ratings";
 import { getMovieReviews } from "@/lib/reviews";
+import {
+  buildSeriesDescription,
+  buildSeriesJsonLd,
+  buildSeriesTitle,
+  OG_IMAGE,
+  seriesPath,
+} from "@/lib/seo";
 import { getWatchlistMovieIds } from "@/lib/watchlist";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import {
@@ -25,15 +33,32 @@ type PageProps = {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { series: slug } = await params;
   const series = getSeries(slug);
-  if (!series) return { title: "AWARDSEEN" };
-  const span =
-    series.years.length > 0
-      ? `${series.years[series.years.length - 1]}~${series.years[0]} `
-      : "";
+  if (!series) {
+    return { title: "AWARDSEEN", robots: { index: false, follow: false } };
+  }
+  const title = buildSeriesTitle(series);
+  const description = buildSeriesDescription(series);
+  const canonical = seriesPath(series.slug);
   return {
-    title: `${series.name} · AWARDSEEN`,
-    description: `${span}${series.name} 수상작 ${series.total}편을 연도별로 모아 보고 본 영화를 체크하세요.`,
-    alternates: { canonical: `/award/${encodeURIComponent(series.slug)}` },
+    title,
+    description,
+    alternates: { canonical },
+    robots: { index: true, follow: true },
+    openGraph: {
+      type: "website",
+      locale: "ko_KR",
+      siteName: "AWARDSEEN",
+      title,
+      description,
+      url: canonical,
+      images: [OG_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [OG_IMAGE],
+    },
   };
 }
 
@@ -60,18 +85,21 @@ export default async function AwardSeriesPage({ params }: PageProps) {
   );
 
   return (
-    <SeriesDetail
-      series={series}
-      initialWatched={validWatched}
-      initialRatings={ratings}
-      initialReviews={reviews}
-      initialWatchlist={validWatchlist}
-      initialOverallDone={validWatched.length}
-      overallTotal={allMovieIds.size}
-      isLoggedIn={user !== null}
-      isAdmin={isAdminEmail(user?.email)}
-      displayName={user ? getUserDisplayName(user) : ""}
-      avatarUrl={user ? getUserAvatarUrl(user) : null}
-    />
+    <>
+      <SeriesDetail
+        series={series}
+        initialWatched={validWatched}
+        initialRatings={ratings}
+        initialReviews={reviews}
+        initialWatchlist={validWatchlist}
+        initialOverallDone={validWatched.length}
+        overallTotal={allMovieIds.size}
+        isLoggedIn={user !== null}
+        isAdmin={isAdminEmail(user?.email)}
+        displayName={user ? getUserDisplayName(user) : ""}
+        avatarUrl={user ? getUserAvatarUrl(user) : null}
+      />
+      <JsonLd data={buildSeriesJsonLd(series, buildSeriesDescription(series))} />
+    </>
   );
 }

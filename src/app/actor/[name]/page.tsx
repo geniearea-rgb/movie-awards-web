@@ -1,11 +1,23 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import DirectorDetail from "@/components/DirectorDetail";
+import JsonLd from "@/components/JsonLd";
 import { getAllMovieIds } from "@/data/festivals";
 import { getActorByName } from "@/lib/actors";
 import { isAdminEmail } from "@/lib/admin";
 import { getMovieRatings } from "@/lib/ratings";
 import { getMovieReviews } from "@/lib/reviews";
+import {
+  absoluteUrl,
+  actorPath,
+  buildPersonDescription,
+  buildPersonJsonLd,
+  buildPersonTitle,
+  moviePath,
+  OG_IMAGE_ALT,
+  personHighlights,
+  SITE_URL,
+} from "@/lib/seo";
 import { getWatchlistMovieIds } from "@/lib/watchlist";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import {
@@ -20,8 +32,7 @@ import {
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-const BASE_URL = "https://www.awardseen.com";
-const FALLBACK_OG_IMAGE = `${BASE_URL}/og-image.png`;
+const FALLBACK_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 type PageProps = {
   params: Promise<{ name: string }>;
@@ -35,22 +46,19 @@ export async function generateMetadata({
   // 없는 배우(출연 수상작 1편 이하 포함)는 page 에서 notFound() 로 404 를 내려보낸다.
   // (loading 경계가 있으면 스켈레톤이 먼저 스트리밍돼 HTTP 200 + noindex 소프트 404 가 된다)
   if (!actor) return { title: "배우를 찾을 수 없어요 | AWARDSEEN", robots: { index: false, follow: false } };
-  const span =
-    actor.years.length > 0
-      ? `${actor.years[actor.years.length - 1]}~${actor.years[0]} `
-      : "";
-  const title = `${actor.name} — 배우 출연 수상작 | AWARDSEEN`;
-  const description = `${span}${actor.name} 배우가 출연한 영화제 수상작 ${actor.total}편을 연도별로 모아 보고 본 영화를 체크하세요.`;
-  const canonical = `${BASE_URL}/actor/${encodeURIComponent(actor.name)}`;
-  const imageUrl = actor.photo
-    ? /^https?:\/\//.test(actor.photo)
-      ? actor.photo
-      : `${BASE_URL}/${actor.photo.replace(/^\/+/, "")}`
-    : FALLBACK_OG_IMAGE;
+  const highlights = personHighlights("actor", actor.name, actor.entries);
+  const title = buildPersonTitle("actor", actor.name, actor.total);
+  const description = buildPersonDescription(
+    "actor",
+    actor.name,
+    actor.total,
+    actor.years,
+    highlights
+  );
+  const canonical = actorPath(actor.name);
+  const imageUrl = actor.photo ? absoluteUrl(actor.photo) : FALLBACK_OG_IMAGE;
   const imageAlt =
-    imageUrl === FALLBACK_OG_IMAGE
-      ? "AWARDSEEN — 세계 17대 영화제 수상작, 내가 몇 편 봤을까?"
-      : `${actor.name} 프로필`;
+    imageUrl === FALLBACK_OG_IMAGE ? OG_IMAGE_ALT : `${actor.name} 프로필`;
 
   return {
     title,
@@ -97,27 +105,51 @@ export default async function ActorPage({ params }: PageProps) {
     allMovieIds.has(movieId)
   );
 
+  // 구조화 데이터(Person JSON-LD) — 화면에는 보이지 않는 <script type="application/ld+json">
+  const highlights = personHighlights("actor", actor.name, actor.entries);
+  const description = buildPersonDescription(
+    "actor",
+    actor.name,
+    actor.total,
+    actor.years,
+    highlights
+  );
+  const personJsonLd = buildPersonJsonLd({
+    kind: "actor",
+    name: actor.name,
+    canonical: actorPath(actor.name),
+    photo: actor.photo,
+    description,
+    knownFor: highlights.slice(0, 5).map((highlight) => ({
+      title: highlight.entry.movie.title,
+      url: moviePath(highlight.entry.movie.id),
+    })),
+  });
+
   return (
-    <DirectorDetail
-      director={{
-        slug: actor.name,
-        name: actor.name,
-        entries: actor.entries,
-        years: actor.years,
-        total: actor.total,
-      }}
-      kind="actor"
-      personPhoto={actor.photo}
-      initialWatched={validWatched}
-      initialRatings={ratings}
-      initialReviews={reviews}
-      initialWatchlist={validWatchlist}
-      initialOverallDone={validWatched.length}
-      overallTotal={allMovieIds.size}
-      isLoggedIn={user !== null}
-      isAdmin={isAdminEmail(user?.email)}
-      displayName={user ? getUserDisplayName(user) : ""}
-      avatarUrl={user ? getUserAvatarUrl(user) : null}
-    />
+    <>
+      <DirectorDetail
+        director={{
+          slug: actor.name,
+          name: actor.name,
+          entries: actor.entries,
+          years: actor.years,
+          total: actor.total,
+        }}
+        kind="actor"
+        personPhoto={actor.photo}
+        initialWatched={validWatched}
+        initialRatings={ratings}
+        initialReviews={reviews}
+        initialWatchlist={validWatchlist}
+        initialOverallDone={validWatched.length}
+        overallTotal={allMovieIds.size}
+        isLoggedIn={user !== null}
+        isAdmin={isAdminEmail(user?.email)}
+        displayName={user ? getUserDisplayName(user) : ""}
+        avatarUrl={user ? getUserAvatarUrl(user) : null}
+      />
+      <JsonLd data={personJsonLd} />
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import MovieDetail from "@/components/MovieDetail";
 import { getAllMovieIds as getAllDataMovieIds } from "@/data/festivals";
 import { isAdminEmail } from "@/lib/admin";
@@ -8,6 +9,16 @@ import { getMovieCredits } from "@/lib/credits";
 import { getAllMovieIds, getMovieById, type MovieEntry } from "@/lib/movies";
 import { getMovieRatings } from "@/lib/ratings";
 import { getMovieReviews } from "@/lib/reviews";
+import {
+  absoluteUrl,
+  actorPath,
+  buildMovieDescription,
+  buildMovieJsonLd,
+  buildMovieTitle,
+  moviePath,
+  OG_IMAGE_ALT,
+  SITE_URL,
+} from "@/lib/seo";
 import { getWatchlistMovieIds } from "@/lib/watchlist";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import {
@@ -20,8 +31,7 @@ import {
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-const BASE_URL = "https://www.awardseen.com";
-const FALLBACK_OG_IMAGE = `${BASE_URL}/og-image.png`;
+const FALLBACK_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -31,21 +41,7 @@ type PageProps = {
 function posterAbsoluteUrl(movie: MovieEntry): string {
   const raw = (movie.poster || "").trim();
   if (!raw) return FALLBACK_OG_IMAGE;
-  if (/^https?:\/\//.test(raw)) return raw;
-  return `${BASE_URL}/${raw.replace(/^\/+/, "")}`;
-}
-
-/** 영화별 메타 설명 — 수상 이력 요약을 앞쪽 영화제부터 이어 붙인다 */
-function buildDescription(movie: MovieEntry): string {
-  const head = `${movie.title}의 영화제 수상 이력 (${movie.wins.length}개 영화제 회차).`;
-  const summaryParts = movie.wins
-    .slice(0, 4)
-    .map((win) => `${win.shortTitle} ${win.awardsText}`)
-    .filter(Boolean);
-  if (summaryParts.length === 0) return head;
-  const summary = `${summaryParts.join(", ")}${movie.wins.length > 4 ? " 외" : ""}`;
-  const full = `${head} ${summary}`;
-  return full.length > 160 ? `${full.slice(0, 157)}…` : full;
+  return absoluteUrl(raw);
 }
 
 export async function generateMetadata({
@@ -55,22 +51,23 @@ export async function generateMetadata({
   const movie = getMovieById(id);
   if (!movie) return { title: "AWARDSEEN" };
 
-  const title =
-    movie.year !== null
-      ? `${movie.title} (${movie.year}) — 수상 내역 | AWARDSEEN`
-      : `${movie.title} — 수상 내역 | AWARDSEEN`;
-  const description = buildDescription(movie);
-  const canonical = `${BASE_URL}/movie/${encodeURIComponent(movie.id)}`;
+  // 제목·설명 문구는 src/lib/seo.ts 에서 데이터 기반으로 만들고,
+  // Open Graph·Twitter Card 도 같은 문구로 맞춘다.
+  const credits = getMovieCredits(movie.id);
+  const title = buildMovieTitle(movie);
+  const description = buildMovieDescription(movie, credits, {
+    trailer: Boolean(movie.trailerId),
+  });
+  const canonical = moviePath(movie.id);
   const imageUrl = posterAbsoluteUrl(movie);
   const imageAlt =
-    imageUrl === FALLBACK_OG_IMAGE
-      ? "AWARDSEEN — 세계 17대 영화제 수상작, 내가 몇 편 봤을까?"
-      : `${movie.title} 포스터`;
+    imageUrl === FALLBACK_OG_IMAGE ? OG_IMAGE_ALT : `${movie.title} 포스터`;
 
   return {
     title,
     description,
     alternates: { canonical },
+    robots: { index: true, follow: true },
     openGraph: {
       type: "video.movie",
       locale: "ko_KR",
@@ -120,21 +117,33 @@ export default async function MoviePage({ params }: PageProps) {
     ? credits.cast.filter((person) => hasActorPage(person.name)).map((person) => person.name)
     : [];
 
+  // 구조화 데이터(Movie JSON-LD) — 화면에는 보이지 않는 <script type="application/ld+json">
+  const description = buildMovieDescription(movie, credits, {
+    trailer: Boolean(movie.trailerId),
+  });
+  const jsonLdActors = (credits?.cast ?? []).map((person) => ({
+    name: person.name,
+    url: clickableCast.includes(person.name) ? actorPath(person.name) : undefined,
+  }));
+
   return (
-    <MovieDetail
-      movie={movie}
-      credits={credits}
-      clickableCast={clickableCast}
-      initialWatched={validWatched}
-      initialRatings={ratings}
-      initialReviews={reviews}
-      initialWatchlist={validWatchlist}
-      initialOverallDone={validWatched.length}
-      overallTotal={allMovieIds.size}
-      isLoggedIn={user !== null}
-      isAdmin={isAdminEmail(user?.email)}
-      displayName={user ? getUserDisplayName(user) : ""}
-      avatarUrl={user ? getUserAvatarUrl(user) : null}
-    />
+    <>
+      <MovieDetail
+        movie={movie}
+        credits={credits}
+        clickableCast={clickableCast}
+        initialWatched={validWatched}
+        initialRatings={ratings}
+        initialReviews={reviews}
+        initialWatchlist={validWatchlist}
+        initialOverallDone={validWatched.length}
+        overallTotal={allMovieIds.size}
+        isLoggedIn={user !== null}
+        isAdmin={isAdminEmail(user?.email)}
+        displayName={user ? getUserDisplayName(user) : ""}
+        avatarUrl={user ? getUserAvatarUrl(user) : null}
+      />
+      <JsonLd data={buildMovieJsonLd(movie, description, jsonLdActors)} />
+    </>
   );
 }

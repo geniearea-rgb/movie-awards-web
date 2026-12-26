@@ -2,14 +2,33 @@ import type { Metadata } from "next";
 import FloatingBackButton from "@/components/FloatingBackButton";
 import PageTopbar from "@/components/PageTopbar";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
+import { OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
+const PRIVACY_TITLE = "개인정보처리방침 · AWARDSEEN";
+const PRIVACY_DESCRIPTION =
+  "AWARDSEEN 개인정보처리방침 — 수집하는 정보, 이용 목적, 보관과 파기, 쿠키·분석·광고, 이용자의 권리를 안내합니다.";
+
 export const metadata: Metadata = {
-  title: "개인정보처리방침 · AWARDSEEN",
-  description:
-    "AWARDSEEN 개인정보처리방침 — 수집하는 정보, 이용 목적, 보관과 파기, 쿠키·분석·광고, 이용자의 권리를 안내합니다.",
+  title: PRIVACY_TITLE,
+  description: PRIVACY_DESCRIPTION,
   alternates: { canonical: "/privacy" },
+  openGraph: {
+    type: "website",
+    locale: "ko_KR",
+    siteName: "AWARDSEEN",
+    title: PRIVACY_TITLE,
+    description: PRIVACY_DESCRIPTION,
+    url: `${SITE_URL}/privacy`,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: PRIVACY_TITLE,
+    description: PRIVACY_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
 };
 
 export default function PrivacyPage() {

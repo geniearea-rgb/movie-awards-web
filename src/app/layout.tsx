@@ -3,26 +3,34 @@ import { Suspense } from "react";
 import MovieOriginTracker from "@/components/MovieOriginTracker";
 import NavigationProgress from "@/components/NavigationProgress";
 import SiteFooter from "@/components/SiteFooter";
+import { getAllMovieIds } from "@/data/festivals";
+import { FESTIVAL_SERIES } from "@/lib/festival-series";
+import {
+  buildHomeDescription,
+  HOME_TITLE,
+  OG_IMAGE,
+  SITE_URL,
+} from "@/lib/seo";
 import "./globals.css";
 
-const SITE_URL = "https://www.awardseen.com";
-const SITE_TITLE = "AWARDSEEN — 영화제 수상작 기록";
-const SITE_DESCRIPTION =
-  "AWARDSEEN(어워드 수상) — 1990~2026년 청룡·백상·부일·칸·베니스·베를린·골든글로브·아카데미·BAFTA·대종상·부산국제영화제 수상작을 골드 트로피 카드로 모아 보고, 영화 검색과 연도별 정렬로 찾아 본 영화와 별점을 Google·Kakao 로그인 후 남기는 도장 깨기.";
-// SNS·카카오톡 공유 카드 (public/og-image.png · 1200×630)
-const OG_IMAGE = {
-  url: "/og-image.png",
-  width: 1200,
-  height: 630,
-  alt: "AWARDSEEN — 세계 17대 영화제 수상작, 내가 몇 편 봤을까?",
-};
+// 홈(/)과 검색 결과에 쓰는 사이트 대표 제목·설명.
+// 데이터가 늘어도 문구가 낡지 않도록 영화제·수상작 수는 데이터에서 바로 센다.
+const SITE_TITLE = HOME_TITLE;
+const SITE_DESCRIPTION = buildHomeDescription(
+  FESTIVAL_SERIES.length,
+  getAllMovieIds().length
+);
 
+/**
+ * 기본 메타데이터 — 홈(`/`)이 그대로 쓰고, 각 세부 페이지는 자기 title·description·
+ * Open Graph·canonical 을 따로 내보낸다. (표시 문구·화면에는 관여하지 않는다)
+ */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   alternates: {
-    canonical: SITE_URL,
+    canonical: `${SITE_URL}/`,
   },
   verification: {
     // Google Search Console 소유권 확인 메타태그
@@ -38,7 +46,7 @@ export const metadata: Metadata = {
     siteName: "AWARDSEEN",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     images: [OG_IMAGE],
   },
   twitter: {

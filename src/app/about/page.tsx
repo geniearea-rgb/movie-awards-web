@@ -4,14 +4,33 @@ import PageTopbar from "@/components/PageTopbar";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
 import { FESTIVALS, getAllMovieIds, getFestivalYears } from "@/data/festivals";
 import { FESTIVAL_SERIES } from "@/lib/festival-series";
+import { OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
+const ABOUT_TITLE = "소개 · AWARDSEEN";
+const ABOUT_DESCRIPTION =
+  "AWARDSEEN은 전 세계 영화제 및 비평가상 수상작을 한눈에 모아보고, 나만의 관람 기록·별점·한줄평을 남기는 영화 아카이브 서비스입니다.";
+
 export const metadata: Metadata = {
-  title: "소개 · AWARDSEEN",
-  description:
-    "AWARDSEEN은 전 세계 영화제 및 비평가상 수상작을 한눈에 모아보고, 나만의 관람 기록·별점·한줄평을 남기는 영화 아카이브 서비스입니다.",
+  title: ABOUT_TITLE,
+  description: ABOUT_DESCRIPTION,
   alternates: { canonical: "/about" },
+  openGraph: {
+    type: "website",
+    locale: "ko_KR",
+    siteName: "AWARDSEEN",
+    title: ABOUT_TITLE,
+    description: ABOUT_DESCRIPTION,
+    url: `${SITE_URL}/about`,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: ABOUT_TITLE,
+    description: ABOUT_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
 };
 
 function fmt(n: number): string {

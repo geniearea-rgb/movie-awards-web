@@ -1,7 +1,10 @@
 import HomeBoard from "@/components/HomeBoard";
-import { findMovie } from "@/data/festivals";
+import JsonLd from "@/components/JsonLd";
+import { findMovie, getAllMovieIds } from "@/data/festivals";
 import { isAdminEmail } from "@/lib/admin";
+import { FESTIVAL_SERIES } from "@/lib/festival-series";
 import { getMovieRatings } from "@/lib/ratings";
+import { buildHomeDescription, buildHomeJsonLd } from "@/lib/seo";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import {
   getCurrentUser,
@@ -51,18 +54,26 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   // 새로 만든다. HomeBoard 는 이 시드로만 섞기 때문에 SSR HTML 과 하이드레이션 결과가 100% 같다.
   const homeShuffleSeed = Math.floor(Math.random() * 0x100000000) >>> 0;
 
+  // 홈 구조화 데이터(WebSite·Organization) — 화면에는 보이지 않는 <script type="application/ld+json">
+  const homeJsonLd = buildHomeJsonLd(
+    buildHomeDescription(FESTIVAL_SERIES.length, getAllMovieIds().length)
+  );
+
   return (
-    <HomeBoard
-      initialWatched={watchedIds}
-      initialRatings={ratings}
-      isLoggedIn={user !== null}
-      isAdmin={isAdminEmail(user?.email)}
-      displayName={user ? getUserDisplayName(user) : ""}
-      avatarUrl={user ? getUserAvatarUrl(user) : null}
-      authError={auth_error ? authErrorText(auth_error) : null}
-      savedTitle={savedTitle}
-      saveFailed={saveFailed}
-      shuffleSeed={homeShuffleSeed}
-    />
+    <>
+      <HomeBoard
+        initialWatched={watchedIds}
+        initialRatings={ratings}
+        isLoggedIn={user !== null}
+        isAdmin={isAdminEmail(user?.email)}
+        displayName={user ? getUserDisplayName(user) : ""}
+        avatarUrl={user ? getUserAvatarUrl(user) : null}
+        authError={auth_error ? authErrorText(auth_error) : null}
+        savedTitle={savedTitle}
+        saveFailed={saveFailed}
+        shuffleSeed={homeShuffleSeed}
+      />
+      <JsonLd data={homeJsonLd} />
+    </>
   );
 }
