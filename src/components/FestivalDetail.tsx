@@ -208,11 +208,11 @@ export default function FestivalDetail({
                 ① 한 줄 소개 ② 흰색 '주요 수상작' 헤딩이 2줄 스택으로 붙는다 */}
             <div className="festival-tagline-copy">
               <p className="festival-tagline-text">{series.description}</p>
-              <h2 className="festival-featured-heading">주요 수상작</h2>
+              <h2 className="festival-featured-heading">주요 수상작 : {festival.date}</h2>
             </div>
           </div>
         )}
-        {!series && <h2 className="festival-featured-heading">주요 수상작</h2>}
+        {!series && <h2 className="festival-featured-heading">주요 수상작 : {festival.date}</h2>}
         <div className="filter-row">
           <div className="filter-chips" role="group" aria-label="영화 필터">
             {FILTERS.map(({ key, label, icon, ariaLabel }) => (

@@ -132,7 +132,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 청룡영화제",
     "subtitle": "제47회 청룡영화상 · 2026.11",
     "shortTitle": "47회 청룡영화제",
-    "date": "2026.11",
+    "date": "2026.11.25",
     "year": 2026,
     "trophy": "bluedragon",
     "movies": [
@@ -206,7 +206,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 부일영화상",
     "subtitle": "제35회 부일영화상 · 2026.10",
     "shortTitle": "35회 부일영화상",
-    "date": "2026.10",
+    "date": "2026.10.07",
     "year": 2026,
     "trophy": "buil",
     "movies": [
@@ -266,7 +266,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 부산국제영화제",
     "subtitle": "제31회 부산국제영화제 · 2026.10",
     "shortTitle": "31회 부산국제영화제",
-    "date": "2026.10",
+    "date": "2026.10.15",
     "year": 2026,
     "trophy": "biff",
     "movies": [
@@ -326,7 +326,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 베니스 국제영화제",
     "subtitle": "제83회 베네치아 국제영화제 · 2026.09",
     "shortTitle": "83회 베니스 국제영화제",
-    "date": "2026.09",
+    "date": "2026.09.12",
     "year": 2026,
     "trophy": "venice",
     "movies": [
@@ -379,7 +379,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 칸 영화제",
     "subtitle": "제79회 칸 국제영화제 · 2026.05",
     "shortTitle": "79회 칸 영화제",
-    "date": "2026.05",
+    "date": "2026.05.23",
     "year": 2026,
     "trophy": "cannes",
     "movies": [
@@ -425,7 +425,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 백상예술대상",
     "subtitle": "제62회 백상예술대상 영화부문 · 2026.05",
     "shortTitle": "62회 백상예술대상",
-    "date": "2026.05",
+    "date": "2026.05.08",
     "year": 2026,
     "trophy": "baeksang",
     "movies": [
@@ -499,7 +499,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 아카데미 시상식",
     "subtitle": "제98회 오스카 · 2026.03",
     "shortTitle": "98회 아카데미 시상식",
-    "date": "2026.03",
+    "date": "2026.03.15",
     "year": 2026,
     "trophy": "oscar",
     "movies": [
@@ -552,7 +552,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 BAFTA 시상식",
     "subtitle": "제79회 영국 아카데미 시상식(BAFTA) · 2026.02",
     "shortTitle": "79회 BAFTA",
-    "date": "2026.02",
+    "date": "2026.02.22",
     "year": 2026,
     "trophy": "bafta",
     "movies": [
@@ -598,7 +598,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 베를린 국제영화제",
     "subtitle": "제76회 베를리날레 · 2026.02",
     "shortTitle": "76회 베를린 국제영화제",
-    "date": "2026.02",
+    "date": "2026.02.22",
     "year": 2026,
     "trophy": "berlin",
     "movies": [
@@ -630,7 +630,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 골든글로브 시상식",
     "subtitle": "제83회 골든글로브 · 2026.01",
     "shortTitle": "83회 골든글로브",
-    "date": "2026.01",
+    "date": "2026.01.11",
     "year": 2026,
     "trophy": "globes",
     "movies": [
@@ -683,7 +683,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 청룡영화제",
     "subtitle": "제46회 청룡영화상 · 2025.11",
     "shortTitle": "46회 청룡영화제",
-    "date": "2025.11",
+    "date": "2025.11.19",
     "year": 2025,
     "trophy": "bluedragon",
     "movies": [
@@ -715,7 +715,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 부일영화상",
     "subtitle": "제34회 부일영화상 · 2025.09",
     "shortTitle": "34회 부일영화상",
-    "date": "2025.09",
+    "date": "2025.09.18",
     "year": 2025,
     "trophy": "buil",
     "movies": [
@@ -775,7 +775,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 부산국제영화제",
     "subtitle": "제30회 부산국제영화제 · 2025.09",
     "shortTitle": "30회 부산국제영화제",
-    "date": "2025.09",
+    "date": "2025.09.26",
     "year": 2025,
     "trophy": "biff",
     "movies": [
@@ -821,7 +821,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 베니스 국제영화제",
     "subtitle": "제82회 베네치아 국제영화제 · 2025.09",
     "shortTitle": "82회 베니스 국제영화제",
-    "date": "2025.09",
+    "date": "2025.09.06",
     "year": 2025,
     "trophy": "venice",
     "movies": [
@@ -881,7 +881,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 칸 영화제",
     "subtitle": "제78회 칸 국제영화제 · 2025.05",
     "shortTitle": "78회 칸 영화제",
-    "date": "2025.05",
+    "date": "2025.05.24",
     "year": 2025,
     "trophy": "cannes",
     "movies": [
@@ -941,7 +941,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 백상예술대상",
     "subtitle": "제61회 백상예술대상 영화부문 · 2025.05",
     "shortTitle": "61회 백상예술대상",
-    "date": "2025.05",
+    "date": "2025.05.05",
     "year": 2025,
     "trophy": "baeksang",
     "movies": [
@@ -1008,7 +1008,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 아카데미 시상식",
     "subtitle": "제97회 오스카 · 2025.03",
     "shortTitle": "97회 아카데미 시상식",
-    "date": "2025.03",
+    "date": "2025.03.02",
     "year": 2025,
     "trophy": "oscar",
     "movies": [
@@ -1068,7 +1068,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 BAFTA 시상식",
     "subtitle": "제78회 영국 아카데미 시상식(BAFTA) · 2025.02",
     "shortTitle": "78회 BAFTA",
-    "date": "2025.02",
+    "date": "2025.02.16",
     "year": 2025,
     "trophy": "bafta",
     "movies": [
@@ -1121,7 +1121,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 베를린 국제영화제",
     "subtitle": "제75회 베를리날레 · 2025.02",
     "shortTitle": "75회 베를린 국제영화제",
-    "date": "2025.02",
+    "date": "2025.02.23",
     "year": 2025,
     "trophy": "berlin",
     "movies": [
@@ -1181,7 +1181,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 골든글로브 시상식",
     "subtitle": "제82회 골든글로브 · 2025.01",
     "shortTitle": "82회 골든글로브",
-    "date": "2025.01",
+    "date": "2025.01.05",
     "year": 2025,
     "trophy": "globes",
     "movies": [
@@ -1248,7 +1248,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 청룡영화제",
     "subtitle": "제45회 청룡영화상 · 2024.11",
     "shortTitle": "45회 청룡영화제",
-    "date": "2024.11",
+    "date": "2024.11.29",
     "year": 2024,
     "trophy": "bluedragon",
     "movies": [
@@ -1308,7 +1308,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 부일영화상",
     "subtitle": "제33회 부일영화상 · 2024.10",
     "shortTitle": "33회 부일영화상",
-    "date": "2024.10",
+    "date": "2024.10.03",
     "year": 2024,
     "trophy": "buil",
     "movies": [
@@ -1340,7 +1340,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 부산국제영화제",
     "subtitle": "제29회 부산국제영화제 · 2024.10",
     "shortTitle": "29회 부산국제영화제",
-    "date": "2024.10",
+    "date": "2024.10.11",
     "year": 2024,
     "trophy": "biff",
     "movies": [
@@ -1372,7 +1372,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 베니스 국제영화제",
     "subtitle": "제81회 베네치아 국제영화제 · 2024.09",
     "shortTitle": "81회 베니스 국제영화제",
-    "date": "2024.09",
+    "date": "2024.09.07",
     "year": 2024,
     "trophy": "venice",
     "movies": [
@@ -1404,7 +1404,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 칸 영화제",
     "subtitle": "제77회 칸 국제영화제 · 2024.05",
     "shortTitle": "77회 칸 영화제",
-    "date": "2024.05",
+    "date": "2024.05.25",
     "year": 2024,
     "trophy": "cannes",
     "movies": [
@@ -1436,7 +1436,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 백상예술대상",
     "subtitle": "제60회 백상예술대상 영화부문 · 2024.05",
     "shortTitle": "60회 백상예술대상",
-    "date": "2024.05",
+    "date": "2024.05.07",
     "year": 2024,
     "trophy": "baeksang",
     "movies": [
@@ -1475,7 +1475,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 아카데미 시상식",
     "subtitle": "제96회 오스카 · 2024.03",
     "shortTitle": "96회 아카데미 시상식",
-    "date": "2024.03",
+    "date": "2024.03.10",
     "year": 2024,
     "trophy": "oscar",
     "movies": [
@@ -1528,7 +1528,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 BAFTA 시상식",
     "subtitle": "제77회 영국 아카데미 시상식(BAFTA) · 2024.02",
     "shortTitle": "77회 BAFTA",
-    "date": "2024.02",
+    "date": "2024.02.18",
     "year": 2024,
     "trophy": "bafta",
     "movies": [
@@ -1581,7 +1581,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 베를린 국제영화제",
     "subtitle": "제74회 베를리날레 · 2024.02",
     "shortTitle": "74회 베를린 국제영화제",
-    "date": "2024.02",
+    "date": "2024.02.25",
     "year": 2024,
     "trophy": "berlin",
     "movies": [
@@ -1613,7 +1613,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 골든글로브 시상식",
     "subtitle": "제81회 골든글로브 · 2024.01",
     "shortTitle": "81회 골든글로브",
-    "date": "2024.01",
+    "date": "2024.01.07",
     "year": 2024,
     "trophy": "globes",
     "movies": [
@@ -1666,7 +1666,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 청룡영화제",
     "subtitle": "제44회 청룡영화상 · 2023.11",
     "shortTitle": "44회 청룡영화제",
-    "date": "2023.11",
+    "date": "2023.11.24",
     "year": 2023,
     "trophy": "bluedragon",
     "movies": [
@@ -1698,7 +1698,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 대종상영화제",
     "subtitle": "제59회 대종상영화제 · 2023.11",
     "shortTitle": "59회 대종상영화제",
-    "date": "2023.11",
+    "date": "2023.11.15",
     "year": 2023,
     "trophy": "daejong",
     "movies": [
@@ -1744,7 +1744,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 부일영화상",
     "subtitle": "제32회 부일영화상 · 2023.10",
     "shortTitle": "32회 부일영화상",
-    "date": "2023.10",
+    "date": "2023.10.05",
     "year": 2023,
     "trophy": "buil",
     "movies": [
@@ -1776,7 +1776,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 부산국제영화제",
     "subtitle": "제28회 부산국제영화제 · 2023.10",
     "shortTitle": "28회 부산국제영화제",
-    "date": "2023.10",
+    "date": "2023.10.13",
     "year": 2023,
     "trophy": "biff",
     "movies": [
@@ -1829,7 +1829,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 베니스 국제영화제",
     "subtitle": "제80회 베네치아 국제영화제 · 2023.09",
     "shortTitle": "80회 베니스 국제영화제",
-    "date": "2023.09",
+    "date": "2023.09.09",
     "year": 2023,
     "trophy": "venice",
     "movies": [
@@ -1861,7 +1861,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 칸 영화제",
     "subtitle": "제76회 칸 국제영화제 · 2023.05",
     "shortTitle": "76회 칸 영화제",
-    "date": "2023.05",
+    "date": "2023.05.27",
     "year": 2023,
     "trophy": "cannes",
     "movies": [
@@ -1893,7 +1893,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 백상예술대상",
     "subtitle": "제59회 백상예술대상 영화부문 · 2023.04",
     "shortTitle": "59회 백상예술대상",
-    "date": "2023.04",
+    "date": "2023.04.28",
     "year": 2023,
     "trophy": "baeksang",
     "movies": [
@@ -1932,7 +1932,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 아카데미 시상식",
     "subtitle": "제95회 오스카 · 2023.03",
     "shortTitle": "95회 아카데미 시상식",
-    "date": "2023.03",
+    "date": "2023.03.12",
     "year": 2023,
     "trophy": "oscar",
     "movies": [
@@ -1971,7 +1971,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 BAFTA 시상식",
     "subtitle": "제76회 영국 아카데미 시상식(BAFTA) · 2023.02",
     "shortTitle": "76회 BAFTA",
-    "date": "2023.02",
+    "date": "2023.02.19",
     "year": 2023,
     "trophy": "bafta",
     "movies": [
@@ -2017,7 +2017,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 베를린 국제영화제",
     "subtitle": "제73회 베를리날레 · 2023.02",
     "shortTitle": "73회 베를린 국제영화제",
-    "date": "2023.02",
+    "date": "2023.02.26",
     "year": 2023,
     "trophy": "berlin",
     "movies": [
@@ -2049,7 +2049,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 골든글로브 시상식",
     "subtitle": "제80회 골든글로브 · 2023.01",
     "shortTitle": "80회 골든글로브",
-    "date": "2023.01",
+    "date": "2023.01.10",
     "year": 2023,
     "trophy": "globes",
     "movies": [
@@ -2109,7 +2109,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 청룡영화제",
     "subtitle": "제43회 청룡영화상 · 2022.11",
     "shortTitle": "43회 청룡영화제",
-    "date": "2022.11",
+    "date": "2022.11.25",
     "year": 2022,
     "trophy": "bluedragon",
     "movies": [
@@ -2160,9 +2160,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-22",
     "title": "22 대종상영화제",
-    "subtitle": "제58회 대종상영화제 · 2022.11",
+    "subtitle": "제58회 대종상영화제 · 2022.12",
     "shortTitle": "58회 대종상영화제",
-    "date": "2022.11",
+    "date": "2022.12.09",
     "year": 2022,
     "trophy": "daejong",
     "movies": [
@@ -2215,7 +2215,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 부일영화상",
     "subtitle": "제31회 부일영화상 · 2022.10",
     "shortTitle": "31회 부일영화상",
-    "date": "2022.10",
+    "date": "2022.10.06",
     "year": 2022,
     "trophy": "buil",
     "movies": [
@@ -2275,7 +2275,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 부산국제영화제",
     "subtitle": "제27회 부산국제영화제 · 2022.10",
     "shortTitle": "27회 부산국제영화제",
-    "date": "2022.10",
+    "date": "2022.10.14",
     "year": 2022,
     "trophy": "biff",
     "movies": [
@@ -2321,7 +2321,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 베니스 국제영화제",
     "subtitle": "제79회 베네치아 국제영화제 · 2022.09",
     "shortTitle": "79회 베니스 국제영화제",
-    "date": "2022.09",
+    "date": "2022.09.10",
     "year": 2022,
     "trophy": "venice",
     "movies": [
@@ -2353,7 +2353,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 칸 영화제",
     "subtitle": "제75회 칸 국제영화제 · 2022.05",
     "shortTitle": "75회 칸 영화제",
-    "date": "2022.05",
+    "date": "2022.05.28",
     "year": 2022,
     "trophy": "cannes",
     "movies": [
@@ -2392,7 +2392,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 백상예술대상",
     "subtitle": "제58회 백상예술대상 영화부문 · 2022.05",
     "shortTitle": "58회 백상예술대상",
-    "date": "2022.05",
+    "date": "2022.05.06",
     "year": 2022,
     "trophy": "baeksang",
     "movies": [
@@ -2424,7 +2424,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 아카데미 시상식",
     "subtitle": "제94회 오스카 · 2022.03",
     "shortTitle": "94회 아카데미 시상식",
-    "date": "2022.03",
+    "date": "2022.03.27",
     "year": 2022,
     "trophy": "oscar",
     "movies": [
@@ -2468,9 +2468,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "bafta-22",
     "title": "22 BAFTA 시상식",
-    "subtitle": "제75회 영국 아카데미 시상식(BAFTA) · 2022.02",
+    "subtitle": "제75회 영국 아카데미 시상식(BAFTA) · 2022.03",
     "shortTitle": "75회 BAFTA",
-    "date": "2022.02",
+    "date": "2022.03.13",
     "year": 2022,
     "trophy": "bafta",
     "movies": [
@@ -2530,7 +2530,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 베를린 국제영화제",
     "subtitle": "제72회 베를리날레 · 2022.02",
     "shortTitle": "72회 베를린 국제영화제",
-    "date": "2022.02",
+    "date": "2022.02.20",
     "year": 2022,
     "trophy": "berlin",
     "movies": [
@@ -2562,7 +2562,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 골든글로브 시상식",
     "subtitle": "제79회 골든글로브 · 2022.01",
     "shortTitle": "79회 골든글로브",
-    "date": "2022.01",
+    "date": "2022.01.09",
     "year": 2022,
     "trophy": "globes",
     "movies": [
@@ -2622,7 +2622,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 청룡영화제",
     "subtitle": "제42회 청룡영화상 · 2021.11",
     "shortTitle": "42회 청룡영화제",
-    "date": "2021.11",
+    "date": "2021.11.26",
     "year": 2021,
     "trophy": "bluedragon",
     "movies": [
@@ -2654,7 +2654,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 부일영화상",
     "subtitle": "제30회 부일영화상 · 2021.10",
     "shortTitle": "30회 부일영화상",
-    "date": "2021.10",
+    "date": "2021.10.07",
     "year": 2021,
     "trophy": "buil",
     "movies": [
@@ -2693,7 +2693,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 부산국제영화제",
     "subtitle": "제26회 부산국제영화제 · 2021.10",
     "shortTitle": "26회 부산국제영화제",
-    "date": "2021.10",
+    "date": "2021.10.15",
     "year": 2021,
     "trophy": "biff",
     "movies": [
@@ -2739,7 +2739,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 베니스 국제영화제",
     "subtitle": "제78회 베네치아 국제영화제 · 2021.09",
     "shortTitle": "78회 베니스 국제영화제",
-    "date": "2021.09",
+    "date": "2021.09.11",
     "year": 2021,
     "trophy": "venice",
     "movies": [
@@ -2771,7 +2771,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 칸 영화제",
     "subtitle": "제74회 칸 국제영화제 · 2021.07",
     "shortTitle": "74회 칸 영화제",
-    "date": "2021.07",
+    "date": "2021.07.17",
     "year": 2021,
     "trophy": "cannes",
     "movies": [
@@ -2810,7 +2810,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 백상예술대상",
     "subtitle": "제57회 백상예술대상 영화부문 · 2021.05",
     "shortTitle": "57회 백상예술대상",
-    "date": "2021.05",
+    "date": "2021.05.13",
     "year": 2021,
     "trophy": "baeksang",
     "movies": [
@@ -2849,7 +2849,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 아카데미 시상식",
     "subtitle": "제93회 오스카 · 2021.04",
     "shortTitle": "93회 아카데미 시상식",
-    "date": "2021.04",
+    "date": "2021.04.25",
     "year": 2021,
     "trophy": "oscar",
     "movies": [
@@ -2900,9 +2900,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "bafta-21",
     "title": "21 BAFTA 시상식",
-    "subtitle": "제74회 영국 아카데미 시상식(BAFTA) · 2021.02",
+    "subtitle": "제74회 영국 아카데미 시상식(BAFTA) · 2021.04",
     "shortTitle": "74회 BAFTA",
-    "date": "2021.02",
+    "date": "2021.04.11",
     "year": 2021,
     "trophy": "bafta",
     "movies": [
@@ -2953,9 +2953,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "berlin-21",
     "title": "21 베를린 국제영화제",
-    "subtitle": "제71회 베를리날레 · 2021.02",
+    "subtitle": "제71회 베를리날레 · 2021.03",
     "shortTitle": "71회 베를린 국제영화제",
-    "date": "2021.02",
+    "date": "2021.03.05",
     "year": 2021,
     "trophy": "berlin",
     "movies": [
@@ -2987,7 +2987,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 골든글로브 시상식",
     "subtitle": "제78회 골든글로브 · 2021.02",
     "shortTitle": "78회 골든글로브",
-    "date": "2021.02",
+    "date": "2021.02.28",
     "year": 2021,
     "trophy": "globes",
     "movies": [
@@ -3059,9 +3059,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "bluedragon-20",
     "title": "20 청룡영화제",
-    "subtitle": "제41회 청룡영화상 · 2020.11",
+    "subtitle": "제41회 청룡영화상 · 2021.02",
     "shortTitle": "41회 청룡영화제",
-    "date": "2020.11",
+    "date": "2021.02.09",
     "year": 2020,
     "trophy": "bluedragon",
     "movies": [
@@ -3100,7 +3100,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 부일영화상",
     "subtitle": "제29회 부일영화상 · 2020.10",
     "shortTitle": "29회 부일영화상",
-    "date": "2020.10",
+    "date": "2020.10.22",
     "year": 2020,
     "trophy": "buil",
     "movies": [
@@ -3139,7 +3139,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 부산국제영화제",
     "subtitle": "제25회 부산국제영화제 · 2020.10",
     "shortTitle": "25회 부산국제영화제",
-    "date": "2020.10",
+    "date": "2020.10.30",
     "year": 2020,
     "trophy": "biff",
     "movies": [
@@ -3192,7 +3192,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 베니스 국제영화제",
     "subtitle": "제77회 베네치아 국제영화제 · 2020.09",
     "shortTitle": "77회 베니스 국제영화제",
-    "date": "2020.09",
+    "date": "2020.09.12",
     "year": 2020,
     "trophy": "venice",
     "movies": [
@@ -3224,7 +3224,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 대종상영화제",
     "subtitle": "제56회 대종상영화제 · 2020.06",
     "shortTitle": "56회 대종상영화제",
-    "date": "2020.06",
+    "date": "2020.06.03",
     "year": 2020,
     "trophy": "daejong",
     "movies": [
@@ -3270,7 +3270,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 백상예술대상",
     "subtitle": "제56회 백상예술대상 영화부문 · 2020.06",
     "shortTitle": "56회 백상예술대상",
-    "date": "2020.06",
+    "date": "2020.06.05",
     "year": 2020,
     "trophy": "baeksang",
     "movies": [
@@ -3309,7 +3309,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 BAFTA 시상식",
     "subtitle": "제73회 영국 아카데미 시상식(BAFTA) · 2020.02",
     "shortTitle": "73회 BAFTA",
-    "date": "2020.02",
+    "date": "2020.02.02",
     "year": 2020,
     "trophy": "bafta",
     "movies": [
@@ -3376,7 +3376,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 아카데미 시상식",
     "subtitle": "제92회 오스카 · 2020.02",
     "shortTitle": "92회 아카데미 시상식",
-    "date": "2020.02",
+    "date": "2020.02.09",
     "year": 2020,
     "trophy": "oscar",
     "movies": [
@@ -3413,9 +3413,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "berlin-20",
     "title": "20 베를린 국제영화제",
-    "subtitle": "제70회 베를리날레 · 2020.02",
+    "subtitle": "제70회 베를리날레 · 2020.03",
     "shortTitle": "70회 베를린 국제영화제",
-    "date": "2020.02",
+    "date": "2020.03.01",
     "year": 2020,
     "trophy": "berlin",
     "movies": [
@@ -3447,7 +3447,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 골든글로브 시상식",
     "subtitle": "제77회 골든글로브 · 2020.01",
     "shortTitle": "77회 골든글로브",
-    "date": "2020.01",
+    "date": "2020.01.05",
     "year": 2020,
     "trophy": "globes",
     "movies": [
@@ -3514,7 +3514,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 청룡영화제",
     "subtitle": "제40회 청룡영화상 · 2019.11",
     "shortTitle": "40회 청룡영화제",
-    "date": "2019.11",
+    "date": "2019.11.21",
     "year": 2019,
     "trophy": "bluedragon",
     "movies": [
@@ -3574,7 +3574,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 부일영화상",
     "subtitle": "제28회 부일영화상 · 2019.10",
     "shortTitle": "28회 부일영화상",
-    "date": "2019.10",
+    "date": "2019.10.04",
     "year": 2019,
     "trophy": "buil",
     "movies": [
@@ -3613,7 +3613,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 부산국제영화제",
     "subtitle": "제24회 부산국제영화제 · 2019.10",
     "shortTitle": "24회 부산국제영화제",
-    "date": "2019.10",
+    "date": "2019.10.12",
     "year": 2019,
     "trophy": "biff",
     "movies": [
@@ -3666,7 +3666,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 베니스 국제영화제",
     "subtitle": "제76회 베네치아 국제영화제 · 2019.09",
     "shortTitle": "76회 베니스 국제영화제",
-    "date": "2019.09",
+    "date": "2019.09.07",
     "year": 2019,
     "trophy": "venice",
     "movies": [
@@ -3698,7 +3698,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 칸 영화제",
     "subtitle": "제72회 칸 국제영화제 · 2019.05",
     "shortTitle": "72회 칸 영화제",
-    "date": "2019.05",
+    "date": "2019.05.25",
     "year": 2019,
     "trophy": "cannes",
     "movies": [
@@ -3730,7 +3730,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 백상예술대상",
     "subtitle": "제55회 백상예술대상 영화부문 · 2019.05",
     "shortTitle": "55회 백상예술대상",
-    "date": "2019.05",
+    "date": "2019.05.01",
     "year": 2019,
     "trophy": "baeksang",
     "movies": [
@@ -3769,7 +3769,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 BAFTA 시상식",
     "subtitle": "제72회 영국 아카데미 시상식(BAFTA) · 2019.02",
     "shortTitle": "72회 BAFTA",
-    "date": "2019.02",
+    "date": "2019.02.10",
     "year": 2019,
     "trophy": "bafta",
     "movies": [
@@ -3822,7 +3822,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 아카데미 시상식",
     "subtitle": "제91회 오스카 · 2019.02",
     "shortTitle": "91회 아카데미 시상식",
-    "date": "2019.02",
+    "date": "2019.02.24",
     "year": 2019,
     "trophy": "oscar",
     "movies": [
@@ -3868,7 +3868,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 베를린 국제영화제",
     "subtitle": "제69회 베를리날레 · 2019.02",
     "shortTitle": "69회 베를린 국제영화제",
-    "date": "2019.02",
+    "date": "2019.02.17",
     "year": 2019,
     "trophy": "berlin",
     "movies": [
@@ -3900,7 +3900,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 골든글로브 시상식",
     "subtitle": "제76회 골든글로브 · 2019.01",
     "shortTitle": "76회 골든글로브",
-    "date": "2019.01",
+    "date": "2019.01.06",
     "year": 2019,
     "trophy": "globes",
     "movies": [
@@ -3939,7 +3939,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 청룡영화제",
     "subtitle": "제39회 청룡영화상 · 2018.11",
     "shortTitle": "39회 청룡영화제",
-    "date": "2018.11",
+    "date": "2018.11.23",
     "year": 2018,
     "trophy": "bluedragon",
     "movies": [
@@ -3969,9 +3969,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-18",
     "title": "18 대종상영화제",
-    "subtitle": "제55회 대종상영화제 · 2018.11",
+    "subtitle": "제55회 대종상영화제 · 2018.10",
     "shortTitle": "55회 대종상영화제",
-    "date": "2018.11",
+    "date": "2018.10.22",
     "year": 2018,
     "trophy": "daejong",
     "movies": [
@@ -4024,7 +4024,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 부일영화상",
     "subtitle": "제27회 부일영화상 · 2018.10",
     "shortTitle": "27회 부일영화상",
-    "date": "2018.10",
+    "date": "2018.10.05",
     "year": 2018,
     "trophy": "buil",
     "movies": [
@@ -4056,7 +4056,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 부산국제영화제",
     "subtitle": "제23회 부산국제영화제 · 2018.10",
     "shortTitle": "23회 부산국제영화제",
-    "date": "2018.10",
+    "date": "2018.10.13",
     "year": 2018,
     "trophy": "biff",
     "movies": [
@@ -4109,7 +4109,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 베니스 국제영화제",
     "subtitle": "제75회 베네치아 국제영화제 · 2018.09",
     "shortTitle": "75회 베니스 국제영화제",
-    "date": "2018.09",
+    "date": "2018.09.08",
     "year": 2018,
     "trophy": "venice",
     "movies": [
@@ -4141,7 +4141,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 칸 영화제",
     "subtitle": "제71회 칸 국제영화제 · 2018.05",
     "shortTitle": "71회 칸 영화제",
-    "date": "2018.05",
+    "date": "2018.05.19",
     "year": 2018,
     "trophy": "cannes",
     "movies": [
@@ -4173,7 +4173,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 백상예술대상",
     "subtitle": "제54회 백상예술대상 영화부문 · 2018.05",
     "shortTitle": "54회 백상예술대상",
-    "date": "2018.05",
+    "date": "2018.05.03",
     "year": 2018,
     "trophy": "baeksang",
     "movies": [
@@ -4212,7 +4212,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 아카데미 시상식",
     "subtitle": "제90회 오스카 · 2018.03",
     "shortTitle": "90회 아카데미 시상식",
-    "date": "2018.03",
+    "date": "2018.03.04",
     "year": 2018,
     "trophy": "oscar",
     "movies": [
@@ -4251,7 +4251,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 BAFTA 시상식",
     "subtitle": "제71회 영국 아카데미 시상식(BAFTA) · 2018.02",
     "shortTitle": "71회 BAFTA",
-    "date": "2018.02",
+    "date": "2018.02.18",
     "year": 2018,
     "trophy": "bafta",
     "movies": [
@@ -4304,7 +4304,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 베를린 국제영화제",
     "subtitle": "제68회 베를리날레 · 2018.02",
     "shortTitle": "68회 베를린 국제영화제",
-    "date": "2018.02",
+    "date": "2018.02.25",
     "year": 2018,
     "trophy": "berlin",
     "movies": [
@@ -4336,7 +4336,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 골든글로브 시상식",
     "subtitle": "제75회 골든글로브 · 2018.01",
     "shortTitle": "75회 골든글로브",
-    "date": "2018.01",
+    "date": "2018.01.07",
     "year": 2018,
     "trophy": "globes",
     "movies": [
@@ -4375,7 +4375,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 청룡영화제",
     "subtitle": "제38회 청룡영화상 · 2017.11",
     "shortTitle": "38회 청룡영화제",
-    "date": "2017.11",
+    "date": "2017.11.25",
     "year": 2017,
     "trophy": "bluedragon",
     "movies": [
@@ -4440,9 +4440,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-17",
     "title": "17 대종상영화제",
-    "subtitle": "제54회 대종상영화제 · 2017.11",
+    "subtitle": "제54회 대종상영화제 · 2017.10",
     "shortTitle": "54회 대종상영화제",
-    "date": "2017.11",
+    "date": "2017.10.25",
     "year": 2017,
     "trophy": "daejong",
     "movies": [
@@ -4488,7 +4488,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 부일영화상",
     "subtitle": "제26회 부일영화상 · 2017.10",
     "shortTitle": "26회 부일영화상",
-    "date": "2017.10",
+    "date": "2017.10.13",
     "year": 2017,
     "trophy": "buil",
     "movies": [
@@ -4520,7 +4520,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 부산국제영화제",
     "subtitle": "제22회 부산국제영화제 · 2017.10",
     "shortTitle": "22회 부산국제영화제",
-    "date": "2017.10",
+    "date": "2017.10.21",
     "year": 2017,
     "trophy": "biff",
     "movies": [
@@ -4573,7 +4573,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 베니스 국제영화제",
     "subtitle": "제74회 베네치아 국제영화제 · 2017.09",
     "shortTitle": "74회 베니스 국제영화제",
-    "date": "2017.09",
+    "date": "2017.09.09",
     "year": 2017,
     "trophy": "venice",
     "movies": [
@@ -4605,7 +4605,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 칸 영화제",
     "subtitle": "제70회 칸 국제영화제 · 2017.05",
     "shortTitle": "70회 칸 영화제",
-    "date": "2017.05",
+    "date": "2017.05.28",
     "year": 2017,
     "trophy": "cannes",
     "movies": [
@@ -4637,7 +4637,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 백상예술대상",
     "subtitle": "제53회 백상예술대상 영화부문 · 2017.05",
     "shortTitle": "53회 백상예술대상",
-    "date": "2017.05",
+    "date": "2017.05.03",
     "year": 2017,
     "trophy": "baeksang",
     "movies": [
@@ -4676,7 +4676,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 BAFTA 시상식",
     "subtitle": "제70회 영국 아카데미 시상식(BAFTA) · 2017.02",
     "shortTitle": "70회 BAFTA",
-    "date": "2017.02",
+    "date": "2017.02.12",
     "year": 2017,
     "trophy": "bafta",
     "movies": [
@@ -4722,7 +4722,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 아카데미 시상식",
     "subtitle": "제89회 오스카 · 2017.02",
     "shortTitle": "89회 아카데미 시상식",
-    "date": "2017.02",
+    "date": "2017.02.26",
     "year": 2017,
     "trophy": "oscar",
     "movies": [
@@ -4761,7 +4761,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 베를린 국제영화제",
     "subtitle": "제67회 베를리날레 · 2017.02",
     "shortTitle": "67회 베를린 국제영화제",
-    "date": "2017.02",
+    "date": "2017.02.18",
     "year": 2017,
     "trophy": "berlin",
     "movies": [
@@ -4793,7 +4793,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 골든글로브 시상식",
     "subtitle": "제74회 골든글로브 · 2017.01",
     "shortTitle": "74회 골든글로브",
-    "date": "2017.01",
+    "date": "2017.01.08",
     "year": 2017,
     "trophy": "globes",
     "movies": [
@@ -4853,7 +4853,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 청룡영화제",
     "subtitle": "제37회 청룡영화상 · 2016.11",
     "shortTitle": "37회 청룡영화제",
-    "date": "2016.11",
+    "date": "2016.11.25",
     "year": 2016,
     "trophy": "bluedragon",
     "movies": [
@@ -4883,9 +4883,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-16",
     "title": "16 대종상영화제",
-    "subtitle": "제53회 대종상영화제 · 2016.11",
+    "subtitle": "제53회 대종상영화제 · 2016.12",
     "shortTitle": "53회 대종상영화제",
-    "date": "2016.11",
+    "date": "2016.12.27",
     "year": 2016,
     "trophy": "daejong",
     "movies": [
@@ -4924,7 +4924,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 부일영화상",
     "subtitle": "제25회 부일영화상 · 2016.10",
     "shortTitle": "25회 부일영화상",
-    "date": "2016.10",
+    "date": "2016.10.07",
     "year": 2016,
     "trophy": "buil",
     "movies": [
@@ -4963,7 +4963,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 부산국제영화제",
     "subtitle": "제21회 부산국제영화제 · 2016.10",
     "shortTitle": "21회 부산국제영화제",
-    "date": "2016.10",
+    "date": "2016.10.15",
     "year": 2016,
     "trophy": "biff",
     "movies": [
@@ -5002,7 +5002,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 베니스 국제영화제",
     "subtitle": "제73회 베네치아 국제영화제 · 2016.09",
     "shortTitle": "73회 베니스 국제영화제",
-    "date": "2016.09",
+    "date": "2016.09.10",
     "year": 2016,
     "trophy": "venice",
     "movies": [
@@ -5041,7 +5041,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 백상예술대상",
     "subtitle": "제52회 백상예술대상 영화부문 · 2016.06",
     "shortTitle": "52회 백상예술대상",
-    "date": "2016.06",
+    "date": "2016.06.03",
     "year": 2016,
     "trophy": "baeksang",
     "movies": [
@@ -5087,7 +5087,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 칸 영화제",
     "subtitle": "제69회 칸 국제영화제 · 2016.05",
     "shortTitle": "69회 칸 영화제",
-    "date": "2016.05",
+    "date": "2016.05.22",
     "year": 2016,
     "trophy": "cannes",
     "movies": [
@@ -5126,7 +5126,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 BAFTA 시상식",
     "subtitle": "제69회 영국 아카데미 시상식(BAFTA) · 2016.02",
     "shortTitle": "69회 BAFTA",
-    "date": "2016.02",
+    "date": "2016.02.14",
     "year": 2016,
     "trophy": "bafta",
     "movies": [
@@ -5186,7 +5186,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 아카데미 시상식",
     "subtitle": "제88회 오스카 · 2016.02",
     "shortTitle": "88회 아카데미 시상식",
-    "date": "2016.02",
+    "date": "2016.02.28",
     "year": 2016,
     "trophy": "oscar",
     "movies": [
@@ -5225,7 +5225,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 베를린 국제영화제",
     "subtitle": "제66회 베를리날레 · 2016.02",
     "shortTitle": "66회 베를린 국제영화제",
-    "date": "2016.02",
+    "date": "2016.02.21",
     "year": 2016,
     "trophy": "berlin",
     "movies": [
@@ -5257,7 +5257,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 골든글로브 시상식",
     "subtitle": "제73회 골든글로브 · 2016.01",
     "shortTitle": "73회 골든글로브",
-    "date": "2016.01",
+    "date": "2016.01.10",
     "year": 2016,
     "trophy": "globes",
     "movies": [
@@ -5317,7 +5317,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 청룡영화제",
     "subtitle": "제36회 청룡영화상 · 2015.11",
     "shortTitle": "36회 청룡영화제",
-    "date": "2015.11",
+    "date": "2015.11.26",
     "year": 2015,
     "trophy": "bluedragon",
     "movies": [
@@ -5356,7 +5356,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 대종상영화제",
     "subtitle": "제52회 대종상영화제 · 2015.11",
     "shortTitle": "52회 대종상영화제",
-    "date": "2015.11",
+    "date": "2015.11.20",
     "year": 2015,
     "trophy": "daejong",
     "movies": [
@@ -5395,7 +5395,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 부일영화상",
     "subtitle": "제24회 부일영화상 · 2015.10",
     "shortTitle": "24회 부일영화상",
-    "date": "2015.10",
+    "date": "2015.10.02",
     "year": 2015,
     "trophy": "buil",
     "movies": [
@@ -5427,7 +5427,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 부산국제영화제",
     "subtitle": "제20회 부산국제영화제 · 2015.10",
     "shortTitle": "20회 부산국제영화제",
-    "date": "2015.10",
+    "date": "2015.10.10",
     "year": 2015,
     "trophy": "biff",
     "movies": [
@@ -5459,7 +5459,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 베니스 국제영화제",
     "subtitle": "제72회 베네치아 국제영화제 · 2015.09",
     "shortTitle": "72회 베니스 국제영화제",
-    "date": "2015.09",
+    "date": "2015.09.12",
     "year": 2015,
     "trophy": "venice",
     "movies": [
@@ -5491,7 +5491,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 칸 영화제",
     "subtitle": "제68회 칸 국제영화제 · 2015.05",
     "shortTitle": "68회 칸 영화제",
-    "date": "2015.05",
+    "date": "2015.05.24",
     "year": 2015,
     "trophy": "cannes",
     "movies": [
@@ -5523,7 +5523,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 백상예술대상",
     "subtitle": "제51회 백상예술대상 영화부문 · 2015.05",
     "shortTitle": "51회 백상예술대상",
-    "date": "2015.05",
+    "date": "2015.05.26",
     "year": 2015,
     "trophy": "baeksang",
     "movies": [
@@ -5562,7 +5562,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 BAFTA 시상식",
     "subtitle": "제68회 영국 아카데미 시상식(BAFTA) · 2015.02",
     "shortTitle": "68회 BAFTA",
-    "date": "2015.02",
+    "date": "2015.02.08",
     "year": 2015,
     "trophy": "bafta",
     "movies": [
@@ -5615,7 +5615,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 아카데미 시상식",
     "subtitle": "제87회 오스카 · 2015.02",
     "shortTitle": "87회 아카데미 시상식",
-    "date": "2015.02",
+    "date": "2015.02.22",
     "year": 2015,
     "trophy": "oscar",
     "movies": [
@@ -5654,7 +5654,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 베를린 국제영화제",
     "subtitle": "제65회 베를리날레 · 2015.02",
     "shortTitle": "65회 베를린 국제영화제",
-    "date": "2015.02",
+    "date": "2015.02.15",
     "year": 2015,
     "trophy": "berlin",
     "movies": [
@@ -5693,7 +5693,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 골든글로브 시상식",
     "subtitle": "제72회 골든글로브 · 2015.01",
     "shortTitle": "72회 골든글로브",
-    "date": "2015.01",
+    "date": "2015.01.11",
     "year": 2015,
     "trophy": "globes",
     "movies": [
@@ -5758,9 +5758,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "bluedragon-14",
     "title": "14 청룡영화제",
-    "subtitle": "제35회 청룡영화상 · 2014.11",
+    "subtitle": "제35회 청룡영화상 · 2014.12",
     "shortTitle": "35회 청룡영화제",
-    "date": "2014.11",
+    "date": "2014.12.17",
     "year": 2014,
     "trophy": "bluedragon",
     "movies": [
@@ -5792,7 +5792,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 대종상영화제",
     "subtitle": "제51회 대종상영화제 · 2014.11",
     "shortTitle": "51회 대종상영화제",
-    "date": "2014.11",
+    "date": "2014.11.21",
     "year": 2014,
     "trophy": "daejong",
     "movies": [
@@ -5831,7 +5831,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 부일영화상",
     "subtitle": "제23회 부일영화상 · 2014.10",
     "shortTitle": "23회 부일영화상",
-    "date": "2014.10",
+    "date": "2014.10.03",
     "year": 2014,
     "trophy": "buil",
     "movies": [
@@ -5870,7 +5870,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 부산국제영화제",
     "subtitle": "제19회 부산국제영화제 · 2014.10",
     "shortTitle": "19회 부산국제영화제",
-    "date": "2014.10",
+    "date": "2014.10.11",
     "year": 2014,
     "trophy": "biff",
     "movies": [
@@ -5902,7 +5902,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 베니스 국제영화제",
     "subtitle": "제71회 베네치아 국제영화제 · 2014.09",
     "shortTitle": "71회 베니스 국제영화제",
-    "date": "2014.09",
+    "date": "2014.09.06",
     "year": 2014,
     "trophy": "venice",
     "movies": [
@@ -5934,7 +5934,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 칸 영화제",
     "subtitle": "제67회 칸 국제영화제 · 2014.05",
     "shortTitle": "67회 칸 영화제",
-    "date": "2014.05",
+    "date": "2014.05.25",
     "year": 2014,
     "trophy": "cannes",
     "movies": [
@@ -5966,7 +5966,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 백상예술대상",
     "subtitle": "제50회 백상예술대상 영화부문 · 2014.05",
     "shortTitle": "50회 백상예술대상",
-    "date": "2014.05",
+    "date": "2014.05.27",
     "year": 2014,
     "trophy": "baeksang",
     "movies": [
@@ -6005,7 +6005,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 아카데미 시상식",
     "subtitle": "제86회 오스카 · 2014.03",
     "shortTitle": "86회 아카데미 시상식",
-    "date": "2014.03",
+    "date": "2014.03.02",
     "year": 2014,
     "trophy": "oscar",
     "movies": [
@@ -6051,7 +6051,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 BAFTA 시상식",
     "subtitle": "제67회 영국 아카데미 시상식(BAFTA) · 2014.02",
     "shortTitle": "67회 BAFTA",
-    "date": "2014.02",
+    "date": "2014.02.16",
     "year": 2014,
     "trophy": "bafta",
     "movies": [
@@ -6111,7 +6111,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 베를린 국제영화제",
     "subtitle": "제64회 베를리날레 · 2014.02",
     "shortTitle": "64회 베를린 국제영화제",
-    "date": "2014.02",
+    "date": "2014.02.16",
     "year": 2014,
     "trophy": "berlin",
     "movies": [
@@ -6143,7 +6143,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 골든글로브 시상식",
     "subtitle": "제71회 골든글로브 · 2014.01",
     "shortTitle": "71회 골든글로브",
-    "date": "2014.01",
+    "date": "2014.01.12",
     "year": 2014,
     "trophy": "globes",
     "movies": [
@@ -6182,7 +6182,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 청룡영화제",
     "subtitle": "제34회 청룡영화상 · 2013.11",
     "shortTitle": "34회 청룡영화제",
-    "date": "2013.11",
+    "date": "2013.11.22",
     "year": 2013,
     "trophy": "bluedragon",
     "movies": [
@@ -6221,7 +6221,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 부일영화상",
     "subtitle": "제22회 부일영화상 · 2013.10",
     "shortTitle": "22회 부일영화상",
-    "date": "2013.10",
+    "date": "2013.10.04",
     "year": 2013,
     "trophy": "buil",
     "movies": [
@@ -6258,9 +6258,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-13",
     "title": "13 대종상영화제",
-    "subtitle": "제50회 대종상영화제 · 2013.10",
+    "subtitle": "제50회 대종상영화제 · 2013.11",
     "shortTitle": "50회 대종상영화제",
-    "date": "2013.10",
+    "date": "2013.11.01",
     "year": 2013,
     "trophy": "daejong",
     "movies": [
@@ -6306,7 +6306,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 부산국제영화제",
     "subtitle": "제18회 부산국제영화제 · 2013.10",
     "shortTitle": "18회 부산국제영화제",
-    "date": "2013.10",
+    "date": "2013.10.12",
     "year": 2013,
     "trophy": "biff",
     "movies": [
@@ -6345,7 +6345,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 베니스 국제영화제",
     "subtitle": "제70회 베네치아 국제영화제 · 2013.09",
     "shortTitle": "70회 베니스 국제영화제",
-    "date": "2013.09",
+    "date": "2013.09.07",
     "year": 2013,
     "trophy": "venice",
     "movies": [
@@ -6377,7 +6377,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 칸 영화제",
     "subtitle": "제66회 칸 국제영화제 · 2013.05",
     "shortTitle": "66회 칸 영화제",
-    "date": "2013.05",
+    "date": "2013.05.26",
     "year": 2013,
     "trophy": "cannes",
     "movies": [
@@ -6409,7 +6409,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 백상예술대상",
     "subtitle": "제49회 백상예술대상 영화부문 · 2013.05",
     "shortTitle": "49회 백상예술대상",
-    "date": "2013.05",
+    "date": "2013.05.09",
     "year": 2013,
     "trophy": "baeksang",
     "movies": [
@@ -6448,7 +6448,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 BAFTA 시상식",
     "subtitle": "제66회 영국 아카데미 시상식(BAFTA) · 2013.02",
     "shortTitle": "66회 BAFTA",
-    "date": "2013.02",
+    "date": "2013.02.10",
     "year": 2013,
     "trophy": "bafta",
     "movies": [
@@ -6508,7 +6508,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 아카데미 시상식",
     "subtitle": "제85회 오스카 · 2013.02",
     "shortTitle": "85회 아카데미 시상식",
-    "date": "2013.02",
+    "date": "2013.02.24",
     "year": 2013,
     "trophy": "oscar",
     "movies": [
@@ -6554,7 +6554,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 베를린 국제영화제",
     "subtitle": "제63회 베를리날레 · 2013.02",
     "shortTitle": "63회 베를린 국제영화제",
-    "date": "2013.02",
+    "date": "2013.02.17",
     "year": 2013,
     "trophy": "berlin",
     "movies": [
@@ -6586,7 +6586,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 골든글로브 시상식",
     "subtitle": "제70회 골든글로브 · 2013.01",
     "shortTitle": "70회 골든글로브",
-    "date": "2013.01",
+    "date": "2013.01.13",
     "year": 2013,
     "trophy": "globes",
     "movies": [
@@ -6646,7 +6646,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 청룡영화제",
     "subtitle": "제33회 청룡영화상 · 2012.11",
     "shortTitle": "33회 청룡영화제",
-    "date": "2012.11",
+    "date": "2012.11.30",
     "year": 2012,
     "trophy": "bluedragon",
     "movies": [
@@ -6685,7 +6685,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 부일영화상",
     "subtitle": "제21회 부일영화상 · 2012.10",
     "shortTitle": "21회 부일영화상",
-    "date": "2012.10",
+    "date": "2012.10.05",
     "year": 2012,
     "trophy": "buil",
     "movies": [
@@ -6724,7 +6724,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 대종상영화제",
     "subtitle": "제49회 대종상영화제 · 2012.10",
     "shortTitle": "49회 대종상영화제",
-    "date": "2012.10",
+    "date": "2012.10.30",
     "year": 2012,
     "trophy": "daejong",
     "movies": [
@@ -6763,7 +6763,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 부산국제영화제",
     "subtitle": "제17회 부산국제영화제 · 2012.10",
     "shortTitle": "17회 부산국제영화제",
-    "date": "2012.10",
+    "date": "2012.10.13",
     "year": 2012,
     "trophy": "biff",
     "movies": [
@@ -6795,7 +6795,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 베니스 국제영화제",
     "subtitle": "제69회 베네치아 국제영화제 · 2012.09",
     "shortTitle": "69회 베니스 국제영화제",
-    "date": "2012.09",
+    "date": "2012.09.08",
     "year": 2012,
     "trophy": "venice",
     "movies": [
@@ -6827,7 +6827,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 칸 영화제",
     "subtitle": "제65회 칸 국제영화제 · 2012.05",
     "shortTitle": "65회 칸 영화제",
-    "date": "2012.05",
+    "date": "2012.05.27",
     "year": 2012,
     "trophy": "cannes",
     "movies": [
@@ -6859,7 +6859,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 백상예술대상",
     "subtitle": "제48회 백상예술대상 영화부문 · 2012.04",
     "shortTitle": "48회 백상예술대상",
-    "date": "2012.04",
+    "date": "2012.04.26",
     "year": 2012,
     "trophy": "baeksang",
     "movies": [
@@ -6898,7 +6898,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 BAFTA 시상식",
     "subtitle": "제65회 영국 아카데미 시상식(BAFTA) · 2012.02",
     "shortTitle": "65회 BAFTA",
-    "date": "2012.02",
+    "date": "2012.02.12",
     "year": 2012,
     "trophy": "bafta",
     "movies": [
@@ -6951,7 +6951,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 아카데미 시상식",
     "subtitle": "제84회 오스카 · 2012.02",
     "shortTitle": "84회 아카데미 시상식",
-    "date": "2012.02",
+    "date": "2012.02.26",
     "year": 2012,
     "trophy": "oscar",
     "movies": [
@@ -7011,7 +7011,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 베를린 국제영화제",
     "subtitle": "제62회 베를리날레 · 2012.02",
     "shortTitle": "62회 베를린 국제영화제",
-    "date": "2012.02",
+    "date": "2012.02.19",
     "year": 2012,
     "trophy": "berlin",
     "movies": [
@@ -7043,7 +7043,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 골든글로브 시상식",
     "subtitle": "제69회 골든글로브 · 2012.01",
     "shortTitle": "69회 골든글로브",
-    "date": "2012.01",
+    "date": "2012.01.15",
     "year": 2012,
     "trophy": "globes",
     "movies": [
@@ -7082,7 +7082,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 청룡영화제",
     "subtitle": "제32회 청룡영화상 · 2011.11",
     "shortTitle": "32회 청룡영화제",
-    "date": "2011.11",
+    "date": "2011.11.25",
     "year": 2011,
     "trophy": "bluedragon",
     "movies": [
@@ -7114,7 +7114,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 부일영화상",
     "subtitle": "제20회 부일영화상 · 2011.10",
     "shortTitle": "20회 부일영화상",
-    "date": "2011.10",
+    "date": "2011.10.07",
     "year": 2011,
     "trophy": "buil",
     "movies": [
@@ -7153,7 +7153,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 대종상영화제",
     "subtitle": "제48회 대종상영화제 · 2011.10",
     "shortTitle": "48회 대종상영화제",
-    "date": "2011.10",
+    "date": "2011.10.05",
     "year": 2011,
     "trophy": "daejong",
     "movies": [
@@ -7213,7 +7213,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 부산국제영화제",
     "subtitle": "제16회 부산국제영화제 · 2011.10",
     "shortTitle": "16회 부산국제영화제",
-    "date": "2011.10",
+    "date": "2011.10.14",
     "year": 2011,
     "trophy": "biff",
     "movies": [
@@ -7245,7 +7245,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 베니스 국제영화제",
     "subtitle": "제68회 베네치아 국제영화제 · 2011.09",
     "shortTitle": "68회 베니스 국제영화제",
-    "date": "2011.09",
+    "date": "2011.09.10",
     "year": 2011,
     "trophy": "venice",
     "movies": [
@@ -7277,7 +7277,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 칸 영화제",
     "subtitle": "제64회 칸 국제영화제 · 2011.05",
     "shortTitle": "64회 칸 영화제",
-    "date": "2011.05",
+    "date": "2011.05.22",
     "year": 2011,
     "trophy": "cannes",
     "movies": [
@@ -7316,7 +7316,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 백상예술대상",
     "subtitle": "제47회 백상예술대상 영화부문 · 2011.05",
     "shortTitle": "47회 백상예술대상",
-    "date": "2011.05",
+    "date": "2011.05.26",
     "year": 2011,
     "trophy": "baeksang",
     "movies": [
@@ -7362,7 +7362,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 BAFTA 시상식",
     "subtitle": "제64회 영국 아카데미 시상식(BAFTA) · 2011.02",
     "shortTitle": "64회 BAFTA",
-    "date": "2011.02",
+    "date": "2011.02.13",
     "year": 2011,
     "trophy": "bafta",
     "movies": [
@@ -7401,7 +7401,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 아카데미 시상식",
     "subtitle": "제83회 오스카 · 2011.02",
     "shortTitle": "83회 아카데미 시상식",
-    "date": "2011.02",
+    "date": "2011.02.27",
     "year": 2011,
     "trophy": "oscar",
     "movies": [
@@ -7440,7 +7440,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 베를린 국제영화제",
     "subtitle": "제61회 베를리날레 · 2011.02",
     "shortTitle": "61회 베를린 국제영화제",
-    "date": "2011.02",
+    "date": "2011.02.20",
     "year": 2011,
     "trophy": "berlin",
     "movies": [
@@ -7472,7 +7472,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 골든글로브 시상식",
     "subtitle": "제68회 골든글로브 · 2011.01",
     "shortTitle": "68회 골든글로브",
-    "date": "2011.01",
+    "date": "2011.01.16",
     "year": 2011,
     "trophy": "globes",
     "movies": [
@@ -7532,7 +7532,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 청룡영화제",
     "subtitle": "제31회 청룡영화상 · 2010.11",
     "shortTitle": "31회 청룡영화제",
-    "date": "2010.11",
+    "date": "2010.11.26",
     "year": 2010,
     "trophy": "bluedragon",
     "movies": [
@@ -7571,7 +7571,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 부일영화상",
     "subtitle": "제19회 부일영화상 · 2010.10",
     "shortTitle": "19회 부일영화상",
-    "date": "2010.10",
+    "date": "2010.10.08",
     "year": 2010,
     "trophy": "buil",
     "movies": [
@@ -7601,9 +7601,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-10",
     "title": "10 대종상영화제",
-    "subtitle": "제47회 대종상영화제 · 2010.10",
+    "subtitle": "제47회 대종상영화제 · 2010.09",
     "shortTitle": "47회 대종상영화제",
-    "date": "2010.10",
+    "date": "2010.09.25",
     "year": 2010,
     "trophy": "daejong",
     "movies": [
@@ -7649,7 +7649,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 부산국제영화제",
     "subtitle": "제15회 부산국제영화제 · 2010.10",
     "shortTitle": "15회 부산국제영화제",
-    "date": "2010.10",
+    "date": "2010.10.15",
     "year": 2010,
     "trophy": "biff",
     "movies": [
@@ -7681,7 +7681,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 베니스 국제영화제",
     "subtitle": "제67회 베네치아 국제영화제 · 2010.09",
     "shortTitle": "67회 베니스 국제영화제",
-    "date": "2010.09",
+    "date": "2010.09.11",
     "year": 2010,
     "trophy": "venice",
     "movies": [
@@ -7713,7 +7713,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 칸 영화제",
     "subtitle": "제63회 칸 국제영화제 · 2010.05",
     "shortTitle": "63회 칸 영화제",
-    "date": "2010.05",
+    "date": "2010.05.23",
     "year": 2010,
     "trophy": "cannes",
     "movies": [
@@ -7745,7 +7745,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 백상예술대상",
     "subtitle": "제46회 백상예술대상 영화부문 · 2010.03",
     "shortTitle": "46회 백상예술대상",
-    "date": "2010.03",
+    "date": "2010.03.26",
     "year": 2010,
     "trophy": "baeksang",
     "movies": [
@@ -7784,7 +7784,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 아카데미 시상식",
     "subtitle": "제82회 오스카 · 2010.03",
     "shortTitle": "82회 아카데미 시상식",
-    "date": "2010.03",
+    "date": "2010.03.07",
     "year": 2010,
     "trophy": "oscar",
     "movies": [
@@ -7823,7 +7823,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 BAFTA 시상식",
     "subtitle": "제63회 영국 아카데미 시상식(BAFTA) · 2010.02",
     "shortTitle": "63회 BAFTA",
-    "date": "2010.02",
+    "date": "2010.02.21",
     "year": 2010,
     "trophy": "bafta",
     "movies": [
@@ -7883,7 +7883,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 베를린 국제영화제",
     "subtitle": "제60회 베를리날레 · 2010.02",
     "shortTitle": "60회 베를린 국제영화제",
-    "date": "2010.02",
+    "date": "2010.02.21",
     "year": 2010,
     "trophy": "berlin",
     "movies": [
@@ -7915,7 +7915,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 골든글로브 시상식",
     "subtitle": "제67회 골든글로브 · 2010.01",
     "shortTitle": "67회 골든글로브",
-    "date": "2010.01",
+    "date": "2010.01.17",
     "year": 2010,
     "trophy": "globes",
     "movies": [
@@ -7994,9 +7994,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "bluedragon-09",
     "title": "09 청룡영화제",
-    "subtitle": "제30회 청룡영화상 · 2009.11",
+    "subtitle": "제30회 청룡영화상 · 2009.12",
     "shortTitle": "30회 청룡영화제",
-    "date": "2009.11",
+    "date": "2009.12.02",
     "year": 2009,
     "trophy": "bluedragon",
     "movies": [
@@ -8028,7 +8028,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 부일영화상",
     "subtitle": "제18회 부일영화상 · 2009.10",
     "shortTitle": "18회 부일영화상",
-    "date": "2009.10",
+    "date": "2009.10.09",
     "year": 2009,
     "trophy": "buil",
     "movies": [
@@ -8058,9 +8058,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-09",
     "title": "09 대종상영화제",
-    "subtitle": "제46회 대종상영화제 · 2009.10",
+    "subtitle": "제46회 대종상영화제 · 2009.11",
     "shortTitle": "46회 대종상영화제",
-    "date": "2009.10",
+    "date": "2009.11.06",
     "year": 2009,
     "trophy": "daejong",
     "movies": [
@@ -8141,7 +8141,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 부산국제영화제",
     "subtitle": "제14회 부산국제영화제 · 2009.10",
     "shortTitle": "14회 부산국제영화제",
-    "date": "2009.10",
+    "date": "2009.10.16",
     "year": 2009,
     "trophy": "biff",
     "movies": [
@@ -8173,7 +8173,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 베니스 국제영화제",
     "subtitle": "제66회 베네치아 국제영화제 · 2009.09",
     "shortTitle": "66회 베니스 국제영화제",
-    "date": "2009.09",
+    "date": "2009.09.12",
     "year": 2009,
     "trophy": "venice",
     "movies": [
@@ -8205,7 +8205,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 칸 영화제",
     "subtitle": "제62회 칸 국제영화제 · 2009.05",
     "shortTitle": "62회 칸 영화제",
-    "date": "2009.05",
+    "date": "2009.05.24",
     "year": 2009,
     "trophy": "cannes",
     "movies": [
@@ -8237,7 +8237,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 BAFTA 시상식",
     "subtitle": "제62회 영국 아카데미 시상식(BAFTA) · 2009.02",
     "shortTitle": "62회 BAFTA",
-    "date": "2009.02",
+    "date": "2009.02.08",
     "year": 2009,
     "trophy": "bafta",
     "movies": [
@@ -8297,7 +8297,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 백상예술대상",
     "subtitle": "제45회 백상예술대상 영화부문 · 2009.02",
     "shortTitle": "45회 백상예술대상",
-    "date": "2009.02",
+    "date": "2009.02.27",
     "year": 2009,
     "trophy": "baeksang",
     "movies": [
@@ -8343,7 +8343,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 아카데미 시상식",
     "subtitle": "제81회 오스카 · 2009.02",
     "shortTitle": "81회 아카데미 시상식",
-    "date": "2009.02",
+    "date": "2009.02.22",
     "year": 2009,
     "trophy": "oscar",
     "movies": [
@@ -8382,7 +8382,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 베를린 국제영화제",
     "subtitle": "제59회 베를리날레 · 2009.02",
     "shortTitle": "59회 베를린 국제영화제",
-    "date": "2009.02",
+    "date": "2009.02.15",
     "year": 2009,
     "trophy": "berlin",
     "movies": [
@@ -8421,7 +8421,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 골든글로브 시상식",
     "subtitle": "제66회 골든글로브 · 2009.01",
     "shortTitle": "66회 골든글로브",
-    "date": "2009.01",
+    "date": "2009.01.11",
     "year": 2009,
     "trophy": "globes",
     "movies": [
@@ -8495,7 +8495,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 청룡영화제",
     "subtitle": "제29회 청룡영화상 · 2008.11",
     "shortTitle": "29회 청룡영화제",
-    "date": "2008.11",
+    "date": "2008.11.20",
     "year": 2008,
     "trophy": "bluedragon",
     "movies": [
@@ -8534,7 +8534,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 부일영화상",
     "subtitle": "제17회 부일영화상 · 2008.10",
     "shortTitle": "17회 부일영화상",
-    "date": "2008.10",
+    "date": "2008.10.09",
     "year": 2008,
     "trophy": "buil",
     "movies": [
@@ -8564,9 +8564,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-08",
     "title": "08 대종상영화제",
-    "subtitle": "제45회 대종상영화제 · 2008.10",
+    "subtitle": "제45회 대종상영화제 · 2008.06",
     "shortTitle": "45회 대종상영화제",
-    "date": "2008.10",
+    "date": "2008.06.16",
     "year": 2008,
     "trophy": "daejong",
     "movies": [
@@ -8612,7 +8612,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 부산국제영화제",
     "subtitle": "제13회 부산국제영화제 · 2008.10",
     "shortTitle": "13회 부산국제영화제",
-    "date": "2008.10",
+    "date": "2008.10.10",
     "year": 2008,
     "trophy": "biff",
     "movies": [
@@ -8658,7 +8658,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 베니스 국제영화제",
     "subtitle": "제65회 베네치아 국제영화제 · 2008.09",
     "shortTitle": "65회 베니스 국제영화제",
-    "date": "2008.09",
+    "date": "2008.09.06",
     "year": 2008,
     "trophy": "venice",
     "movies": [
@@ -8690,7 +8690,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 칸 영화제",
     "subtitle": "제61회 칸 국제영화제 · 2008.05",
     "shortTitle": "61회 칸 영화제",
-    "date": "2008.05",
+    "date": "2008.05.25",
     "year": 2008,
     "trophy": "cannes",
     "movies": [
@@ -8722,7 +8722,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 백상예술대상",
     "subtitle": "제44회 백상예술대상 영화부문 · 2008.04",
     "shortTitle": "44회 백상예술대상",
-    "date": "2008.04",
+    "date": "2008.04.24",
     "year": 2008,
     "trophy": "baeksang",
     "movies": [
@@ -8768,7 +8768,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 BAFTA 시상식",
     "subtitle": "제61회 영국 아카데미 시상식(BAFTA) · 2008.02",
     "shortTitle": "61회 BAFTA",
-    "date": "2008.02",
+    "date": "2008.02.10",
     "year": 2008,
     "trophy": "bafta",
     "movies": [
@@ -8835,7 +8835,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 아카데미 시상식",
     "subtitle": "제80회 오스카 · 2008.02",
     "shortTitle": "80회 아카데미 시상식",
-    "date": "2008.02",
+    "date": "2008.02.24",
     "year": 2008,
     "trophy": "oscar",
     "movies": [
@@ -8874,7 +8874,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 베를린 국제영화제",
     "subtitle": "제58회 베를리날레 · 2008.02",
     "shortTitle": "58회 베를린 국제영화제",
-    "date": "2008.02",
+    "date": "2008.02.17",
     "year": 2008,
     "trophy": "berlin",
     "movies": [
@@ -8906,7 +8906,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 골든글로브 시상식",
     "subtitle": "제65회 골든글로브 · 2008.01",
     "shortTitle": "65회 골든글로브",
-    "date": "2008.01",
+    "date": "2008.01.14",
     "year": 2008,
     "trophy": "globes",
     "movies": [
@@ -8945,7 +8945,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 청룡영화제",
     "subtitle": "제28회 청룡영화상 · 2007.11",
     "shortTitle": "28회 청룡영화제",
-    "date": "2007.11",
+    "date": "2007.11.23",
     "year": 2007,
     "trophy": "bluedragon",
     "movies": [
@@ -8975,9 +8975,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-07",
     "title": "07 대종상영화제",
-    "subtitle": "제44회 대종상영화제 · 2007.10",
+    "subtitle": "제44회 대종상영화제 · 2007.06",
     "shortTitle": "44회 대종상영화제",
-    "date": "2007.10",
+    "date": "2007.06.08",
     "year": 2007,
     "trophy": "daejong",
     "movies": [
@@ -9037,7 +9037,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 부산국제영화제",
     "subtitle": "제12회 부산국제영화제 · 2007.10",
     "shortTitle": "12회 부산국제영화제",
-    "date": "2007.10",
+    "date": "2007.10.12",
     "year": 2007,
     "trophy": "biff",
     "movies": [
@@ -9090,7 +9090,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 베니스 국제영화제",
     "subtitle": "제64회 베네치아 국제영화제 · 2007.09",
     "shortTitle": "64회 베니스 국제영화제",
-    "date": "2007.09",
+    "date": "2007.09.08",
     "year": 2007,
     "trophy": "venice",
     "movies": [
@@ -9129,7 +9129,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 칸 영화제",
     "subtitle": "제60회 칸 국제영화제 · 2007.05",
     "shortTitle": "60회 칸 영화제",
-    "date": "2007.05",
+    "date": "2007.05.27",
     "year": 2007,
     "trophy": "cannes",
     "movies": [
@@ -9161,7 +9161,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 백상예술대상",
     "subtitle": "제43회 백상예술대상 영화부문 · 2007.04",
     "shortTitle": "43회 백상예술대상",
-    "date": "2007.04",
+    "date": "2007.04.25",
     "year": 2007,
     "trophy": "baeksang",
     "movies": [
@@ -9200,7 +9200,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 BAFTA 시상식",
     "subtitle": "제60회 영국 아카데미 시상식(BAFTA) · 2007.02",
     "shortTitle": "60회 BAFTA",
-    "date": "2007.02",
+    "date": "2007.02.11",
     "year": 2007,
     "trophy": "bafta",
     "movies": [
@@ -9253,7 +9253,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 아카데미 시상식",
     "subtitle": "제79회 오스카 · 2007.02",
     "shortTitle": "79회 아카데미 시상식",
-    "date": "2007.02",
+    "date": "2007.02.25",
     "year": 2007,
     "trophy": "oscar",
     "movies": [
@@ -9292,7 +9292,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 베를린 국제영화제",
     "subtitle": "제57회 베를리날레 · 2007.02",
     "shortTitle": "57회 베를린 국제영화제",
-    "date": "2007.02",
+    "date": "2007.02.18",
     "year": 2007,
     "trophy": "berlin",
     "movies": [
@@ -9324,7 +9324,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 골든글로브 시상식",
     "subtitle": "제64회 골든글로브 · 2007.01",
     "shortTitle": "64회 골든글로브",
-    "date": "2007.01",
+    "date": "2007.01.15",
     "year": 2007,
     "trophy": "globes",
     "movies": [
@@ -9361,9 +9361,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "bluedragon-06",
     "title": "06 청룡영화제",
-    "subtitle": "제27회 청룡영화상 · 2006.11",
+    "subtitle": "제27회 청룡영화상 · 2006.12",
     "shortTitle": "27회 청룡영화제",
-    "date": "2006.11",
+    "date": "2006.12.15",
     "year": 2006,
     "trophy": "bluedragon",
     "movies": [
@@ -9400,9 +9400,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-06",
     "title": "06 대종상영화제",
-    "subtitle": "제43회 대종상영화제 · 2006.10",
+    "subtitle": "제43회 대종상영화제 · 2006.07",
     "shortTitle": "43회 대종상영화제",
-    "date": "2006.10",
+    "date": "2006.07.21",
     "year": 2006,
     "trophy": "daejong",
     "movies": [
@@ -9441,7 +9441,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 부산국제영화제",
     "subtitle": "제11회 부산국제영화제 · 2006.10",
     "shortTitle": "11회 부산국제영화제",
-    "date": "2006.10",
+    "date": "2006.10.20",
     "year": 2006,
     "trophy": "biff",
     "movies": [
@@ -9473,7 +9473,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 베니스 국제영화제",
     "subtitle": "제63회 베네치아 국제영화제 · 2006.09",
     "shortTitle": "63회 베니스 국제영화제",
-    "date": "2006.09",
+    "date": "2006.09.09",
     "year": 2006,
     "trophy": "venice",
     "movies": [
@@ -9505,7 +9505,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 칸 영화제",
     "subtitle": "제59회 칸 국제영화제 · 2006.05",
     "shortTitle": "59회 칸 영화제",
-    "date": "2006.05",
+    "date": "2006.05.28",
     "year": 2006,
     "trophy": "cannes",
     "movies": [
@@ -9537,7 +9537,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 백상예술대상",
     "subtitle": "제42회 백상예술대상 영화부문 · 2006.04",
     "shortTitle": "42회 백상예술대상",
-    "date": "2006.04",
+    "date": "2006.04.14",
     "year": 2006,
     "trophy": "baeksang",
     "movies": [
@@ -9583,7 +9583,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 아카데미 시상식",
     "subtitle": "제78회 오스카 · 2006.03",
     "shortTitle": "78회 아카데미 시상식",
-    "date": "2006.03",
+    "date": "2006.03.05",
     "year": 2006,
     "trophy": "oscar",
     "movies": [
@@ -9629,7 +9629,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 BAFTA 시상식",
     "subtitle": "제59회 영국 아카데미 시상식(BAFTA) · 2006.02",
     "shortTitle": "59회 BAFTA",
-    "date": "2006.02",
+    "date": "2006.02.19",
     "year": 2006,
     "trophy": "bafta",
     "movies": [
@@ -9668,7 +9668,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 베를린 국제영화제",
     "subtitle": "제56회 베를리날레 · 2006.02",
     "shortTitle": "56회 베를린 국제영화제",
-    "date": "2006.02",
+    "date": "2006.02.19",
     "year": 2006,
     "trophy": "berlin",
     "movies": [
@@ -9707,7 +9707,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 골든글로브 시상식",
     "subtitle": "제63회 골든글로브 · 2006.01",
     "shortTitle": "63회 골든글로브",
-    "date": "2006.01",
+    "date": "2006.01.16",
     "year": 2006,
     "trophy": "globes",
     "movies": [
@@ -9760,7 +9760,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 청룡영화제",
     "subtitle": "제26회 청룡영화상 · 2005.11",
     "shortTitle": "26회 청룡영화제",
-    "date": "2005.11",
+    "date": "2005.11.29",
     "year": 2005,
     "trophy": "bluedragon",
     "movies": [
@@ -9818,9 +9818,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-05",
     "title": "05 대종상영화제",
-    "subtitle": "제42회 대종상영화제 · 2005.10",
+    "subtitle": "제42회 대종상영화제 · 2005.07",
     "shortTitle": "42회 대종상영화제",
-    "date": "2005.10",
+    "date": "2005.07.08",
     "year": 2005,
     "trophy": "daejong",
     "movies": [
@@ -9866,7 +9866,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 부산국제영화제",
     "subtitle": "제10회 부산국제영화제 · 2005.10",
     "shortTitle": "10회 부산국제영화제",
-    "date": "2005.10",
+    "date": "2005.10.14",
     "year": 2005,
     "trophy": "biff",
     "movies": [
@@ -9891,7 +9891,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 베니스 국제영화제",
     "subtitle": "제62회 베네치아 국제영화제 · 2005.09",
     "shortTitle": "62회 베니스 국제영화제",
-    "date": "2005.09",
+    "date": "2005.09.10",
     "year": 2005,
     "trophy": "venice",
     "movies": [
@@ -9923,7 +9923,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 칸 영화제",
     "subtitle": "제58회 칸 국제영화제 · 2005.05",
     "shortTitle": "58회 칸 영화제",
-    "date": "2005.05",
+    "date": "2005.05.22",
     "year": 2005,
     "trophy": "cannes",
     "movies": [
@@ -9955,7 +9955,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 백상예술대상",
     "subtitle": "제41회 백상예술대상 영화부문 · 2005.05",
     "shortTitle": "41회 백상예술대상",
-    "date": "2005.05",
+    "date": "2005.05.20",
     "year": 2005,
     "trophy": "baeksang",
     "movies": [
@@ -9994,7 +9994,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 BAFTA 시상식",
     "subtitle": "제58회 영국 아카데미 시상식(BAFTA) · 2005.02",
     "shortTitle": "58회 BAFTA",
-    "date": "2005.02",
+    "date": "2005.02.12",
     "year": 2005,
     "trophy": "bafta",
     "movies": [
@@ -10047,7 +10047,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 아카데미 시상식",
     "subtitle": "제77회 오스카 · 2005.02",
     "shortTitle": "77회 아카데미 시상식",
-    "date": "2005.02",
+    "date": "2005.02.27",
     "year": 2005,
     "trophy": "oscar",
     "movies": [
@@ -10093,7 +10093,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 베를린 국제영화제",
     "subtitle": "제55회 베를리날레 · 2005.02",
     "shortTitle": "55회 베를린 국제영화제",
-    "date": "2005.02",
+    "date": "2005.02.20",
     "year": 2005,
     "trophy": "berlin",
     "movies": [
@@ -10125,7 +10125,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 골든글로브 시상식",
     "subtitle": "제62회 골든글로브 · 2005.01",
     "shortTitle": "62회 골든글로브",
-    "date": "2005.01",
+    "date": "2005.01.16",
     "year": 2005,
     "trophy": "globes",
     "movies": [
@@ -10157,7 +10157,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 청룡영화제",
     "subtitle": "제25회 청룡영화상 · 2004.11",
     "shortTitle": "25회 청룡영화제",
-    "date": "2004.11",
+    "date": "2004.11.29",
     "year": 2004,
     "trophy": "bluedragon",
     "movies": [
@@ -10187,9 +10187,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-04",
     "title": "04 대종상영화제",
-    "subtitle": "제41회 대종상영화제 · 2004.10",
+    "subtitle": "제41회 대종상영화제 · 2004.06",
     "shortTitle": "41회 대종상영화제",
-    "date": "2004.10",
+    "date": "2004.06.04",
     "year": 2004,
     "trophy": "daejong",
     "movies": [
@@ -10242,7 +10242,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 부산국제영화제",
     "subtitle": "제9회 부산국제영화제 · 2004.10",
     "shortTitle": "9회 부산국제영화제",
-    "date": "2004.10",
+    "date": "2004.10.15",
     "year": 2004,
     "trophy": "biff",
     "movies": [
@@ -10274,7 +10274,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 베니스 국제영화제",
     "subtitle": "제61회 베네치아 국제영화제 · 2004.09",
     "shortTitle": "61회 베니스 국제영화제",
-    "date": "2004.09",
+    "date": "2004.09.11",
     "year": 2004,
     "trophy": "venice",
     "movies": [
@@ -10306,7 +10306,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 칸 영화제",
     "subtitle": "제57회 칸 국제영화제 · 2004.05",
     "shortTitle": "57회 칸 영화제",
-    "date": "2004.05",
+    "date": "2004.05.23",
     "year": 2004,
     "trophy": "cannes",
     "movies": [
@@ -10338,7 +10338,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 백상예술대상",
     "subtitle": "제40회 백상예술대상 영화부문 · 2004.03",
     "shortTitle": "40회 백상예술대상",
-    "date": "2004.03",
+    "date": "2004.03.26",
     "year": 2004,
     "trophy": "baeksang",
     "movies": [
@@ -10377,7 +10377,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 BAFTA 시상식",
     "subtitle": "제57회 영국 아카데미 시상식(BAFTA) · 2004.02",
     "shortTitle": "57회 BAFTA",
-    "date": "2004.02",
+    "date": "2004.02.15",
     "year": 2004,
     "trophy": "bafta",
     "movies": [
@@ -10430,7 +10430,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 아카데미 시상식",
     "subtitle": "제76회 오스카 · 2004.02",
     "shortTitle": "76회 아카데미 시상식",
-    "date": "2004.02",
+    "date": "2004.02.29",
     "year": 2004,
     "trophy": "oscar",
     "movies": [
@@ -10469,7 +10469,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 베를린 국제영화제",
     "subtitle": "제54회 베를리날레 · 2004.02",
     "shortTitle": "54회 베를린 국제영화제",
-    "date": "2004.02",
+    "date": "2004.02.15",
     "year": 2004,
     "trophy": "berlin",
     "movies": [
@@ -10501,7 +10501,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 골든글로브 시상식",
     "subtitle": "제61회 골든글로브 · 2004.01",
     "shortTitle": "61회 골든글로브",
-    "date": "2004.01",
+    "date": "2004.01.25",
     "year": 2004,
     "trophy": "globes",
     "movies": [
@@ -10545,9 +10545,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "bluedragon-03",
     "title": "03 청룡영화제",
-    "subtitle": "제24회 청룡영화상 · 2003.11",
+    "subtitle": "제24회 청룡영화상 · 2003.12",
     "shortTitle": "24회 청룡영화제",
-    "date": "2003.11",
+    "date": "2003.12.11",
     "year": 2003,
     "trophy": "bluedragon",
     "movies": [
@@ -10577,9 +10577,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-03",
     "title": "03 대종상영화제",
-    "subtitle": "제40회 대종상영화제 · 2003.10",
+    "subtitle": "제40회 대종상영화제 · 2003.06",
     "shortTitle": "40회 대종상영화제",
-    "date": "2003.10",
+    "date": "2003.06.20",
     "year": 2003,
     "trophy": "daejong",
     "movies": [
@@ -10653,7 +10653,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 부산국제영화제",
     "subtitle": "제8회 부산국제영화제 · 2003.10",
     "shortTitle": "8회 부산국제영화제",
-    "date": "2003.10",
+    "date": "2003.10.10",
     "year": 2003,
     "trophy": "biff",
     "movies": [
@@ -10692,7 +10692,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 베니스 국제영화제",
     "subtitle": "제60회 베네치아 국제영화제 · 2003.09",
     "shortTitle": "60회 베니스 국제영화제",
-    "date": "2003.09",
+    "date": "2003.09.06",
     "year": 2003,
     "trophy": "venice",
     "movies": [
@@ -10724,7 +10724,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 칸 영화제",
     "subtitle": "제56회 칸 국제영화제 · 2003.05",
     "shortTitle": "56회 칸 영화제",
-    "date": "2003.05",
+    "date": "2003.05.25",
     "year": 2003,
     "trophy": "cannes",
     "movies": [
@@ -10763,7 +10763,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 백상예술대상",
     "subtitle": "제39회 백상예술대상 영화부문 · 2003.03",
     "shortTitle": "39회 백상예술대상",
-    "date": "2003.03",
+    "date": "2003.03.26",
     "year": 2003,
     "trophy": "baeksang",
     "movies": [
@@ -10802,7 +10802,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 아카데미 시상식",
     "subtitle": "제75회 오스카 · 2003.03",
     "shortTitle": "75회 아카데미 시상식",
-    "date": "2003.03",
+    "date": "2003.03.23",
     "year": 2003,
     "trophy": "oscar",
     "movies": [
@@ -10841,7 +10841,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 BAFTA 시상식",
     "subtitle": "제56회 영국 아카데미 시상식(BAFTA) · 2003.02",
     "shortTitle": "56회 BAFTA",
-    "date": "2003.02",
+    "date": "2003.02.23",
     "year": 2003,
     "trophy": "bafta",
     "movies": [
@@ -10901,7 +10901,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 베를린 국제영화제",
     "subtitle": "제53회 베를리날레 · 2003.02",
     "shortTitle": "53회 베를린 국제영화제",
-    "date": "2003.02",
+    "date": "2003.02.16",
     "year": 2003,
     "trophy": "berlin",
     "movies": [
@@ -10933,7 +10933,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 골든글로브 시상식",
     "subtitle": "제60회 골든글로브 · 2003.01",
     "shortTitle": "60회 골든글로브",
-    "date": "2003.01",
+    "date": "2003.01.19",
     "year": 2003,
     "trophy": "globes",
     "movies": [
@@ -10963,9 +10963,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "bluedragon-02",
     "title": "02 청룡영화제",
-    "subtitle": "제23회 청룡영화상 · 2002.11",
+    "subtitle": "제23회 청룡영화상 · 2002.12",
     "shortTitle": "23회 청룡영화제",
-    "date": "2002.11",
+    "date": "2002.12.12",
     "year": 2002,
     "trophy": "bluedragon",
     "movies": [
@@ -10995,9 +10995,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-02",
     "title": "02 대종상영화제",
-    "subtitle": "제39회 대종상영화제 · 2002.10",
+    "subtitle": "제39회 대종상영화제 · 2002.05",
     "shortTitle": "39회 대종상영화제",
-    "date": "2002.10",
+    "date": "2002.05.26",
     "year": 2002,
     "trophy": "daejong",
     "movies": [
@@ -11048,9 +11048,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "biff-02",
     "title": "02 부산국제영화제",
-    "subtitle": "제7회 부산국제영화제 · 2002.10",
+    "subtitle": "제7회 부산국제영화제 · 2002.11",
     "shortTitle": "7회 부산국제영화제",
-    "date": "2002.10",
+    "date": "2002.11.23",
     "year": 2002,
     "trophy": "biff",
     "movies": [
@@ -11089,7 +11089,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 베니스 국제영화제",
     "subtitle": "제59회 베네치아 국제영화제 · 2002.09",
     "shortTitle": "59회 베니스 국제영화제",
-    "date": "2002.09",
+    "date": "2002.09.08",
     "year": 2002,
     "trophy": "venice",
     "movies": [
@@ -11121,7 +11121,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 칸 영화제",
     "subtitle": "제55회 칸 국제영화제 · 2002.05",
     "shortTitle": "55회 칸 영화제",
-    "date": "2002.05",
+    "date": "2002.05.26",
     "year": 2002,
     "trophy": "cannes",
     "movies": [
@@ -11160,7 +11160,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 백상예술대상",
     "subtitle": "제38회 백상예술대상 영화부문 · 2002.03",
     "shortTitle": "38회 백상예술대상",
-    "date": "2002.03",
+    "date": "2002.03.13",
     "year": 2002,
     "trophy": "baeksang",
     "movies": [
@@ -11206,7 +11206,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 아카데미 시상식",
     "subtitle": "제74회 오스카 · 2002.03",
     "shortTitle": "74회 아카데미 시상식",
-    "date": "2002.03",
+    "date": "2002.03.24",
     "year": 2002,
     "trophy": "oscar",
     "movies": [
@@ -11245,7 +11245,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 BAFTA 시상식",
     "subtitle": "제55회 영국 아카데미 시상식(BAFTA) · 2002.02",
     "shortTitle": "55회 BAFTA",
-    "date": "2002.02",
+    "date": "2002.02.24",
     "year": 2002,
     "trophy": "bafta",
     "movies": [
@@ -11298,7 +11298,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 베를린 국제영화제",
     "subtitle": "제52회 베를리날레 · 2002.02",
     "shortTitle": "52회 베를린 국제영화제",
-    "date": "2002.02",
+    "date": "2002.02.17",
     "year": 2002,
     "trophy": "berlin",
     "movies": [
@@ -11337,7 +11337,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 골든글로브 시상식",
     "subtitle": "제59회 골든글로브 · 2002.01",
     "shortTitle": "59회 골든글로브",
-    "date": "2002.01",
+    "date": "2002.01.20",
     "year": 2002,
     "trophy": "globes",
     "movies": [
@@ -11367,9 +11367,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "bluedragon-01",
     "title": "01 청룡영화제",
-    "subtitle": "제22회 청룡영화상 · 2001.11",
+    "subtitle": "제22회 청룡영화상 · 2001.12",
     "shortTitle": "22회 청룡영화제",
-    "date": "2001.11",
+    "date": "2001.12.12",
     "year": 2001,
     "trophy": "bluedragon",
     "movies": [
@@ -11399,9 +11399,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-01",
     "title": "01 대종상영화제",
-    "subtitle": "제38회 대종상영화제 · 2001.10",
+    "subtitle": "제38회 대종상영화제 · 2001.04",
     "shortTitle": "38회 대종상영화제",
-    "date": "2001.10",
+    "date": "2001.04.25",
     "year": 2001,
     "trophy": "daejong",
     "movies": [
@@ -11459,9 +11459,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "biff-01",
     "title": "01 부산국제영화제",
-    "subtitle": "제6회 부산국제영화제 · 2001.10",
+    "subtitle": "제6회 부산국제영화제 · 2001.11",
     "shortTitle": "6회 부산국제영화제",
-    "date": "2001.10",
+    "date": "2001.11.17",
     "year": 2001,
     "trophy": "biff",
     "movies": [
@@ -11493,7 +11493,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 베니스 국제영화제",
     "subtitle": "제58회 베네치아 국제영화제 · 2001.09",
     "shortTitle": "58회 베니스 국제영화제",
-    "date": "2001.09",
+    "date": "2001.09.08",
     "year": 2001,
     "trophy": "venice",
     "movies": [
@@ -11525,7 +11525,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 칸 영화제",
     "subtitle": "제54회 칸 국제영화제 · 2001.05",
     "shortTitle": "54회 칸 영화제",
-    "date": "2001.05",
+    "date": "2001.05.20",
     "year": 2001,
     "trophy": "cannes",
     "movies": [
@@ -11564,7 +11564,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 백상예술대상",
     "subtitle": "제37회 백상예술대상 영화부문 · 2001.03",
     "shortTitle": "37회 백상예술대상",
-    "date": "2001.03",
+    "date": "2001.03.29",
     "year": 2001,
     "trophy": "baeksang",
     "movies": [
@@ -11596,7 +11596,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 아카데미 시상식",
     "subtitle": "제73회 오스카 · 2001.03",
     "shortTitle": "73회 아카데미 시상식",
-    "date": "2001.03",
+    "date": "2001.03.25",
     "year": 2001,
     "trophy": "oscar",
     "movies": [
@@ -11628,7 +11628,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 BAFTA 시상식",
     "subtitle": "제54회 영국 아카데미 시상식(BAFTA) · 2001.02",
     "shortTitle": "54회 BAFTA",
-    "date": "2001.02",
+    "date": "2001.02.25",
     "year": 2001,
     "trophy": "bafta",
     "movies": [
@@ -11681,7 +11681,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 베를린 국제영화제",
     "subtitle": "제51회 베를리날레 · 2001.02",
     "shortTitle": "51회 베를린 국제영화제",
-    "date": "2001.02",
+    "date": "2001.02.18",
     "year": 2001,
     "trophy": "berlin",
     "movies": [
@@ -11713,7 +11713,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 골든글로브 시상식",
     "subtitle": "제58회 골든글로브 · 2001.01",
     "shortTitle": "58회 골든글로브",
-    "date": "2001.01",
+    "date": "2001.01.21",
     "year": 2001,
     "trophy": "globes",
     "movies": [
@@ -11743,9 +11743,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "bluedragon-00",
     "title": "00 청룡영화제",
-    "subtitle": "제21회 청룡영화상 · 2000.11",
+    "subtitle": "제21회 청룡영화상 · 2000.12",
     "shortTitle": "21회 청룡영화제",
-    "date": "2000.11",
+    "date": "2000.12.01",
     "year": 2000,
     "trophy": "bluedragon",
     "movies": [
@@ -11775,9 +11775,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-00",
     "title": "00 대종상영화제",
-    "subtitle": "제37회 대종상영화제 · 2000.10",
+    "subtitle": "제37회 대종상영화제 · 2000.04",
     "shortTitle": "37회 대종상영화제",
-    "date": "2000.10",
+    "date": "2000.04.18",
     "year": 2000,
     "trophy": "daejong",
     "movies": [
@@ -11816,7 +11816,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 부산국제영화제",
     "subtitle": "제5회 부산국제영화제 · 2000.10",
     "shortTitle": "5회 부산국제영화제",
-    "date": "2000.10",
+    "date": "2000.10.14",
     "year": 2000,
     "trophy": "biff",
     "movies": [
@@ -11848,7 +11848,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 베니스 국제영화제",
     "subtitle": "제57회 베네치아 국제영화제 · 2000.09",
     "shortTitle": "57회 베니스 국제영화제",
-    "date": "2000.09",
+    "date": "2000.09.09",
     "year": 2000,
     "trophy": "venice",
     "movies": [
@@ -11880,7 +11880,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 칸 영화제",
     "subtitle": "제53회 칸 국제영화제 · 2000.05",
     "shortTitle": "53회 칸 영화제",
-    "date": "2000.05",
+    "date": "2000.05.25",
     "year": 2000,
     "trophy": "cannes",
     "movies": [
@@ -11912,7 +11912,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 BAFTA 시상식",
     "subtitle": "제53회 영국 아카데미 시상식(BAFTA) · 2000.04",
     "shortTitle": "53회 BAFTA",
-    "date": "2000.04",
+    "date": "2000.04.09",
     "year": 2000,
     "trophy": "bafta",
     "movies": [
@@ -11963,9 +11963,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "baeksang-00",
     "title": "00 백상예술대상",
-    "subtitle": "제36회 백상예술대상 영화부문 · 2000.04",
+    "subtitle": "제36회 백상예술대상 영화부문 · 2000.03",
     "shortTitle": "36회 백상예술대상",
-    "date": "2000.04",
+    "date": "2000.03.31",
     "year": 2000,
     "trophy": "baeksang",
     "movies": [
@@ -12004,7 +12004,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 아카데미 시상식",
     "subtitle": "제72회 오스카 · 2000.03",
     "shortTitle": "72회 아카데미 시상식",
-    "date": "2000.03",
+    "date": "2000.03.26",
     "year": 2000,
     "trophy": "oscar",
     "movies": [
@@ -12043,7 +12043,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 베를린 국제영화제",
     "subtitle": "제50회 베를리날레 · 2000.02",
     "shortTitle": "50회 베를린 국제영화제",
-    "date": "2000.02",
+    "date": "2000.02.20",
     "year": 2000,
     "trophy": "berlin",
     "movies": [
@@ -12075,7 +12075,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 골든글로브 시상식",
     "subtitle": "제57회 골든글로브 · 2000.01",
     "shortTitle": "57회 골든글로브",
-    "date": "2000.01",
+    "date": "2000.01.23",
     "year": 2000,
     "trophy": "globes",
     "movies": [
@@ -12135,7 +12135,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 청룡영화제",
     "subtitle": "제20회 청룡영화상 · 1999.12",
     "shortTitle": "20회 청룡영화제",
-    "date": "1999.12",
+    "date": "1999.12.14",
     "year": 1999,
     "trophy": "bluedragon",
     "movies": [
@@ -12181,7 +12181,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 부산국제영화제",
     "subtitle": "제4회 부산국제영화제 · 1999.10",
     "shortTitle": "4회 부산국제영화제",
-    "date": "1999.10",
+    "date": "1999.10.23",
     "year": 1999,
     "trophy": "biff",
     "movies": [
@@ -12213,7 +12213,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 베니스 국제영화제",
     "subtitle": "제56회 베네치아 국제영화제 · 1999.09",
     "shortTitle": "56회 베니스 국제영화제",
-    "date": "1999.09",
+    "date": "1999.09.11",
     "year": 1999,
     "trophy": "venice",
     "movies": [
@@ -12259,7 +12259,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 칸 영화제",
     "subtitle": "제52회 칸 국제영화제 · 1999.05",
     "shortTitle": "52회 칸 영화제",
-    "date": "1999.05",
+    "date": "1999.05.23",
     "year": 1999,
     "trophy": "cannes",
     "movies": [
@@ -12305,7 +12305,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 BAFTA 시상식",
     "subtitle": "제52회 영국 아카데미 시상식(BAFTA) · 1999.04",
     "shortTitle": "52회 BAFTA",
-    "date": "1999.04",
+    "date": "1999.04.11",
     "year": 1999,
     "trophy": "bafta",
     "movies": [
@@ -12351,7 +12351,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 대종상영화제",
     "subtitle": "제36회 대종상영화제 · 1999.04",
     "shortTitle": "36회 대종상영화제",
-    "date": "1999.04",
+    "date": "1999.04.08",
     "year": 1999,
     "trophy": "daejong",
     "movies": [
@@ -12411,7 +12411,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 백상예술대상",
     "subtitle": "제35회 백상예술대상 영화부문 · 1999.04",
     "shortTitle": "35회 백상예술대상",
-    "date": "1999.04",
+    "date": "1999.04.03",
     "year": 1999,
     "trophy": "baeksang",
     "movies": [
@@ -12464,7 +12464,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 아카데미 시상식",
     "subtitle": "제71회 오스카 · 1999.03",
     "shortTitle": "71회 아카데미 시상식",
-    "date": "1999.03",
+    "date": "1999.03.21",
     "year": 1999,
     "trophy": "oscar",
     "movies": [
@@ -12510,7 +12510,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 베를린 국제영화제",
     "subtitle": "제49회 베를리날레 · 1999.02",
     "shortTitle": "49회 베를린 국제영화제",
-    "date": "1999.02",
+    "date": "1999.02.21",
     "year": 1999,
     "trophy": "berlin",
     "movies": [
@@ -12556,7 +12556,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 골든글로브 시상식",
     "subtitle": "제56회 골든글로브 · 1999.01",
     "shortTitle": "56회 골든글로브",
-    "date": "1999.01",
+    "date": "1999.01.24",
     "year": 1999,
     "trophy": "globes",
     "movies": [
@@ -12609,7 +12609,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 청룡영화제",
     "subtitle": "제19회 청룡영화상 · 1998.12",
     "shortTitle": "19회 청룡영화제",
-    "date": "1998.12",
+    "date": "1998.12.04",
     "year": 1998,
     "trophy": "bluedragon",
     "movies": [
@@ -12653,9 +12653,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "biff-98",
     "title": "98 부산국제영화제",
-    "subtitle": "제3회 부산국제영화제 · 1998.09",
+    "subtitle": "제3회 부산국제영화제 · 1998.10",
     "shortTitle": "3회 부산국제영화제",
-    "date": "1998.09",
+    "date": "1998.10.01",
     "year": 1998,
     "trophy": "biff",
     "movies": [
@@ -12687,7 +12687,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 베니스 국제영화제",
     "subtitle": "제55회 베네치아 국제영화제 · 1998.09",
     "shortTitle": "55회 베니스 국제영화제",
-    "date": "1998.09",
+    "date": "1998.09.13",
     "year": 1998,
     "trophy": "venice",
     "movies": [
@@ -12733,7 +12733,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 칸 영화제",
     "subtitle": "제51회 칸 국제영화제 · 1998.05",
     "shortTitle": "51회 칸 영화제",
-    "date": "1998.05",
+    "date": "1998.05.24",
     "year": 1998,
     "trophy": "cannes",
     "movies": [
@@ -12800,7 +12800,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 BAFTA 시상식",
     "subtitle": "제51회 영국 아카데미 시상식(BAFTA) · 1998.04",
     "shortTitle": "51회 BAFTA",
-    "date": "1998.04",
+    "date": "1998.04.19",
     "year": 1998,
     "trophy": "bafta",
     "movies": [
@@ -12846,7 +12846,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 백상예술대상",
     "subtitle": "제34회 백상예술대상 영화부문 · 1998.04",
     "shortTitle": "34회 백상예술대상",
-    "date": "1998.04",
+    "date": "1998.04.06",
     "year": 1998,
     "trophy": "baeksang",
     "movies": [
@@ -12899,7 +12899,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 아카데미 시상식",
     "subtitle": "제70회 오스카 · 1998.03",
     "shortTitle": "70회 아카데미 시상식",
-    "date": "1998.03",
+    "date": "1998.03.23",
     "year": 1998,
     "trophy": "oscar",
     "movies": [
@@ -12938,7 +12938,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 베를린 국제영화제",
     "subtitle": "제48회 베를리날레 · 1998.02",
     "shortTitle": "48회 베를린 국제영화제",
-    "date": "1998.02",
+    "date": "1998.02.22",
     "year": 1998,
     "trophy": "berlin",
     "movies": [
@@ -12977,7 +12977,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 골든글로브 시상식",
     "subtitle": "제55회 골든글로브 · 1998.01",
     "shortTitle": "55회 골든글로브",
-    "date": "1998.01",
+    "date": "1998.01.18",
     "year": 1998,
     "trophy": "globes",
     "movies": [
@@ -13037,7 +13037,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 청룡영화제",
     "subtitle": "제18회 청룡영화상 · 1997.12",
     "shortTitle": "18회 청룡영화제",
-    "date": "1997.12",
+    "date": "1997.12.12",
     "year": 1997,
     "trophy": "bluedragon",
     "movies": [
@@ -13069,7 +13069,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 대종상영화제",
     "subtitle": "제35회 대종상영화제 · 1997.10",
     "shortTitle": "35회 대종상영화제",
-    "date": "1997.10",
+    "date": "1997.10.04",
     "year": 1997,
     "trophy": "daejong",
     "movies": [
@@ -13115,7 +13115,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 부산국제영화제",
     "subtitle": "제2회 부산국제영화제 · 1997.10",
     "shortTitle": "2회 부산국제영화제",
-    "date": "1997.10",
+    "date": "1997.10.18",
     "year": 1997,
     "trophy": "biff",
     "movies": [
@@ -13147,7 +13147,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 베니스 국제영화제",
     "subtitle": "제54회 베네치아 국제영화제 · 1997.09",
     "shortTitle": "54회 베니스 국제영화제",
-    "date": "1997.09",
+    "date": "1997.09.06",
     "year": 1997,
     "trophy": "venice",
     "movies": [
@@ -13186,7 +13186,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 칸 영화제",
     "subtitle": "제50회 칸 국제영화제 · 1997.05",
     "shortTitle": "50회 칸 영화제",
-    "date": "1997.05",
+    "date": "1997.05.18",
     "year": 1997,
     "trophy": "cannes",
     "movies": [
@@ -13253,7 +13253,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 BAFTA 시상식",
     "subtitle": "제50회 영국 아카데미 시상식(BAFTA) · 1997.04",
     "shortTitle": "50회 BAFTA",
-    "date": "1997.04",
+    "date": "1997.04.29",
     "year": 1997,
     "trophy": "bafta",
     "movies": [
@@ -13299,7 +13299,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 백상예술대상",
     "subtitle": "제33회 백상예술대상 영화부문 · 1997.03",
     "shortTitle": "33회 백상예술대상",
-    "date": "1997.03",
+    "date": "1997.03.24",
     "year": 1997,
     "trophy": "baeksang",
     "movies": [
@@ -13331,7 +13331,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 아카데미 시상식",
     "subtitle": "제69회 오스카 · 1997.03",
     "shortTitle": "69회 아카데미 시상식",
-    "date": "1997.03",
+    "date": "1997.03.24",
     "year": 1997,
     "trophy": "oscar",
     "movies": [
@@ -13377,7 +13377,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 베를린 국제영화제",
     "subtitle": "제47회 베를리날레 · 1997.02",
     "shortTitle": "47회 베를린 국제영화제",
-    "date": "1997.02",
+    "date": "1997.02.24",
     "year": 1997,
     "trophy": "berlin",
     "movies": [
@@ -13423,7 +13423,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 골든글로브 시상식",
     "subtitle": "제54회 골든글로브 · 1997.01",
     "shortTitle": "54회 골든글로브",
-    "date": "1997.01",
+    "date": "1997.01.19",
     "year": 1997,
     "trophy": "globes",
     "movies": [
@@ -13490,7 +13490,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 청룡영화제",
     "subtitle": "제17회 청룡영화상 · 1996.12",
     "shortTitle": "17회 청룡영화제",
-    "date": "1996.12",
+    "date": "1996.12.12",
     "year": 1996,
     "trophy": "bluedragon",
     "movies": [
@@ -13548,9 +13548,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-96",
     "title": "96 대종상영화제",
-    "subtitle": "제34회 대종상영화제 · 1996.10",
+    "subtitle": "제34회 대종상영화제 · 1996.04",
     "shortTitle": "34회 대종상영화제",
-    "date": "1996.10",
+    "date": "1996.04.27",
     "year": 1996,
     "trophy": "daejong",
     "movies": [
@@ -13603,7 +13603,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 부산국제영화제",
     "subtitle": "제1회 부산국제영화제 · 1996.09",
     "shortTitle": "1회 부산국제영화제",
-    "date": "1996.09",
+    "date": "1996.09.21",
     "year": 1996,
     "trophy": "biff",
     "movies": [
@@ -13628,7 +13628,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 베니스 국제영화제",
     "subtitle": "제53회 베네치아 국제영화제 · 1996.09",
     "shortTitle": "53회 베니스 국제영화제",
-    "date": "1996.09",
+    "date": "1996.09.07",
     "year": 1996,
     "trophy": "venice",
     "movies": [
@@ -13660,7 +13660,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 칸 영화제",
     "subtitle": "제49회 칸 국제영화제 · 1996.05",
     "shortTitle": "49회 칸 영화제",
-    "date": "1996.05",
+    "date": "1996.05.20",
     "year": 1996,
     "trophy": "cannes",
     "movies": [
@@ -13713,7 +13713,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 BAFTA 시상식",
     "subtitle": "제49회 영국 아카데미 시상식(BAFTA) · 1996.04",
     "shortTitle": "49회 BAFTA",
-    "date": "1996.04",
+    "date": "1996.04.23",
     "year": 1996,
     "trophy": "bafta",
     "movies": [
@@ -13766,7 +13766,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 백상예술대상",
     "subtitle": "제32회 백상예술대상 영화부문 · 1996.03",
     "shortTitle": "32회 백상예술대상",
-    "date": "1996.03",
+    "date": "1996.03.29",
     "year": 1996,
     "trophy": "baeksang",
     "movies": [
@@ -13819,7 +13819,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 아카데미 시상식",
     "subtitle": "제68회 오스카 · 1996.03",
     "shortTitle": "68회 아카데미 시상식",
-    "date": "1996.03",
+    "date": "1996.03.25",
     "year": 1996,
     "trophy": "oscar",
     "movies": [
@@ -13872,7 +13872,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 베를린 국제영화제",
     "subtitle": "제46회 베를리날레 · 1996.02",
     "shortTitle": "46회 베를린 국제영화제",
-    "date": "1996.02",
+    "date": "1996.02.26",
     "year": 1996,
     "trophy": "berlin",
     "movies": [
@@ -13925,7 +13925,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 골든글로브 시상식",
     "subtitle": "제53회 골든글로브 · 1996.01",
     "shortTitle": "53회 골든글로브",
-    "date": "1996.01",
+    "date": "1996.01.21",
     "year": 1996,
     "trophy": "globes",
     "movies": [
@@ -13992,7 +13992,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 청룡영화제",
     "subtitle": "제16회 청룡영화상 · 1995.12",
     "shortTitle": "16회 청룡영화제",
-    "date": "1995.12",
+    "date": "1995.12.07",
     "year": 1995,
     "trophy": "bluedragon",
     "movies": [
@@ -14036,9 +14036,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-95",
     "title": "95 대종상영화제",
-    "subtitle": "제33회 대종상영화제 · 1995.10",
+    "subtitle": "제33회 대종상영화제 · 1995.04",
     "shortTitle": "33회 대종상영화제",
-    "date": "1995.10",
+    "date": "1995.04.01",
     "year": 1995,
     "trophy": "daejong",
     "movies": [
@@ -14091,7 +14091,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 베니스 국제영화제",
     "subtitle": "제52회 베네치아 국제영화제 · 1995.09",
     "shortTitle": "52회 베니스 국제영화제",
-    "date": "1995.09",
+    "date": "1995.09.09",
     "year": 1995,
     "trophy": "venice",
     "movies": [
@@ -14137,7 +14137,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 칸 영화제",
     "subtitle": "제48회 칸 국제영화제 · 1995.05",
     "shortTitle": "48회 칸 영화제",
-    "date": "1995.05",
+    "date": "1995.05.28",
     "year": 1995,
     "trophy": "cannes",
     "movies": [
@@ -14190,7 +14190,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 BAFTA 시상식",
     "subtitle": "제48회 영국 아카데미 시상식(BAFTA) · 1995.04",
     "shortTitle": "48회 BAFTA",
-    "date": "1995.04",
+    "date": "1995.04.23",
     "year": 1995,
     "trophy": "bafta",
     "movies": [
@@ -14229,7 +14229,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 백상예술대상",
     "subtitle": "제31회 백상예술대상 영화부문 · 1995.03",
     "shortTitle": "31회 백상예술대상",
-    "date": "1995.03",
+    "date": "1995.03.23",
     "year": 1995,
     "trophy": "baeksang",
     "movies": [
@@ -14275,7 +14275,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 아카데미 시상식",
     "subtitle": "제67회 오스카 · 1995.03",
     "shortTitle": "67회 아카데미 시상식",
-    "date": "1995.03",
+    "date": "1995.03.27",
     "year": 1995,
     "trophy": "oscar",
     "movies": [
@@ -14321,7 +14321,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 베를린 국제영화제",
     "subtitle": "제45회 베를리날레 · 1995.02",
     "shortTitle": "45회 베를린 국제영화제",
-    "date": "1995.02",
+    "date": "1995.02.22",
     "year": 1995,
     "trophy": "berlin",
     "movies": [
@@ -14367,7 +14367,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 골든글로브 시상식",
     "subtitle": "제52회 골든글로브 · 1995.01",
     "shortTitle": "52회 골든글로브",
-    "date": "1995.01",
+    "date": "1995.01.21",
     "year": 1995,
     "trophy": "globes",
     "movies": [
@@ -14427,7 +14427,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 청룡영화제",
     "subtitle": "제15회 청룡영화상 · 1994.12",
     "shortTitle": "15회 청룡영화제",
-    "date": "1994.12",
+    "date": "1994.12.07",
     "year": 1994,
     "trophy": "bluedragon",
     "movies": [
@@ -14464,9 +14464,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-94",
     "title": "94 대종상영화제",
-    "subtitle": "제32회 대종상영화제 · 1994.10",
+    "subtitle": "제32회 대종상영화제 · 1994.04",
     "shortTitle": "32회 대종상영화제",
-    "date": "1994.10",
+    "date": "1994.04.02",
     "year": 1994,
     "trophy": "daejong",
     "movies": [
@@ -14512,7 +14512,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 베니스 국제영화제",
     "subtitle": "제51회 베네치아 국제영화제 · 1994.09",
     "shortTitle": "51회 베니스 국제영화제",
-    "date": "1994.09",
+    "date": "1994.09.12",
     "year": 1994,
     "trophy": "venice",
     "movies": [
@@ -14565,7 +14565,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 칸 영화제",
     "subtitle": "제47회 칸 국제영화제 · 1994.05",
     "shortTitle": "47회 칸 영화제",
-    "date": "1994.05",
+    "date": "1994.05.23",
     "year": 1994,
     "trophy": "cannes",
     "movies": [
@@ -14618,7 +14618,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 BAFTA 시상식",
     "subtitle": "제47회 영국 아카데미 시상식(BAFTA) · 1994.04",
     "shortTitle": "47회 BAFTA",
-    "date": "1994.04",
+    "date": "1994.04.15",
     "year": 1994,
     "trophy": "bafta",
     "movies": [
@@ -14664,7 +14664,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 백상예술대상",
     "subtitle": "제30회 백상예술대상 영화부문 · 1994.03",
     "shortTitle": "30회 백상예술대상",
-    "date": "1994.03",
+    "date": "1994.03.18",
     "year": 1994,
     "trophy": "baeksang",
     "movies": [
@@ -14717,7 +14717,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 아카데미 시상식",
     "subtitle": "제66회 오스카 · 1994.03",
     "shortTitle": "66회 아카데미 시상식",
-    "date": "1994.03",
+    "date": "1994.03.21",
     "year": 1994,
     "trophy": "oscar",
     "movies": [
@@ -14756,7 +14756,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 베를린 국제영화제",
     "subtitle": "제44회 베를리날레 · 1994.02",
     "shortTitle": "44회 베를린 국제영화제",
-    "date": "1994.02",
+    "date": "1994.02.21",
     "year": 1994,
     "trophy": "berlin",
     "movies": [
@@ -14802,7 +14802,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 골든글로브 시상식",
     "subtitle": "제51회 골든글로브 · 1994.01",
     "shortTitle": "51회 골든글로브",
-    "date": "1994.01",
+    "date": "1994.01.22",
     "year": 1994,
     "trophy": "globes",
     "movies": [
@@ -14855,7 +14855,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 청룡영화제",
     "subtitle": "제14회 청룡영화상 · 1993.12",
     "shortTitle": "14회 청룡영화제",
-    "date": "1993.12",
+    "date": "1993.12.16",
     "year": 1993,
     "trophy": "bluedragon",
     "movies": [
@@ -14892,9 +14892,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-93",
     "title": "93 대종상영화제",
-    "subtitle": "제31회 대종상영화제 · 1993.10",
+    "subtitle": "제31회 대종상영화제 · 1993.04",
     "shortTitle": "31회 대종상영화제",
-    "date": "1993.10",
+    "date": "1993.04.10",
     "year": 1993,
     "trophy": "daejong",
     "movies": [
@@ -14940,7 +14940,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 베니스 국제영화제",
     "subtitle": "제50회 베네치아 국제영화제 · 1993.09",
     "shortTitle": "50회 베니스 국제영화제",
-    "date": "1993.09",
+    "date": "1993.09.11",
     "year": 1993,
     "trophy": "venice",
     "movies": [
@@ -14979,7 +14979,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 칸 영화제",
     "subtitle": "제46회 칸 국제영화제 · 1993.05",
     "shortTitle": "46회 칸 영화제",
-    "date": "1993.05",
+    "date": "1993.05.24",
     "year": 1993,
     "trophy": "cannes",
     "movies": [
@@ -15032,7 +15032,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 BAFTA 시상식",
     "subtitle": "제46회 영국 아카데미 시상식(BAFTA) · 1993.03",
     "shortTitle": "46회 BAFTA",
-    "date": "1993.03",
+    "date": "1993.03.21",
     "year": 1993,
     "trophy": "bafta",
     "movies": [
@@ -15085,7 +15085,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 백상예술대상",
     "subtitle": "제29회 백상예술대상 영화부문 · 1993.03",
     "shortTitle": "29회 백상예술대상",
-    "date": "1993.03",
+    "date": "1993.03.19",
     "year": 1993,
     "trophy": "baeksang",
     "movies": [
@@ -15131,7 +15131,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 아카데미 시상식",
     "subtitle": "제65회 오스카 · 1993.03",
     "shortTitle": "65회 아카데미 시상식",
-    "date": "1993.03",
+    "date": "1993.03.29",
     "year": 1993,
     "trophy": "oscar",
     "movies": [
@@ -15177,7 +15177,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 베를린 국제영화제",
     "subtitle": "제43회 베를리날레 · 1993.02",
     "shortTitle": "43회 베를린 국제영화제",
-    "date": "1993.02",
+    "date": "1993.02.22",
     "year": 1993,
     "trophy": "berlin",
     "movies": [
@@ -15230,7 +15230,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 골든글로브 시상식",
     "subtitle": "제50회 골든글로브 · 1993.01",
     "shortTitle": "50회 골든글로브",
-    "date": "1993.01",
+    "date": "1993.01.23",
     "year": 1993,
     "trophy": "globes",
     "movies": [
@@ -15276,7 +15276,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 청룡영화제",
     "subtitle": "제13회 청룡영화상 · 1992.12",
     "shortTitle": "13회 청룡영화제",
-    "date": "1992.12",
+    "date": "1992.12.12",
     "year": 1992,
     "trophy": "bluedragon",
     "movies": [
@@ -15327,9 +15327,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-92",
     "title": "92 대종상영화제",
-    "subtitle": "제30회 대종상영화제 · 1992.10",
+    "subtitle": "제30회 대종상영화제 · 1992.04",
     "shortTitle": "30회 대종상영화제",
-    "date": "1992.10",
+    "date": "1992.04.03",
     "year": 1992,
     "trophy": "daejong",
     "movies": [
@@ -15375,7 +15375,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 베니스 국제영화제",
     "subtitle": "제49회 베네치아 국제영화제 · 1992.09",
     "shortTitle": "49회 베니스 국제영화제",
-    "date": "1992.09",
+    "date": "1992.09.12",
     "year": 1992,
     "trophy": "venice",
     "movies": [
@@ -15407,7 +15407,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 칸 영화제",
     "subtitle": "제45회 칸 국제영화제 · 1992.05",
     "shortTitle": "45회 칸 영화제",
-    "date": "1992.05",
+    "date": "1992.05.18",
     "year": 1992,
     "trophy": "cannes",
     "movies": [
@@ -15453,7 +15453,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 BAFTA 시상식",
     "subtitle": "제45회 영국 아카데미 시상식(BAFTA) · 1992.03",
     "shortTitle": "45회 BAFTA",
-    "date": "1992.03",
+    "date": "1992.03.22",
     "year": 1992,
     "trophy": "bafta",
     "movies": [
@@ -15499,7 +15499,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 백상예술대상",
     "subtitle": "제28회 백상예술대상 영화부문 · 1992.03",
     "shortTitle": "28회 백상예술대상",
-    "date": "1992.03",
+    "date": "1992.03.19",
     "year": 1992,
     "trophy": "baeksang",
     "movies": [
@@ -15538,7 +15538,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 아카데미 시상식",
     "subtitle": "제64회 오스카 · 1992.03",
     "shortTitle": "64회 아카데미 시상식",
-    "date": "1992.03",
+    "date": "1992.03.30",
     "year": 1992,
     "trophy": "oscar",
     "movies": [
@@ -15577,7 +15577,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 베를린 국제영화제",
     "subtitle": "제42회 베를리날레 · 1992.02",
     "shortTitle": "42회 베를린 국제영화제",
-    "date": "1992.02",
+    "date": "1992.02.24",
     "year": 1992,
     "trophy": "berlin",
     "movies": [
@@ -15623,7 +15623,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 골든글로브 시상식",
     "subtitle": "제49회 골든글로브 · 1992.01",
     "shortTitle": "49회 골든글로브",
-    "date": "1992.01",
+    "date": "1992.01.18",
     "year": 1992,
     "trophy": "globes",
     "movies": [
@@ -15690,7 +15690,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 청룡영화제",
     "subtitle": "제12회 청룡영화상 · 1991.12",
     "shortTitle": "12회 청룡영화제",
-    "date": "1991.12",
+    "date": "1991.12.26",
     "year": 1991,
     "trophy": "bluedragon",
     "movies": [
@@ -15734,9 +15734,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-91",
     "title": "91 대종상영화제",
-    "subtitle": "제29회 대종상영화제 · 1991.10",
+    "subtitle": "제29회 대종상영화제 · 1991.03",
     "shortTitle": "29회 대종상영화제",
-    "date": "1991.10",
+    "date": "1991.03.12",
     "year": 1991,
     "trophy": "daejong",
     "movies": [
@@ -15789,7 +15789,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 베니스 국제영화제",
     "subtitle": "제48회 베네치아 국제영화제 · 1991.09",
     "shortTitle": "48회 베니스 국제영화제",
-    "date": "1991.09",
+    "date": "1991.09.14",
     "year": 1991,
     "trophy": "venice",
     "movies": [
@@ -15828,7 +15828,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 칸 영화제",
     "subtitle": "제44회 칸 국제영화제 · 1991.05",
     "shortTitle": "44회 칸 영화제",
-    "date": "1991.05",
+    "date": "1991.05.20",
     "year": 1991,
     "trophy": "cannes",
     "movies": [
@@ -15874,7 +15874,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 백상예술대상",
     "subtitle": "제27회 백상예술대상 영화부문 · 1991.04",
     "shortTitle": "27회 백상예술대상",
-    "date": "1991.04",
+    "date": "1991.04.30",
     "year": 1991,
     "trophy": "baeksang",
     "movies": [
@@ -15920,7 +15920,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 BAFTA 시상식",
     "subtitle": "제44회 영국 아카데미 시상식(BAFTA) · 1991.03",
     "shortTitle": "44회 BAFTA",
-    "date": "1991.03",
+    "date": "1991.03.17",
     "year": 1991,
     "trophy": "bafta",
     "movies": [
@@ -15959,7 +15959,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 아카데미 시상식",
     "subtitle": "제63회 오스카 · 1991.03",
     "shortTitle": "63회 아카데미 시상식",
-    "date": "1991.03",
+    "date": "1991.03.25",
     "year": 1991,
     "trophy": "oscar",
     "movies": [
@@ -16005,7 +16005,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 베를린 국제영화제",
     "subtitle": "제41회 베를리날레 · 1991.02",
     "shortTitle": "41회 베를린 국제영화제",
-    "date": "1991.02",
+    "date": "1991.02.26",
     "year": 1991,
     "trophy": "berlin",
     "movies": [
@@ -16065,7 +16065,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 골든글로브 시상식",
     "subtitle": "제48회 골든글로브 · 1991.01",
     "shortTitle": "48회 골든글로브",
-    "date": "1991.01",
+    "date": "1991.01.19",
     "year": 1991,
     "trophy": "globes",
     "movies": [
@@ -16118,7 +16118,7 @@ export const FESTIVALS: Festival[] = [
     "title": "90 청룡영화제",
     "subtitle": "제11회 청룡영화상 · 1990.12",
     "shortTitle": "11회 청룡영화제",
-    "date": "1990.12",
+    "date": "1990.12.19",
     "year": 1990,
     "trophy": "bluedragon",
     "movies": [
@@ -16155,9 +16155,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "daejong-90",
     "title": "90 대종상영화제",
-    "subtitle": "제28회 대종상영화제 · 1990.10",
+    "subtitle": "제28회 대종상영화제 · 1990.03",
     "shortTitle": "28회 대종상영화제",
-    "date": "1990.10",
+    "date": "1990.03.16",
     "year": 1990,
     "trophy": "daejong",
     "movies": [
@@ -16203,7 +16203,7 @@ export const FESTIVALS: Festival[] = [
     "title": "90 베니스 국제영화제",
     "subtitle": "제47회 베네치아 국제영화제 · 1990.09",
     "shortTitle": "47회 베니스 국제영화제",
-    "date": "1990.09",
+    "date": "1990.09.14",
     "year": 1990,
     "trophy": "venice",
     "movies": [
@@ -16256,7 +16256,7 @@ export const FESTIVALS: Festival[] = [
     "title": "90 칸 영화제",
     "subtitle": "제43회 칸 국제영화제 · 1990.05",
     "shortTitle": "43회 칸 영화제",
-    "date": "1990.05",
+    "date": "1990.05.21",
     "year": 1990,
     "trophy": "cannes",
     "movies": [
@@ -16316,7 +16316,7 @@ export const FESTIVALS: Festival[] = [
     "title": "90 백상예술대상",
     "subtitle": "제26회 백상예술대상 영화부문 · 1990.04",
     "shortTitle": "26회 백상예술대상",
-    "date": "1990.04",
+    "date": "1990.04.06",
     "year": 1990,
     "trophy": "baeksang",
     "movies": [
@@ -16355,7 +16355,7 @@ export const FESTIVALS: Festival[] = [
     "title": "90 BAFTA 시상식",
     "subtitle": "제43회 영국 아카데미 시상식(BAFTA) · 1990.03",
     "shortTitle": "43회 BAFTA",
-    "date": "1990.03",
+    "date": "1990.03.11",
     "year": 1990,
     "trophy": "bafta",
     "movies": [
@@ -16408,7 +16408,7 @@ export const FESTIVALS: Festival[] = [
     "title": "90 아카데미 시상식",
     "subtitle": "제62회 오스카 · 1990.03",
     "shortTitle": "62회 아카데미 시상식",
-    "date": "1990.03",
+    "date": "1990.03.26",
     "year": 1990,
     "trophy": "oscar",
     "movies": [
@@ -16454,7 +16454,7 @@ export const FESTIVALS: Festival[] = [
     "title": "90 베를린 국제영화제",
     "subtitle": "제40회 베를리날레 · 1990.02",
     "shortTitle": "40회 베를린 국제영화제",
-    "date": "1990.02",
+    "date": "1990.02.20",
     "year": 1990,
     "trophy": "berlin",
     "movies": [
@@ -16500,7 +16500,7 @@ export const FESTIVALS: Festival[] = [
     "title": "90 골든글로브 시상식",
     "subtitle": "제47회 골든글로브 · 1990.01",
     "shortTitle": "47회 골든글로브",
-    "date": "1990.01",
+    "date": "1990.01.20",
     "year": 1990,
     "trophy": "globes",
     "movies": [
@@ -16548,7 +16548,7 @@ export const FESTIVALS: Festival[] = [
     "title": "90 선댄스영화제",
     "subtitle": "제6회 선댄스영화제 · 1990.01",
     "shortTitle": "6회 선댄스영화제",
-    "date": "1990.01",
+    "date": "1990.01.27",
     "year": 1990,
     "trophy": "sundance",
     "movies": [
@@ -16573,7 +16573,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 선댄스영화제",
     "subtitle": "제7회 선댄스영화제 · 1991.01",
     "shortTitle": "7회 선댄스영화제",
-    "date": "1991.01",
+    "date": "1991.01.27",
     "year": 1991,
     "trophy": "sundance",
     "movies": [
@@ -16598,7 +16598,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 선댄스영화제",
     "subtitle": "제8회 선댄스영화제 · 1992.01",
     "shortTitle": "8회 선댄스영화제",
-    "date": "1992.01",
+    "date": "1992.01.27",
     "year": 1992,
     "trophy": "sundance",
     "movies": [
@@ -16623,7 +16623,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 선댄스영화제",
     "subtitle": "제9회 선댄스영화제 · 1993.01",
     "shortTitle": "9회 선댄스영화제",
-    "date": "1993.01",
+    "date": "1993.01.31",
     "year": 1993,
     "trophy": "sundance",
     "movies": [
@@ -16655,7 +16655,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 선댄스영화제",
     "subtitle": "제10회 선댄스영화제 · 1994.01",
     "shortTitle": "10회 선댄스영화제",
-    "date": "1994.01",
+    "date": "1994.01.30",
     "year": 1994,
     "trophy": "sundance",
     "movies": [
@@ -16680,7 +16680,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 선댄스영화제",
     "subtitle": "제11회 선댄스영화제 · 1995.01",
     "shortTitle": "11회 선댄스영화제",
-    "date": "1995.01",
+    "date": "1995.01.29",
     "year": 1995,
     "trophy": "sundance",
     "movies": [
@@ -16712,7 +16712,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 선댄스영화제",
     "subtitle": "제12회 선댄스영화제 · 1996.01",
     "shortTitle": "12회 선댄스영화제",
-    "date": "1996.01",
+    "date": "1996.01.28",
     "year": 1996,
     "trophy": "sundance",
     "movies": [
@@ -16737,7 +16737,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 선댄스영화제",
     "subtitle": "제13회 선댄스영화제 · 1997.01",
     "shortTitle": "13회 선댄스영화제",
-    "date": "1997.01",
+    "date": "1997.01.26",
     "year": 1997,
     "trophy": "sundance",
     "movies": [
@@ -16769,7 +16769,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 선댄스영화제",
     "subtitle": "제14회 선댄스영화제 · 1998.01",
     "shortTitle": "14회 선댄스영화제",
-    "date": "1998.01",
+    "date": "1998.01.25",
     "year": 1998,
     "trophy": "sundance",
     "movies": [
@@ -16801,7 +16801,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 선댄스영화제",
     "subtitle": "제15회 선댄스영화제 · 1999.01",
     "shortTitle": "15회 선댄스영화제",
-    "date": "1999.01",
+    "date": "1999.01.31",
     "year": 1999,
     "trophy": "sundance",
     "movies": [
@@ -16826,7 +16826,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 선댄스영화제",
     "subtitle": "제16회 선댄스영화제 · 2000.01",
     "shortTitle": "16회 선댄스영화제",
-    "date": "2000.01",
+    "date": "2000.01.30",
     "year": 2000,
     "trophy": "sundance",
     "movies": [
@@ -16858,7 +16858,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 선댄스영화제",
     "subtitle": "제17회 선댄스영화제 · 2001.01",
     "shortTitle": "17회 선댄스영화제",
-    "date": "2001.01",
+    "date": "2001.01.28",
     "year": 2001,
     "trophy": "sundance",
     "movies": [
@@ -16883,7 +16883,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 선댄스영화제",
     "subtitle": "제18회 선댄스영화제 · 2002.01",
     "shortTitle": "18회 선댄스영화제",
-    "date": "2002.01",
+    "date": "2002.01.20",
     "year": 2002,
     "trophy": "sundance",
     "movies": [
@@ -16915,7 +16915,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 선댄스영화제",
     "subtitle": "제19회 선댄스영화제 · 2003.01",
     "shortTitle": "19회 선댄스영화제",
-    "date": "2003.01",
+    "date": "2003.01.26",
     "year": 2003,
     "trophy": "sundance",
     "movies": [
@@ -16947,7 +16947,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 선댄스영화제",
     "subtitle": "제20회 선댄스영화제 · 2004.01",
     "shortTitle": "20회 선댄스영화제",
-    "date": "2004.01",
+    "date": "2004.01.25",
     "year": 2004,
     "trophy": "sundance",
     "movies": [
@@ -16979,7 +16979,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 선댄스영화제",
     "subtitle": "제21회 선댄스영화제 · 2005.01",
     "shortTitle": "21회 선댄스영화제",
-    "date": "2005.01",
+    "date": "2005.01.30",
     "year": 2005,
     "trophy": "sundance",
     "movies": [
@@ -17018,7 +17018,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 선댄스영화제",
     "subtitle": "제22회 선댄스영화제 · 2006.01",
     "shortTitle": "22회 선댄스영화제",
-    "date": "2006.01",
+    "date": "2006.01.29",
     "year": 2006,
     "trophy": "sundance",
     "movies": [
@@ -17050,7 +17050,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 선댄스영화제",
     "subtitle": "제23회 선댄스영화제 · 2007.01",
     "shortTitle": "23회 선댄스영화제",
-    "date": "2007.01",
+    "date": "2007.01.28",
     "year": 2007,
     "trophy": "sundance",
     "movies": [
@@ -17089,7 +17089,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 선댄스영화제",
     "subtitle": "제24회 선댄스영화제 · 2008.01",
     "shortTitle": "24회 선댄스영화제",
-    "date": "2008.01",
+    "date": "2008.01.27",
     "year": 2008,
     "trophy": "sundance",
     "movies": [
@@ -17128,7 +17128,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 선댄스영화제",
     "subtitle": "제25회 선댄스영화제 · 2009.01",
     "shortTitle": "25회 선댄스영화제",
-    "date": "2009.01",
+    "date": "2009.01.25",
     "year": 2009,
     "trophy": "sundance",
     "movies": [
@@ -17167,7 +17167,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 선댄스영화제",
     "subtitle": "제26회 선댄스영화제 · 2010.01",
     "shortTitle": "26회 선댄스영화제",
-    "date": "2010.01",
+    "date": "2010.01.31",
     "year": 2010,
     "trophy": "sundance",
     "movies": [
@@ -17206,7 +17206,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 선댄스영화제",
     "subtitle": "제27회 선댄스영화제 · 2011.01",
     "shortTitle": "27회 선댄스영화제",
-    "date": "2011.01",
+    "date": "2011.01.30",
     "year": 2011,
     "trophy": "sundance",
     "movies": [
@@ -17245,7 +17245,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 선댄스영화제",
     "subtitle": "제28회 선댄스영화제 · 2012.01",
     "shortTitle": "28회 선댄스영화제",
-    "date": "2012.01",
+    "date": "2012.01.29",
     "year": 2012,
     "trophy": "sundance",
     "movies": [
@@ -17284,7 +17284,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 선댄스영화제",
     "subtitle": "제29회 선댄스영화제 · 2013.01",
     "shortTitle": "29회 선댄스영화제",
-    "date": "2013.01",
+    "date": "2013.01.27",
     "year": 2013,
     "trophy": "sundance",
     "movies": [
@@ -17316,7 +17316,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 선댄스영화제",
     "subtitle": "제30회 선댄스영화제 · 2014.01",
     "shortTitle": "30회 선댄스영화제",
-    "date": "2014.01",
+    "date": "2014.01.26",
     "year": 2014,
     "trophy": "sundance",
     "movies": [
@@ -17346,9 +17346,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "sundance-15",
     "title": "15 선댄스영화제",
-    "subtitle": "제31회 선댄스영화제 · 2015.01",
+    "subtitle": "제31회 선댄스영화제 · 2015.02",
     "shortTitle": "31회 선댄스영화제",
-    "date": "2015.01",
+    "date": "2015.02.01",
     "year": 2015,
     "trophy": "sundance",
     "movies": [
@@ -17380,7 +17380,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 선댄스영화제",
     "subtitle": "제32회 선댄스영화제 · 2016.01",
     "shortTitle": "32회 선댄스영화제",
-    "date": "2016.01",
+    "date": "2016.01.31",
     "year": 2016,
     "trophy": "sundance",
     "movies": [
@@ -17412,7 +17412,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 선댄스영화제",
     "subtitle": "제33회 선댄스영화제 · 2017.01",
     "shortTitle": "33회 선댄스영화제",
-    "date": "2017.01",
+    "date": "2017.01.29",
     "year": 2017,
     "trophy": "sundance",
     "movies": [
@@ -17451,7 +17451,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 선댄스영화제",
     "subtitle": "제34회 선댄스영화제 · 2018.01",
     "shortTitle": "34회 선댄스영화제",
-    "date": "2018.01",
+    "date": "2018.01.28",
     "year": 2018,
     "trophy": "sundance",
     "movies": [
@@ -17488,9 +17488,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "sundance-19",
     "title": "19 선댄스영화제",
-    "subtitle": "제35회 선댄스영화제 · 2019.01",
+    "subtitle": "제35회 선댄스영화제 · 2019.02",
     "shortTitle": "35회 선댄스영화제",
-    "date": "2019.01",
+    "date": "2019.02.03",
     "year": 2019,
     "trophy": "sundance",
     "movies": [
@@ -17527,9 +17527,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "sundance-20",
     "title": "20 선댄스영화제",
-    "subtitle": "제36회 선댄스영화제 · 2020.01",
+    "subtitle": "제36회 선댄스영화제 · 2020.02",
     "shortTitle": "36회 선댄스영화제",
-    "date": "2020.01",
+    "date": "2020.02.02",
     "year": 2020,
     "trophy": "sundance",
     "movies": [
@@ -17559,9 +17559,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "sundance-21",
     "title": "21 선댄스영화제",
-    "subtitle": "제37회 선댄스영화제 · 2021.01",
+    "subtitle": "제37회 선댄스영화제 · 2021.02",
     "shortTitle": "37회 선댄스영화제",
-    "date": "2021.01",
+    "date": "2021.02.03",
     "year": 2021,
     "trophy": "sundance",
     "movies": [
@@ -17586,7 +17586,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 선댄스영화제",
     "subtitle": "제38회 선댄스영화제 · 2022.01",
     "shortTitle": "38회 선댄스영화제",
-    "date": "2022.01",
+    "date": "2022.01.30",
     "year": 2022,
     "trophy": "sundance",
     "movies": [
@@ -17625,7 +17625,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 선댄스영화제",
     "subtitle": "제39회 선댄스영화제 · 2023.01",
     "shortTitle": "39회 선댄스영화제",
-    "date": "2023.01",
+    "date": "2023.01.29",
     "year": 2023,
     "trophy": "sundance",
     "movies": [
@@ -17664,7 +17664,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 선댄스영화제",
     "subtitle": "제40회 선댄스영화제 · 2024.01",
     "shortTitle": "40회 선댄스영화제",
-    "date": "2024.01",
+    "date": "2024.01.28",
     "year": 2024,
     "trophy": "sundance",
     "movies": [
@@ -17701,9 +17701,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "sundance-25",
     "title": "25 선댄스영화제",
-    "subtitle": "제41회 선댄스영화제 · 2025.01",
+    "subtitle": "제41회 선댄스영화제 · 2025.02",
     "shortTitle": "41회 선댄스영화제",
-    "date": "2025.01",
+    "date": "2025.02.02",
     "year": 2025,
     "trophy": "sundance",
     "movies": [
@@ -17747,9 +17747,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "sundance-26",
     "title": "26 선댄스영화제",
-    "subtitle": "제42회 선댄스영화제 · 2026.01",
+    "subtitle": "제42회 선댄스영화제 · 2026.02",
     "shortTitle": "42회 선댄스영화제",
-    "date": "2026.01",
+    "date": "2026.02.01",
     "year": 2026,
     "trophy": "sundance",
     "movies": [
@@ -17781,7 +17781,7 @@ export const FESTIVALS: Festival[] = [
     "title": "90 토론토국제영화제",
     "subtitle": "제15회 토론토국제영화제 · 1990.09",
     "shortTitle": "15회 토론토국제영화제",
-    "date": "1990.09",
+    "date": "1990.09.15",
     "year": 1990,
     "trophy": "tiff",
     "movies": [
@@ -17799,7 +17799,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 토론토국제영화제",
     "subtitle": "제16회 토론토국제영화제 · 1991.09",
     "shortTitle": "16회 토론토국제영화제",
-    "date": "1991.09",
+    "date": "1991.09.14",
     "year": 1991,
     "trophy": "tiff",
     "movies": [
@@ -17817,7 +17817,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 토론토국제영화제",
     "subtitle": "제17회 토론토국제영화제 · 1992.09",
     "shortTitle": "17회 토론토국제영화제",
-    "date": "1992.09",
+    "date": "1992.09.19",
     "year": 1992,
     "trophy": "tiff",
     "movies": [
@@ -17835,7 +17835,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 토론토국제영화제",
     "subtitle": "제18회 토론토국제영화제 · 1993.09",
     "shortTitle": "18회 토론토국제영화제",
-    "date": "1993.09",
+    "date": "1993.09.18",
     "year": 1993,
     "trophy": "tiff",
     "movies": [
@@ -17853,7 +17853,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 토론토국제영화제",
     "subtitle": "제19회 토론토국제영화제 · 1994.09",
     "shortTitle": "19회 토론토국제영화제",
-    "date": "1994.09",
+    "date": "1994.09.17",
     "year": 1994,
     "trophy": "tiff",
     "movies": [
@@ -17871,7 +17871,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 토론토국제영화제",
     "subtitle": "제20회 토론토국제영화제 · 1995.09",
     "shortTitle": "20회 토론토국제영화제",
-    "date": "1995.09",
+    "date": "1995.09.16",
     "year": 1995,
     "trophy": "tiff",
     "movies": [
@@ -17889,7 +17889,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 토론토국제영화제",
     "subtitle": "제21회 토론토국제영화제 · 1996.09",
     "shortTitle": "21회 토론토국제영화제",
-    "date": "1996.09",
+    "date": "1996.09.14",
     "year": 1996,
     "trophy": "tiff",
     "movies": [
@@ -17907,7 +17907,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 토론토국제영화제",
     "subtitle": "제22회 토론토국제영화제 · 1997.09",
     "shortTitle": "22회 토론토국제영화제",
-    "date": "1997.09",
+    "date": "1997.09.13",
     "year": 1997,
     "trophy": "tiff",
     "movies": [
@@ -17925,7 +17925,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 토론토국제영화제",
     "subtitle": "제23회 토론토국제영화제 · 1998.09",
     "shortTitle": "23회 토론토국제영화제",
-    "date": "1998.09",
+    "date": "1998.09.19",
     "year": 1998,
     "trophy": "tiff",
     "movies": [
@@ -17943,7 +17943,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 토론토국제영화제",
     "subtitle": "제24회 토론토국제영화제 · 1999.09",
     "shortTitle": "24회 토론토국제영화제",
-    "date": "1999.09",
+    "date": "1999.09.18",
     "year": 1999,
     "trophy": "tiff",
     "movies": [
@@ -17961,7 +17961,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 토론토국제영화제",
     "subtitle": "제25회 토론토국제영화제 · 2000.09",
     "shortTitle": "25회 토론토국제영화제",
-    "date": "2000.09",
+    "date": "2000.09.16",
     "year": 2000,
     "trophy": "tiff",
     "movies": [
@@ -18000,7 +18000,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 토론토국제영화제",
     "subtitle": "제26회 토론토국제영화제 · 2001.09",
     "shortTitle": "26회 토론토국제영화제",
-    "date": "2001.09",
+    "date": "2001.09.15",
     "year": 2001,
     "trophy": "tiff",
     "movies": [
@@ -18032,7 +18032,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 토론토국제영화제",
     "subtitle": "제27회 토론토국제영화제 · 2002.09",
     "shortTitle": "27회 토론토국제영화제",
-    "date": "2002.09",
+    "date": "2002.09.17",
     "year": 2002,
     "trophy": "tiff",
     "movies": [
@@ -18064,7 +18064,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 토론토국제영화제",
     "subtitle": "제28회 토론토국제영화제 · 2003.09",
     "shortTitle": "28회 토론토국제영화제",
-    "date": "2003.09",
+    "date": "2003.09.13",
     "year": 2003,
     "trophy": "tiff",
     "movies": [
@@ -18096,7 +18096,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 토론토국제영화제",
     "subtitle": "제29회 토론토국제영화제 · 2004.09",
     "shortTitle": "29회 토론토국제영화제",
-    "date": "2004.09",
+    "date": "2004.09.18",
     "year": 2004,
     "trophy": "tiff",
     "movies": [
@@ -18114,7 +18114,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 토론토국제영화제",
     "subtitle": "제30회 토론토국제영화제 · 2005.09",
     "shortTitle": "30회 토론토국제영화제",
-    "date": "2005.09",
+    "date": "2005.09.17",
     "year": 2005,
     "trophy": "tiff",
     "movies": [
@@ -18160,7 +18160,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 토론토국제영화제",
     "subtitle": "제31회 토론토국제영화제 · 2006.09",
     "shortTitle": "31회 토론토국제영화제",
-    "date": "2006.09",
+    "date": "2006.09.16",
     "year": 2006,
     "trophy": "tiff",
     "movies": [
@@ -18192,7 +18192,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 토론토국제영화제",
     "subtitle": "제32회 토론토국제영화제 · 2007.09",
     "shortTitle": "32회 토론토국제영화제",
-    "date": "2007.09",
+    "date": "2007.09.15",
     "year": 2007,
     "trophy": "tiff",
     "movies": [
@@ -18224,7 +18224,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 토론토국제영화제",
     "subtitle": "제33회 토론토국제영화제 · 2008.09",
     "shortTitle": "33회 토론토국제영화제",
-    "date": "2008.09",
+    "date": "2008.09.13",
     "year": 2008,
     "trophy": "tiff",
     "movies": [
@@ -18256,7 +18256,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 토론토국제영화제",
     "subtitle": "제34회 토론토국제영화제 · 2009.09",
     "shortTitle": "34회 토론토국제영화제",
-    "date": "2009.09",
+    "date": "2009.09.19",
     "year": 2009,
     "trophy": "tiff",
     "movies": [
@@ -18288,7 +18288,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 토론토국제영화제",
     "subtitle": "제35회 토론토국제영화제 · 2010.09",
     "shortTitle": "35회 토론토국제영화제",
-    "date": "2010.09",
+    "date": "2010.09.19",
     "year": 2010,
     "trophy": "tiff",
     "movies": [
@@ -18313,7 +18313,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 토론토국제영화제",
     "subtitle": "제36회 토론토국제영화제 · 2011.09",
     "shortTitle": "36회 토론토국제영화제",
-    "date": "2011.09",
+    "date": "2011.09.18",
     "year": 2011,
     "trophy": "tiff",
     "movies": [
@@ -18345,7 +18345,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 토론토국제영화제",
     "subtitle": "제37회 토론토국제영화제 · 2012.09",
     "shortTitle": "37회 토론토국제영화제",
-    "date": "2012.09",
+    "date": "2012.09.16",
     "year": 2012,
     "trophy": "tiff",
     "movies": [
@@ -18377,7 +18377,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 토론토국제영화제",
     "subtitle": "제38회 토론토국제영화제 · 2013.09",
     "shortTitle": "38회 토론토국제영화제",
-    "date": "2013.09",
+    "date": "2013.09.15",
     "year": 2013,
     "trophy": "tiff",
     "movies": [
@@ -18409,7 +18409,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 토론토국제영화제",
     "subtitle": "제39회 토론토국제영화제 · 2014.09",
     "shortTitle": "39회 토론토국제영화제",
-    "date": "2014.09",
+    "date": "2014.09.14",
     "year": 2014,
     "trophy": "tiff",
     "movies": [
@@ -18441,7 +18441,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 토론토국제영화제",
     "subtitle": "제40회 토론토국제영화제 · 2015.09",
     "shortTitle": "40회 토론토국제영화제",
-    "date": "2015.09",
+    "date": "2015.09.20",
     "year": 2015,
     "trophy": "tiff",
     "movies": [
@@ -18473,7 +18473,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 토론토국제영화제",
     "subtitle": "제41회 토론토국제영화제 · 2016.09",
     "shortTitle": "41회 토론토국제영화제",
-    "date": "2016.09",
+    "date": "2016.09.18",
     "year": 2016,
     "trophy": "tiff",
     "movies": [
@@ -18505,7 +18505,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 토론토국제영화제",
     "subtitle": "제42회 토론토국제영화제 · 2017.09",
     "shortTitle": "42회 토론토국제영화제",
-    "date": "2017.09",
+    "date": "2017.09.17",
     "year": 2017,
     "trophy": "tiff",
     "movies": [
@@ -18537,7 +18537,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 토론토국제영화제",
     "subtitle": "제43회 토론토국제영화제 · 2018.09",
     "shortTitle": "43회 토론토국제영화제",
-    "date": "2018.09",
+    "date": "2018.09.16",
     "year": 2018,
     "trophy": "tiff",
     "movies": [
@@ -18569,7 +18569,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 토론토국제영화제",
     "subtitle": "제44회 토론토국제영화제 · 2019.09",
     "shortTitle": "44회 토론토국제영화제",
-    "date": "2019.09",
+    "date": "2019.09.15",
     "year": 2019,
     "trophy": "tiff",
     "movies": [
@@ -18601,7 +18601,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 토론토국제영화제",
     "subtitle": "제45회 토론토국제영화제 · 2020.09",
     "shortTitle": "45회 토론토국제영화제",
-    "date": "2020.09",
+    "date": "2020.09.21",
     "year": 2020,
     "trophy": "tiff",
     "movies": [
@@ -18633,7 +18633,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 토론토국제영화제",
     "subtitle": "제46회 토론토국제영화제 · 2021.09",
     "shortTitle": "46회 토론토국제영화제",
-    "date": "2021.09",
+    "date": "2021.09.18",
     "year": 2021,
     "trophy": "tiff",
     "movies": [
@@ -18665,7 +18665,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 토론토국제영화제",
     "subtitle": "제47회 토론토국제영화제 · 2022.09",
     "shortTitle": "47회 토론토국제영화제",
-    "date": "2022.09",
+    "date": "2022.09.18",
     "year": 2022,
     "trophy": "tiff",
     "movies": [
@@ -18697,7 +18697,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 토론토국제영화제",
     "subtitle": "제48회 토론토국제영화제 · 2023.09",
     "shortTitle": "48회 토론토국제영화제",
-    "date": "2023.09",
+    "date": "2023.09.17",
     "year": 2023,
     "trophy": "tiff",
     "movies": [
@@ -18729,7 +18729,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 토론토국제영화제",
     "subtitle": "제49회 토론토국제영화제 · 2024.09",
     "shortTitle": "49회 토론토국제영화제",
-    "date": "2024.09",
+    "date": "2024.09.15",
     "year": 2024,
     "trophy": "tiff",
     "movies": [
@@ -18761,7 +18761,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 토론토국제영화제",
     "subtitle": "제50회 토론토국제영화제 · 2025.09",
     "shortTitle": "50회 토론토국제영화제",
-    "date": "2025.09",
+    "date": "2025.09.14",
     "year": 2025,
     "trophy": "tiff",
     "movies": [
@@ -18793,7 +18793,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 토론토국제영화제",
     "subtitle": "제51회 토론토국제영화제 · 2026.09",
     "shortTitle": "51회 토론토국제영화제",
-    "date": "2026.09",
+    "date": "2026.09.20",
     "year": 2026,
     "trophy": "tiff",
     "movies": [
@@ -18825,7 +18825,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 도쿄국제영화제",
     "subtitle": "제4회 도쿄국제영화제 · 1991.10",
     "shortTitle": "4회 도쿄국제영화제",
-    "date": "1991.10",
+    "date": "1991.10.06",
     "year": 1991,
     "trophy": "tokyo",
     "movies": [
@@ -18871,7 +18871,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 도쿄국제영화제",
     "subtitle": "제5회 도쿄국제영화제 · 1992.10",
     "shortTitle": "5회 도쿄국제영화제",
-    "date": "1992.10",
+    "date": "1992.10.04",
     "year": 1992,
     "trophy": "tokyo",
     "movies": [
@@ -18910,7 +18910,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 도쿄국제영화제",
     "subtitle": "제6회 도쿄국제영화제 · 1993.10",
     "shortTitle": "6회 도쿄국제영화제",
-    "date": "1993.10",
+    "date": "1993.10.03",
     "year": 1993,
     "trophy": "tokyo",
     "movies": [
@@ -18956,7 +18956,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 도쿄국제영화제",
     "subtitle": "제7회 도쿄국제영화제 · 1994.10",
     "shortTitle": "7회 도쿄국제영화제",
-    "date": "1994.10",
+    "date": "1994.10.02",
     "year": 1994,
     "trophy": "tokyo",
     "movies": [
@@ -18995,7 +18995,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 도쿄국제영화제",
     "subtitle": "제8회 도쿄국제영화제 · 1995.10",
     "shortTitle": "8회 도쿄국제영화제",
-    "date": "1995.10",
+    "date": "1995.10.01",
     "year": 1995,
     "trophy": "tokyo",
     "movies": [
@@ -19027,7 +19027,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 도쿄국제영화제",
     "subtitle": "제9회 도쿄국제영화제 · 1996.10",
     "shortTitle": "9회 도쿄국제영화제",
-    "date": "1996.10",
+    "date": "1996.10.06",
     "year": 1996,
     "trophy": "tokyo",
     "movies": [
@@ -19071,9 +19071,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "tokyo-97",
     "title": "97 도쿄국제영화제",
-    "subtitle": "제10회 도쿄국제영화제 · 1997.10",
+    "subtitle": "제10회 도쿄국제영화제 · 1997.11",
     "shortTitle": "10회 도쿄국제영화제",
-    "date": "1997.10",
+    "date": "1997.11.10",
     "year": 1997,
     "trophy": "tokyo",
     "movies": [
@@ -19117,9 +19117,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "tokyo-98",
     "title": "98 도쿄국제영화제",
-    "subtitle": "제11회 도쿄국제영화제 · 1998.10",
+    "subtitle": "제11회 도쿄국제영화제 · 1998.11",
     "shortTitle": "11회 도쿄국제영화제",
-    "date": "1998.10",
+    "date": "1998.11.08",
     "year": 1998,
     "trophy": "tokyo",
     "movies": [
@@ -19163,9 +19163,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "tokyo-99",
     "title": "99 도쿄국제영화제",
-    "subtitle": "제12회 도쿄국제영화제 · 1999.10",
+    "subtitle": "제12회 도쿄국제영화제 · 1999.11",
     "shortTitle": "12회 도쿄국제영화제",
-    "date": "1999.10",
+    "date": "1999.11.07",
     "year": 1999,
     "trophy": "tokyo",
     "movies": [
@@ -19202,9 +19202,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "tokyo-00",
     "title": "00 도쿄국제영화제",
-    "subtitle": "제13회 도쿄국제영화제 · 2000.10",
+    "subtitle": "제13회 도쿄국제영화제 · 2000.11",
     "shortTitle": "13회 도쿄국제영화제",
-    "date": "2000.10",
+    "date": "2000.11.05",
     "year": 2000,
     "trophy": "tokyo",
     "movies": [
@@ -19241,9 +19241,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "tokyo-01",
     "title": "01 도쿄국제영화제",
-    "subtitle": "제14회 도쿄국제영화제 · 2001.10",
+    "subtitle": "제14회 도쿄국제영화제 · 2001.11",
     "shortTitle": "14회 도쿄국제영화제",
-    "date": "2001.10",
+    "date": "2001.11.04",
     "year": 2001,
     "trophy": "tokyo",
     "movies": [
@@ -19273,9 +19273,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "tokyo-02",
     "title": "02 도쿄국제영화제",
-    "subtitle": "제15회 도쿄국제영화제 · 2002.10",
+    "subtitle": "제15회 도쿄국제영화제 · 2002.11",
     "shortTitle": "15회 도쿄국제영화제",
-    "date": "2002.10",
+    "date": "2002.11.04",
     "year": 2002,
     "trophy": "tokyo",
     "movies": [
@@ -19319,9 +19319,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "tokyo-03",
     "title": "03 도쿄국제영화제",
-    "subtitle": "제16회 도쿄국제영화제 · 2003.10",
+    "subtitle": "제16회 도쿄국제영화제 · 2003.11",
     "shortTitle": "16회 도쿄국제영화제",
-    "date": "2003.10",
+    "date": "2003.11.09",
     "year": 2003,
     "trophy": "tokyo",
     "movies": [
@@ -19360,7 +19360,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 도쿄국제영화제",
     "subtitle": "제17회 도쿄국제영화제 · 2004.10",
     "shortTitle": "17회 도쿄국제영화제",
-    "date": "2004.10",
+    "date": "2004.10.31",
     "year": 2004,
     "trophy": "tokyo",
     "movies": [
@@ -19399,7 +19399,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 도쿄국제영화제",
     "subtitle": "제18회 도쿄국제영화제 · 2005.10",
     "shortTitle": "18회 도쿄국제영화제",
-    "date": "2005.10",
+    "date": "2005.10.30",
     "year": 2005,
     "trophy": "tokyo",
     "movies": [
@@ -19431,7 +19431,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 도쿄국제영화제",
     "subtitle": "제19회 도쿄국제영화제 · 2006.10",
     "shortTitle": "19회 도쿄국제영화제",
-    "date": "2006.10",
+    "date": "2006.10.29",
     "year": 2006,
     "trophy": "tokyo",
     "movies": [
@@ -19470,7 +19470,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 도쿄국제영화제",
     "subtitle": "제20회 도쿄국제영화제 · 2007.10",
     "shortTitle": "20회 도쿄국제영화제",
-    "date": "2007.10",
+    "date": "2007.10.28",
     "year": 2007,
     "trophy": "tokyo",
     "movies": [
@@ -19516,7 +19516,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 도쿄국제영화제",
     "subtitle": "제21회 도쿄국제영화제 · 2008.10",
     "shortTitle": "21회 도쿄국제영화제",
-    "date": "2008.10",
+    "date": "2008.10.26",
     "year": 2008,
     "trophy": "tokyo",
     "movies": [
@@ -19555,7 +19555,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 도쿄국제영화제",
     "subtitle": "제22회 도쿄국제영화제 · 2009.10",
     "shortTitle": "22회 도쿄국제영화제",
-    "date": "2009.10",
+    "date": "2009.10.25",
     "year": 2009,
     "trophy": "tokyo",
     "movies": [
@@ -19587,7 +19587,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 도쿄국제영화제",
     "subtitle": "제23회 도쿄국제영화제 · 2010.10",
     "shortTitle": "23회 도쿄국제영화제",
-    "date": "2010.10",
+    "date": "2010.10.31",
     "year": 2010,
     "trophy": "tokyo",
     "movies": [
@@ -19633,7 +19633,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 도쿄국제영화제",
     "subtitle": "제24회 도쿄국제영화제 · 2011.10",
     "shortTitle": "24회 도쿄국제영화제",
-    "date": "2011.10",
+    "date": "2011.10.30",
     "year": 2011,
     "trophy": "tokyo",
     "movies": [
@@ -19672,7 +19672,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 도쿄국제영화제",
     "subtitle": "제25회 도쿄국제영화제 · 2012.10",
     "shortTitle": "25회 도쿄국제영화제",
-    "date": "2012.10",
+    "date": "2012.10.28",
     "year": 2012,
     "trophy": "tokyo",
     "movies": [
@@ -19704,7 +19704,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 도쿄국제영화제",
     "subtitle": "제26회 도쿄국제영화제 · 2013.10",
     "shortTitle": "26회 도쿄국제영화제",
-    "date": "2013.10",
+    "date": "2013.10.25",
     "year": 2013,
     "trophy": "tokyo",
     "movies": [
@@ -19750,7 +19750,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 도쿄국제영화제",
     "subtitle": "제27회 도쿄국제영화제 · 2014.10",
     "shortTitle": "27회 도쿄국제영화제",
-    "date": "2014.10",
+    "date": "2014.10.31",
     "year": 2014,
     "trophy": "tokyo",
     "movies": [
@@ -19789,7 +19789,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 도쿄국제영화제",
     "subtitle": "제28회 도쿄국제영화제 · 2015.10",
     "shortTitle": "28회 도쿄국제영화제",
-    "date": "2015.10",
+    "date": "2015.10.31",
     "year": 2015,
     "trophy": "tokyo",
     "movies": [
@@ -19826,9 +19826,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "tokyo-16",
     "title": "16 도쿄국제영화제",
-    "subtitle": "제29회 도쿄국제영화제 · 2016.10",
+    "subtitle": "제29회 도쿄국제영화제 · 2016.11",
     "shortTitle": "29회 도쿄국제영화제",
-    "date": "2016.10",
+    "date": "2016.11.03",
     "year": 2016,
     "trophy": "tokyo",
     "movies": [
@@ -19865,9 +19865,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "tokyo-17",
     "title": "17 도쿄국제영화제",
-    "subtitle": "제30회 도쿄국제영화제 · 2017.10",
+    "subtitle": "제30회 도쿄국제영화제 · 2017.11",
     "shortTitle": "30회 도쿄국제영화제",
-    "date": "2017.10",
+    "date": "2017.11.03",
     "year": 2017,
     "trophy": "tokyo",
     "movies": [
@@ -19911,9 +19911,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "tokyo-18",
     "title": "18 도쿄국제영화제",
-    "subtitle": "제31회 도쿄국제영화제 · 2018.10",
+    "subtitle": "제31회 도쿄국제영화제 · 2018.11",
     "shortTitle": "31회 도쿄국제영화제",
-    "date": "2018.10",
+    "date": "2018.11.03",
     "year": 2018,
     "trophy": "tokyo",
     "movies": [
@@ -19943,9 +19943,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "tokyo-19",
     "title": "19 도쿄국제영화제",
-    "subtitle": "제32회 도쿄국제영화제 · 2019.10",
+    "subtitle": "제32회 도쿄국제영화제 · 2019.11",
     "shortTitle": "32회 도쿄국제영화제",
-    "date": "2019.10",
+    "date": "2019.11.05",
     "year": 2019,
     "trophy": "tokyo",
     "movies": [
@@ -19982,9 +19982,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "tokyo-21",
     "title": "21 도쿄국제영화제",
-    "subtitle": "제34회 도쿄국제영화제 · 2021.10",
+    "subtitle": "제34회 도쿄국제영화제 · 2021.11",
     "shortTitle": "34회 도쿄국제영화제",
-    "date": "2021.10",
+    "date": "2021.11.08",
     "year": 2021,
     "trophy": "tokyo",
     "movies": [
@@ -20028,9 +20028,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "tokyo-22",
     "title": "22 도쿄국제영화제",
-    "subtitle": "제35회 도쿄국제영화제 · 2022.10",
+    "subtitle": "제35회 도쿄국제영화제 · 2022.11",
     "shortTitle": "35회 도쿄국제영화제",
-    "date": "2022.10",
+    "date": "2022.11.02",
     "year": 2022,
     "trophy": "tokyo",
     "movies": [
@@ -20060,9 +20060,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "tokyo-23",
     "title": "23 도쿄국제영화제",
-    "subtitle": "제36회 도쿄국제영화제 · 2023.10",
+    "subtitle": "제36회 도쿄국제영화제 · 2023.11",
     "shortTitle": "36회 도쿄국제영화제",
-    "date": "2023.10",
+    "date": "2023.11.01",
     "year": 2023,
     "trophy": "tokyo",
     "movies": [
@@ -20099,9 +20099,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "tokyo-24",
     "title": "24 도쿄국제영화제",
-    "subtitle": "제37회 도쿄국제영화제 · 2024.10",
+    "subtitle": "제37회 도쿄국제영화제 · 2024.11",
     "shortTitle": "37회 도쿄국제영화제",
-    "date": "2024.10",
+    "date": "2024.11.06",
     "year": 2024,
     "trophy": "tokyo",
     "movies": [
@@ -20131,9 +20131,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "tokyo-25",
     "title": "25 도쿄국제영화제",
-    "subtitle": "제38회 도쿄국제영화제 · 2025.10",
+    "subtitle": "제38회 도쿄국제영화제 · 2025.11",
     "shortTitle": "38회 도쿄국제영화제",
-    "date": "2025.10",
+    "date": "2025.11.05",
     "year": 2025,
     "trophy": "tokyo",
     "movies": [
@@ -20177,9 +20177,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "tokyo-26",
     "title": "26 도쿄국제영화제",
-    "subtitle": "제39회 도쿄국제영화제 · 2026.10",
+    "subtitle": "제39회 도쿄국제영화제 · 2026.11",
     "shortTitle": "39회 도쿄국제영화제",
-    "date": "2026.10",
+    "date": "2026.11.04",
     "year": 2026,
     "trophy": "tokyo",
     "movies": [
@@ -20223,9 +20223,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-00",
     "title": "00 전주국제영화제",
-    "subtitle": "제1회 전주국제영화제 · 2000.04",
+    "subtitle": "제1회 전주국제영화제 · 2000.05",
     "shortTitle": "1회 전주국제영화제",
-    "date": "2000.04",
+    "date": "2000.05.04",
     "year": 2000,
     "trophy": "jiff",
     "movies": [
@@ -20248,9 +20248,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-01",
     "title": "01 전주국제영화제",
-    "subtitle": "제2회 전주국제영화제 · 2001.04",
+    "subtitle": "제2회 전주국제영화제 · 2001.05",
     "shortTitle": "2회 전주국제영화제",
-    "date": "2001.04",
+    "date": "2001.05.03",
     "year": 2001,
     "trophy": "jiff",
     "movies": [
@@ -20287,9 +20287,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-02",
     "title": "02 전주국제영화제",
-    "subtitle": "제3회 전주국제영화제 · 2002.04",
+    "subtitle": "제3회 전주국제영화제 · 2002.05",
     "shortTitle": "3회 전주국제영화제",
-    "date": "2002.04",
+    "date": "2002.05.02",
     "year": 2002,
     "trophy": "jiff",
     "movies": [
@@ -20312,9 +20312,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-03",
     "title": "03 전주국제영화제",
-    "subtitle": "제4회 전주국제영화제 · 2003.04",
+    "subtitle": "제4회 전주국제영화제 · 2003.05",
     "shortTitle": "4회 전주국제영화제",
-    "date": "2003.04",
+    "date": "2003.05.04",
     "year": 2003,
     "trophy": "jiff",
     "movies": [
@@ -20337,9 +20337,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-04",
     "title": "04 전주국제영화제",
-    "subtitle": "제5회 전주국제영화제 · 2004.04",
+    "subtitle": "제5회 전주국제영화제 · 2004.05",
     "shortTitle": "5회 전주국제영화제",
-    "date": "2004.04",
+    "date": "2004.05.02",
     "year": 2004,
     "trophy": "jiff",
     "movies": [
@@ -20362,9 +20362,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-05",
     "title": "05 전주국제영화제",
-    "subtitle": "제6회 전주국제영화제 · 2005.04",
+    "subtitle": "제6회 전주국제영화제 · 2005.05",
     "shortTitle": "6회 전주국제영화제",
-    "date": "2005.04",
+    "date": "2005.05.02",
     "year": 2005,
     "trophy": "jiff",
     "movies": [
@@ -20387,9 +20387,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-06",
     "title": "06 전주국제영화제",
-    "subtitle": "제7회 전주국제영화제 · 2006.04",
+    "subtitle": "제7회 전주국제영화제 · 2006.05",
     "shortTitle": "7회 전주국제영화제",
-    "date": "2006.04",
+    "date": "2006.05.02",
     "year": 2006,
     "trophy": "jiff",
     "movies": [
@@ -20412,9 +20412,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-07",
     "title": "07 전주국제영화제",
-    "subtitle": "제8회 전주국제영화제 · 2007.04",
+    "subtitle": "제8회 전주국제영화제 · 2007.05",
     "shortTitle": "8회 전주국제영화제",
-    "date": "2007.04",
+    "date": "2007.05.04",
     "year": 2007,
     "trophy": "jiff",
     "movies": [
@@ -20446,7 +20446,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 전주국제영화제",
     "subtitle": "제9회 전주국제영화제 · 2008.05",
     "shortTitle": "9회 전주국제영화제",
-    "date": "2008.05",
+    "date": "2008.05.09",
     "year": 2008,
     "trophy": "jiff",
     "movies": [
@@ -20476,9 +20476,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-09",
     "title": "09 전주국제영화제",
-    "subtitle": "제10회 전주국제영화제 · 2009.04",
+    "subtitle": "제10회 전주국제영화제 · 2009.05",
     "shortTitle": "10회 전주국제영화제",
-    "date": "2009.04",
+    "date": "2009.05.08",
     "year": 2009,
     "trophy": "jiff",
     "movies": [
@@ -20508,9 +20508,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-10",
     "title": "10 전주국제영화제",
-    "subtitle": "제11회 전주국제영화제 · 2010.04",
+    "subtitle": "제11회 전주국제영화제 · 2010.05",
     "shortTitle": "11회 전주국제영화제",
-    "date": "2010.04",
+    "date": "2010.05.07",
     "year": 2010,
     "trophy": "jiff",
     "movies": [
@@ -20547,9 +20547,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-11",
     "title": "11 전주국제영화제",
-    "subtitle": "제12회 전주국제영화제 · 2011.04",
+    "subtitle": "제12회 전주국제영화제 · 2011.05",
     "shortTitle": "12회 전주국제영화제",
-    "date": "2011.04",
+    "date": "2011.05.06",
     "year": 2011,
     "trophy": "jiff",
     "movies": [
@@ -20593,9 +20593,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-12",
     "title": "12 전주국제영화제",
-    "subtitle": "제13회 전주국제영화제 · 2012.04",
+    "subtitle": "제13회 전주국제영화제 · 2012.05",
     "shortTitle": "13회 전주국제영화제",
-    "date": "2012.04",
+    "date": "2012.05.04",
     "year": 2012,
     "trophy": "jiff",
     "movies": [
@@ -20632,9 +20632,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-13",
     "title": "13 전주국제영화제",
-    "subtitle": "제14회 전주국제영화제 · 2013.04",
+    "subtitle": "제14회 전주국제영화제 · 2013.05",
     "shortTitle": "14회 전주국제영화제",
-    "date": "2013.04",
+    "date": "2013.05.03",
     "year": 2013,
     "trophy": "jiff",
     "movies": [
@@ -20680,7 +20680,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 전주국제영화제",
     "subtitle": "제15회 전주국제영화제 · 2014.05",
     "shortTitle": "15회 전주국제영화제",
-    "date": "2014.05",
+    "date": "2014.05.10",
     "year": 2014,
     "trophy": "jiff",
     "movies": [
@@ -20717,9 +20717,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-15",
     "title": "15 전주국제영화제",
-    "subtitle": "제16회 전주국제영화제 · 2015.04",
+    "subtitle": "제16회 전주국제영화제 · 2015.05",
     "shortTitle": "16회 전주국제영화제",
-    "date": "2015.04",
+    "date": "2015.05.09",
     "year": 2015,
     "trophy": "jiff",
     "movies": [
@@ -20749,9 +20749,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-16",
     "title": "16 전주국제영화제",
-    "subtitle": "제17회 전주국제영화제 · 2016.04",
+    "subtitle": "제17회 전주국제영화제 · 2016.05",
     "shortTitle": "17회 전주국제영화제",
-    "date": "2016.04",
+    "date": "2016.05.07",
     "year": 2016,
     "trophy": "jiff",
     "movies": [
@@ -20795,9 +20795,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-17",
     "title": "17 전주국제영화제",
-    "subtitle": "제18회 전주국제영화제 · 2017.04",
+    "subtitle": "제18회 전주국제영화제 · 2017.05",
     "shortTitle": "18회 전주국제영화제",
-    "date": "2017.04",
+    "date": "2017.05.06",
     "year": 2017,
     "trophy": "jiff",
     "movies": [
@@ -20843,7 +20843,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 전주국제영화제",
     "subtitle": "제19회 전주국제영화제 · 2018.05",
     "shortTitle": "19회 전주국제영화제",
-    "date": "2018.05",
+    "date": "2018.05.12",
     "year": 2018,
     "trophy": "jiff",
     "movies": [
@@ -20882,7 +20882,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 전주국제영화제",
     "subtitle": "제20회 전주국제영화제 · 2019.05",
     "shortTitle": "20회 전주국제영화제",
-    "date": "2019.05",
+    "date": "2019.05.11",
     "year": 2019,
     "trophy": "jiff",
     "movies": [
@@ -20919,9 +20919,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-20",
     "title": "20 전주국제영화제",
-    "subtitle": "제21회 전주국제영화제 · 2020.05",
+    "subtitle": "제21회 전주국제영화제 · 2020.09",
     "shortTitle": "21회 전주국제영화제",
-    "date": "2020.05",
+    "date": "2020.09.20",
     "year": 2020,
     "trophy": "jiff",
     "movies": [
@@ -20965,9 +20965,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-21",
     "title": "21 전주국제영화제",
-    "subtitle": "제22회 전주국제영화제 · 2021.04",
+    "subtitle": "제22회 전주국제영화제 · 2021.05",
     "shortTitle": "22회 전주국제영화제",
-    "date": "2021.04",
+    "date": "2021.05.08",
     "year": 2021,
     "trophy": "jiff",
     "movies": [
@@ -21004,9 +21004,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-22",
     "title": "22 전주국제영화제",
-    "subtitle": "제23회 전주국제영화제 · 2022.04",
+    "subtitle": "제23회 전주국제영화제 · 2022.05",
     "shortTitle": "23회 전주국제영화제",
-    "date": "2022.04",
+    "date": "2022.05.07",
     "year": 2022,
     "trophy": "jiff",
     "movies": [
@@ -21050,9 +21050,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-23",
     "title": "23 전주국제영화제",
-    "subtitle": "제24회 전주국제영화제 · 2023.04",
+    "subtitle": "제24회 전주국제영화제 · 2023.05",
     "shortTitle": "24회 전주국제영화제",
-    "date": "2023.04",
+    "date": "2023.05.06",
     "year": 2023,
     "trophy": "jiff",
     "movies": [
@@ -21091,7 +21091,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 전주국제영화제",
     "subtitle": "제25회 전주국제영화제 · 2024.05",
     "shortTitle": "25회 전주국제영화제",
-    "date": "2024.05",
+    "date": "2024.05.10",
     "year": 2024,
     "trophy": "jiff",
     "movies": [
@@ -21128,9 +21128,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-25",
     "title": "25 전주국제영화제",
-    "subtitle": "제26회 전주국제영화제 · 2025.04",
+    "subtitle": "제26회 전주국제영화제 · 2025.05",
     "shortTitle": "26회 전주국제영화제",
-    "date": "2025.04",
+    "date": "2025.05.09",
     "year": 2025,
     "trophy": "jiff",
     "movies": [
@@ -21167,9 +21167,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "jiff-26",
     "title": "26 전주국제영화제",
-    "subtitle": "제27회 전주국제영화제 · 2026.04",
+    "subtitle": "제27회 전주국제영화제 · 2026.05",
     "shortTitle": "27회 전주국제영화제",
-    "date": "2026.04",
+    "date": "2026.05.08",
     "year": 2026,
     "trophy": "jiff",
     "movies": [
@@ -21206,9 +21206,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "bifan-97",
     "title": "97 부천국제판타스틱영화제",
-    "subtitle": "제1회 부천국제판타스틱영화제 · 1997.08",
+    "subtitle": "제1회 부천국제판타스틱영화제 · 1997.09",
     "shortTitle": "1회 부천국제판타스틱영화제",
-    "date": "1997.08",
+    "date": "1997.09.05",
     "year": 1997,
     "trophy": "bifan",
     "movies": [
@@ -21226,7 +21226,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 부천국제판타스틱영화제",
     "subtitle": "제2회 부천국제판타스틱영화제 · 1998.12",
     "shortTitle": "2회 부천국제판타스틱영화제",
-    "date": "1998.12",
+    "date": "1998.12.23",
     "year": 1998,
     "trophy": "bifan",
     "movies": [
@@ -21244,7 +21244,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 부천국제판타스틱영화제",
     "subtitle": "제3회 부천국제판타스틱영화제 · 1999.07",
     "shortTitle": "3회 부천국제판타스틱영화제",
-    "date": "1999.07",
+    "date": "1999.07.24",
     "year": 1999,
     "trophy": "bifan",
     "movies": [
@@ -21262,7 +21262,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 부천국제판타스틱영화제",
     "subtitle": "제4회 부천국제판타스틱영화제 · 2000.07",
     "shortTitle": "4회 부천국제판타스틱영화제",
-    "date": "2000.07",
+    "date": "2000.07.21",
     "year": 2000,
     "trophy": "bifan",
     "movies": [
@@ -21294,7 +21294,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 부천국제판타스틱영화제",
     "subtitle": "제5회 부천국제판타스틱영화제 · 2001.07",
     "shortTitle": "5회 부천국제판타스틱영화제",
-    "date": "2001.07",
+    "date": "2001.07.20",
     "year": 2001,
     "trophy": "bifan",
     "movies": [
@@ -21326,7 +21326,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 부천국제판타스틱영화제",
     "subtitle": "제6회 부천국제판타스틱영화제 · 2002.07",
     "shortTitle": "6회 부천국제판타스틱영화제",
-    "date": "2002.07",
+    "date": "2002.07.20",
     "year": 2002,
     "trophy": "bifan",
     "movies": [
@@ -21358,7 +21358,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 부천국제판타스틱영화제",
     "subtitle": "제7회 부천국제판타스틱영화제 · 2003.07",
     "shortTitle": "7회 부천국제판타스틱영화제",
-    "date": "2003.07",
+    "date": "2003.07.19",
     "year": 2003,
     "trophy": "bifan",
     "movies": [
@@ -21390,7 +21390,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 부천국제판타스틱영화제",
     "subtitle": "제8회 부천국제판타스틱영화제 · 2004.07",
     "shortTitle": "8회 부천국제판타스틱영화제",
-    "date": "2004.07",
+    "date": "2004.07.24",
     "year": 2004,
     "trophy": "bifan",
     "movies": [
@@ -21422,7 +21422,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 부천국제판타스틱영화제",
     "subtitle": "제9회 부천국제판타스틱영화제 · 2005.07",
     "shortTitle": "9회 부천국제판타스틱영화제",
-    "date": "2005.07",
+    "date": "2005.07.23",
     "year": 2005,
     "trophy": "bifan",
     "movies": [
@@ -21461,7 +21461,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 부천국제판타스틱영화제",
     "subtitle": "제10회 부천국제판타스틱영화제 · 2006.07",
     "shortTitle": "10회 부천국제판타스틱영화제",
-    "date": "2006.07",
+    "date": "2006.07.22",
     "year": 2006,
     "trophy": "bifan",
     "movies": [
@@ -21493,7 +21493,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 부천국제판타스틱영화제",
     "subtitle": "제11회 부천국제판타스틱영화제 · 2007.07",
     "shortTitle": "11회 부천국제판타스틱영화제",
-    "date": "2007.07",
+    "date": "2007.07.21",
     "year": 2007,
     "trophy": "bifan",
     "movies": [
@@ -21532,7 +21532,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 부천국제판타스틱영화제",
     "subtitle": "제12회 부천국제판타스틱영화제 · 2008.07",
     "shortTitle": "12회 부천국제판타스틱영화제",
-    "date": "2008.07",
+    "date": "2008.07.27",
     "year": 2008,
     "trophy": "bifan",
     "movies": [
@@ -21564,7 +21564,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 부천국제판타스틱영화제",
     "subtitle": "제13회 부천국제판타스틱영화제 · 2009.07",
     "shortTitle": "13회 부천국제판타스틱영화제",
-    "date": "2009.07",
+    "date": "2009.07.26",
     "year": 2009,
     "trophy": "bifan",
     "movies": [
@@ -21596,7 +21596,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 부천국제판타스틱영화제",
     "subtitle": "제14회 부천국제판타스틱영화제 · 2010.07",
     "shortTitle": "14회 부천국제판타스틱영화제",
-    "date": "2010.07",
+    "date": "2010.07.25",
     "year": 2010,
     "trophy": "bifan",
     "movies": [
@@ -21635,7 +21635,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 부천국제판타스틱영화제",
     "subtitle": "제15회 부천국제판타스틱영화제 · 2011.07",
     "shortTitle": "15회 부천국제판타스틱영화제",
-    "date": "2011.07",
+    "date": "2011.07.24",
     "year": 2011,
     "trophy": "bifan",
     "movies": [
@@ -21674,7 +21674,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 부천국제판타스틱영화제",
     "subtitle": "제16회 부천국제판타스틱영화제 · 2012.07",
     "shortTitle": "16회 부천국제판타스틱영화제",
-    "date": "2012.07",
+    "date": "2012.07.29",
     "year": 2012,
     "trophy": "bifan",
     "movies": [
@@ -21706,7 +21706,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 부천국제판타스틱영화제",
     "subtitle": "제17회 부천국제판타스틱영화제 · 2013.07",
     "shortTitle": "17회 부천국제판타스틱영화제",
-    "date": "2013.07",
+    "date": "2013.07.28",
     "year": 2013,
     "trophy": "bifan",
     "movies": [
@@ -21745,7 +21745,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 부천국제판타스틱영화제",
     "subtitle": "제18회 부천국제판타스틱영화제 · 2014.07",
     "shortTitle": "18회 부천국제판타스틱영화제",
-    "date": "2014.07",
+    "date": "2014.07.27",
     "year": 2014,
     "trophy": "bifan",
     "movies": [
@@ -21777,7 +21777,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 부천국제판타스틱영화제",
     "subtitle": "제19회 부천국제판타스틱영화제 · 2015.07",
     "shortTitle": "19회 부천국제판타스틱영화제",
-    "date": "2015.07",
+    "date": "2015.07.26",
     "year": 2015,
     "trophy": "bifan",
     "movies": [
@@ -21816,7 +21816,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 부천국제판타스틱영화제",
     "subtitle": "제20회 부천국제판타스틱영화제 · 2016.07",
     "shortTitle": "20회 부천국제판타스틱영화제",
-    "date": "2016.07",
+    "date": "2016.07.31",
     "year": 2016,
     "trophy": "bifan",
     "movies": [
@@ -21848,7 +21848,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 부천국제판타스틱영화제",
     "subtitle": "제21회 부천국제판타스틱영화제 · 2017.07",
     "shortTitle": "21회 부천국제판타스틱영화제",
-    "date": "2017.07",
+    "date": "2017.07.23",
     "year": 2017,
     "trophy": "bifan",
     "movies": [
@@ -21887,7 +21887,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 부천국제판타스틱영화제",
     "subtitle": "제22회 부천국제판타스틱영화제 · 2018.07",
     "shortTitle": "22회 부천국제판타스틱영화제",
-    "date": "2018.07",
+    "date": "2018.07.22",
     "year": 2018,
     "trophy": "bifan",
     "movies": [
@@ -21933,7 +21933,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 부천국제판타스틱영화제",
     "subtitle": "제23회 부천국제판타스틱영화제 · 2019.07",
     "shortTitle": "23회 부천국제판타스틱영화제",
-    "date": "2019.07",
+    "date": "2019.07.07",
     "year": 2019,
     "trophy": "bifan",
     "movies": [
@@ -21986,7 +21986,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 부천국제판타스틱영화제",
     "subtitle": "제24회 부천국제판타스틱영화제 · 2020.07",
     "shortTitle": "24회 부천국제판타스틱영화제",
-    "date": "2020.07",
+    "date": "2020.07.16",
     "year": 2020,
     "trophy": "bifan",
     "movies": [
@@ -22039,7 +22039,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 부천국제판타스틱영화제",
     "subtitle": "제25회 부천국제판타스틱영화제 · 2021.07",
     "shortTitle": "25회 부천국제판타스틱영화제",
-    "date": "2021.07",
+    "date": "2021.07.18",
     "year": 2021,
     "trophy": "bifan",
     "movies": [
@@ -22085,7 +22085,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 부천국제판타스틱영화제",
     "subtitle": "제26회 부천국제판타스틱영화제 · 2022.07",
     "shortTitle": "26회 부천국제판타스틱영화제",
-    "date": "2022.07",
+    "date": "2022.07.17",
     "year": 2022,
     "trophy": "bifan",
     "movies": [
@@ -22131,7 +22131,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 부천국제판타스틱영화제",
     "subtitle": "제27회 부천국제판타스틱영화제 · 2023.07",
     "shortTitle": "27회 부천국제판타스틱영화제",
-    "date": "2023.07",
+    "date": "2023.07.09",
     "year": 2023,
     "trophy": "bifan",
     "movies": [
@@ -22177,7 +22177,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 부천국제판타스틱영화제",
     "subtitle": "제28회 부천국제판타스틱영화제 · 2024.07",
     "shortTitle": "28회 부천국제판타스틱영화제",
-    "date": "2024.07",
+    "date": "2024.07.14",
     "year": 2024,
     "trophy": "bifan",
     "movies": [
@@ -22223,7 +22223,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 부천국제판타스틱영화제",
     "subtitle": "제29회 부천국제판타스틱영화제 · 2025.07",
     "shortTitle": "29회 부천국제판타스틱영화제",
-    "date": "2025.07",
+    "date": "2025.07.13",
     "year": 2025,
     "trophy": "bifan",
     "movies": [
@@ -22269,7 +22269,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 부천국제판타스틱영화제",
     "subtitle": "제30회 부천국제판타스틱영화제 · 2026.07",
     "shortTitle": "30회 부천국제판타스틱영화제",
-    "date": "2026.07",
+    "date": "2026.07.12",
     "year": 2026,
     "trophy": "bifan",
     "movies": [
@@ -22315,7 +22315,7 @@ export const FESTIVALS: Festival[] = [
     "title": "90 금관상영화제",
     "subtitle": "제16회 금관상영화제 · 1990.11",
     "shortTitle": "16회 금관상영화제",
-    "date": "1990.11",
+    "date": "1990.11.30",
     "year": 1990,
     "trophy": "siff",
     "movies": [
@@ -22347,7 +22347,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 금관상영화제",
     "subtitle": "제17회 금관상영화제 · 1991.12",
     "shortTitle": "17회 금관상영화제",
-    "date": "1991.12",
+    "date": "1991.12.06",
     "year": 1991,
     "trophy": "siff",
     "movies": [
@@ -22379,7 +22379,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 금관상영화제",
     "subtitle": "제18회 금관상영화제 · 1992.12",
     "shortTitle": "18회 금관상영화제",
-    "date": "1992.12",
+    "date": "1992.12.02",
     "year": 1992,
     "trophy": "siff",
     "movies": [
@@ -22411,7 +22411,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 금관상영화제",
     "subtitle": "제19회 금관상영화제 · 1993.09",
     "shortTitle": "19회 금관상영화제",
-    "date": "1993.09",
+    "date": "1993.09.24",
     "year": 1993,
     "trophy": "siff",
     "movies": [
@@ -22436,7 +22436,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 금관단편영화제",
     "subtitle": "제20회 금관단편영화제 · 1994.09",
     "shortTitle": "20회 금관단편영화제",
-    "date": "1994.09",
+    "date": "1994.09.29",
     "year": 1994,
     "trophy": "siff",
     "movies": [
@@ -22475,7 +22475,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 금관단편영화제",
     "subtitle": "제21회 금관단편영화제 · 1995.10",
     "shortTitle": "21회 금관단편영화제",
-    "date": "1995.10",
+    "date": "1995.10.10",
     "year": 1995,
     "trophy": "siff",
     "movies": [
@@ -22507,7 +22507,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 금관단편영화제",
     "subtitle": "제22회 금관단편영화제 · 1996.11",
     "shortTitle": "22회 금관단편영화제",
-    "date": "1996.11",
+    "date": "1996.11.22",
     "year": 1996,
     "trophy": "siff",
     "movies": [
@@ -22539,7 +22539,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 금관단편영화제",
     "subtitle": "제23회 금관단편영화제 · 1997.12",
     "shortTitle": "23회 금관단편영화제",
-    "date": "1997.12",
+    "date": "1997.12.03",
     "year": 1997,
     "trophy": "siff",
     "movies": [
@@ -22564,7 +22564,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 한국청소년단편영화제",
     "subtitle": "제24회 한국청소년단편영화제 · 1998.10",
     "shortTitle": "24회 한국청소년단편영화제",
-    "date": "1998.10",
+    "date": "1998.10.26",
     "year": 1998,
     "trophy": "siff",
     "movies": [
@@ -22589,7 +22589,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 한국독립단편영화제",
     "subtitle": "제25회 한국독립단편영화제 · 1999.11",
     "shortTitle": "25회 한국독립단편영화제",
-    "date": "1999.11",
+    "date": "1999.11.18",
     "year": 1999,
     "trophy": "siff",
     "movies": [
@@ -22614,7 +22614,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 한국독립단편영화제",
     "subtitle": "제26회 한국독립단편영화제 · 2000.12",
     "shortTitle": "26회 한국독립단편영화제",
-    "date": "2000.12",
+    "date": "2000.12.11",
     "year": 2000,
     "trophy": "siff",
     "movies": [
@@ -22646,7 +22646,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 한국독립단편영화제",
     "subtitle": "제27회 한국독립단편영화제 · 2001.12",
     "shortTitle": "27회 한국독립단편영화제",
-    "date": "2001.12",
+    "date": "2001.12.01",
     "year": 2001,
     "trophy": "siff",
     "movies": [
@@ -22678,7 +22678,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 서울독립영화제",
     "subtitle": "제28회 서울독립영화제 · 2002.12",
     "shortTitle": "28회 서울독립영화제",
-    "date": "2002.12",
+    "date": "2002.12.09",
     "year": 2002,
     "trophy": "siff",
     "movies": [
@@ -22717,7 +22717,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 서울독립영화제",
     "subtitle": "제29회 서울독립영화제 · 2003.12",
     "shortTitle": "29회 서울독립영화제",
-    "date": "2003.12",
+    "date": "2003.12.05",
     "year": 2003,
     "trophy": "siff",
     "movies": [
@@ -22735,7 +22735,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 서울독립영화제",
     "subtitle": "제30회 서울독립영화제 · 2004.12",
     "shortTitle": "30회 서울독립영화제",
-    "date": "2004.12",
+    "date": "2004.12.10",
     "year": 2004,
     "trophy": "siff",
     "movies": [
@@ -22760,7 +22760,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 서울독립영화제",
     "subtitle": "제31회 서울독립영화제 · 2005.12",
     "shortTitle": "31회 서울독립영화제",
-    "date": "2005.12",
+    "date": "2005.12.09",
     "year": 2005,
     "trophy": "siff",
     "movies": [
@@ -22785,7 +22785,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 서울독립영화제",
     "subtitle": "제32회 서울독립영화제 · 2006.12",
     "shortTitle": "32회 서울독립영화제",
-    "date": "2006.12",
+    "date": "2006.12.07",
     "year": 2006,
     "trophy": "siff",
     "movies": [
@@ -22810,7 +22810,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 서울독립영화제",
     "subtitle": "제33회 서울독립영화제 · 2007.11",
     "shortTitle": "33회 서울독립영화제",
-    "date": "2007.11",
+    "date": "2007.11.22",
     "year": 2007,
     "trophy": "siff",
     "movies": [
@@ -22840,9 +22840,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "siff-08",
     "title": "08 서울독립영화제",
-    "subtitle": "제34회 서울독립영화제 · 2008.12",
+    "subtitle": "제34회 서울독립영화제 · 2008.02",
     "shortTitle": "34회 서울독립영화제",
-    "date": "2008.12",
+    "date": "2008.02.25",
     "year": 2008,
     "trophy": "siff",
     "movies": [
@@ -22874,7 +22874,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 서울독립영화제",
     "subtitle": "제35회 서울독립영화제 · 2009.12",
     "shortTitle": "35회 서울독립영화제",
-    "date": "2009.12",
+    "date": "2009.12.10",
     "year": 2009,
     "trophy": "siff",
     "movies": [
@@ -22906,7 +22906,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 서울독립영화제",
     "subtitle": "제36회 서울독립영화제 · 2010.12",
     "shortTitle": "36회 서울독립영화제",
-    "date": "2010.12",
+    "date": "2010.12.09",
     "year": 2010,
     "trophy": "siff",
     "movies": [
@@ -22938,7 +22938,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 서울독립영화제",
     "subtitle": "제37회 서울독립영화제 · 2011.12",
     "shortTitle": "37회 서울독립영화제",
-    "date": "2011.12",
+    "date": "2011.12.08",
     "year": 2011,
     "trophy": "siff",
     "movies": [
@@ -22970,7 +22970,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 서울독립영화제",
     "subtitle": "제38회 서울독립영화제 · 2012.11",
     "shortTitle": "38회 서울독립영화제",
-    "date": "2012.11",
+    "date": "2012.11.29",
     "year": 2012,
     "trophy": "siff",
     "movies": [
@@ -23002,7 +23002,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 서울독립영화제",
     "subtitle": "제39회 서울독립영화제 · 2013.11",
     "shortTitle": "39회 서울독립영화제",
-    "date": "2013.11",
+    "date": "2013.11.28",
     "year": 2013,
     "trophy": "siff",
     "movies": [
@@ -23055,7 +23055,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 서울독립영화제",
     "subtitle": "제40회 서울독립영화제 · 2014.11",
     "shortTitle": "40회 서울독립영화제",
-    "date": "2014.11",
+    "date": "2014.11.27",
     "year": 2014,
     "trophy": "siff",
     "movies": [
@@ -23108,7 +23108,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 서울독립영화제",
     "subtitle": "제41회 서울독립영화제 · 2015.11",
     "shortTitle": "41회 서울독립영화제",
-    "date": "2015.11",
+    "date": "2015.11.26",
     "year": 2015,
     "trophy": "siff",
     "movies": [
@@ -23161,7 +23161,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 서울독립영화제",
     "subtitle": "제42회 서울독립영화제 · 2016.12",
     "shortTitle": "42회 서울독립영화제",
-    "date": "2016.12",
+    "date": "2016.12.01",
     "year": 2016,
     "trophy": "siff",
     "movies": [
@@ -23214,7 +23214,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 서울독립영화제",
     "subtitle": "제43회 서울독립영화제 · 2017.11",
     "shortTitle": "43회 서울독립영화제",
-    "date": "2017.11",
+    "date": "2017.11.30",
     "year": 2017,
     "trophy": "siff",
     "movies": [
@@ -23267,7 +23267,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 서울독립영화제",
     "subtitle": "제44회 서울독립영화제 · 2018.11",
     "shortTitle": "44회 서울독립영화제",
-    "date": "2018.11",
+    "date": "2018.11.29",
     "year": 2018,
     "trophy": "siff",
     "movies": [
@@ -23313,7 +23313,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 서울독립영화제",
     "subtitle": "제45회 서울독립영화제 · 2019.11",
     "shortTitle": "45회 서울독립영화제",
-    "date": "2019.11",
+    "date": "2019.11.28",
     "year": 2019,
     "trophy": "siff",
     "movies": [
@@ -23359,7 +23359,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 서울독립영화제",
     "subtitle": "제46회 서울독립영화제 · 2020.11",
     "shortTitle": "46회 서울독립영화제",
-    "date": "2020.11",
+    "date": "2020.11.26",
     "year": 2020,
     "trophy": "siff",
     "movies": [
@@ -23384,7 +23384,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 서울독립영화제",
     "subtitle": "제47회 서울독립영화제 · 2021.11",
     "shortTitle": "47회 서울독립영화제",
-    "date": "2021.11",
+    "date": "2021.11.25",
     "year": 2021,
     "trophy": "siff",
     "movies": [
@@ -23423,7 +23423,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 서울독립영화제",
     "subtitle": "제48회 서울독립영화제 · 2022.12",
     "shortTitle": "48회 서울독립영화제",
-    "date": "2022.12",
+    "date": "2022.12.01",
     "year": 2022,
     "trophy": "siff",
     "movies": [
@@ -23460,9 +23460,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "siff-23",
     "title": "23 서울독립영화제",
-    "subtitle": "제49회 서울독립영화제 · 2023.11",
+    "subtitle": "제49회 서울독립영화제 · 2023.12",
     "shortTitle": "49회 서울독립영화제",
-    "date": "2023.11",
+    "date": "2023.12.08",
     "year": 2023,
     "trophy": "siff",
     "movies": [
@@ -23492,9 +23492,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "siff-24",
     "title": "24 서울독립영화제",
-    "subtitle": "제50회 서울독립영화제 · 2024.11",
+    "subtitle": "제50회 서울독립영화제 · 2024.12",
     "shortTitle": "50회 서울독립영화제",
-    "date": "2024.11",
+    "date": "2024.12.06",
     "year": 2024,
     "trophy": "siff",
     "movies": [
@@ -23524,9 +23524,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "siff-25",
     "title": "25 서울독립영화제",
-    "subtitle": "제51회 서울독립영화제 · 2025.11",
+    "subtitle": "제51회 서울독립영화제 · 2025.12",
     "shortTitle": "51회 서울독립영화제",
-    "date": "2025.11",
+    "date": "2025.12.05",
     "year": 2025,
     "trophy": "siff",
     "movies": [
@@ -23563,9 +23563,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "siff-26",
     "title": "26 서울독립영화제",
-    "subtitle": "제52회 서울독립영화제 · 2026.11",
+    "subtitle": "제52회 서울독립영화제 · 2026.12",
     "shortTitle": "52회 서울독립영화제",
-    "date": "2026.11",
+    "date": "2026.12.04",
     "year": 2026,
     "trophy": "siff",
     "movies": [
@@ -23611,7 +23611,7 @@ export const FESTIVALS: Festival[] = [
     "title": "90 로카르노 국제영화제",
     "subtitle": "제43회 로카르노 국제영화제 · 1990.08",
     "shortTitle": "43회 로카르노 국제영화제",
-    "date": "1990.08",
+    "date": "1990.08.12",
     "year": 1990,
     "trophy": "locarno",
     "movies": [
@@ -23664,7 +23664,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 로카르노 국제영화제",
     "subtitle": "제44회 로카르노 국제영화제 · 1991.08",
     "shortTitle": "44회 로카르노 국제영화제",
-    "date": "1991.08",
+    "date": "1991.08.17",
     "year": 1991,
     "trophy": "locarno",
     "movies": [
@@ -23710,7 +23710,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 로카르노 국제영화제",
     "subtitle": "제45회 로카르노 국제영화제 · 1992.08",
     "shortTitle": "45회 로카르노 국제영화제",
-    "date": "1992.08",
+    "date": "1992.08.15",
     "year": 1992,
     "trophy": "locarno",
     "movies": [
@@ -23763,7 +23763,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 로카르노 국제영화제",
     "subtitle": "제46회 로카르노 국제영화제 · 1993.08",
     "shortTitle": "46회 로카르노 국제영화제",
-    "date": "1993.08",
+    "date": "1993.08.15",
     "year": 1993,
     "trophy": "locarno",
     "movies": [
@@ -23816,7 +23816,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 로카르노 국제영화제",
     "subtitle": "제47회 로카르노 국제영화제 · 1994.08",
     "shortTitle": "47회 로카르노 국제영화제",
-    "date": "1994.08",
+    "date": "1994.08.14",
     "year": 1994,
     "trophy": "locarno",
     "movies": [
@@ -23869,7 +23869,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 로카르노 국제영화제",
     "subtitle": "제48회 로카르노 국제영화제 · 1995.08",
     "shortTitle": "48회 로카르노 국제영화제",
-    "date": "1995.08",
+    "date": "1995.08.13",
     "year": 1995,
     "trophy": "locarno",
     "movies": [
@@ -23922,7 +23922,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 로카르노 국제영화제",
     "subtitle": "제49회 로카르노 국제영화제 · 1996.08",
     "shortTitle": "49회 로카르노 국제영화제",
-    "date": "1996.08",
+    "date": "1996.08.18",
     "year": 1996,
     "trophy": "locarno",
     "movies": [
@@ -23968,7 +23968,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 로카르노 국제영화제",
     "subtitle": "제50회 로카르노 국제영화제 · 1997.08",
     "shortTitle": "50회 로카르노 국제영화제",
-    "date": "1997.08",
+    "date": "1997.08.16",
     "year": 1997,
     "trophy": "locarno",
     "movies": [
@@ -24021,7 +24021,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 로카르노 국제영화제",
     "subtitle": "제51회 로카르노 국제영화제 · 1998.08",
     "shortTitle": "51회 로카르노 국제영화제",
-    "date": "1998.08",
+    "date": "1998.08.15",
     "year": 1998,
     "trophy": "locarno",
     "movies": [
@@ -24074,7 +24074,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 로카르노 국제영화제",
     "subtitle": "제52회 로카르노 국제영화제 · 1999.08",
     "shortTitle": "52회 로카르노 국제영화제",
-    "date": "1999.08",
+    "date": "1999.08.14",
     "year": 1999,
     "trophy": "locarno",
     "movies": [
@@ -24127,7 +24127,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 로카르노 국제영화제",
     "subtitle": "제53회 로카르노 국제영화제 · 2000.08",
     "shortTitle": "53회 로카르노 국제영화제",
-    "date": "2000.08",
+    "date": "2000.08.12",
     "year": 2000,
     "trophy": "locarno",
     "movies": [
@@ -24180,7 +24180,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 로카르노 국제영화제",
     "subtitle": "제54회 로카르노 국제영화제 · 2001.08",
     "shortTitle": "54회 로카르노 국제영화제",
-    "date": "2001.08",
+    "date": "2001.08.12",
     "year": 2001,
     "trophy": "locarno",
     "movies": [
@@ -24233,7 +24233,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 로카르노 국제영화제",
     "subtitle": "제55회 로카르노 국제영화제 · 2002.08",
     "shortTitle": "55회 로카르노 국제영화제",
-    "date": "2002.08",
+    "date": "2002.08.11",
     "year": 2002,
     "trophy": "locarno",
     "movies": [
@@ -24279,7 +24279,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 로카르노 국제영화제",
     "subtitle": "제56회 로카르노 국제영화제 · 2003.08",
     "shortTitle": "56회 로카르노 국제영화제",
-    "date": "2003.08",
+    "date": "2003.08.16",
     "year": 2003,
     "trophy": "locarno",
     "movies": [
@@ -24332,7 +24332,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 로카르노 국제영화제",
     "subtitle": "제57회 로카르노 국제영화제 · 2004.08",
     "shortTitle": "57회 로카르노 국제영화제",
-    "date": "2004.08",
+    "date": "2004.08.14",
     "year": 2004,
     "trophy": "locarno",
     "movies": [
@@ -24371,7 +24371,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 로카르노 국제영화제",
     "subtitle": "제58회 로카르노 국제영화제 · 2005.08",
     "shortTitle": "58회 로카르노 국제영화제",
-    "date": "2005.08",
+    "date": "2005.08.13",
     "year": 2005,
     "trophy": "locarno",
     "movies": [
@@ -24424,7 +24424,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 로카르노 국제영화제",
     "subtitle": "제59회 로카르노 국제영화제 · 2006.08",
     "shortTitle": "59회 로카르노 국제영화제",
-    "date": "2006.08",
+    "date": "2006.08.12",
     "year": 2006,
     "trophy": "locarno",
     "movies": [
@@ -24477,7 +24477,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 로카르노 국제영화제",
     "subtitle": "제60회 로카르노 국제영화제 · 2007.08",
     "shortTitle": "60회 로카르노 국제영화제",
-    "date": "2007.08",
+    "date": "2007.08.11",
     "year": 2007,
     "trophy": "locarno",
     "movies": [
@@ -24530,7 +24530,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 로카르노 국제영화제",
     "subtitle": "제61회 로카르노 국제영화제 · 2008.08",
     "shortTitle": "61회 로카르노 국제영화제",
-    "date": "2008.08",
+    "date": "2008.08.16",
     "year": 2008,
     "trophy": "locarno",
     "movies": [
@@ -24583,7 +24583,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 로카르노 국제영화제",
     "subtitle": "제62회 로카르노 국제영화제 · 2009.08",
     "shortTitle": "62회 로카르노 국제영화제",
-    "date": "2009.08",
+    "date": "2009.08.15",
     "year": 2009,
     "trophy": "locarno",
     "movies": [
@@ -24622,7 +24622,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 로카르노 국제영화제",
     "subtitle": "제63회 로카르노 국제영화제 · 2010.08",
     "shortTitle": "63회 로카르노 국제영화제",
-    "date": "2010.08",
+    "date": "2010.08.14",
     "year": 2010,
     "trophy": "locarno",
     "movies": [
@@ -24661,7 +24661,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 로카르노 국제영화제",
     "subtitle": "제64회 로카르노 국제영화제 · 2011.08",
     "shortTitle": "64회 로카르노 국제영화제",
-    "date": "2011.08",
+    "date": "2011.08.13",
     "year": 2011,
     "trophy": "locarno",
     "movies": [
@@ -24707,7 +24707,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 로카르노 국제영화제",
     "subtitle": "제65회 로카르노 국제영화제 · 2012.08",
     "shortTitle": "65회 로카르노 국제영화제",
-    "date": "2012.08",
+    "date": "2012.08.11",
     "year": 2012,
     "trophy": "locarno",
     "movies": [
@@ -24753,7 +24753,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 로카르노 국제영화제",
     "subtitle": "제66회 로카르노 국제영화제 · 2013.08",
     "shortTitle": "66회 로카르노 국제영화제",
-    "date": "2013.08",
+    "date": "2013.08.17",
     "year": 2013,
     "trophy": "locarno",
     "movies": [
@@ -24806,7 +24806,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 로카르노 국제영화제",
     "subtitle": "제67회 로카르노 국제영화제 · 2014.08",
     "shortTitle": "67회 로카르노 국제영화제",
-    "date": "2014.08",
+    "date": "2014.08.16",
     "year": 2014,
     "trophy": "locarno",
     "movies": [
@@ -24859,7 +24859,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 로카르노 국제영화제",
     "subtitle": "제68회 로카르노 국제영화제 · 2015.08",
     "shortTitle": "68회 로카르노 국제영화제",
-    "date": "2015.08",
+    "date": "2015.08.15",
     "year": 2015,
     "trophy": "locarno",
     "movies": [
@@ -24898,7 +24898,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 로카르노 국제영화제",
     "subtitle": "제69회 로카르노 국제영화제 · 2016.08",
     "shortTitle": "69회 로카르노 국제영화제",
-    "date": "2016.08",
+    "date": "2016.08.14",
     "year": 2016,
     "trophy": "locarno",
     "movies": [
@@ -24944,7 +24944,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 로카르노 국제영화제",
     "subtitle": "제70회 로카르노 국제영화제 · 2017.08",
     "shortTitle": "70회 로카르노 국제영화제",
-    "date": "2017.08",
+    "date": "2017.08.12",
     "year": 2017,
     "trophy": "locarno",
     "movies": [
@@ -24990,7 +24990,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 로카르노 국제영화제",
     "subtitle": "제71회 로카르노 국제영화제 · 2018.08",
     "shortTitle": "71회 로카르노 국제영화제",
-    "date": "2018.08",
+    "date": "2018.08.11",
     "year": 2018,
     "trophy": "locarno",
     "movies": [
@@ -25043,7 +25043,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 로카르노 국제영화제",
     "subtitle": "제72회 로카르노 국제영화제 · 2019.08",
     "shortTitle": "72회 로카르노 국제영화제",
-    "date": "2019.08",
+    "date": "2019.08.17",
     "year": 2019,
     "trophy": "locarno",
     "movies": [
@@ -25089,7 +25089,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 로카르노 국제영화제",
     "subtitle": "제74회 로카르노 국제영화제 · 2021.08",
     "shortTitle": "74회 로카르노 국제영화제",
-    "date": "2021.08",
+    "date": "2021.08.14",
     "year": 2021,
     "trophy": "locarno",
     "movies": [
@@ -25142,7 +25142,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 로카르노 국제영화제",
     "subtitle": "제75회 로카르노 국제영화제 · 2022.08",
     "shortTitle": "75회 로카르노 국제영화제",
-    "date": "2022.08",
+    "date": "2022.08.13",
     "year": 2022,
     "trophy": "locarno",
     "movies": [
@@ -25174,7 +25174,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 로카르노 국제영화제",
     "subtitle": "제76회 로카르노 국제영화제 · 2023.08",
     "shortTitle": "76회 로카르노 국제영화제",
-    "date": "2023.08",
+    "date": "2023.08.12",
     "year": 2023,
     "trophy": "locarno",
     "movies": [
@@ -25227,7 +25227,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 로카르노 국제영화제",
     "subtitle": "제77회 로카르노 국제영화제 · 2024.08",
     "shortTitle": "77회 로카르노 국제영화제",
-    "date": "2024.08",
+    "date": "2024.08.17",
     "year": 2024,
     "trophy": "locarno",
     "movies": [
@@ -25280,7 +25280,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 로카르노 국제영화제",
     "subtitle": "제78회 로카르노 국제영화제 · 2025.08",
     "shortTitle": "78회 로카르노 국제영화제",
-    "date": "2025.08",
+    "date": "2025.08.16",
     "year": 2025,
     "trophy": "locarno",
     "movies": [
@@ -25326,7 +25326,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 로카르노 국제영화제",
     "subtitle": "제79회 로카르노 국제영화제 · 2026.08",
     "shortTitle": "79회 로카르노 국제영화제",
-    "date": "2026.08",
+    "date": "2026.08.15",
     "year": 2026,
     "trophy": "locarno",
     "movies": [
@@ -26684,7 +26684,7 @@ export const FESTIVALS: Festival[] = [
     "title": "90 뉴욕 영화 비평가 협회상",
     "subtitle": "제56회 뉴욕 영화 비평가 협회상 · 1990.12",
     "shortTitle": "56회 뉴욕 영화 비평가 협회상",
-    "date": "1990.12",
+    "date": "1990.12.18",
     "year": 1990,
     "trophy": "nyfcc",
     "movies": [
@@ -26723,7 +26723,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 뉴욕 영화 비평가 협회상",
     "subtitle": "제57회 뉴욕 영화 비평가 협회상 · 1991.12",
     "shortTitle": "57회 뉴욕 영화 비평가 협회상",
-    "date": "1991.12",
+    "date": "1991.12.17",
     "year": 1991,
     "trophy": "nyfcc",
     "movies": [
@@ -26748,7 +26748,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 뉴욕 영화 비평가 협회상",
     "subtitle": "제58회 뉴욕 영화 비평가 협회상 · 1992.12",
     "shortTitle": "58회 뉴욕 영화 비평가 협회상",
-    "date": "1992.12",
+    "date": "1992.12.17",
     "year": 1992,
     "trophy": "nyfcc",
     "movies": [
@@ -26787,7 +26787,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 뉴욕 영화 비평가 협회상",
     "subtitle": "제59회 뉴욕 영화 비평가 협회상 · 1993.12",
     "shortTitle": "59회 뉴욕 영화 비평가 협회상",
-    "date": "1993.12",
+    "date": "1993.12.15",
     "year": 1993,
     "trophy": "nyfcc",
     "movies": [
@@ -26826,7 +26826,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 뉴욕 영화 비평가 협회상",
     "subtitle": "제60회 뉴욕 영화 비평가 협회상 · 1994.12",
     "shortTitle": "60회 뉴욕 영화 비평가 협회상",
-    "date": "1994.12",
+    "date": "1994.12.15",
     "year": 1994,
     "trophy": "nyfcc",
     "movies": [
@@ -26872,7 +26872,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 뉴욕 영화 비평가 협회상",
     "subtitle": "제61회 뉴욕 영화 비평가 협회상 · 1995.12",
     "shortTitle": "61회 뉴욕 영화 비평가 협회상",
-    "date": "1995.12",
+    "date": "1995.12.14",
     "year": 1995,
     "trophy": "nyfcc",
     "movies": [
@@ -26911,7 +26911,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 뉴욕 영화 비평가 협회상",
     "subtitle": "제62회 뉴욕 영화 비평가 협회상 · 1996.12",
     "shortTitle": "62회 뉴욕 영화 비평가 협회상",
-    "date": "1996.12",
+    "date": "1996.12.12",
     "year": 1996,
     "trophy": "nyfcc",
     "movies": [
@@ -26950,7 +26950,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 뉴욕 영화 비평가 협회상",
     "subtitle": "제63회 뉴욕 영화 비평가 협회상 · 1997.12",
     "shortTitle": "63회 뉴욕 영화 비평가 협회상",
-    "date": "1997.12",
+    "date": "1997.12.11",
     "year": 1997,
     "trophy": "nyfcc",
     "movies": [
@@ -26989,7 +26989,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 뉴욕 영화 비평가 협회상",
     "subtitle": "제64회 뉴욕 영화 비평가 협회상 · 1998.12",
     "shortTitle": "64회 뉴욕 영화 비평가 협회상",
-    "date": "1998.12",
+    "date": "1998.12.16",
     "year": 1998,
     "trophy": "nyfcc",
     "movies": [
@@ -27035,7 +27035,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 뉴욕 영화 비평가 협회상",
     "subtitle": "제65회 뉴욕 영화 비평가 협회상 · 1999.12",
     "shortTitle": "65회 뉴욕 영화 비평가 협회상",
-    "date": "1999.12",
+    "date": "1999.12.16",
     "year": 1999,
     "trophy": "nyfcc",
     "movies": [
@@ -27074,7 +27074,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 뉴욕 영화 비평가 협회상",
     "subtitle": "제66회 뉴욕 영화 비평가 협회상 · 2000.12",
     "shortTitle": "66회 뉴욕 영화 비평가 협회상",
-    "date": "2000.12",
+    "date": "2000.12.13",
     "year": 2000,
     "trophy": "nyfcc",
     "movies": [
@@ -27120,7 +27120,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 뉴욕 영화 비평가 협회상",
     "subtitle": "제67회 뉴욕 영화 비평가 협회상 · 2001.12",
     "shortTitle": "67회 뉴욕 영화 비평가 협회상",
-    "date": "2001.12",
+    "date": "2001.12.13",
     "year": 2001,
     "trophy": "nyfcc",
     "movies": [
@@ -27159,7 +27159,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 뉴욕 영화 비평가 협회상",
     "subtitle": "제68회 뉴욕 영화 비평가 협회상 · 2002.12",
     "shortTitle": "68회 뉴욕 영화 비평가 협회상",
-    "date": "2002.12",
+    "date": "2002.12.16",
     "year": 2002,
     "trophy": "nyfcc",
     "movies": [
@@ -27198,7 +27198,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 뉴욕 영화 비평가 협회상",
     "subtitle": "제69회 뉴욕 영화 비평가 협회상 · 2003.12",
     "shortTitle": "69회 뉴욕 영화 비평가 협회상",
-    "date": "2003.12",
+    "date": "2003.12.15",
     "year": 2003,
     "trophy": "nyfcc",
     "movies": [
@@ -27244,7 +27244,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 뉴욕 영화 비평가 협회상",
     "subtitle": "제70회 뉴욕 영화 비평가 협회상 · 2004.12",
     "shortTitle": "70회 뉴욕 영화 비평가 협회상",
-    "date": "2004.12",
+    "date": "2004.12.13",
     "year": 2004,
     "trophy": "nyfcc",
     "movies": [
@@ -27283,7 +27283,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 뉴욕 영화 비평가 협회상",
     "subtitle": "제71회 뉴욕 영화 비평가 협회상 · 2005.12",
     "shortTitle": "71회 뉴욕 영화 비평가 협회상",
-    "date": "2005.12",
+    "date": "2005.12.12",
     "year": 2005,
     "trophy": "nyfcc",
     "movies": [
@@ -27315,7 +27315,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 뉴욕 영화 비평가 협회상",
     "subtitle": "제72회 뉴욕 영화 비평가 협회상 · 2006.12",
     "shortTitle": "72회 뉴욕 영화 비평가 협회상",
-    "date": "2006.12",
+    "date": "2006.12.11",
     "year": 2006,
     "trophy": "nyfcc",
     "movies": [
@@ -27361,7 +27361,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 뉴욕 영화 비평가 협회상",
     "subtitle": "제73회 뉴욕 영화 비평가 협회상 · 2007.12",
     "shortTitle": "73회 뉴욕 영화 비평가 협회상",
-    "date": "2007.12",
+    "date": "2007.12.11",
     "year": 2007,
     "trophy": "nyfcc",
     "movies": [
@@ -27400,7 +27400,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 뉴욕 영화 비평가 협회상",
     "subtitle": "제74회 뉴욕 영화 비평가 협회상 · 2008.12",
     "shortTitle": "74회 뉴욕 영화 비평가 협회상",
-    "date": "2008.12",
+    "date": "2008.12.10",
     "year": 2008,
     "trophy": "nyfcc",
     "movies": [
@@ -27432,7 +27432,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 뉴욕 영화 비평가 협회상",
     "subtitle": "제75회 뉴욕 영화 비평가 협회상 · 2009.12",
     "shortTitle": "75회 뉴욕 영화 비평가 협회상",
-    "date": "2009.12",
+    "date": "2009.12.14",
     "year": 2009,
     "trophy": "nyfcc",
     "movies": [
@@ -27471,7 +27471,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 뉴욕 영화 비평가 협회상",
     "subtitle": "제76회 뉴욕 영화 비평가 협회상 · 2010.12",
     "shortTitle": "76회 뉴욕 영화 비평가 협회상",
-    "date": "2010.12",
+    "date": "2010.12.12",
     "year": 2010,
     "trophy": "nyfcc",
     "movies": [
@@ -27508,9 +27508,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "nyfcc-11",
     "title": "11 뉴욕 영화 비평가 협회상",
-    "subtitle": "제77회 뉴욕 영화 비평가 협회상 · 2011.12",
+    "subtitle": "제77회 뉴욕 영화 비평가 협회상 · 2011.11",
     "shortTitle": "77회 뉴욕 영화 비평가 협회상",
-    "date": "2011.12",
+    "date": "2011.11.29",
     "year": 2011,
     "trophy": "nyfcc",
     "movies": [
@@ -27556,7 +27556,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 뉴욕 영화 비평가 협회상",
     "subtitle": "제78회 뉴욕 영화 비평가 협회상 · 2012.12",
     "shortTitle": "78회 뉴욕 영화 비평가 협회상",
-    "date": "2012.12",
+    "date": "2012.12.03",
     "year": 2012,
     "trophy": "nyfcc",
     "movies": [
@@ -27595,7 +27595,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 뉴욕 영화 비평가 협회상",
     "subtitle": "제79회 뉴욕 영화 비평가 협회상 · 2013.12",
     "shortTitle": "79회 뉴욕 영화 비평가 협회상",
-    "date": "2013.12",
+    "date": "2013.12.03",
     "year": 2013,
     "trophy": "nyfcc",
     "movies": [
@@ -27641,7 +27641,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 뉴욕 영화 비평가 협회상",
     "subtitle": "제80회 뉴욕 영화 비평가 협회상 · 2014.12",
     "shortTitle": "80회 뉴욕 영화 비평가 협회상",
-    "date": "2014.12",
+    "date": "2014.12.01",
     "year": 2014,
     "trophy": "nyfcc",
     "movies": [
@@ -27687,7 +27687,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 뉴욕 영화 비평가 협회상",
     "subtitle": "제81회 뉴욕 영화 비평가 협회상 · 2015.12",
     "shortTitle": "81회 뉴욕 영화 비평가 협회상",
-    "date": "2015.12",
+    "date": "2015.12.02",
     "year": 2015,
     "trophy": "nyfcc",
     "movies": [
@@ -27726,7 +27726,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 뉴욕 영화 비평가 협회상",
     "subtitle": "제82회 뉴욕 영화 비평가 협회상 · 2016.12",
     "shortTitle": "82회 뉴욕 영화 비평가 협회상",
-    "date": "2016.12",
+    "date": "2016.12.01",
     "year": 2016,
     "trophy": "nyfcc",
     "movies": [
@@ -27770,9 +27770,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "nyfcc-17",
     "title": "17 뉴욕 영화 비평가 협회상",
-    "subtitle": "제83회 뉴욕 영화 비평가 협회상 · 2017.12",
+    "subtitle": "제83회 뉴욕 영화 비평가 협회상 · 2017.11",
     "shortTitle": "83회 뉴욕 영화 비평가 협회상",
-    "date": "2017.12",
+    "date": "2017.11.30",
     "year": 2017,
     "trophy": "nyfcc",
     "movies": [
@@ -27809,9 +27809,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "nyfcc-18",
     "title": "18 뉴욕 영화 비평가 협회상",
-    "subtitle": "제84회 뉴욕 영화 비평가 협회상 · 2018.12",
+    "subtitle": "제84회 뉴욕 영화 비평가 협회상 · 2018.11",
     "shortTitle": "84회 뉴욕 영화 비평가 협회상",
-    "date": "2018.12",
+    "date": "2018.11.29",
     "year": 2018,
     "trophy": "nyfcc",
     "movies": [
@@ -27850,7 +27850,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 뉴욕 영화 비평가 협회상",
     "subtitle": "제85회 뉴욕 영화 비평가 협회상 · 2019.12",
     "shortTitle": "85회 뉴욕 영화 비평가 협회상",
-    "date": "2019.12",
+    "date": "2019.12.04",
     "year": 2019,
     "trophy": "nyfcc",
     "movies": [
@@ -27896,7 +27896,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 뉴욕 영화 비평가 협회상",
     "subtitle": "제86회 뉴욕 영화 비평가 협회상 · 2020.12",
     "shortTitle": "86회 뉴욕 영화 비평가 협회상",
-    "date": "2020.12",
+    "date": "2020.12.18",
     "year": 2020,
     "trophy": "nyfcc",
     "movies": [
@@ -27942,7 +27942,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 뉴욕 영화 비평가 협회상",
     "subtitle": "제87회 뉴욕 영화 비평가 협회상 · 2021.12",
     "shortTitle": "87회 뉴욕 영화 비평가 협회상",
-    "date": "2021.12",
+    "date": "2021.12.03",
     "year": 2021,
     "trophy": "nyfcc",
     "movies": [
@@ -27981,7 +27981,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 뉴욕 영화 비평가 협회상",
     "subtitle": "제88회 뉴욕 영화 비평가 협회상 · 2022.12",
     "shortTitle": "88회 뉴욕 영화 비평가 협회상",
-    "date": "2022.12",
+    "date": "2022.12.02",
     "year": 2022,
     "trophy": "nyfcc",
     "movies": [
@@ -28025,9 +28025,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "nyfcc-23",
     "title": "23 뉴욕 영화 비평가 협회상",
-    "subtitle": "제89회 뉴욕 영화 비평가 협회상 · 2023.12",
+    "subtitle": "제89회 뉴욕 영화 비평가 협회상 · 2023.11",
     "shortTitle": "89회 뉴욕 영화 비평가 협회상",
-    "date": "2023.12",
+    "date": "2023.11.30",
     "year": 2023,
     "trophy": "nyfcc",
     "movies": [
@@ -28066,7 +28066,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 뉴욕 영화 비평가 협회상",
     "subtitle": "제90회 뉴욕 영화 비평가 협회상 · 2024.12",
     "shortTitle": "90회 뉴욕 영화 비평가 협회상",
-    "date": "2024.12",
+    "date": "2024.12.03",
     "year": 2024,
     "trophy": "nyfcc",
     "movies": [
@@ -28105,7 +28105,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 뉴욕 영화 비평가 협회상",
     "subtitle": "제91회 뉴욕 영화 비평가 협회상 · 2025.12",
     "shortTitle": "91회 뉴욕 영화 비평가 협회상",
-    "date": "2025.12",
+    "date": "2025.12.02",
     "year": 2025,
     "trophy": "nyfcc",
     "movies": [
@@ -28144,7 +28144,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 뉴욕 영화 비평가 협회상",
     "subtitle": "제92회 뉴욕 영화 비평가 협회상 · 2026.12",
     "shortTitle": "92회 뉴욕 영화 비평가 협회상",
-    "date": "2026.12",
+    "date": "2026.12.01",
     "year": 2026,
     "trophy": "nyfcc",
     "movies": [
@@ -28190,7 +28190,7 @@ export const FESTIVALS: Festival[] = [
     "title": "90 LA 영화 비평가 협회상",
     "subtitle": "제16회 LA 영화 비평가 협회상 · 1990.12",
     "shortTitle": "16회 LA 영화 비평가 협회상",
-    "date": "1990.12",
+    "date": "1990.12.16",
     "year": 1990,
     "trophy": "lafca",
     "movies": [
@@ -28236,7 +28236,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 LA 영화 비평가 협회상",
     "subtitle": "제17회 LA 영화 비평가 협회상 · 1991.12",
     "shortTitle": "17회 LA 영화 비평가 협회상",
-    "date": "1991.12",
+    "date": "1991.12.14",
     "year": 1991,
     "trophy": "lafca",
     "movies": [
@@ -28275,7 +28275,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 LA 영화 비평가 협회상",
     "subtitle": "제18회 LA 영화 비평가 협회상 · 1992.12",
     "shortTitle": "18회 LA 영화 비평가 협회상",
-    "date": "1992.12",
+    "date": "1992.12.12",
     "year": 1992,
     "trophy": "lafca",
     "movies": [
@@ -28307,7 +28307,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 LA 영화 비평가 협회상",
     "subtitle": "제19회 LA 영화 비평가 협회상 · 1993.12",
     "shortTitle": "19회 LA 영화 비평가 협회상",
-    "date": "1993.12",
+    "date": "1993.12.11",
     "year": 1993,
     "trophy": "lafca",
     "movies": [
@@ -28353,7 +28353,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 LA 영화 비평가 협회상",
     "subtitle": "제20회 LA 영화 비평가 협회상 · 1994.12",
     "shortTitle": "20회 LA 영화 비평가 협회상",
-    "date": "1994.12",
+    "date": "1994.12.10",
     "year": 1994,
     "trophy": "lafca",
     "movies": [
@@ -28385,7 +28385,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 LA 영화 비평가 협회상",
     "subtitle": "제21회 LA 영화 비평가 협회상 · 1995.12",
     "shortTitle": "21회 LA 영화 비평가 협회상",
-    "date": "1995.12",
+    "date": "1995.12.16",
     "year": 1995,
     "trophy": "lafca",
     "movies": [
@@ -28410,7 +28410,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 LA 영화 비평가 협회상",
     "subtitle": "제22회 LA 영화 비평가 협회상 · 1996.12",
     "shortTitle": "22회 LA 영화 비평가 협회상",
-    "date": "1996.12",
+    "date": "1996.12.16",
     "year": 1996,
     "trophy": "lafca",
     "movies": [
@@ -28442,7 +28442,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 LA 영화 비평가 협회상",
     "subtitle": "제23회 LA 영화 비평가 협회상 · 1997.12",
     "shortTitle": "23회 LA 영화 비평가 협회상",
-    "date": "1997.12",
+    "date": "1997.12.14",
     "year": 1997,
     "trophy": "lafca",
     "movies": [
@@ -28481,7 +28481,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 LA 영화 비평가 협회상",
     "subtitle": "제24회 LA 영화 비평가 협회상 · 1998.12",
     "shortTitle": "24회 LA 영화 비평가 협회상",
-    "date": "1998.12",
+    "date": "1998.12.13",
     "year": 1998,
     "trophy": "lafca",
     "movies": [
@@ -28527,7 +28527,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 LA 영화 비평가 협회상",
     "subtitle": "제25회 LA 영화 비평가 협회상 · 1999.12",
     "shortTitle": "25회 LA 영화 비평가 협회상",
-    "date": "1999.12",
+    "date": "1999.12.11",
     "year": 1999,
     "trophy": "lafca",
     "movies": [
@@ -28566,7 +28566,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 LA 영화 비평가 협회상",
     "subtitle": "제26회 LA 영화 비평가 협회상 · 2000.12",
     "shortTitle": "26회 LA 영화 비평가 협회상",
-    "date": "2000.12",
+    "date": "2000.12.17",
     "year": 2000,
     "trophy": "lafca",
     "movies": [
@@ -28612,7 +28612,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 LA 영화 비평가 협회상",
     "subtitle": "제27회 LA 영화 비평가 협회상 · 2001.12",
     "shortTitle": "27회 LA 영화 비평가 협회상",
-    "date": "2001.12",
+    "date": "2001.12.15",
     "year": 2001,
     "trophy": "lafca",
     "movies": [
@@ -28651,7 +28651,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 LA 영화 비평가 협회상",
     "subtitle": "제28회 LA 영화 비평가 협회상 · 2002.12",
     "shortTitle": "28회 LA 영화 비평가 협회상",
-    "date": "2002.12",
+    "date": "2002.12.15",
     "year": 2002,
     "trophy": "lafca",
     "movies": [
@@ -28702,9 +28702,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "lafca-03",
     "title": "03 LA 영화 비평가 협회상",
-    "subtitle": "제29회 LA 영화 비평가 협회상 · 2003.12",
+    "subtitle": "제29회 LA 영화 비평가 협회상 · 2004.01",
     "shortTitle": "29회 LA 영화 비평가 협회상",
-    "date": "2003.12",
+    "date": "2004.01.07",
     "year": 2003,
     "trophy": "lafca",
     "movies": [
@@ -28750,7 +28750,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 LA 영화 비평가 협회상",
     "subtitle": "제30회 LA 영화 비평가 협회상 · 2004.12",
     "shortTitle": "30회 LA 영화 비평가 협회상",
-    "date": "2004.12",
+    "date": "2004.12.11",
     "year": 2004,
     "trophy": "lafca",
     "movies": [
@@ -28789,7 +28789,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 LA 영화 비평가 협회상",
     "subtitle": "제31회 LA 영화 비평가 협회상 · 2005.12",
     "shortTitle": "31회 LA 영화 비평가 협회상",
-    "date": "2005.12",
+    "date": "2005.12.11",
     "year": 2005,
     "trophy": "lafca",
     "movies": [
@@ -28828,7 +28828,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 LA 영화 비평가 협회상",
     "subtitle": "제32회 LA 영화 비평가 협회상 · 2006.12",
     "shortTitle": "32회 LA 영화 비평가 협회상",
-    "date": "2006.12",
+    "date": "2006.12.11",
     "year": 2006,
     "trophy": "lafca",
     "movies": [
@@ -28881,7 +28881,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 LA 영화 비평가 협회상",
     "subtitle": "제33회 LA 영화 비평가 협회상 · 2007.12",
     "shortTitle": "33회 LA 영화 비평가 협회상",
-    "date": "2007.12",
+    "date": "2007.12.09",
     "year": 2007,
     "trophy": "lafca",
     "movies": [
@@ -28913,7 +28913,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 LA 영화 비평가 협회상",
     "subtitle": "제34회 LA 영화 비평가 협회상 · 2008.12",
     "shortTitle": "34회 LA 영화 비평가 협회상",
-    "date": "2008.12",
+    "date": "2008.12.09",
     "year": 2008,
     "trophy": "lafca",
     "movies": [
@@ -28959,7 +28959,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 LA 영화 비평가 협회상",
     "subtitle": "제35회 LA 영화 비평가 협회상 · 2009.12",
     "shortTitle": "35회 LA 영화 비평가 협회상",
-    "date": "2009.12",
+    "date": "2009.12.14",
     "year": 2009,
     "trophy": "lafca",
     "movies": [
@@ -28998,7 +28998,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 LA 영화 비평가 협회상",
     "subtitle": "제36회 LA 영화 비평가 협회상 · 2010.12",
     "shortTitle": "36회 LA 영화 비평가 협회상",
-    "date": "2010.12",
+    "date": "2010.12.12",
     "year": 2010,
     "trophy": "lafca",
     "movies": [
@@ -29037,7 +29037,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 LA 영화 비평가 협회상",
     "subtitle": "제37회 LA 영화 비평가 협회상 · 2011.12",
     "shortTitle": "37회 LA 영화 비평가 협회상",
-    "date": "2011.12",
+    "date": "2011.12.11",
     "year": 2011,
     "trophy": "lafca",
     "movies": [
@@ -29104,7 +29104,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 LA 영화 비평가 협회상",
     "subtitle": "제38회 LA 영화 비평가 협회상 · 2012.12",
     "shortTitle": "38회 LA 영화 비평가 협회상",
-    "date": "2012.12",
+    "date": "2012.12.09",
     "year": 2012,
     "trophy": "lafca",
     "movies": [
@@ -29143,7 +29143,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 LA 영화 비평가 협회상",
     "subtitle": "제39회 LA 영화 비평가 협회상 · 2013.12",
     "shortTitle": "39회 LA 영화 비평가 협회상",
-    "date": "2013.12",
+    "date": "2013.12.08",
     "year": 2013,
     "trophy": "lafca",
     "movies": [
@@ -29189,7 +29189,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 LA 영화 비평가 협회상",
     "subtitle": "제40회 LA 영화 비평가 협회상 · 2014.12",
     "shortTitle": "40회 LA 영화 비평가 협회상",
-    "date": "2014.12",
+    "date": "2014.12.07",
     "year": 2014,
     "trophy": "lafca",
     "movies": [
@@ -29221,7 +29221,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 LA 영화 비평가 협회상",
     "subtitle": "제41회 LA 영화 비평가 협회상 · 2015.12",
     "shortTitle": "41회 LA 영화 비평가 협회상",
-    "date": "2015.12",
+    "date": "2015.12.06",
     "year": 2015,
     "trophy": "lafca",
     "movies": [
@@ -29267,7 +29267,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 LA 영화 비평가 협회상",
     "subtitle": "제42회 LA 영화 비평가 협회상 · 2016.12",
     "shortTitle": "42회 LA 영화 비평가 협회상",
-    "date": "2016.12",
+    "date": "2016.12.04",
     "year": 2016,
     "trophy": "lafca",
     "movies": [
@@ -29313,7 +29313,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 LA 영화 비평가 협회상",
     "subtitle": "제43회 LA 영화 비평가 협회상 · 2017.12",
     "shortTitle": "43회 LA 영화 비평가 협회상",
-    "date": "2017.12",
+    "date": "2017.12.03",
     "year": 2017,
     "trophy": "lafca",
     "movies": [
@@ -29352,7 +29352,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 LA 영화 비평가 협회상",
     "subtitle": "제44회 LA 영화 비평가 협회상 · 2018.12",
     "shortTitle": "44회 LA 영화 비평가 협회상",
-    "date": "2018.12",
+    "date": "2018.12.09",
     "year": 2018,
     "trophy": "lafca",
     "movies": [
@@ -29405,7 +29405,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 LA 영화 비평가 협회상",
     "subtitle": "제45회 LA 영화 비평가 협회상 · 2019.12",
     "shortTitle": "45회 LA 영화 비평가 협회상",
-    "date": "2019.12",
+    "date": "2019.12.08",
     "year": 2019,
     "trophy": "lafca",
     "movies": [
@@ -29437,7 +29437,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 LA 영화 비평가 협회상",
     "subtitle": "제46회 LA 영화 비평가 협회상 · 2020.12",
     "shortTitle": "46회 LA 영화 비평가 협회상",
-    "date": "2020.12",
+    "date": "2020.12.20",
     "year": 2020,
     "trophy": "lafca",
     "movies": [
@@ -29483,7 +29483,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 LA 영화 비평가 협회상",
     "subtitle": "제47회 LA 영화 비평가 협회상 · 2021.12",
     "shortTitle": "47회 LA 영화 비평가 협회상",
-    "date": "2021.12",
+    "date": "2021.12.18",
     "year": 2021,
     "trophy": "lafca",
     "movies": [
@@ -29529,7 +29529,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 LA 영화 비평가 협회상",
     "subtitle": "제48회 LA 영화 비평가 협회상 · 2022.12",
     "shortTitle": "48회 LA 영화 비평가 협회상",
-    "date": "2022.12",
+    "date": "2022.12.11",
     "year": 2022,
     "trophy": "lafca",
     "movies": [
@@ -29568,7 +29568,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 LA 영화 비평가 협회상",
     "subtitle": "제49회 LA 영화 비평가 협회상 · 2023.12",
     "shortTitle": "49회 LA 영화 비평가 협회상",
-    "date": "2023.12",
+    "date": "2023.12.10",
     "year": 2023,
     "trophy": "lafca",
     "movies": [
@@ -29600,7 +29600,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 LA 영화 비평가 협회상",
     "subtitle": "제50회 LA 영화 비평가 협회상 · 2024.12",
     "shortTitle": "50회 LA 영화 비평가 협회상",
-    "date": "2024.12",
+    "date": "2024.12.08",
     "year": 2024,
     "trophy": "lafca",
     "movies": [
@@ -29639,7 +29639,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 LA 영화 비평가 협회상",
     "subtitle": "제51회 LA 영화 비평가 협회상 · 2025.12",
     "shortTitle": "51회 LA 영화 비평가 협회상",
-    "date": "2025.12",
+    "date": "2025.12.07",
     "year": 2025,
     "trophy": "lafca",
     "movies": [
@@ -29678,7 +29678,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 LA 영화 비평가 협회상",
     "subtitle": "제52회 LA 영화 비평가 협회상 · 2026.12",
     "shortTitle": "52회 LA 영화 비평가 협회상",
-    "date": "2026.12",
+    "date": "2026.12.06",
     "year": 2026,
     "trophy": "lafca",
     "movies": [
@@ -29903,9 +29903,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "alfs-95",
     "title": "95 런던 영화 비평가 협회상",
-    "subtitle": "제16회 런던 영화 비평가 협회상 · 1996.02",
+    "subtitle": "제16회 런던 영화 비평가 협회상 · 1996.03",
     "shortTitle": "16회 런던 영화 비평가 협회상",
-    "date": "1996.02",
+    "date": "1996.03.08",
     "year": 1995,
     "trophy": "alfs",
     "movies": [
@@ -29956,9 +29956,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "alfs-96",
     "title": "96 런던 영화 비평가 협회상",
-    "subtitle": "제17회 런던 영화 비평가 협회상 · 1997.02",
+    "subtitle": "제17회 런던 영화 비평가 협회상 · 1997.03",
     "shortTitle": "17회 런던 영화 비평가 협회상",
-    "date": "1997.02",
+    "date": "1997.03.02",
     "year": 1996,
     "trophy": "alfs",
     "movies": [
@@ -29988,9 +29988,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "alfs-97",
     "title": "97 런던 영화 비평가 협회상",
-    "subtitle": "제18회 런던 영화 비평가 협회상 · 1998.02",
+    "subtitle": "제18회 런던 영화 비평가 협회상 · 1998.03",
     "shortTitle": "18회 런던 영화 비평가 협회상",
-    "date": "1998.02",
+    "date": "1998.03.05",
     "year": 1997,
     "trophy": "alfs",
     "movies": [
@@ -30027,9 +30027,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "alfs-98",
     "title": "98 런던 영화 비평가 협회상",
-    "subtitle": "제19회 런던 영화 비평가 협회상 · 1999.02",
+    "subtitle": "제19회 런던 영화 비평가 협회상 · 1999.03",
     "shortTitle": "19회 런던 영화 비평가 협회상",
-    "date": "1999.02",
+    "date": "1999.03.04",
     "year": 1998,
     "trophy": "alfs",
     "movies": [
@@ -30073,9 +30073,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "alfs-99",
     "title": "99 런던 영화 비평가 협회상",
-    "subtitle": "제20회 런던 영화 비평가 협회상 · 2000.02",
+    "subtitle": "제20회 런던 영화 비평가 협회상 · 2000.03",
     "shortTitle": "20회 런던 영화 비평가 협회상",
-    "date": "2000.02",
+    "date": "2000.03.02",
     "year": 1999,
     "trophy": "alfs",
     "movies": [
@@ -30100,7 +30100,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 런던 영화 비평가 협회상",
     "subtitle": "제21회 런던 영화 비평가 협회상 · 2001.02",
     "shortTitle": "21회 런던 영화 비평가 협회상",
-    "date": "2001.02",
+    "date": "2001.02.15",
     "year": 2000,
     "trophy": "alfs",
     "movies": [
@@ -30139,7 +30139,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 런던 영화 비평가 협회상",
     "subtitle": "제22회 런던 영화 비평가 협회상 · 2002.02",
     "shortTitle": "22회 런던 영화 비평가 협회상",
-    "date": "2002.02",
+    "date": "2002.02.13",
     "year": 2001,
     "trophy": "alfs",
     "movies": [
@@ -30185,7 +30185,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 런던 영화 비평가 협회상",
     "subtitle": "제23회 런던 영화 비평가 협회상 · 2003.02",
     "shortTitle": "23회 런던 영화 비평가 협회상",
-    "date": "2003.02",
+    "date": "2003.02.12",
     "year": 2002,
     "trophy": "alfs",
     "movies": [
@@ -30231,7 +30231,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 런던 영화 비평가 협회상",
     "subtitle": "제24회 런던 영화 비평가 협회상 · 2004.02",
     "shortTitle": "24회 런던 영화 비평가 협회상",
-    "date": "2004.02",
+    "date": "2004.02.11",
     "year": 2003,
     "trophy": "alfs",
     "movies": [
@@ -30270,7 +30270,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 런던 영화 비평가 협회상",
     "subtitle": "제25회 런던 영화 비평가 협회상 · 2005.02",
     "shortTitle": "25회 런던 영화 비평가 협회상",
-    "date": "2005.02",
+    "date": "2005.02.09",
     "year": 2004,
     "trophy": "alfs",
     "movies": [
@@ -30316,7 +30316,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 런던 영화 비평가 협회상",
     "subtitle": "제26회 런던 영화 비평가 협회상 · 2006.02",
     "shortTitle": "26회 런던 영화 비평가 협회상",
-    "date": "2006.02",
+    "date": "2006.02.08",
     "year": 2005,
     "trophy": "alfs",
     "movies": [
@@ -30348,7 +30348,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 런던 영화 비평가 협회상",
     "subtitle": "제27회 런던 영화 비평가 협회상 · 2007.02",
     "shortTitle": "27회 런던 영화 비평가 협회상",
-    "date": "2007.02",
+    "date": "2007.02.08",
     "year": 2006,
     "trophy": "alfs",
     "movies": [
@@ -30387,7 +30387,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 런던 영화 비평가 협회상",
     "subtitle": "제28회 런던 영화 비평가 협회상 · 2008.02",
     "shortTitle": "28회 런던 영화 비평가 협회상",
-    "date": "2008.02",
+    "date": "2008.02.08",
     "year": 2007,
     "trophy": "alfs",
     "movies": [
@@ -30426,7 +30426,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 런던 영화 비평가 협회상",
     "subtitle": "제29회 런던 영화 비평가 협회상 · 2009.02",
     "shortTitle": "29회 런던 영화 비평가 협회상",
-    "date": "2009.02",
+    "date": "2009.02.04",
     "year": 2008,
     "trophy": "alfs",
     "movies": [
@@ -30472,7 +30472,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 런던 영화 비평가 협회상",
     "subtitle": "제30회 런던 영화 비평가 협회상 · 2010.02",
     "shortTitle": "30회 런던 영화 비평가 협회상",
-    "date": "2010.02",
+    "date": "2010.02.18",
     "year": 2009,
     "trophy": "alfs",
     "movies": [
@@ -30518,7 +30518,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 런던 영화 비평가 협회상",
     "subtitle": "제31회 런던 영화 비평가 협회상 · 2011.02",
     "shortTitle": "31회 런던 영화 비평가 협회상",
-    "date": "2011.02",
+    "date": "2011.02.11",
     "year": 2010,
     "trophy": "alfs",
     "movies": [
@@ -30555,9 +30555,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "alfs-11",
     "title": "11 런던 영화 비평가 협회상",
-    "subtitle": "제32회 런던 영화 비평가 협회상 · 2012.02",
+    "subtitle": "제32회 런던 영화 비평가 협회상 · 2012.01",
     "shortTitle": "32회 런던 영화 비평가 협회상",
-    "date": "2012.02",
+    "date": "2012.01.19",
     "year": 2011,
     "trophy": "alfs",
     "movies": [
@@ -30594,9 +30594,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "alfs-12",
     "title": "12 런던 영화 비평가 협회상",
-    "subtitle": "제33회 런던 영화 비평가 협회상 · 2013.02",
+    "subtitle": "제33회 런던 영화 비평가 협회상 · 2013.01",
     "shortTitle": "33회 런던 영화 비평가 협회상",
-    "date": "2013.02",
+    "date": "2013.01.20",
     "year": 2012,
     "trophy": "alfs",
     "movies": [
@@ -30635,7 +30635,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 런던 영화 비평가 협회상",
     "subtitle": "제34회 런던 영화 비평가 협회상 · 2014.02",
     "shortTitle": "34회 런던 영화 비평가 협회상",
-    "date": "2014.02",
+    "date": "2014.02.02",
     "year": 2013,
     "trophy": "alfs",
     "movies": [
@@ -30672,9 +30672,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "alfs-14",
     "title": "14 런던 영화 비평가 협회상",
-    "subtitle": "제35회 런던 영화 비평가 협회상 · 2015.02",
+    "subtitle": "제35회 런던 영화 비평가 협회상 · 2015.01",
     "shortTitle": "35회 런던 영화 비평가 협회상",
-    "date": "2015.02",
+    "date": "2015.01.18",
     "year": 2014,
     "trophy": "alfs",
     "movies": [
@@ -30711,9 +30711,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "alfs-15",
     "title": "15 런던 영화 비평가 협회상",
-    "subtitle": "제36회 런던 영화 비평가 협회상 · 2016.02",
+    "subtitle": "제36회 런던 영화 비평가 협회상 · 2016.01",
     "shortTitle": "36회 런던 영화 비평가 협회상",
-    "date": "2016.02",
+    "date": "2016.01.17",
     "year": 2015,
     "trophy": "alfs",
     "movies": [
@@ -30743,9 +30743,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "alfs-16",
     "title": "16 런던 영화 비평가 협회상",
-    "subtitle": "제37회 런던 영화 비평가 협회상 · 2017.02",
+    "subtitle": "제37회 런던 영화 비평가 협회상 · 2017.01",
     "shortTitle": "37회 런던 영화 비평가 협회상",
-    "date": "2017.02",
+    "date": "2017.01.22",
     "year": 2016,
     "trophy": "alfs",
     "movies": [
@@ -30789,9 +30789,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "alfs-17",
     "title": "17 런던 영화 비평가 협회상",
-    "subtitle": "제38회 런던 영화 비평가 협회상 · 2018.02",
+    "subtitle": "제38회 런던 영화 비평가 협회상 · 2018.01",
     "shortTitle": "38회 런던 영화 비평가 협회상",
-    "date": "2018.02",
+    "date": "2018.01.28",
     "year": 2017,
     "trophy": "alfs",
     "movies": [
@@ -30828,9 +30828,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "alfs-18",
     "title": "18 런던 영화 비평가 협회상",
-    "subtitle": "제39회 런던 영화 비평가 협회상 · 2019.02",
+    "subtitle": "제39회 런던 영화 비평가 협회상 · 2019.01",
     "shortTitle": "39회 런던 영화 비평가 협회상",
-    "date": "2019.02",
+    "date": "2019.01.20",
     "year": 2018,
     "trophy": "alfs",
     "movies": [
@@ -30867,9 +30867,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "alfs-19",
     "title": "19 런던 영화 비평가 협회상",
-    "subtitle": "제40회 런던 영화 비평가 협회상 · 2020.02",
+    "subtitle": "제40회 런던 영화 비평가 협회상 · 2020.01",
     "shortTitle": "40회 런던 영화 비평가 협회상",
-    "date": "2020.02",
+    "date": "2020.01.30",
     "year": 2019,
     "trophy": "alfs",
     "movies": [
@@ -30908,7 +30908,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 런던 영화 비평가 협회상",
     "subtitle": "제41회 런던 영화 비평가 협회상 · 2021.02",
     "shortTitle": "41회 런던 영화 비평가 협회상",
-    "date": "2021.02",
+    "date": "2021.02.07",
     "year": 2020,
     "trophy": "alfs",
     "movies": [
@@ -30947,7 +30947,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 런던 영화 비평가 협회상",
     "subtitle": "제42회 런던 영화 비평가 협회상 · 2022.02",
     "shortTitle": "42회 런던 영화 비평가 협회상",
-    "date": "2022.02",
+    "date": "2022.02.21",
     "year": 2021,
     "trophy": "alfs",
     "movies": [
@@ -30979,7 +30979,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 런던 영화 비평가 협회상",
     "subtitle": "제43회 런던 영화 비평가 협회상 · 2023.02",
     "shortTitle": "43회 런던 영화 비평가 협회상",
-    "date": "2023.02",
+    "date": "2023.02.22",
     "year": 2022,
     "trophy": "alfs",
     "movies": [
@@ -31018,7 +31018,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 런던 영화 비평가 협회상",
     "subtitle": "제44회 런던 영화 비평가 협회상 · 2024.02",
     "shortTitle": "44회 런던 영화 비평가 협회상",
-    "date": "2024.02",
+    "date": "2024.02.04",
     "year": 2023,
     "trophy": "alfs",
     "movies": [
@@ -31057,7 +31057,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 런던 영화 비평가 협회상",
     "subtitle": "제45회 런던 영화 비평가 협회상 · 2025.02",
     "shortTitle": "45회 런던 영화 비평가 협회상",
-    "date": "2025.02",
+    "date": "2025.02.02",
     "year": 2024,
     "trophy": "alfs",
     "movies": [
@@ -31103,7 +31103,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 런던 영화 비평가 협회상",
     "subtitle": "제46회 런던 영화 비평가 협회상 · 2026.02",
     "shortTitle": "46회 런던 영화 비평가 협회상",
-    "date": "2026.02",
+    "date": "2026.02.01",
     "year": 2025,
     "trophy": "alfs",
     "movies": [
@@ -31142,7 +31142,7 @@ export const FESTIVALS: Festival[] = [
     "title": "90 전미 비평가 협회상",
     "subtitle": "제25회 전미 비평가 협회상 · 1991.01",
     "shortTitle": "25회 전미 비평가 협회상",
-    "date": "1991.01",
+    "date": "1991.01.06",
     "year": 1990,
     "trophy": "nsfc",
     "movies": [
@@ -31188,7 +31188,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 전미 비평가 협회상",
     "subtitle": "제26회 전미 비평가 협회상 · 1992.01",
     "shortTitle": "26회 전미 비평가 협회상",
-    "date": "1992.01",
+    "date": "1992.01.05",
     "year": 1991,
     "trophy": "nsfc",
     "movies": [
@@ -31227,7 +31227,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 전미 비평가 협회상",
     "subtitle": "제27회 전미 비평가 협회상 · 1993.01",
     "shortTitle": "27회 전미 비평가 협회상",
-    "date": "1993.01",
+    "date": "1993.01.03",
     "year": 1992,
     "trophy": "nsfc",
     "movies": [
@@ -31266,7 +31266,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 전미 비평가 협회상",
     "subtitle": "제28회 전미 비평가 협회상 · 1994.01",
     "shortTitle": "28회 전미 비평가 협회상",
-    "date": "1994.01",
+    "date": "1994.01.03",
     "year": 1993,
     "trophy": "nsfc",
     "movies": [
@@ -31305,7 +31305,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 전미 비평가 협회상",
     "subtitle": "제29회 전미 비평가 협회상 · 1995.01",
     "shortTitle": "29회 전미 비평가 협회상",
-    "date": "1995.01",
+    "date": "1995.01.03",
     "year": 1994,
     "trophy": "nsfc",
     "movies": [
@@ -31344,7 +31344,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 전미 비평가 협회상",
     "subtitle": "제30회 전미 비평가 협회상 · 1996.01",
     "shortTitle": "30회 전미 비평가 협회상",
-    "date": "1996.01",
+    "date": "1996.01.03",
     "year": 1995,
     "trophy": "nsfc",
     "movies": [
@@ -31376,7 +31376,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 전미 비평가 협회상",
     "subtitle": "제31회 전미 비평가 협회상 · 1997.01",
     "shortTitle": "31회 전미 비평가 협회상",
-    "date": "1997.01",
+    "date": "1997.01.05",
     "year": 1996,
     "trophy": "nsfc",
     "movies": [
@@ -31408,7 +31408,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 전미 비평가 협회상",
     "subtitle": "제32회 전미 비평가 협회상 · 1998.01",
     "shortTitle": "32회 전미 비평가 협회상",
-    "date": "1998.01",
+    "date": "1998.01.03",
     "year": 1997,
     "trophy": "nsfc",
     "movies": [
@@ -31447,7 +31447,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 전미 비평가 협회상",
     "subtitle": "제33회 전미 비평가 협회상 · 1999.01",
     "shortTitle": "33회 전미 비평가 협회상",
-    "date": "1999.01",
+    "date": "1999.01.03",
     "year": 1998,
     "trophy": "nsfc",
     "movies": [
@@ -31486,7 +31486,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 전미 비평가 협회상",
     "subtitle": "제34회 전미 비평가 협회상 · 2000.01",
     "shortTitle": "34회 전미 비평가 협회상",
-    "date": "2000.01",
+    "date": "2000.01.08",
     "year": 1999,
     "trophy": "nsfc",
     "movies": [
@@ -31532,7 +31532,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 전미 비평가 협회상",
     "subtitle": "제35회 전미 비평가 협회상 · 2001.01",
     "shortTitle": "35회 전미 비평가 협회상",
-    "date": "2001.01",
+    "date": "2001.01.06",
     "year": 2000,
     "trophy": "nsfc",
     "movies": [
@@ -31578,7 +31578,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 전미 비평가 협회상",
     "subtitle": "제36회 전미 비평가 협회상 · 2002.01",
     "shortTitle": "36회 전미 비평가 협회상",
-    "date": "2002.01",
+    "date": "2002.01.04",
     "year": 2001,
     "trophy": "nsfc",
     "movies": [
@@ -31617,7 +31617,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 전미 비평가 협회상",
     "subtitle": "제37회 전미 비평가 협회상 · 2003.01",
     "shortTitle": "37회 전미 비평가 협회상",
-    "date": "2003.01",
+    "date": "2003.01.04",
     "year": 2002,
     "trophy": "nsfc",
     "movies": [
@@ -31649,7 +31649,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 전미 비평가 협회상",
     "subtitle": "제38회 전미 비평가 협회상 · 2004.01",
     "shortTitle": "38회 전미 비평가 협회상",
-    "date": "2004.01",
+    "date": "2004.01.03",
     "year": 2003,
     "trophy": "nsfc",
     "movies": [
@@ -31695,7 +31695,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 전미 비평가 협회상",
     "subtitle": "제39회 전미 비평가 협회상 · 2005.01",
     "shortTitle": "39회 전미 비평가 협회상",
-    "date": "2005.01",
+    "date": "2005.01.09",
     "year": 2004,
     "trophy": "nsfc",
     "movies": [
@@ -31755,7 +31755,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 전미 비평가 협회상",
     "subtitle": "제40회 전미 비평가 협회상 · 2006.01",
     "shortTitle": "40회 전미 비평가 협회상",
-    "date": "2006.01",
+    "date": "2006.01.07",
     "year": 2005,
     "trophy": "nsfc",
     "movies": [
@@ -31794,7 +31794,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 전미 비평가 협회상",
     "subtitle": "제41회 전미 비평가 협회상 · 2007.01",
     "shortTitle": "41회 전미 비평가 협회상",
-    "date": "2007.01",
+    "date": "2007.01.06",
     "year": 2006,
     "trophy": "nsfc",
     "movies": [
@@ -31833,7 +31833,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 전미 비평가 협회상",
     "subtitle": "제42회 전미 비평가 협회상 · 2008.01",
     "shortTitle": "42회 전미 비평가 협회상",
-    "date": "2008.01",
+    "date": "2008.01.05",
     "year": 2007,
     "trophy": "nsfc",
     "movies": [
@@ -31865,7 +31865,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 전미 비평가 협회상",
     "subtitle": "제43회 전미 비평가 협회상 · 2009.01",
     "shortTitle": "43회 전미 비평가 협회상",
-    "date": "2009.01",
+    "date": "2009.01.03",
     "year": 2008,
     "trophy": "nsfc",
     "movies": [
@@ -31897,7 +31897,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 전미 비평가 협회상",
     "subtitle": "제44회 전미 비평가 협회상 · 2010.01",
     "shortTitle": "44회 전미 비평가 협회상",
-    "date": "2010.01",
+    "date": "2010.01.03",
     "year": 2009,
     "trophy": "nsfc",
     "movies": [
@@ -31929,7 +31929,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 전미 비평가 협회상",
     "subtitle": "제45회 전미 비평가 협회상 · 2011.01",
     "shortTitle": "45회 전미 비평가 협회상",
-    "date": "2011.01",
+    "date": "2011.01.08",
     "year": 2010,
     "trophy": "nsfc",
     "movies": [
@@ -31961,7 +31961,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 전미 비평가 협회상",
     "subtitle": "제46회 전미 비평가 협회상 · 2012.01",
     "shortTitle": "46회 전미 비평가 협회상",
-    "date": "2012.01",
+    "date": "2012.01.07",
     "year": 2011,
     "trophy": "nsfc",
     "movies": [
@@ -32000,7 +32000,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 전미 비평가 협회상",
     "subtitle": "제47회 전미 비평가 협회상 · 2013.01",
     "shortTitle": "47회 전미 비평가 협회상",
-    "date": "2013.01",
+    "date": "2013.01.05",
     "year": 2012,
     "trophy": "nsfc",
     "movies": [
@@ -32025,7 +32025,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 전미 비평가 협회상",
     "subtitle": "제48회 전미 비평가 협회상 · 2014.01",
     "shortTitle": "48회 전미 비평가 협회상",
-    "date": "2014.01",
+    "date": "2014.01.04",
     "year": 2013,
     "trophy": "nsfc",
     "movies": [
@@ -32057,7 +32057,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 전미 비평가 협회상",
     "subtitle": "제49회 전미 비평가 협회상 · 2015.01",
     "shortTitle": "49회 전미 비평가 협회상",
-    "date": "2015.01",
+    "date": "2015.01.03",
     "year": 2014,
     "trophy": "nsfc",
     "movies": [
@@ -32103,7 +32103,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 전미 비평가 협회상",
     "subtitle": "제50회 전미 비평가 협회상 · 2016.01",
     "shortTitle": "50회 전미 비평가 협회상",
-    "date": "2016.01",
+    "date": "2016.01.03",
     "year": 2015,
     "trophy": "nsfc",
     "movies": [
@@ -32149,7 +32149,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 전미 비평가 협회상",
     "subtitle": "제51회 전미 비평가 협회상 · 2017.01",
     "shortTitle": "51회 전미 비평가 협회상",
-    "date": "2017.01",
+    "date": "2017.01.07",
     "year": 2016,
     "trophy": "nsfc",
     "movies": [
@@ -32195,7 +32195,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 전미 비평가 협회상",
     "subtitle": "제52회 전미 비평가 협회상 · 2018.01",
     "shortTitle": "52회 전미 비평가 협회상",
-    "date": "2018.01",
+    "date": "2018.01.06",
     "year": 2017,
     "trophy": "nsfc",
     "movies": [
@@ -32241,7 +32241,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 전미 비평가 협회상",
     "subtitle": "제53회 전미 비평가 협회상 · 2019.01",
     "shortTitle": "53회 전미 비평가 협회상",
-    "date": "2019.01",
+    "date": "2019.01.05",
     "year": 2018,
     "trophy": "nsfc",
     "movies": [
@@ -32280,7 +32280,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 전미 비평가 협회상",
     "subtitle": "제54회 전미 비평가 협회상 · 2020.01",
     "shortTitle": "54회 전미 비평가 협회상",
-    "date": "2020.01",
+    "date": "2020.01.04",
     "year": 2019,
     "trophy": "nsfc",
     "movies": [
@@ -32319,7 +32319,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 전미 비평가 협회상",
     "subtitle": "제55회 전미 비평가 협회상 · 2021.01",
     "shortTitle": "55회 전미 비평가 협회상",
-    "date": "2021.01",
+    "date": "2021.01.09",
     "year": 2020,
     "trophy": "nsfc",
     "movies": [
@@ -32351,7 +32351,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 전미 비평가 협회상",
     "subtitle": "제56회 전미 비평가 협회상 · 2022.01",
     "shortTitle": "56회 전미 비평가 협회상",
-    "date": "2022.01",
+    "date": "2022.01.08",
     "year": 2021,
     "trophy": "nsfc",
     "movies": [
@@ -32383,7 +32383,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 전미 비평가 협회상",
     "subtitle": "제57회 전미 비평가 협회상 · 2023.01",
     "shortTitle": "57회 전미 비평가 협회상",
-    "date": "2023.01",
+    "date": "2023.01.07",
     "year": 2022,
     "trophy": "nsfc",
     "movies": [
@@ -32429,7 +32429,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 전미 비평가 협회상",
     "subtitle": "제58회 전미 비평가 협회상 · 2024.01",
     "shortTitle": "58회 전미 비평가 협회상",
-    "date": "2024.01",
+    "date": "2024.01.06",
     "year": 2023,
     "trophy": "nsfc",
     "movies": [
@@ -32475,7 +32475,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 전미 비평가 협회상",
     "subtitle": "제59회 전미 비평가 협회상 · 2025.01",
     "shortTitle": "59회 전미 비평가 협회상",
-    "date": "2025.01",
+    "date": "2025.01.04",
     "year": 2024,
     "trophy": "nsfc",
     "movies": [
@@ -32514,7 +32514,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 전미 비평가 협회상",
     "subtitle": "제60회 전미 비평가 협회상 · 2026.01",
     "shortTitle": "60회 전미 비평가 협회상",
-    "date": "2026.01",
+    "date": "2026.01.03",
     "year": 2025,
     "trophy": "nsfc",
     "movies": [
@@ -32553,7 +32553,7 @@ export const FESTIVALS: Festival[] = [
     "title": "90 전미 비평가 위원회상",
     "subtitle": "제62회 전미 비평가 위원회상 · 1990.12",
     "shortTitle": "62회 전미 비평가 위원회상",
-    "date": "1990.12",
+    "date": "1990.12.16",
     "year": 1990,
     "trophy": "nbr",
     "movies": [
@@ -32592,7 +32592,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 전미 비평가 위원회상",
     "subtitle": "제63회 전미 비평가 위원회상 · 1991.12",
     "shortTitle": "63회 전미 비평가 위원회상",
-    "date": "1991.12",
+    "date": "1991.12.16",
     "year": 1991,
     "trophy": "nbr",
     "movies": [
@@ -32631,7 +32631,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 전미 비평가 위원회상",
     "subtitle": "제64회 전미 비평가 위원회상 · 1992.12",
     "shortTitle": "64회 전미 비평가 위원회상",
-    "date": "1992.12",
+    "date": "1992.12.16",
     "year": 1992,
     "trophy": "nbr",
     "movies": [
@@ -32663,7 +32663,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 전미 비평가 위원회상",
     "subtitle": "제65회 전미 비평가 위원회상 · 1993.12",
     "shortTitle": "65회 전미 비평가 위원회상",
-    "date": "1993.12",
+    "date": "1993.12.14",
     "year": 1993,
     "trophy": "nbr",
     "movies": [
@@ -32716,7 +32716,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 전미 비평가 위원회상",
     "subtitle": "제66회 전미 비평가 위원회상 · 1994.12",
     "shortTitle": "66회 전미 비평가 위원회상",
-    "date": "1994.12",
+    "date": "1994.12.14",
     "year": 1994,
     "trophy": "nbr",
     "movies": [
@@ -32755,7 +32755,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 전미 비평가 위원회상",
     "subtitle": "제67회 전미 비평가 위원회상 · 1995.12",
     "shortTitle": "67회 전미 비평가 위원회상",
-    "date": "1995.12",
+    "date": "1995.12.13",
     "year": 1995,
     "trophy": "nbr",
     "movies": [
@@ -32787,7 +32787,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 전미 비평가 위원회상",
     "subtitle": "제68회 전미 비평가 위원회상 · 1996.12",
     "shortTitle": "68회 전미 비평가 위원회상",
-    "date": "1996.12",
+    "date": "1996.12.09",
     "year": 1996,
     "trophy": "nbr",
     "movies": [
@@ -32826,7 +32826,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 전미 비평가 위원회상",
     "subtitle": "제69회 전미 비평가 위원회상 · 1997.12",
     "shortTitle": "69회 전미 비평가 위원회상",
-    "date": "1997.12",
+    "date": "1997.12.09",
     "year": 1997,
     "trophy": "nbr",
     "movies": [
@@ -32865,7 +32865,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 전미 비평가 위원회상",
     "subtitle": "제70회 전미 비평가 위원회상 · 1998.12",
     "shortTitle": "70회 전미 비평가 위원회상",
-    "date": "1998.12",
+    "date": "1998.12.08",
     "year": 1998,
     "trophy": "nbr",
     "movies": [
@@ -32897,7 +32897,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 전미 비평가 위원회상",
     "subtitle": "제71회 전미 비평가 위원회상 · 1999.12",
     "shortTitle": "71회 전미 비평가 위원회상",
-    "date": "1999.12",
+    "date": "1999.12.07",
     "year": 1999,
     "trophy": "nbr",
     "movies": [
@@ -32943,7 +32943,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 전미 비평가 위원회상",
     "subtitle": "제72회 전미 비평가 위원회상 · 2000.12",
     "shortTitle": "72회 전미 비평가 위원회상",
-    "date": "2000.12",
+    "date": "2000.12.06",
     "year": 2000,
     "trophy": "nbr",
     "movies": [
@@ -32989,7 +32989,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 전미 비평가 위원회상",
     "subtitle": "제73회 전미 비평가 위원회상 · 2001.12",
     "shortTitle": "73회 전미 비평가 위원회상",
-    "date": "2001.12",
+    "date": "2001.12.05",
     "year": 2001,
     "trophy": "nbr",
     "movies": [
@@ -33042,7 +33042,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 전미 비평가 위원회상",
     "subtitle": "제74회 전미 비평가 위원회상 · 2002.12",
     "shortTitle": "74회 전미 비평가 위원회상",
-    "date": "2002.12",
+    "date": "2002.12.04",
     "year": 2002,
     "trophy": "nbr",
     "movies": [
@@ -33095,7 +33095,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 전미 비평가 위원회상",
     "subtitle": "제75회 전미 비평가 위원회상 · 2003.12",
     "shortTitle": "75회 전미 비평가 위원회상",
-    "date": "2003.12",
+    "date": "2003.12.03",
     "year": 2003,
     "trophy": "nbr",
     "movies": [
@@ -33134,7 +33134,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 전미 비평가 위원회상",
     "subtitle": "제76회 전미 비평가 위원회상 · 2004.12",
     "shortTitle": "76회 전미 비평가 위원회상",
-    "date": "2004.12",
+    "date": "2004.12.01",
     "year": 2004,
     "trophy": "nbr",
     "movies": [
@@ -33180,7 +33180,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 전미 비평가 위원회상",
     "subtitle": "제77회 전미 비평가 위원회상 · 2005.12",
     "shortTitle": "77회 전미 비평가 위원회상",
-    "date": "2005.12",
+    "date": "2005.12.12",
     "year": 2005,
     "trophy": "nbr",
     "movies": [
@@ -33226,7 +33226,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 전미 비평가 위원회상",
     "subtitle": "제78회 전미 비평가 위원회상 · 2006.12",
     "shortTitle": "78회 전미 비평가 위원회상",
-    "date": "2006.12",
+    "date": "2006.12.06",
     "year": 2006,
     "trophy": "nbr",
     "movies": [
@@ -33272,7 +33272,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 전미 비평가 위원회상",
     "subtitle": "제79회 전미 비평가 위원회상 · 2007.12",
     "shortTitle": "79회 전미 비평가 위원회상",
-    "date": "2007.12",
+    "date": "2007.12.05",
     "year": 2007,
     "trophy": "nbr",
     "movies": [
@@ -33318,7 +33318,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 전미 비평가 위원회상",
     "subtitle": "제80회 전미 비평가 위원회상 · 2008.12",
     "shortTitle": "80회 전미 비평가 위원회상",
-    "date": "2008.12",
+    "date": "2008.12.04",
     "year": 2008,
     "trophy": "nbr",
     "movies": [
@@ -33364,7 +33364,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 전미 비평가 위원회상",
     "subtitle": "제81회 전미 비평가 위원회상 · 2009.12",
     "shortTitle": "81회 전미 비평가 위원회상",
-    "date": "2009.12",
+    "date": "2009.12.03",
     "year": 2009,
     "trophy": "nbr",
     "movies": [
@@ -33403,7 +33403,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 전미 비평가 위원회상",
     "subtitle": "제82회 전미 비평가 위원회상 · 2010.12",
     "shortTitle": "82회 전미 비평가 위원회상",
-    "date": "2010.12",
+    "date": "2010.12.02",
     "year": 2010,
     "trophy": "nbr",
     "movies": [
@@ -33435,7 +33435,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 전미 비평가 위원회상",
     "subtitle": "제83회 전미 비평가 위원회상 · 2011.12",
     "shortTitle": "83회 전미 비평가 위원회상",
-    "date": "2011.12",
+    "date": "2011.12.01",
     "year": 2011,
     "trophy": "nbr",
     "movies": [
@@ -33474,7 +33474,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 전미 비평가 위원회상",
     "subtitle": "제84회 전미 비평가 위원회상 · 2012.12",
     "shortTitle": "84회 전미 비평가 위원회상",
-    "date": "2012.12",
+    "date": "2012.12.05",
     "year": 2012,
     "trophy": "nbr",
     "movies": [
@@ -33506,7 +33506,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 전미 비평가 위원회상",
     "subtitle": "제85회 전미 비평가 위원회상 · 2013.12",
     "shortTitle": "85회 전미 비평가 위원회상",
-    "date": "2013.12",
+    "date": "2013.12.04",
     "year": 2013,
     "trophy": "nbr",
     "movies": [
@@ -33545,7 +33545,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 전미 비평가 위원회상",
     "subtitle": "제86회 전미 비평가 위원회상 · 2014.12",
     "shortTitle": "86회 전미 비평가 위원회상",
-    "date": "2014.12",
+    "date": "2014.12.02",
     "year": 2014,
     "trophy": "nbr",
     "movies": [
@@ -33591,7 +33591,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 전미 비평가 위원회상",
     "subtitle": "제87회 전미 비평가 위원회상 · 2015.12",
     "shortTitle": "87회 전미 비평가 위원회상",
-    "date": "2015.12",
+    "date": "2015.12.01",
     "year": 2015,
     "trophy": "nbr",
     "movies": [
@@ -33628,9 +33628,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "nbr-16",
     "title": "16 전미 비평가 위원회상",
-    "subtitle": "제88회 전미 비평가 위원회상 · 2016.12",
+    "subtitle": "제88회 전미 비평가 위원회상 · 2016.11",
     "shortTitle": "88회 전미 비평가 위원회상",
-    "date": "2016.12",
+    "date": "2016.11.29",
     "year": 2016,
     "trophy": "nbr",
     "movies": [
@@ -33667,9 +33667,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "nbr-17",
     "title": "17 전미 비평가 위원회상",
-    "subtitle": "제89회 전미 비평가 위원회상 · 2017.12",
+    "subtitle": "제89회 전미 비평가 위원회상 · 2017.11",
     "shortTitle": "89회 전미 비평가 위원회상",
-    "date": "2017.12",
+    "date": "2017.11.28",
     "year": 2017,
     "trophy": "nbr",
     "movies": [
@@ -33699,9 +33699,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "nbr-18",
     "title": "18 전미 비평가 위원회상",
-    "subtitle": "제90회 전미 비평가 위원회상 · 2018.12",
+    "subtitle": "제90회 전미 비평가 위원회상 · 2018.11",
     "shortTitle": "90회 전미 비평가 위원회상",
-    "date": "2018.12",
+    "date": "2018.11.27",
     "year": 2018,
     "trophy": "nbr",
     "movies": [
@@ -33733,7 +33733,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 전미 비평가 위원회상",
     "subtitle": "제91회 전미 비평가 위원회상 · 2019.12",
     "shortTitle": "91회 전미 비평가 위원회상",
-    "date": "2019.12",
+    "date": "2019.12.03",
     "year": 2019,
     "trophy": "nbr",
     "movies": [
@@ -33777,9 +33777,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "nbr-20",
     "title": "20 전미 비평가 위원회상",
-    "subtitle": "제92회 전미 비평가 위원회상 · 2020.12",
+    "subtitle": "제92회 전미 비평가 위원회상 · 2021.01",
     "shortTitle": "92회 전미 비평가 위원회상",
-    "date": "2020.12",
+    "date": "2021.01.26",
     "year": 2020,
     "trophy": "nbr",
     "movies": [
@@ -33818,7 +33818,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 전미 비평가 위원회상",
     "subtitle": "제93회 전미 비평가 위원회상 · 2021.12",
     "shortTitle": "93회 전미 비평가 위원회상",
-    "date": "2021.12",
+    "date": "2021.12.02",
     "year": 2021,
     "trophy": "nbr",
     "movies": [
@@ -33857,7 +33857,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 전미 비평가 위원회상",
     "subtitle": "제94회 전미 비평가 위원회상 · 2022.12",
     "shortTitle": "94회 전미 비평가 위원회상",
-    "date": "2022.12",
+    "date": "2022.12.08",
     "year": 2022,
     "trophy": "nbr",
     "movies": [
@@ -33903,7 +33903,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 전미 비평가 위원회상",
     "subtitle": "제95회 전미 비평가 위원회상 · 2023.12",
     "shortTitle": "95회 전미 비평가 위원회상",
-    "date": "2023.12",
+    "date": "2023.12.06",
     "year": 2023,
     "trophy": "nbr",
     "movies": [
@@ -33935,7 +33935,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 전미 비평가 위원회상",
     "subtitle": "제96회 전미 비평가 위원회상 · 2024.12",
     "shortTitle": "96회 전미 비평가 위원회상",
-    "date": "2024.12",
+    "date": "2024.12.04",
     "year": 2024,
     "trophy": "nbr",
     "movies": [
@@ -33974,7 +33974,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 전미 비평가 위원회상",
     "subtitle": "제97회 전미 비평가 위원회상 · 2025.12",
     "shortTitle": "97회 전미 비평가 위원회상",
-    "date": "2025.12",
+    "date": "2025.12.03",
     "year": 2025,
     "trophy": "nbr",
     "movies": [
@@ -34006,7 +34006,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 전미 비평가 위원회상",
     "subtitle": "제98회 전미 비평가 위원회상 · 2026.12",
     "shortTitle": "98회 전미 비평가 위원회상",
-    "date": "2026.12",
+    "date": "2026.12.02",
     "year": 2026,
     "trophy": "nbr",
     "movies": [
@@ -34323,7 +34323,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 안시 국제애니메이션영화제",
     "subtitle": "제34회 안시 국제애니메이션영화제 · 2010.06",
     "shortTitle": "34회 안시 국제애니메이션영화제",
-    "date": "2010.06",
+    "date": "2010.06.12",
     "year": 2010,
     "trophy": "annecy",
     "movies": [
@@ -34348,7 +34348,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 안시 국제애니메이션영화제",
     "subtitle": "제35회 안시 국제애니메이션영화제 · 2011.06",
     "shortTitle": "35회 안시 국제애니메이션영화제",
-    "date": "2011.06",
+    "date": "2011.06.11",
     "year": 2011,
     "trophy": "annecy",
     "movies": [
@@ -34373,7 +34373,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 안시 국제애니메이션영화제",
     "subtitle": "제36회 안시 국제애니메이션영화제 · 2012.06",
     "shortTitle": "36회 안시 국제애니메이션영화제",
-    "date": "2012.06",
+    "date": "2012.06.09",
     "year": 2012,
     "trophy": "annecy",
     "movies": [
@@ -34405,7 +34405,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 안시 국제애니메이션영화제",
     "subtitle": "제37회 안시 국제애니메이션영화제 · 2013.06",
     "shortTitle": "37회 안시 국제애니메이션영화제",
-    "date": "2013.06",
+    "date": "2013.06.15",
     "year": 2013,
     "trophy": "annecy",
     "movies": [
@@ -34437,7 +34437,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 안시 국제애니메이션영화제",
     "subtitle": "제38회 안시 국제애니메이션영화제 · 2014.06",
     "shortTitle": "38회 안시 국제애니메이션영화제",
-    "date": "2014.06",
+    "date": "2014.06.14",
     "year": 2014,
     "trophy": "annecy",
     "movies": [
@@ -34469,7 +34469,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 안시 국제애니메이션영화제",
     "subtitle": "제39회 안시 국제애니메이션영화제 · 2015.06",
     "shortTitle": "39회 안시 국제애니메이션영화제",
-    "date": "2015.06",
+    "date": "2015.06.20",
     "year": 2015,
     "trophy": "annecy",
     "movies": [
@@ -34501,7 +34501,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 안시 국제애니메이션영화제",
     "subtitle": "제40회 안시 국제애니메이션영화제 · 2016.06",
     "shortTitle": "40회 안시 국제애니메이션영화제",
-    "date": "2016.06",
+    "date": "2016.06.18",
     "year": 2016,
     "trophy": "annecy",
     "movies": [
@@ -34526,7 +34526,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 안시 국제애니메이션영화제",
     "subtitle": "제41회 안시 국제애니메이션영화제 · 2017.06",
     "shortTitle": "41회 안시 국제애니메이션영화제",
-    "date": "2017.06",
+    "date": "2017.06.17",
     "year": 2017,
     "trophy": "annecy",
     "movies": [
@@ -34558,7 +34558,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 안시 국제애니메이션영화제",
     "subtitle": "제42회 안시 국제애니메이션영화제 · 2018.06",
     "shortTitle": "42회 안시 국제애니메이션영화제",
-    "date": "2018.06",
+    "date": "2018.06.16",
     "year": 2018,
     "trophy": "annecy",
     "movies": [
@@ -34590,7 +34590,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 안시 국제애니메이션영화제",
     "subtitle": "제43회 안시 국제애니메이션영화제 · 2019.06",
     "shortTitle": "43회 안시 국제애니메이션영화제",
-    "date": "2019.06",
+    "date": "2019.06.15",
     "year": 2019,
     "trophy": "annecy",
     "movies": [
@@ -34615,7 +34615,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 안시 국제애니메이션영화제",
     "subtitle": "제44회 안시 국제애니메이션영화제 · 2020.06",
     "shortTitle": "44회 안시 국제애니메이션영화제",
-    "date": "2020.06",
+    "date": "2020.06.30",
     "year": 2020,
     "trophy": "annecy",
     "movies": [
@@ -34647,7 +34647,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 안시 국제애니메이션영화제",
     "subtitle": "제45회 안시 국제애니메이션영화제 · 2021.06",
     "shortTitle": "45회 안시 국제애니메이션영화제",
-    "date": "2021.06",
+    "date": "2021.06.19",
     "year": 2021,
     "trophy": "annecy",
     "movies": [
@@ -34679,7 +34679,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 안시 국제애니메이션영화제",
     "subtitle": "제46회 안시 국제애니메이션영화제 · 2022.06",
     "shortTitle": "46회 안시 국제애니메이션영화제",
-    "date": "2022.06",
+    "date": "2022.06.18",
     "year": 2022,
     "trophy": "annecy",
     "movies": [
@@ -34718,7 +34718,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 안시 국제애니메이션영화제",
     "subtitle": "제47회 안시 국제애니메이션영화제 · 2023.06",
     "shortTitle": "47회 안시 국제애니메이션영화제",
-    "date": "2023.06",
+    "date": "2023.06.17",
     "year": 2023,
     "trophy": "annecy",
     "movies": [
@@ -34750,7 +34750,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 안시 국제애니메이션영화제",
     "subtitle": "제48회 안시 국제애니메이션영화제 · 2024.06",
     "shortTitle": "48회 안시 국제애니메이션영화제",
-    "date": "2024.06",
+    "date": "2024.06.15",
     "year": 2024,
     "trophy": "annecy",
     "movies": [
@@ -34775,7 +34775,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 안시 국제애니메이션영화제",
     "subtitle": "제49회 안시 국제애니메이션영화제 · 2025.06",
     "shortTitle": "49회 안시 국제애니메이션영화제",
-    "date": "2025.06",
+    "date": "2025.06.14",
     "year": 2025,
     "trophy": "annecy",
     "movies": [
@@ -34807,7 +34807,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 안시 국제애니메이션영화제",
     "subtitle": "제50회 안시 국제애니메이션영화제 · 2026.06",
     "shortTitle": "50회 안시 국제애니메이션영화제",
-    "date": "2026.06",
+    "date": "2026.06.27",
     "year": 2026,
     "trophy": "annecy",
     "movies": [
@@ -34832,7 +34832,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 부천국제애니메이션페스티벌",
     "subtitle": "제17회 부천국제애니메이션페스티벌 · 2015.10",
     "shortTitle": "17회 부천국제애니메이션페스티벌",
-    "date": "2015.10",
+    "date": "2015.10.23",
     "year": 2015,
     "trophy": "biaf",
     "movies": [
@@ -34871,7 +34871,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 부천국제애니메이션페스티벌",
     "subtitle": "제18회 부천국제애니메이션페스티벌 · 2016.10",
     "shortTitle": "18회 부천국제애니메이션페스티벌",
-    "date": "2016.10",
+    "date": "2016.10.21",
     "year": 2016,
     "trophy": "biaf",
     "movies": [
@@ -34903,7 +34903,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 부천국제애니메이션페스티벌",
     "subtitle": "제19회 부천국제애니메이션페스티벌 · 2017.10",
     "shortTitle": "19회 부천국제애니메이션페스티벌",
-    "date": "2017.10",
+    "date": "2017.10.20",
     "year": 2017,
     "trophy": "biaf",
     "movies": [
@@ -34935,7 +34935,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 부천국제애니메이션페스티벌",
     "subtitle": "제20회 부천국제애니메이션페스티벌 · 2018.10",
     "shortTitle": "20회 부천국제애니메이션페스티벌",
-    "date": "2018.10",
+    "date": "2018.10.19",
     "year": 2018,
     "trophy": "biaf",
     "movies": [
@@ -34967,7 +34967,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 부천국제애니메이션페스티벌",
     "subtitle": "제21회 부천국제애니메이션페스티벌 · 2019.10",
     "shortTitle": "21회 부천국제애니메이션페스티벌",
-    "date": "2019.10",
+    "date": "2019.10.18",
     "year": 2019,
     "trophy": "biaf",
     "movies": [
@@ -34999,7 +34999,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 부천국제애니메이션페스티벌",
     "subtitle": "제22회 부천국제애니메이션페스티벌 · 2020.10",
     "shortTitle": "22회 부천국제애니메이션페스티벌",
-    "date": "2020.10",
+    "date": "2020.10.23",
     "year": 2020,
     "trophy": "biaf",
     "movies": [
@@ -35045,7 +35045,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 부천국제애니메이션페스티벌",
     "subtitle": "제23회 부천국제애니메이션페스티벌 · 2021.10",
     "shortTitle": "23회 부천국제애니메이션페스티벌",
-    "date": "2021.10",
+    "date": "2021.10.22",
     "year": 2021,
     "trophy": "biaf",
     "movies": [
@@ -35084,7 +35084,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 부천국제애니메이션페스티벌",
     "subtitle": "제24회 부천국제애니메이션페스티벌 · 2022.10",
     "shortTitle": "24회 부천국제애니메이션페스티벌",
-    "date": "2022.10",
+    "date": "2022.10.21",
     "year": 2022,
     "trophy": "biaf",
     "movies": [
@@ -35130,7 +35130,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 부천국제애니메이션페스티벌",
     "subtitle": "제25회 부천국제애니메이션페스티벌 · 2023.10",
     "shortTitle": "25회 부천국제애니메이션페스티벌",
-    "date": "2023.10",
+    "date": "2023.10.24",
     "year": 2023,
     "trophy": "biaf",
     "movies": [
@@ -35176,7 +35176,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 부천국제애니메이션페스티벌",
     "subtitle": "제26회 부천국제애니메이션페스티벌 · 2024.10",
     "shortTitle": "26회 부천국제애니메이션페스티벌",
-    "date": "2024.10",
+    "date": "2024.10.29",
     "year": 2024,
     "trophy": "biaf",
     "movies": [
@@ -35222,7 +35222,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 부천국제애니메이션페스티벌",
     "subtitle": "제27회 부천국제애니메이션페스티벌 · 2025.10",
     "shortTitle": "27회 부천국제애니메이션페스티벌",
-    "date": "2025.10",
+    "date": "2025.10.28",
     "year": 2025,
     "trophy": "biaf",
     "movies": [
@@ -35261,7 +35261,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 부천국제애니메이션페스티벌",
     "subtitle": "제28회 부천국제애니메이션페스티벌 · 2026.10",
     "shortTitle": "28회 부천국제애니메이션페스티벌",
-    "date": "2026.10",
+    "date": "2026.10.27",
     "year": 2026,
     "trophy": "biaf",
     "movies": [
@@ -35307,7 +35307,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 애니상",
     "subtitle": "제20회 애니상 · 1992.11",
     "shortTitle": "20회 애니상",
-    "date": "1992.11",
+    "date": "1992.11.14",
     "year": 1992,
     "trophy": "annie",
     "movies": [
@@ -35325,7 +35325,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 애니상",
     "subtitle": "제21회 애니상 · 1993.11",
     "shortTitle": "21회 애니상",
-    "date": "1993.11",
+    "date": "1993.11.05",
     "year": 1993,
     "trophy": "annie",
     "movies": [
@@ -35343,7 +35343,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 애니상",
     "subtitle": "제22회 애니상 · 1994.11",
     "shortTitle": "22회 애니상",
-    "date": "1994.11",
+    "date": "1994.11.12",
     "year": 1994,
     "trophy": "annie",
     "movies": [
@@ -35361,7 +35361,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 애니상",
     "subtitle": "제23회 애니상 · 1995.11",
     "shortTitle": "23회 애니상",
-    "date": "1995.11",
+    "date": "1995.11.11",
     "year": 1995,
     "trophy": "annie",
     "movies": [
@@ -35379,7 +35379,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 애니상",
     "subtitle": "제24회 애니상 · 1996.11",
     "shortTitle": "24회 애니상",
-    "date": "1996.11",
+    "date": "1996.11.10",
     "year": 1996,
     "trophy": "annie",
     "movies": [
@@ -35397,7 +35397,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 애니상",
     "subtitle": "제25회 애니상 · 1997.11",
     "shortTitle": "25회 애니상",
-    "date": "1997.11",
+    "date": "1997.11.16",
     "year": 1997,
     "trophy": "annie",
     "movies": [
@@ -35422,7 +35422,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 애니상",
     "subtitle": "제26회 애니상 · 1998.11",
     "shortTitle": "26회 애니상",
-    "date": "1998.11",
+    "date": "1998.11.13",
     "year": 1998,
     "trophy": "annie",
     "movies": [
@@ -35440,7 +35440,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 애니상",
     "subtitle": "제27회 애니상 · 1999.11",
     "shortTitle": "27회 애니상",
-    "date": "1999.11",
+    "date": "1999.11.06",
     "year": 1999,
     "trophy": "annie",
     "movies": [
@@ -35458,7 +35458,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 애니상",
     "subtitle": "제28회 애니상 · 2000.11",
     "shortTitle": "28회 애니상",
-    "date": "2000.11",
+    "date": "2000.11.11",
     "year": 2000,
     "trophy": "annie",
     "movies": [
@@ -35476,7 +35476,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 애니상",
     "subtitle": "제29회 애니상 · 2001.11",
     "shortTitle": "29회 애니상",
-    "date": "2001.11",
+    "date": "2001.11.10",
     "year": 2001,
     "trophy": "annie",
     "movies": [
@@ -35494,7 +35494,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 애니상",
     "subtitle": "제30회 애니상 · 2003.02",
     "shortTitle": "30회 애니상",
-    "date": "2003.02",
+    "date": "2003.02.01",
     "year": 2003,
     "trophy": "annie",
     "movies": [
@@ -35512,7 +35512,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 애니상",
     "subtitle": "제31회 애니상 · 2004.02",
     "shortTitle": "31회 애니상",
-    "date": "2004.02",
+    "date": "2004.02.07",
     "year": 2004,
     "trophy": "annie",
     "movies": [
@@ -35530,7 +35530,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 애니상",
     "subtitle": "제32회 애니상 · 2005.01",
     "shortTitle": "32회 애니상",
-    "date": "2005.01",
+    "date": "2005.01.30",
     "year": 2005,
     "trophy": "annie",
     "movies": [
@@ -35548,7 +35548,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 애니상",
     "subtitle": "제33회 애니상 · 2006.02",
     "shortTitle": "33회 애니상",
-    "date": "2006.02",
+    "date": "2006.02.04",
     "year": 2006,
     "trophy": "annie",
     "movies": [
@@ -35566,7 +35566,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 애니상",
     "subtitle": "제34회 애니상 · 2007.02",
     "shortTitle": "34회 애니상",
-    "date": "2007.02",
+    "date": "2007.02.11",
     "year": 2007,
     "trophy": "annie",
     "movies": [
@@ -35598,7 +35598,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 애니상",
     "subtitle": "제35회 애니상 · 2008.02",
     "shortTitle": "35회 애니상",
-    "date": "2008.02",
+    "date": "2008.02.08",
     "year": 2008,
     "trophy": "annie",
     "movies": [
@@ -35616,7 +35616,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 애니상",
     "subtitle": "제36회 애니상 · 2009.01",
     "shortTitle": "36회 애니상",
-    "date": "2009.01",
+    "date": "2009.01.30",
     "year": 2009,
     "trophy": "annie",
     "movies": [
@@ -35634,7 +35634,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 애니상",
     "subtitle": "제37회 애니상 · 2010.02",
     "shortTitle": "37회 애니상",
-    "date": "2010.02",
+    "date": "2010.02.06",
     "year": 2010,
     "trophy": "annie",
     "movies": [
@@ -35659,7 +35659,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 애니상",
     "subtitle": "제38회 애니상 · 2011.02",
     "shortTitle": "38회 애니상",
-    "date": "2011.02",
+    "date": "2011.02.05",
     "year": 2011,
     "trophy": "annie",
     "movies": [
@@ -35677,7 +35677,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 애니상",
     "subtitle": "제39회 애니상 · 2012.02",
     "shortTitle": "39회 애니상",
-    "date": "2012.02",
+    "date": "2012.02.04",
     "year": 2012,
     "trophy": "annie",
     "movies": [
@@ -35702,7 +35702,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 애니상",
     "subtitle": "제40회 애니상 · 2013.02",
     "shortTitle": "40회 애니상",
-    "date": "2013.02",
+    "date": "2013.02.02",
     "year": 2013,
     "trophy": "annie",
     "movies": [
@@ -35720,7 +35720,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 애니상",
     "subtitle": "제41회 애니상 · 2014.02",
     "shortTitle": "41회 애니상",
-    "date": "2014.02",
+    "date": "2014.02.01",
     "year": 2014,
     "trophy": "annie",
     "movies": [
@@ -35745,7 +35745,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 애니상",
     "subtitle": "제42회 애니상 · 2015.01",
     "shortTitle": "42회 애니상",
-    "date": "2015.01",
+    "date": "2015.01.31",
     "year": 2015,
     "trophy": "annie",
     "movies": [
@@ -35770,7 +35770,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 애니상",
     "subtitle": "제43회 애니상 · 2016.02",
     "shortTitle": "43회 애니상",
-    "date": "2016.02",
+    "date": "2016.02.06",
     "year": 2016,
     "trophy": "annie",
     "movies": [
@@ -35795,7 +35795,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 애니상",
     "subtitle": "제44회 애니상 · 2017.02",
     "shortTitle": "44회 애니상",
-    "date": "2017.02",
+    "date": "2017.02.04",
     "year": 2017,
     "trophy": "annie",
     "movies": [
@@ -35820,7 +35820,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 애니상",
     "subtitle": "제45회 애니상 · 2018.02",
     "shortTitle": "45회 애니상",
-    "date": "2018.02",
+    "date": "2018.02.03",
     "year": 2018,
     "trophy": "annie",
     "movies": [
@@ -35845,7 +35845,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 애니상",
     "subtitle": "제46회 애니상 · 2019.02",
     "shortTitle": "46회 애니상",
-    "date": "2019.02",
+    "date": "2019.02.02",
     "year": 2019,
     "trophy": "annie",
     "movies": [
@@ -35870,7 +35870,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 애니상",
     "subtitle": "제47회 애니상 · 2020.01",
     "shortTitle": "47회 애니상",
-    "date": "2020.01",
+    "date": "2020.01.25",
     "year": 2020,
     "trophy": "annie",
     "movies": [
@@ -35895,7 +35895,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 애니상",
     "subtitle": "제48회 애니상 · 2021.04",
     "shortTitle": "48회 애니상",
-    "date": "2021.04",
+    "date": "2021.04.16",
     "year": 2021,
     "trophy": "annie",
     "movies": [
@@ -35920,7 +35920,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 애니상",
     "subtitle": "제49회 애니상 · 2022.03",
     "shortTitle": "49회 애니상",
-    "date": "2022.03",
+    "date": "2022.03.12",
     "year": 2022,
     "trophy": "annie",
     "movies": [
@@ -35945,7 +35945,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 애니상",
     "subtitle": "제50회 애니상 · 2023.02",
     "shortTitle": "50회 애니상",
-    "date": "2023.02",
+    "date": "2023.02.25",
     "year": 2023,
     "trophy": "annie",
     "movies": [
@@ -35970,7 +35970,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 애니상",
     "subtitle": "제51회 애니상 · 2024.02",
     "shortTitle": "51회 애니상",
-    "date": "2024.02",
+    "date": "2024.02.17",
     "year": 2024,
     "trophy": "annie",
     "movies": [
@@ -36002,7 +36002,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 애니상",
     "subtitle": "제52회 애니상 · 2025.02",
     "shortTitle": "52회 애니상",
-    "date": "2025.02",
+    "date": "2025.02.08",
     "year": 2025,
     "trophy": "annie",
     "movies": [
@@ -36027,7 +36027,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 애니상",
     "subtitle": "제53회 애니상 · 2026.02",
     "shortTitle": "53회 애니상",
-    "date": "2026.02",
+    "date": "2026.02.21",
     "year": 2026,
     "trophy": "annie",
     "movies": [
@@ -36053,7 +36053,7 @@ export const FESTIVALS: Festival[] = [
     "title": "90 금마장 시상식",
     "subtitle": "제27회 금마장 시상식 · 1990.12",
     "shortTitle": "27회 금마장",
-    "date": "1990.12",
+    "date": "1990.12.15",
     "year": 1990,
     "trophy": "goldenhorse",
     "movies": [
@@ -36078,7 +36078,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 금마장 시상식",
     "subtitle": "제28회 금마장 시상식 · 1991.12",
     "shortTitle": "28회 금마장",
-    "date": "1991.12",
+    "date": "1991.12.04",
     "year": 1991,
     "trophy": "goldenhorse",
     "movies": [
@@ -36117,7 +36117,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 금마장 시상식",
     "subtitle": "제29회 금마장 시상식 · 1992.12",
     "shortTitle": "29회 금마장",
-    "date": "1992.12",
+    "date": "1992.12.12",
     "year": 1992,
     "trophy": "goldenhorse",
     "movies": [
@@ -36149,7 +36149,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 금마장 시상식",
     "subtitle": "제30회 금마장 시상식 · 1993.12",
     "shortTitle": "30회 금마장",
-    "date": "1993.12",
+    "date": "1993.12.04",
     "year": 1993,
     "trophy": "goldenhorse",
     "movies": [
@@ -36181,7 +36181,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 금마장 시상식",
     "subtitle": "제31회 금마장 시상식 · 1994.12",
     "shortTitle": "31회 금마장",
-    "date": "1994.12",
+    "date": "1994.12.10",
     "year": 1994,
     "trophy": "goldenhorse",
     "movies": [
@@ -36213,7 +36213,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 금마장 시상식",
     "subtitle": "제32회 금마장 시상식 · 1995.12",
     "shortTitle": "32회 금마장",
-    "date": "1995.12",
+    "date": "1995.12.09",
     "year": 1995,
     "trophy": "goldenhorse",
     "movies": [
@@ -36245,7 +36245,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 금마장 시상식",
     "subtitle": "제33회 금마장 시상식 · 1996.12",
     "shortTitle": "33회 금마장",
-    "date": "1996.12",
+    "date": "1996.12.13",
     "year": 1996,
     "trophy": "goldenhorse",
     "movies": [
@@ -36270,7 +36270,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 금마장 시상식",
     "subtitle": "제34회 금마장 시상식 · 1997.12",
     "shortTitle": "34회 금마장",
-    "date": "1997.12",
+    "date": "1997.12.13",
     "year": 1997,
     "trophy": "goldenhorse",
     "movies": [
@@ -36302,7 +36302,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 금마장 시상식",
     "subtitle": "제35회 금마장 시상식 · 1998.12",
     "shortTitle": "35회 금마장",
-    "date": "1998.12",
+    "date": "1998.12.12",
     "year": 1998,
     "trophy": "goldenhorse",
     "movies": [
@@ -36320,7 +36320,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 금마장 시상식",
     "subtitle": "제36회 금마장 시상식 · 1999.12",
     "shortTitle": "36회 금마장",
-    "date": "1999.12",
+    "date": "1999.12.12",
     "year": 1999,
     "trophy": "goldenhorse",
     "movies": [
@@ -36345,7 +36345,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 금마장 시상식",
     "subtitle": "제37회 금마장 시상식 · 2000.12",
     "shortTitle": "37회 금마장",
-    "date": "2000.12",
+    "date": "2000.12.02",
     "year": 2000,
     "trophy": "goldenhorse",
     "movies": [
@@ -36377,7 +36377,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 금마장 시상식",
     "subtitle": "제38회 금마장 시상식 · 2001.12",
     "shortTitle": "38회 금마장",
-    "date": "2001.12",
+    "date": "2001.12.08",
     "year": 2001,
     "trophy": "goldenhorse",
     "movies": [
@@ -36402,7 +36402,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 금마장 시상식",
     "subtitle": "제39회 금마장 시상식 · 2002.11",
     "shortTitle": "39회 금마장",
-    "date": "2002.11",
+    "date": "2002.11.16",
     "year": 2002,
     "trophy": "goldenhorse",
     "movies": [
@@ -36441,7 +36441,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 금마장 시상식",
     "subtitle": "제40회 금마장 시상식 · 2003.12",
     "shortTitle": "40회 금마장",
-    "date": "2003.12",
+    "date": "2003.12.13",
     "year": 2003,
     "trophy": "goldenhorse",
     "movies": [
@@ -36466,7 +36466,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 금마장 시상식",
     "subtitle": "제41회 금마장 시상식 · 2004.12",
     "shortTitle": "41회 금마장",
-    "date": "2004.12",
+    "date": "2004.12.04",
     "year": 2004,
     "trophy": "goldenhorse",
     "movies": [
@@ -36505,7 +36505,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 금마장 시상식",
     "subtitle": "제42회 금마장 시상식 · 2005.11",
     "shortTitle": "42회 금마장",
-    "date": "2005.11",
+    "date": "2005.11.13",
     "year": 2005,
     "trophy": "goldenhorse",
     "movies": [
@@ -36537,7 +36537,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 금마장 시상식",
     "subtitle": "제43회 금마장 시상식 · 2006.11",
     "shortTitle": "43회 금마장",
-    "date": "2006.11",
+    "date": "2006.11.25",
     "year": 2006,
     "trophy": "goldenhorse",
     "movies": [
@@ -36562,7 +36562,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 금마장 시상식",
     "subtitle": "제44회 금마장 시상식 · 2007.12",
     "shortTitle": "44회 금마장",
-    "date": "2007.12",
+    "date": "2007.12.08",
     "year": 2007,
     "trophy": "goldenhorse",
     "movies": [
@@ -36587,7 +36587,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 금마장 시상식",
     "subtitle": "제45회 금마장 시상식 · 2008.12",
     "shortTitle": "45회 금마장",
-    "date": "2008.12",
+    "date": "2008.12.06",
     "year": 2008,
     "trophy": "goldenhorse",
     "movies": [
@@ -36619,7 +36619,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 금마장 시상식",
     "subtitle": "제46회 금마장 시상식 · 2009.11",
     "shortTitle": "46회 금마장",
-    "date": "2009.11",
+    "date": "2009.11.28",
     "year": 2009,
     "trophy": "goldenhorse",
     "movies": [
@@ -36658,7 +36658,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 금마장 시상식",
     "subtitle": "제47회 금마장 시상식 · 2010.11",
     "shortTitle": "47회 금마장",
-    "date": "2010.11",
+    "date": "2010.11.20",
     "year": 2010,
     "trophy": "goldenhorse",
     "movies": [
@@ -36697,7 +36697,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 금마장 시상식",
     "subtitle": "제48회 금마장 시상식 · 2011.11",
     "shortTitle": "48회 금마장",
-    "date": "2011.11",
+    "date": "2011.11.26",
     "year": 2011,
     "trophy": "goldenhorse",
     "movies": [
@@ -36722,7 +36722,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 금마장 시상식",
     "subtitle": "제49회 금마장 시상식 · 2012.11",
     "shortTitle": "49회 금마장",
-    "date": "2012.11",
+    "date": "2012.11.24",
     "year": 2012,
     "trophy": "goldenhorse",
     "movies": [
@@ -36754,7 +36754,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 금마장 시상식",
     "subtitle": "제50회 금마장 시상식 · 2013.11",
     "shortTitle": "50회 금마장",
-    "date": "2013.11",
+    "date": "2013.11.23",
     "year": 2013,
     "trophy": "goldenhorse",
     "movies": [
@@ -36786,7 +36786,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 금마장 시상식",
     "subtitle": "제51회 금마장 시상식 · 2014.11",
     "shortTitle": "51회 금마장",
-    "date": "2014.11",
+    "date": "2014.11.22",
     "year": 2014,
     "trophy": "goldenhorse",
     "movies": [
@@ -36825,7 +36825,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 금마장 시상식",
     "subtitle": "제52회 금마장 시상식 · 2015.11",
     "shortTitle": "52회 금마장",
-    "date": "2015.11",
+    "date": "2015.11.21",
     "year": 2015,
     "trophy": "goldenhorse",
     "movies": [
@@ -36857,7 +36857,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 금마장 시상식",
     "subtitle": "제53회 금마장 시상식 · 2016.11",
     "shortTitle": "53회 금마장",
-    "date": "2016.11",
+    "date": "2016.11.26",
     "year": 2016,
     "trophy": "goldenhorse",
     "movies": [
@@ -36896,7 +36896,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 금마장 시상식",
     "subtitle": "제54회 금마장 시상식 · 2017.11",
     "shortTitle": "54회 금마장",
-    "date": "2017.11",
+    "date": "2017.11.25",
     "year": 2017,
     "trophy": "goldenhorse",
     "movies": [
@@ -36928,7 +36928,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 금마장 시상식",
     "subtitle": "제55회 금마장 시상식 · 2018.11",
     "shortTitle": "55회 금마장",
-    "date": "2018.11",
+    "date": "2018.11.17",
     "year": 2018,
     "trophy": "goldenhorse",
     "movies": [
@@ -36967,7 +36967,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 금마장 시상식",
     "subtitle": "제56회 금마장 시상식 · 2019.11",
     "shortTitle": "56회 금마장",
-    "date": "2019.11",
+    "date": "2019.11.23",
     "year": 2019,
     "trophy": "goldenhorse",
     "movies": [
@@ -36992,7 +36992,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 금마장 시상식",
     "subtitle": "제57회 금마장 시상식 · 2020.11",
     "shortTitle": "57회 금마장",
-    "date": "2020.11",
+    "date": "2020.11.21",
     "year": 2020,
     "trophy": "goldenhorse",
     "movies": [
@@ -37024,7 +37024,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 금마장 시상식",
     "subtitle": "제58회 금마장 시상식 · 2021.11",
     "shortTitle": "58회 금마장",
-    "date": "2021.11",
+    "date": "2021.11.27",
     "year": 2021,
     "trophy": "goldenhorse",
     "movies": [
@@ -37056,7 +37056,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 금마장 시상식",
     "subtitle": "제59회 금마장 시상식 · 2022.11",
     "shortTitle": "59회 금마장",
-    "date": "2022.11",
+    "date": "2022.11.19",
     "year": 2022,
     "trophy": "goldenhorse",
     "movies": [
@@ -37095,7 +37095,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 금마장 시상식",
     "subtitle": "제60회 금마장 시상식 · 2023.11",
     "shortTitle": "60회 금마장",
-    "date": "2023.11",
+    "date": "2023.11.25",
     "year": 2023,
     "trophy": "goldenhorse",
     "movies": [
@@ -37134,7 +37134,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 금마장 시상식",
     "subtitle": "제61회 금마장 시상식 · 2024.11",
     "shortTitle": "61회 금마장",
-    "date": "2024.11",
+    "date": "2024.11.23",
     "year": 2024,
     "trophy": "goldenhorse",
     "movies": [
@@ -37166,7 +37166,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 금마장 시상식",
     "subtitle": "제62회 금마장 시상식 · 2025.11",
     "shortTitle": "62회 금마장",
-    "date": "2025.11",
+    "date": "2025.11.22",
     "year": 2025,
     "trophy": "goldenhorse",
     "movies": [
@@ -37205,7 +37205,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 금마장 시상식",
     "subtitle": "제63회 금마장 시상식 · 2026.11",
     "shortTitle": "63회 금마장",
-    "date": "2026.11",
+    "date": "2026.11.22",
     "year": 2026,
     "trophy": "goldenhorse",
     "movies": [
@@ -37237,7 +37237,7 @@ export const FESTIVALS: Festival[] = [
     "title": "90 일본아카데미상",
     "subtitle": "제13회 일본아카데미상 · 1990.02",
     "shortTitle": "13회 일본아카데미상",
-    "date": "1990.02",
+    "date": "1990.02.23",
     "year": 1990,
     "trophy": "jpacademy",
     "movies": [
@@ -37269,7 +37269,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 일본아카데미상",
     "subtitle": "제14회 일본아카데미상 · 1991.03",
     "shortTitle": "14회 일본아카데미상",
-    "date": "1991.03",
+    "date": "1991.03.22",
     "year": 1991,
     "trophy": "jpacademy",
     "movies": [
@@ -37294,7 +37294,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 일본아카데미상",
     "subtitle": "제15회 일본아카데미상 · 1992.03",
     "shortTitle": "15회 일본아카데미상",
-    "date": "1992.03",
+    "date": "1992.03.20",
     "year": 1992,
     "trophy": "jpacademy",
     "movies": [
@@ -37326,7 +37326,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 일본아카데미상",
     "subtitle": "제16회 일본아카데미상 · 1993.03",
     "shortTitle": "16회 일본아카데미상",
-    "date": "1993.03",
+    "date": "1993.03.19",
     "year": 1993,
     "trophy": "jpacademy",
     "movies": [
@@ -37351,7 +37351,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 일본아카데미상",
     "subtitle": "제17회 일본아카데미상 · 1994.03",
     "shortTitle": "17회 일본아카데미상",
-    "date": "1994.03",
+    "date": "1994.03.17",
     "year": 1994,
     "trophy": "jpacademy",
     "movies": [
@@ -37390,7 +37390,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 일본아카데미상",
     "subtitle": "제18회 일본아카데미상 · 1995.03",
     "shortTitle": "18회 일본아카데미상",
-    "date": "1995.03",
+    "date": "1995.03.18",
     "year": 1995,
     "trophy": "jpacademy",
     "movies": [
@@ -37408,7 +37408,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 일본아카데미상",
     "subtitle": "제19회 일본아카데미상 · 1996.03",
     "shortTitle": "19회 일본아카데미상",
-    "date": "1996.03",
+    "date": "1996.03.23",
     "year": 1996,
     "trophy": "jpacademy",
     "movies": [
@@ -37440,7 +37440,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 일본아카데미상",
     "subtitle": "제20회 일본아카데미상 · 1997.03",
     "shortTitle": "20회 일본아카데미상",
-    "date": "1997.03",
+    "date": "1997.03.29",
     "year": 1997,
     "trophy": "jpacademy",
     "movies": [
@@ -37458,7 +37458,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 일본아카데미상",
     "subtitle": "제21회 일본아카데미상 · 1998.03",
     "shortTitle": "21회 일본아카데미상",
-    "date": "1998.03",
+    "date": "1998.03.06",
     "year": 1998,
     "trophy": "jpacademy",
     "movies": [
@@ -37490,7 +37490,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 일본아카데미상",
     "subtitle": "제22회 일본아카데미상 · 1999.03",
     "shortTitle": "22회 일본아카데미상",
-    "date": "1999.03",
+    "date": "1999.03.12",
     "year": 1999,
     "trophy": "jpacademy",
     "movies": [
@@ -37515,7 +37515,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 일본아카데미상",
     "subtitle": "제23회 일본아카데미상 · 2000.03",
     "shortTitle": "23회 일본아카데미상",
-    "date": "2000.03",
+    "date": "2000.03.10",
     "year": 2000,
     "trophy": "jpacademy",
     "movies": [
@@ -37533,7 +37533,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 일본아카데미상",
     "subtitle": "제24회 일본아카데미상 · 2001.03",
     "shortTitle": "24회 일본아카데미상",
-    "date": "2001.03",
+    "date": "2001.03.09",
     "year": 2001,
     "trophy": "jpacademy",
     "movies": [
@@ -37565,7 +37565,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 일본아카데미상",
     "subtitle": "제25회 일본아카데미상 · 2002.03",
     "shortTitle": "25회 일본아카데미상",
-    "date": "2002.03",
+    "date": "2002.03.08",
     "year": 2002,
     "trophy": "jpacademy",
     "movies": [
@@ -37597,7 +37597,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 일본아카데미상",
     "subtitle": "제26회 일본아카데미상 · 2003.03",
     "shortTitle": "26회 일본아카데미상",
-    "date": "2003.03",
+    "date": "2003.03.07",
     "year": 2003,
     "trophy": "jpacademy",
     "movies": [
@@ -37615,7 +37615,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 일본아카데미상",
     "subtitle": "제27회 일본아카데미상 · 2004.02",
     "shortTitle": "27회 일본아카데미상",
-    "date": "2004.02",
+    "date": "2004.02.20",
     "year": 2004,
     "trophy": "jpacademy",
     "movies": [
@@ -37647,7 +37647,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 일본아카데미상",
     "subtitle": "제28회 일본아카데미상 · 2005.02",
     "shortTitle": "28회 일본아카데미상",
-    "date": "2005.02",
+    "date": "2005.02.18",
     "year": 2005,
     "trophy": "jpacademy",
     "movies": [
@@ -37672,7 +37672,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 일본아카데미상",
     "subtitle": "제29회 일본아카데미상 · 2006.03",
     "shortTitle": "29회 일본아카데미상",
-    "date": "2006.03",
+    "date": "2006.03.03",
     "year": 2006,
     "trophy": "jpacademy",
     "movies": [
@@ -37697,7 +37697,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 일본아카데미상",
     "subtitle": "제30회 일본아카데미상 · 2007.02",
     "shortTitle": "30회 일본아카데미상",
-    "date": "2007.02",
+    "date": "2007.02.16",
     "year": 2007,
     "trophy": "jpacademy",
     "movies": [
@@ -37736,7 +37736,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 일본아카데미상",
     "subtitle": "제31회 일본아카데미상 · 2008.02",
     "shortTitle": "31회 일본아카데미상",
-    "date": "2008.02",
+    "date": "2008.02.15",
     "year": 2008,
     "trophy": "jpacademy",
     "movies": [
@@ -37768,7 +37768,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 일본아카데미상",
     "subtitle": "제32회 일본아카데미상 · 2009.02",
     "shortTitle": "32회 일본아카데미상",
-    "date": "2009.02",
+    "date": "2009.02.20",
     "year": 2009,
     "trophy": "jpacademy",
     "movies": [
@@ -37800,7 +37800,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 일본아카데미상",
     "subtitle": "제33회 일본아카데미상 · 2010.03",
     "shortTitle": "33회 일본아카데미상",
-    "date": "2010.03",
+    "date": "2010.03.05",
     "year": 2010,
     "trophy": "jpacademy",
     "movies": [
@@ -37839,7 +37839,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 일본아카데미상",
     "subtitle": "제34회 일본아카데미상 · 2011.02",
     "shortTitle": "34회 일본아카데미상",
-    "date": "2011.02",
+    "date": "2011.02.18",
     "year": 2011,
     "trophy": "jpacademy",
     "movies": [
@@ -37871,7 +37871,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 일본아카데미상",
     "subtitle": "제35회 일본아카데미상 · 2012.03",
     "shortTitle": "35회 일본아카데미상",
-    "date": "2012.03",
+    "date": "2012.03.02",
     "year": 2012,
     "trophy": "jpacademy",
     "movies": [
@@ -37903,7 +37903,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 일본아카데미상",
     "subtitle": "제36회 일본아카데미상 · 2013.03",
     "shortTitle": "36회 일본아카데미상",
-    "date": "2013.03",
+    "date": "2013.03.08",
     "year": 2013,
     "trophy": "jpacademy",
     "movies": [
@@ -37942,7 +37942,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 일본아카데미상",
     "subtitle": "제37회 일본아카데미상 · 2014.03",
     "shortTitle": "37회 일본아카데미상",
-    "date": "2014.03",
+    "date": "2014.03.07",
     "year": 2014,
     "trophy": "jpacademy",
     "movies": [
@@ -37974,7 +37974,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 일본아카데미상",
     "subtitle": "제38회 일본아카데미상 · 2015.02",
     "shortTitle": "38회 일본아카데미상",
-    "date": "2015.02",
+    "date": "2015.02.27",
     "year": 2015,
     "trophy": "jpacademy",
     "movies": [
@@ -38006,7 +38006,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 일본아카데미상",
     "subtitle": "제39회 일본아카데미상 · 2016.03",
     "shortTitle": "39회 일본아카데미상",
-    "date": "2016.03",
+    "date": "2016.03.04",
     "year": 2016,
     "trophy": "jpacademy",
     "movies": [
@@ -38045,7 +38045,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 일본아카데미상",
     "subtitle": "제40회 일본아카데미상 · 2017.03",
     "shortTitle": "40회 일본아카데미상",
-    "date": "2017.03",
+    "date": "2017.03.03",
     "year": 2017,
     "trophy": "jpacademy",
     "movies": [
@@ -38084,7 +38084,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 일본아카데미상",
     "subtitle": "제41회 일본아카데미상 · 2018.03",
     "shortTitle": "41회 일본아카데미상",
-    "date": "2018.03",
+    "date": "2018.03.02",
     "year": 2018,
     "trophy": "jpacademy",
     "movies": [
@@ -38123,7 +38123,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 일본아카데미상",
     "subtitle": "제42회 일본아카데미상 · 2019.03",
     "shortTitle": "42회 일본아카데미상",
-    "date": "2019.03",
+    "date": "2019.03.01",
     "year": 2019,
     "trophy": "jpacademy",
     "movies": [
@@ -38155,7 +38155,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 일본아카데미상",
     "subtitle": "제43회 일본아카데미상 · 2020.03",
     "shortTitle": "43회 일본아카데미상",
-    "date": "2020.03",
+    "date": "2020.03.06",
     "year": 2020,
     "trophy": "jpacademy",
     "movies": [
@@ -38187,7 +38187,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 일본아카데미상",
     "subtitle": "제44회 일본아카데미상 · 2021.03",
     "shortTitle": "44회 일본아카데미상",
-    "date": "2021.03",
+    "date": "2021.03.19",
     "year": 2021,
     "trophy": "jpacademy",
     "movies": [
@@ -38226,7 +38226,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 일본아카데미상",
     "subtitle": "제45회 일본아카데미상 · 2022.03",
     "shortTitle": "45회 일본아카데미상",
-    "date": "2022.03",
+    "date": "2022.03.11",
     "year": 2022,
     "trophy": "jpacademy",
     "movies": [
@@ -38258,7 +38258,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 일본아카데미상",
     "subtitle": "제46회 일본아카데미상 · 2023.03",
     "shortTitle": "46회 일본아카데미상",
-    "date": "2023.03",
+    "date": "2023.03.10",
     "year": 2023,
     "trophy": "jpacademy",
     "movies": [
@@ -38290,7 +38290,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 일본아카데미상",
     "subtitle": "제47회 일본아카데미상 · 2024.03",
     "shortTitle": "47회 일본아카데미상",
-    "date": "2024.03",
+    "date": "2024.03.08",
     "year": 2024,
     "trophy": "jpacademy",
     "movies": [
@@ -38329,7 +38329,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 일본아카데미상",
     "subtitle": "제48회 일본아카데미상 · 2025.03",
     "shortTitle": "48회 일본아카데미상",
-    "date": "2025.03",
+    "date": "2025.03.14",
     "year": 2025,
     "trophy": "jpacademy",
     "movies": [
@@ -38368,7 +38368,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 일본아카데미상",
     "subtitle": "제49회 일본아카데미상 · 2026.03",
     "shortTitle": "49회 일본아카데미상",
-    "date": "2026.03",
+    "date": "2026.03.13",
     "year": 2026,
     "trophy": "jpacademy",
     "movies": [
@@ -38400,7 +38400,7 @@ export const FESTIVALS: Festival[] = [
     "title": "90 세자르상",
     "subtitle": "제15회 세자르상 · 1990.03",
     "shortTitle": "15회 세자르상",
-    "date": "1990.03",
+    "date": "1990.03.04",
     "year": 1990,
     "trophy": "cesar",
     "movies": [
@@ -38432,7 +38432,7 @@ export const FESTIVALS: Festival[] = [
     "title": "91 세자르상",
     "subtitle": "제16회 세자르상 · 1991.03",
     "shortTitle": "16회 세자르상",
-    "date": "1991.03",
+    "date": "1991.03.09",
     "year": 1991,
     "trophy": "cesar",
     "movies": [
@@ -38464,7 +38464,7 @@ export const FESTIVALS: Festival[] = [
     "title": "92 세자르상",
     "subtitle": "제17회 세자르상 · 1992.02",
     "shortTitle": "17회 세자르상",
-    "date": "1992.02",
+    "date": "1992.02.22",
     "year": 1992,
     "trophy": "cesar",
     "movies": [
@@ -38503,7 +38503,7 @@ export const FESTIVALS: Festival[] = [
     "title": "93 세자르상",
     "subtitle": "제18회 세자르상 · 1993.03",
     "shortTitle": "18회 세자르상",
-    "date": "1993.03",
+    "date": "1993.03.08",
     "year": 1993,
     "trophy": "cesar",
     "movies": [
@@ -38549,7 +38549,7 @@ export const FESTIVALS: Festival[] = [
     "title": "94 세자르상",
     "subtitle": "제19회 세자르상 · 1994.02",
     "shortTitle": "19회 세자르상",
-    "date": "1994.02",
+    "date": "1994.02.26",
     "year": 1994,
     "trophy": "cesar",
     "movies": [
@@ -38581,7 +38581,7 @@ export const FESTIVALS: Festival[] = [
     "title": "95 세자르상",
     "subtitle": "제20회 세자르상 · 1995.02",
     "shortTitle": "20회 세자르상",
-    "date": "1995.02",
+    "date": "1995.02.25",
     "year": 1995,
     "trophy": "cesar",
     "movies": [
@@ -38620,7 +38620,7 @@ export const FESTIVALS: Festival[] = [
     "title": "96 세자르상",
     "subtitle": "제21회 세자르상 · 1996.02",
     "shortTitle": "21회 세자르상",
-    "date": "1996.02",
+    "date": "1996.02.03",
     "year": 1996,
     "trophy": "cesar",
     "movies": [
@@ -38659,7 +38659,7 @@ export const FESTIVALS: Festival[] = [
     "title": "97 세자르상",
     "subtitle": "제22회 세자르상 · 1997.02",
     "shortTitle": "22회 세자르상",
-    "date": "1997.02",
+    "date": "1997.02.08",
     "year": 1997,
     "trophy": "cesar",
     "movies": [
@@ -38698,7 +38698,7 @@ export const FESTIVALS: Festival[] = [
     "title": "98 세자르상",
     "subtitle": "제23회 세자르상 · 1998.02",
     "shortTitle": "23회 세자르상",
-    "date": "1998.02",
+    "date": "1998.02.28",
     "year": 1998,
     "trophy": "cesar",
     "movies": [
@@ -38737,7 +38737,7 @@ export const FESTIVALS: Festival[] = [
     "title": "99 세자르상",
     "subtitle": "제24회 세자르상 · 1999.03",
     "shortTitle": "24회 세자르상",
-    "date": "1999.03",
+    "date": "1999.03.06",
     "year": 1999,
     "trophy": "cesar",
     "movies": [
@@ -38776,7 +38776,7 @@ export const FESTIVALS: Festival[] = [
     "title": "00 세자르상",
     "subtitle": "제25회 세자르상 · 2000.02",
     "shortTitle": "25회 세자르상",
-    "date": "2000.02",
+    "date": "2000.02.19",
     "year": 2000,
     "trophy": "cesar",
     "movies": [
@@ -38815,7 +38815,7 @@ export const FESTIVALS: Festival[] = [
     "title": "01 세자르상",
     "subtitle": "제26회 세자르상 · 2001.02",
     "shortTitle": "26회 세자르상",
-    "date": "2001.02",
+    "date": "2001.02.24",
     "year": 2001,
     "trophy": "cesar",
     "movies": [
@@ -38854,7 +38854,7 @@ export const FESTIVALS: Festival[] = [
     "title": "02 세자르상",
     "subtitle": "제27회 세자르상 · 2002.03",
     "shortTitle": "27회 세자르상",
-    "date": "2002.03",
+    "date": "2002.03.02",
     "year": 2002,
     "trophy": "cesar",
     "movies": [
@@ -38893,7 +38893,7 @@ export const FESTIVALS: Festival[] = [
     "title": "03 세자르상",
     "subtitle": "제28회 세자르상 · 2003.02",
     "shortTitle": "28회 세자르상",
-    "date": "2003.02",
+    "date": "2003.02.22",
     "year": 2003,
     "trophy": "cesar",
     "movies": [
@@ -38925,7 +38925,7 @@ export const FESTIVALS: Festival[] = [
     "title": "04 세자르상",
     "subtitle": "제29회 세자르상 · 2004.02",
     "shortTitle": "29회 세자르상",
-    "date": "2004.02",
+    "date": "2004.02.21",
     "year": 2004,
     "trophy": "cesar",
     "movies": [
@@ -38964,7 +38964,7 @@ export const FESTIVALS: Festival[] = [
     "title": "05 세자르상",
     "subtitle": "제30회 세자르상 · 2005.02",
     "shortTitle": "30회 세자르상",
-    "date": "2005.02",
+    "date": "2005.02.26",
     "year": 2005,
     "trophy": "cesar",
     "movies": [
@@ -39003,7 +39003,7 @@ export const FESTIVALS: Festival[] = [
     "title": "06 세자르상",
     "subtitle": "제31회 세자르상 · 2006.02",
     "shortTitle": "31회 세자르상",
-    "date": "2006.02",
+    "date": "2006.02.25",
     "year": 2006,
     "trophy": "cesar",
     "movies": [
@@ -39042,7 +39042,7 @@ export const FESTIVALS: Festival[] = [
     "title": "07 세자르상",
     "subtitle": "제32회 세자르상 · 2007.02",
     "shortTitle": "32회 세자르상",
-    "date": "2007.02",
+    "date": "2007.02.24",
     "year": 2007,
     "trophy": "cesar",
     "movies": [
@@ -39074,7 +39074,7 @@ export const FESTIVALS: Festival[] = [
     "title": "08 세자르상",
     "subtitle": "제33회 세자르상 · 2008.02",
     "shortTitle": "33회 세자르상",
-    "date": "2008.02",
+    "date": "2008.02.22",
     "year": 2008,
     "trophy": "cesar",
     "movies": [
@@ -39113,7 +39113,7 @@ export const FESTIVALS: Festival[] = [
     "title": "09 세자르상",
     "subtitle": "제34회 세자르상 · 2009.02",
     "shortTitle": "34회 세자르상",
-    "date": "2009.02",
+    "date": "2009.02.27",
     "year": 2009,
     "trophy": "cesar",
     "movies": [
@@ -39145,7 +39145,7 @@ export const FESTIVALS: Festival[] = [
     "title": "10 세자르상",
     "subtitle": "제35회 세자르상 · 2010.02",
     "shortTitle": "35회 세자르상",
-    "date": "2010.02",
+    "date": "2010.02.27",
     "year": 2010,
     "trophy": "cesar",
     "movies": [
@@ -39177,7 +39177,7 @@ export const FESTIVALS: Festival[] = [
     "title": "11 세자르상",
     "subtitle": "제36회 세자르상 · 2011.02",
     "shortTitle": "36회 세자르상",
-    "date": "2011.02",
+    "date": "2011.02.25",
     "year": 2011,
     "trophy": "cesar",
     "movies": [
@@ -39230,7 +39230,7 @@ export const FESTIVALS: Festival[] = [
     "title": "12 세자르상",
     "subtitle": "제37회 세자르상 · 2012.02",
     "shortTitle": "37회 세자르상",
-    "date": "2012.02",
+    "date": "2012.02.24",
     "year": 2012,
     "trophy": "cesar",
     "movies": [
@@ -39269,7 +39269,7 @@ export const FESTIVALS: Festival[] = [
     "title": "13 세자르상",
     "subtitle": "제38회 세자르상 · 2013.02",
     "shortTitle": "38회 세자르상",
-    "date": "2013.02",
+    "date": "2013.02.22",
     "year": 2013,
     "trophy": "cesar",
     "movies": [
@@ -39301,7 +39301,7 @@ export const FESTIVALS: Festival[] = [
     "title": "14 세자르상",
     "subtitle": "제39회 세자르상 · 2014.02",
     "shortTitle": "39회 세자르상",
-    "date": "2014.02",
+    "date": "2014.02.28",
     "year": 2014,
     "trophy": "cesar",
     "movies": [
@@ -39347,7 +39347,7 @@ export const FESTIVALS: Festival[] = [
     "title": "15 세자르상",
     "subtitle": "제40회 세자르상 · 2015.02",
     "shortTitle": "40회 세자르상",
-    "date": "2015.02",
+    "date": "2015.02.20",
     "year": 2015,
     "trophy": "cesar",
     "movies": [
@@ -39393,7 +39393,7 @@ export const FESTIVALS: Festival[] = [
     "title": "16 세자르상",
     "subtitle": "제41회 세자르상 · 2016.02",
     "shortTitle": "41회 세자르상",
-    "date": "2016.02",
+    "date": "2016.02.26",
     "year": 2016,
     "trophy": "cesar",
     "movies": [
@@ -39446,7 +39446,7 @@ export const FESTIVALS: Festival[] = [
     "title": "17 세자르상",
     "subtitle": "제42회 세자르상 · 2017.02",
     "shortTitle": "42회 세자르상",
-    "date": "2017.02",
+    "date": "2017.02.24",
     "year": 2017,
     "trophy": "cesar",
     "movies": [
@@ -39485,7 +39485,7 @@ export const FESTIVALS: Festival[] = [
     "title": "18 세자르상",
     "subtitle": "제43회 세자르상 · 2018.03",
     "shortTitle": "43회 세자르상",
-    "date": "2018.03",
+    "date": "2018.03.02",
     "year": 2018,
     "trophy": "cesar",
     "movies": [
@@ -39538,7 +39538,7 @@ export const FESTIVALS: Festival[] = [
     "title": "19 세자르상",
     "subtitle": "제44회 세자르상 · 2019.02",
     "shortTitle": "44회 세자르상",
-    "date": "2019.02",
+    "date": "2019.02.22",
     "year": 2019,
     "trophy": "cesar",
     "movies": [
@@ -39584,7 +39584,7 @@ export const FESTIVALS: Festival[] = [
     "title": "20 세자르상",
     "subtitle": "제45회 세자르상 · 2020.02",
     "shortTitle": "45회 세자르상",
-    "date": "2020.02",
+    "date": "2020.02.28",
     "year": 2020,
     "trophy": "cesar",
     "movies": [
@@ -39637,7 +39637,7 @@ export const FESTIVALS: Festival[] = [
     "title": "21 세자르상",
     "subtitle": "제46회 세자르상 · 2021.03",
     "shortTitle": "46회 세자르상",
-    "date": "2021.03",
+    "date": "2021.03.12",
     "year": 2021,
     "trophy": "cesar",
     "movies": [
@@ -39683,7 +39683,7 @@ export const FESTIVALS: Festival[] = [
     "title": "22 세자르상",
     "subtitle": "제47회 세자르상 · 2022.02",
     "shortTitle": "47회 세자르상",
-    "date": "2022.02",
+    "date": "2022.02.25",
     "year": 2022,
     "trophy": "cesar",
     "movies": [
@@ -39736,7 +39736,7 @@ export const FESTIVALS: Festival[] = [
     "title": "23 세자르상",
     "subtitle": "제48회 세자르상 · 2023.02",
     "shortTitle": "48회 세자르상",
-    "date": "2023.02",
+    "date": "2023.02.24",
     "year": 2023,
     "trophy": "cesar",
     "movies": [
@@ -39782,7 +39782,7 @@ export const FESTIVALS: Festival[] = [
     "title": "24 세자르상",
     "subtitle": "제49회 세자르상 · 2024.02",
     "shortTitle": "49회 세자르상",
-    "date": "2024.02",
+    "date": "2024.02.23",
     "year": 2024,
     "trophy": "cesar",
     "movies": [
@@ -39821,7 +39821,7 @@ export const FESTIVALS: Festival[] = [
     "title": "25 세자르상",
     "subtitle": "제50회 세자르상 · 2025.02",
     "shortTitle": "50회 세자르상",
-    "date": "2025.02",
+    "date": "2025.02.28",
     "year": 2025,
     "trophy": "cesar",
     "movies": [
@@ -39867,7 +39867,7 @@ export const FESTIVALS: Festival[] = [
     "title": "26 세자르상",
     "subtitle": "제51회 세자르상 · 2026.02",
     "shortTitle": "51회 세자르상",
-    "date": "2026.02",
+    "date": "2026.02.26",
     "year": 2026,
     "trophy": "cesar",
     "movies": [
