@@ -2012,7 +2012,9 @@ button {
 /* 포스터 하단 한 줄: 좌측 그룹(별점 pill + 한줄평 연필 원형) ↔ 우측 본 영화 pill */
 .poster-bottom {
   position: absolute;
-  z-index: 3;
+  /* 2026-12-28 윤 요청: 예고편 미리보기(.trailer-preview z-4 · .trailer-hint z-5) 위에 남아
+     별점·한줄평·안 본 영화 버튼이 영상 위에서 그대로 보이고 클릭된다 */
+  z-index: 6;
   left: 10px;
   right: 10px;
   bottom: 10px;
@@ -6340,15 +6342,17 @@ img.img-resume-dead {
   opacity: 1;
   transition: opacity 1000ms ease;
 }
-/* 포스터 호버 미리보기 소리 토글 (2026-12-23 윤 요청) — 영상이 드러난 뒤(.is-ready) 우측 하단에
+/* 포스터 호버 미리보기 소리 토글 (2026-12-23 윤 요청) — 영상이 드러난 뒤(.is-ready)에 뜨는
    반투명 원형 버튼. 기본은 꺼짐(음소거) VolumeOff, 누르면 켜짐 VolumeOn.
-   iframe(z-index 4)·포스터 하단 컨트롤(z-index 3) 위에 뜨고 클릭만 받는다.
+   2026-12-28 윤 요청으로 우측 하단 → 우측 상단으로 이동: 포스터 하단 컨트롤(별점·한줄평·안 본 영화 bar,
+   z-index 6)이 영상 위로 올라와 자리를 차지하므로 겹치지 않는 우측 상단에 둔다.
+   iframe(z-index 4)·포스터 하단 컨트롤(z-index 6) 위에 뜨고 클릭만 받는다.
    크기·여백은 카드 폭(cqw)에 맞춰 감독 카드(150px→모바일 96px)에서도 작고 깔끔하게 줄어든다 */
 .trailer-preview-sound {
   position: absolute;
+  top: clamp(6px, 2.4cqw, 10px);
   right: clamp(6px, 2.4cqw, 10px);
-  bottom: clamp(6px, 2.4cqw, 10px);
-  z-index: 6;
+  z-index: 7;
   display: inline-flex;
   align-items: center;
   justify-content: center;

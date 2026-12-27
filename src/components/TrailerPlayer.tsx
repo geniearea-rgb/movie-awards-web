@@ -213,6 +213,10 @@ type TrailerHoverAreaProps = {
   children: ReactNode;
 };
 
+/** 2026-12-28 윤 요청 — 포스터 하단 컨트롤(별점·한줄평·안 본 영화 bar) 위에서는 미리보기를 띄우지 않는다.
+ *  `closest()` 로 잡히는 컨트롤 컨테이너 + 그 바 전체 영역(버튼 사이 빈틈 포함)을 hover 제외 구역으로 본다 */
+const NO_TRAILER_HOVER_SELECTOR = ".poster-bottom, [data-no-trailer-hover]";
+
 /** 예고편 호버 암전 위에 뜨는 미니멀 화이트 도트 그리드 (2026-12-23 윤 요청 — 슬레이트 뱃지 대체).
  *  6열 × 9행 = 54개 점. 각 점의 종류(파동/반짝임)·딜레이·길이·크기·기본 투명도는
  *  결정론적 해시로 모듈 로드 때 한 번만 계산한다 — SSR 과 hydration 결과가 같고 다시 그려도 변하지 않는다.
@@ -306,6 +310,10 @@ export function TrailerHoverArea({
 
   const delayRef = useRef<number | null>(null);
   const stopRef = useRef<number | null>(null);
+  /** 호버 미리보기가 지금 활성인지 — pointermove 가 반복돼도 중복 시작하지 않게 막는다 */
+  const hoverActiveRef = useRef(false);
+  /** 호버 wrapper 루트 — 하단 컨트롤 bar 의 bounding rect 판정용 */
+  const rootRef = useRef<HTMLDivElement | null>(null);
   /** PLAYING 확인 뒤 페이드인(ready) 타이머 */
   const fadeRef = useRef<number | null>(null);
   /** 페이드인 직전 스크림 다크닝 타이머 */
@@ -433,6 +441,7 @@ export function TrailerHoverArea({
   );
 
   const stop = useCallback(() => {
+    hoverActiveRef.current = false;
     clearTimers();
     phaseRef.current = "hidden";
     apiRespondedRef.current = false;
@@ -590,14 +599,44 @@ export function TrailerHoverArea({
 
   useEffect(() => stop, [stop, videoId]);
 
-  const handlePointerEnter = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!videoId || event.pointerType !== "mouse") return;
+  /** 포인터가 포스터 하단 컨트롤(별점·한줄평·안 본 영화) 영역 안에 있는지 —
+   *  버튼 위(closest) 또는 컨트롤 bar 의 사각형 안(버튼 사이 빈틈 포함)이면 true */
+  const isPointerOnControls = useCallback(
+    (target: EventTarget | null, clientX: number, clientY: number) => {
+      if (target instanceof Element && target.closest(NO_TRAILER_HOVER_SELECTOR)) {
+        return true;
+      }
+      const bars = rootRef.current?.querySelectorAll(NO_TRAILER_HOVER_SELECTOR);
+      if (bars) {
+        for (const bar of Array.from(bars)) {
+          const r = bar.getBoundingClientRect();
+          if (
+            r.width > 0 &&
+            r.height > 0 &&
+            clientX >= r.left &&
+            clientX <= r.right &&
+            clientY >= r.top &&
+            clientY <= r.bottom
+          ) {
+            return true;
+          }
+        }
+      }
+      return false;
+    },
+    []
+  );
+
+  /** 마우스 호버 미리보기 시작 — 기존 handlePointerEnter 본문 그대로 */
+  const startHover = useCallback(() => {
+    if (!videoId) return;
     if (
       typeof window === "undefined" ||
       !window.matchMedia("(hover: hover) and (pointer: fine)").matches
     ) {
       return;
     }
+    hoverActiveRef.current = true;
     clearTimers();
     phaseRef.current = "hidden";
     apiRespondedRef.current = false;
@@ -628,6 +667,7 @@ export function TrailerHoverArea({
       }, FADE_IN_FALLBACK_MS);
       stopRef.current = window.setTimeout(() => {
         stopRef.current = null;
+        hoverActiveRef.current = false;
         setPreviewing(false);
         setIframeOn(false);
         setReady(false);
@@ -638,12 +678,38 @@ export function TrailerHoverArea({
         setHinting(false);
       }, PREVIEW_DURATION_MS);
     }, HOVER_DELAY_MS);
+  }, [videoId, clearTimers]);
+
+  const handlePointerEnter = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!videoId || event.pointerType !== "mouse") return;
+    // 2026-12-28 윤 요청: 하단 컨트롤(별점·한줄평·안 본 영화) 위로 바로 들어오면 미리보기를 시작하지 않는다
+    if (isPointerOnControls(event.target, event.clientX, event.clientY)) return;
+    startHover();
+  };
+
+  /** 포인터가 포스터 ↔ 하단 컨트롤 사이를 오갈 때 —
+   *  컨트롤 위로 가면 미리보기 종료, 다시 포스터로 돌아오면 새로 시작.
+   *  소리 토글 버튼(.trailer-preview-sound, 우측 상단)은 컨트롤이 아니므로 미리보기가 유지된다 */
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!videoId || event.pointerType !== "mouse") return;
+    const onControls = isPointerOnControls(
+      event.target,
+      event.clientX,
+      event.clientY
+    );
+    if (onControls) {
+      if (hoverActiveRef.current) stop();
+      return;
+    }
+    if (!hoverActiveRef.current) startHover();
   };
 
   return (
     <div
+      ref={rootRef}
       className={className}
       onPointerEnter={handlePointerEnter}
+      onPointerMove={handlePointerMove}
       onPointerLeave={stop}
       onPointerDown={stop}
     >
