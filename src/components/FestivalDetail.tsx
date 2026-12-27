@@ -201,6 +201,7 @@ export default function FestivalDetail({
               src={series.trophyImage.src}
               alt=""
               aria-hidden="true"
+              decoding="async"
               draggable={false}
             />
             {/* 2026-12-23 윤 확정 레이아웃 "두줄이 되는거지": 왼쪽 트로피 옆 텍스트 컬럼에

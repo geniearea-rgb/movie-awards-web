@@ -313,6 +313,7 @@ function SeriesStrip({
                 alt=""
                 aria-hidden="true"
                 loading="lazy"
+                decoding="async"
                 draggable={false}
               />
               <span className="series-chip-name">{series.shortLabel}</span>
@@ -438,6 +439,7 @@ function FestivalCard({
           alt=""
           aria-hidden="true"
           loading="lazy"
+          decoding="async"
         />
       </Link>
     );
@@ -470,6 +472,7 @@ function FestivalCard({
         alt=""
         aria-hidden="true"
         loading="lazy"
+        decoding="async"
       />
     </Link>
   );
@@ -827,7 +830,7 @@ export default function HomeBoard({
                       total={festival.movies.length}
                       isLoggedIn={isLoggedIn}
                       onOpen={saveHomePosition}
-                      eager={index === 0 && cardIndex < 12}
+                      eager={index === 0 && cardIndex < 4}
                     />
                   );
                 })}

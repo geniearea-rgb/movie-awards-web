@@ -16,6 +16,7 @@ import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
 import { CheckCircleIcon, CircleIcon } from "./icons";
 import RatingControl from "./RatingControl";
+import { IMG_RESET_EVENT } from "./SafePosterImg";
 
 /** 서버(SSR)에서는 useLayoutEffect 경고가 나므로 브라우저에서만 레이아웃 이펙트를 쓴다. */
 const useIsomorphicLayoutEffect =
@@ -161,6 +162,7 @@ function HeroImg({
   const [failed, setFailed] = useState(false);
   const retryTimerRef = useRef<number | null>(null);
   const aliveRef = useRef(true);
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
     aliveRef.current = true;
@@ -205,6 +207,20 @@ function HeroImg({
     setBroken((value) => (value ? false : value));
   };
 
+  // 하이드레이션 전에 이미 실패했거나 iOS Safari 가 배경 탭에서 디코딩을 비워 버린
+  // 이미지(complete && naturalWidth === 0)를 마운트 직후·src 변경 시마다 잡는다.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (!img) return;
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) {
+      handleError();
+    }
+    const onReset = () => setBroken(true);
+    img.addEventListener(IMG_RESET_EVENT, onReset);
+    return () => img.removeEventListener(IMG_RESET_EVENT, onReset);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [src, attempt]);
+
   return (
     <>
       {(broken || failed) && surface && (
@@ -213,11 +229,13 @@ function HeroImg({
       {!failed && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
+          ref={imgRef}
           className={`${className}${broken ? " is-broken" : ""}`}
           src={heroImgSrc(src, attempt)}
           alt={broken ? "" : alt}
           aria-hidden={ariaHidden || broken ? true : undefined}
           draggable={draggable}
+          decoding="async"
           onError={handleError}
           onLoad={handleLoad}
         />
@@ -489,6 +507,7 @@ export default function HeroBanner({
                   className="hero-trophy"
                   src={current.trophySrc}
                   alt=""
+                  decoding="async"
                 />
               </Link>
 

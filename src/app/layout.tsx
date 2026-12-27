@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import MovieOriginTracker from "@/components/MovieOriginTracker";
 import NavigationProgress from "@/components/NavigationProgress";
+import ResumeImageRecovery from "@/components/ResumeImageRecovery";
 import SiteFooter from "@/components/SiteFooter";
 import { getAllMovieIds } from "@/data/festivals";
 import { FESTIVAL_SERIES } from "@/lib/festival-series";
@@ -98,6 +99,7 @@ export default function RootLayout({
           <NavigationProgress />
         </Suspense>
         <MovieOriginTracker />
+        <ResumeImageRecovery />
         {children}
         <SiteFooter />
       </body>

@@ -80,6 +80,7 @@ function CreditAvatar({ person }: { person: CreditPerson }) {
           src={photo}
           alt={`${person.name} 프로필`}
           loading="lazy"
+          decoding="async"
           onError={() => setBroken(true)}
         />
       ) : (
@@ -241,7 +242,7 @@ export default function MovieDetail({
           {posterSrc && (
             <div className="movie-hero-bg" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={posterSrc} alt="" aria-hidden="true" />
+              <img src={posterSrc} alt="" aria-hidden="true" decoding="async" />
             </div>
           )}
           <span className="movie-hero-shade" aria-hidden="true" />
@@ -429,6 +430,7 @@ export default function MovieDetail({
                       src={TROPHY_IMAGES[win.trophy].src}
                       alt=""
                       loading="lazy"
+                      decoding="async"
                     />
                   </span>
                   <span className="movie-win-body">

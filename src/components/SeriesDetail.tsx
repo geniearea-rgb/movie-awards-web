@@ -238,6 +238,7 @@ export default function SeriesDetail({
             src={series.trophyImage.src}
             alt=""
             aria-hidden="true"
+            decoding="async"
             draggable={false}
           />
           <p className="festival-tagline-text">{series.description}</p>

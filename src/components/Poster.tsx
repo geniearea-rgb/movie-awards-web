@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Festival, Movie } from "@/data/festivals";
 import { parseMeta } from "@/lib/meta";
+import SafePosterImg from "./SafePosterImg";
 
 /** 포스터 폴백(TypoPoster)에 필요한 회차 정보만 요구한다 (감독 페이지는 가벼운 대표 회차를 넘긴다) */
 export type PosterFestival = Pick<
@@ -23,7 +24,8 @@ type Props = {
  * 영화 포스터.
  * - 2025~2026: public/posters/ 의 로컬 이미지
  * - 2000~2024: public/posters/{영화 id}.jpg 로컬 이미지
- * - poster가 비어 있거나 이미지를 못 불러오면(onError) 다크 시네마틱
+ * - poster가 비어 있거나 이미지를 못 불러오면(onError) SafePosterImg 가
+ *   최대 3번 자동 재시도(?r=1·2·3)하고, 그래도 실패하면 다크 시네마틱
  *   타이포그래피 포스터를 대신 그려 깨진 이미지가 절대 보이지 않게 한다.
  */
 export default function Poster({
@@ -41,6 +43,11 @@ export default function Poster({
       : `/${raw}`
     : "";
 
+  // 다른 작품으로 바뀌면(같은 인스턴스 재사용) 폴백 상태를 되돌린다
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
   if (!src || failed) {
     return (
       <TypoPoster
@@ -53,14 +60,13 @@ export default function Poster({
   }
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      className={`poster-img ${className}`}
+    <SafePosterImg
       src={src}
       alt={`${movie.title} 포스터`}
-      loading={eager ? "eager" : "lazy"}
-      decoding="async"
-      onError={() => setFailed(true)}
+      className={`poster-img ${className}`}
+      eager={eager}
+      surface={variant === "background"}
+      onFailed={() => setFailed(true)}
     />
   );
 }

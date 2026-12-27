@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
         source: "/people/:path*",
         headers: [{ key: "Cache-Control", value: IMAGE_CACHE_CONTROL }],
       },
+      {
+        source: "/trophies/:path*",
+        headers: [{ key: "Cache-Control", value: IMAGE_CACHE_CONTROL }],
+      },
     ];
   },
 };

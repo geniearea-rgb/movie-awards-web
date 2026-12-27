@@ -106,6 +106,7 @@ export default function UserProgressWidget({
               src={avatarUrl as string}
               alt=""
               referrerPolicy="no-referrer"
+              decoding="async"
               onError={() => setAvatarFailed(true)}
             />
           ) : (

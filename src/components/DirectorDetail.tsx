@@ -274,6 +274,7 @@ export default function DirectorDetail({
                 <img
                   src={personPhoto}
                   alt={`${director.name} 프로필`}
+                  decoding="async"
                   onError={() => setPhotoBroken(true)}
                 />
               ) : (

@@ -5296,6 +5296,25 @@ button {
     linear-gradient(160deg, #1b1b1b 0%, #121212 55%, #0b0b0b 100%);
   pointer-events: none;
 }
+/* 로드 실패·재시도·복귀 되살리기 중인 이미지는 깨진 아이콘·alt 글자 없이 잠시 숨긴다 (크기·레이아웃 유지) */
+img.is-broken,
+img.img-resume-dead {
+  visibility: hidden;
+}
+/* SafePosterImg 가 재시도하는 동안 그 자리에 깔아 두는 은은한 어두운 표면 */
+.poster-retry-surface {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: inherit;
+  background: radial-gradient(
+      120% 80% at 50% 0%,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0) 60%
+    ),
+    linear-gradient(160deg, #1b1b1b 0%, #121212 55%, #0b0b0b 100%);
+  pointer-events: none;
+}
 
 /* SSR 첫 렌더 플레이스홀더(고정 높이 안에서 은은한 스켈레톤) */
 .hero-placeholder {
