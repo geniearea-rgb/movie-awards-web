@@ -22840,9 +22840,9 @@ export const FESTIVALS: Festival[] = [
   {
     "id": "siff-08",
     "title": "08 서울독립영화제",
-    "subtitle": "제34회 서울독립영화제 · 2008.02",
+    "subtitle": "제34회 서울독립영화제 · 2008.12",
     "shortTitle": "34회 서울독립영화제",
-    "date": "2008.02.25",
+    "date": "2008.12.11",
     "year": 2008,
     "trophy": "siff",
     "movies": [
