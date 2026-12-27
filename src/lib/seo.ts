@@ -735,7 +735,7 @@ export function buildFestivalJsonLd(
   description: string
 ): Record<string, unknown> {
   const canonical = festivalPath(festival.id);
-  const eventName = festival.subtitle.split(" · ")[0].trim();
+  const editionName = festival.subtitle.split(" · ")[0].trim();
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -751,10 +751,10 @@ export function buildFestivalJsonLd(
       url: `${SITE_URL}/`,
     },
     about: {
-      "@type": "Event",
-      name: eventName,
-      startDate: festival.date.replace(/\./g, "-"),
+      "@type": "Thing",
+      name: editionName,
     },
+    temporalCoverage: String(festival.year),
   };
 }
 
