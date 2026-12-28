@@ -34,13 +34,12 @@ function TopbarSkeleton() {
   );
 }
 
-/** 공통 폴백(`/`) — 미니멀 #15FF00 링 스피너 + 불러오는 중... + 은은한 shimmer 줄 */
+/** 공통 폴백(`/`) — 미니멀 #15FF00 링 스피너 + 불러오는 중... (아래 shimmer 줄은 2026-12-28 윤 요청으로 제거) */
 export function RouteLoadingSkeleton() {
   return (
     <div className="route-loading" role="status" aria-live="polite">
       <span className="load-spinner" aria-hidden="true" />
       <p className="route-loading-text">불러오는 중...</p>
-      <span className="route-loading-shimmer" aria-hidden="true" />
     </div>
   );
 }

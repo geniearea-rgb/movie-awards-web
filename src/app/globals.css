@@ -5712,7 +5712,7 @@ img.img-resume-dead {
   }
 }
 
-/* 공통 폴백(/) — 미니멀 스피너 + 불러오는 중... + shimmer 줄 */
+/* 공통 폴백(/) — 미니멀 스피너 + 불러오는 중... (아래 진행 막대는 2026-12-28 윤 요청으로 제거) */
 .route-loading {
   min-height: 100vh;
   min-height: 100dvh;
@@ -5730,20 +5730,6 @@ img.img-resume-dead {
   letter-spacing: -0.01em;
   color: var(--quiet);
 }
-.route-loading-shimmer {
-  width: 168px;
-  height: 3px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.06) 0%,
-    rgba(21, 255, 0, 0.55) 45%,
-    rgba(255, 255, 255, 0.06) 100%
-  );
-  background-size: 220% 100%;
-  animation: skel-shimmer 1.3s ease-in-out infinite;
-}
-
 /* 스켈레톤 조각 */
 .skel {
   display: block;
@@ -5833,8 +5819,7 @@ img.img-resume-dead {
 
 /* 움직임 최소화 설정 존중 */
 @media (prefers-reduced-motion: reduce) {
-  .skel,
-  .route-loading-shimmer {
+  .skel {
     animation: none;
     background-position: 0 0;
   }
