@@ -7582,31 +7582,36 @@ img.img-resume-dead {
   color: var(--quiet);
   font-weight: 700;
 }
-.movie-badges {
+/* 감독 · 연도 + 수상 요약 — 수상 요약은 버튼처럼 보이지 않는 일반 인라인 정보 텍스트 */
+.movie-meta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
-}
-.movie-badge {
-  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  color: #d0d0d0;
-  font-size: 13px;
+  gap: 6px 28px;
+  max-width: 100%;
+  margin-top: 12px;
+}
+.movie-meta-row .movie-meta {
+  margin: 0;
+}
+.movie-awards-inline {
+  min-width: 0;
+  max-width: 100%;
+  color: #d4d4d4;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: -0.01em;
-  line-height: 1;
-  white-space: nowrap;
+  line-height: 1.4;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
-.movie-badge-icon {
+.movie-awards-icon {
+  display: inline-block;
   width: 16px;
   height: 16px;
+  margin-right: 5px;
+  vertical-align: -3px;
   flex-shrink: 0;
 }
 
@@ -8191,6 +8196,22 @@ img.img-resume-dead {
   .movie-meta {
     font-size: 14.5px;
     margin-top: 8px;
+  }
+  .movie-meta-row {
+    gap: 5px 14px;
+    margin-top: 8px;
+  }
+  .movie-meta-row .movie-meta {
+    margin: 0;
+  }
+  .movie-awards-inline {
+    font-size: 12.5px;
+  }
+  .movie-awards-icon {
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+    vertical-align: -2px;
   }
   .movie-detail-synopsis {
     margin-top: 12px;

@@ -262,33 +262,27 @@ export default function MovieDetail({
                 {movie.title}
               </h1>
 
-              <p className="movie-meta">
-                <DirectorNames meta={movie.meta} replace />
-                {movie.year !== null && (
-                  <>
-                    <span className="movie-meta-sep" aria-hidden="true">
-                      ·
-                    </span>
-                    <span className="movie-year">{movie.year}</span>
-                  </>
-                )}
-              </p>
+              <div className="movie-meta-row">
+                <p className="movie-meta">
+                  <DirectorNames meta={movie.meta} replace />
+                  {movie.year !== null && (
+                    <>
+                      <span className="movie-meta-sep" aria-hidden="true">
+                        ·
+                      </span>
+                      <span className="movie-year">{movie.year}</span>
+                    </>
+                  )}
+                </p>
 
-              <div className="movie-badges" aria-label="수상 요약">
-                <span className="movie-badge">
-                  <GoldTrophyIcon className="movie-badge-icon" />
+                <div className="movie-awards-inline" aria-label="수상 요약">
+                  <GoldTrophyIcon className="movie-awards-icon" />
                   총 {movie.totalFestivals}개 영화제 수상
-                </span>
-                {movie.totalAwardMentions > 0 && (
-                  <span className="movie-badge">
-                    수상 {movie.totalAwardMentions}개 부문
-                  </span>
-                )}
-                {movie.totalEditions > movie.totalFestivals && (
-                  <span className="movie-badge">
-                    영화제 {movie.totalEditions}개 회차
-                  </span>
-                )}
+                  {movie.totalAwardMentions > 0 &&
+                    `, 수상 ${movie.totalAwardMentions}개 부문`}
+                  {movie.totalEditions > movie.totalFestivals &&
+                    `, 영화제 ${movie.totalEditions}개 회차`}
+                </div>
               </div>
 
               {synopsis ? (
