@@ -7610,6 +7610,22 @@ img.img-resume-dead {
   flex-shrink: 0;
 }
 
+/* 아주 간단한 줄거리 — 수상 요약 배지 아래·인터랙션 바 위, 은은한 회색 */
+.movie-detail-synopsis {
+  margin: 14px 0 0;
+  max-width: 600px;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.62;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.72);
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.movie-detail-synopsis + .movie-actions {
+  margin-top: 16px;
+}
+
 /* 인터랙션 바 — 기존 컨트롤(본 영화 · 별점 · 한줄평 · 찜하기 · 예고편)을 같은 36px 알약으로 */
 .movie-actions {
   display: flex;
@@ -8175,6 +8191,14 @@ img.img-resume-dead {
   .movie-meta {
     font-size: 14.5px;
     margin-top: 8px;
+  }
+  .movie-detail-synopsis {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .movie-detail-synopsis + .movie-actions {
+    margin-top: 14px;
   }
   .movie-actions {
     margin-top: 18px;

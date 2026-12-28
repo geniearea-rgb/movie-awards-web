@@ -39,6 +39,8 @@ type Props = {
   movie: MovieEntry;
   /** 감독·주연 배우 원형 프로필 (Wikidata / Wikimedia Commons) — 없으면 null */
   credits: MovieCredits | null;
+  /** 아주 간단한 한두 문장 줄거리 (서버에서 읽어 prop으로 전달) — 없으면 null */
+  synopsis?: string | null;
   /** 출연 수상작이 2편 이상이라 배우 페이지(`/actor/[name]`)로 연결되는 배우 이름 목록 */
   clickableCast?: string[];
   /** 로그인 사용자가 체크한 전체 영화 ID (헤더 관람달성률 계산·동기화 기준) */
@@ -107,6 +109,7 @@ function CreditAvatar({ person }: { person: CreditPerson }) {
 export default function MovieDetail({
   movie,
   credits,
+  synopsis = null,
   clickableCast = [],
   initialWatched,
   initialRatings,
@@ -287,6 +290,10 @@ export default function MovieDetail({
                   </span>
                 )}
               </div>
+
+              {synopsis ? (
+                <p className="movie-detail-synopsis">{synopsis}</p>
+              ) : null}
 
               <div className="movie-actions">
                 <button

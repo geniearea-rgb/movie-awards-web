@@ -295,8 +295,9 @@ function pickMovieWin(wins: MovieWin[]): MovieWin | undefined {
 export function buildMovieDescription(
   movie: MovieEntry,
   credits: MovieCredits | null,
-  options: { trailer?: boolean } = {}
+  options: { trailer?: boolean; synopsis?: string | null } = {}
 ): string {
+  const synopsis = (options.synopsis || "").trim();
   const titleYear = movieTitleWithYear(movie.title, movie.year);
   const directorText =
     movie.directors.length > 0
@@ -323,6 +324,14 @@ export function buildMovieDescription(
     : ["수상 내역을 확인하세요."];
 
   const candidates: string[] = [];
+  // 짧은 줄거리가 있으면 메타 설명을 줄거리로 시작한다 (검색·광고 크롤러가 작품 내용을 바로 읽도록).
+  if (synopsis) {
+    for (const tail of tails) {
+      candidates.push(`${synopsis} ${awardFull} ${tail}`.trim());
+    }
+    if (awardShort) candidates.push(`${synopsis} ${awardShort}`.trim());
+    candidates.push(synopsis);
+  }
   for (const castCount of [3, 2, 1, 0]) {
     const castText = cast.slice(0, castCount).join("·");
     const leadParts = [directorText, castText ? `${castText} 출연` : ""]
@@ -337,6 +346,14 @@ export function buildMovieDescription(
         candidates.push(`${lead}. ${awardShort} ${tail}`.trim());
       }
     }
+  }
+  if (synopsis) {
+    for (const candidate of candidates) {
+      if (candidate && textWidth(candidate) <= DESCRIPTION_MAX_WIDTH) return candidate;
+    }
+    // 줄거리까지 모두 길면 줄거리만 폭에 맞게 줄여 쓴다 (줄거리가 설명에서 빠지지 않도록).
+    const cut = fitWidth([synopsis], DESCRIPTION_MAX_WIDTH);
+    return cut.length < synopsis.length ? `${cut.replace(/[\s,.…]+$/, "")}…` : cut;
   }
   return fitWidth(candidates, DESCRIPTION_MAX_WIDTH);
 }
