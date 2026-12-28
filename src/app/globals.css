@@ -7650,6 +7650,18 @@ img.img-resume-dead {
   width: 18px;
   height: 18px;
 }
+/* 안 본 영화/본 영화 토글 — 옆 버튼들(별점·연필·찜하기·예고편)과 똑같은 호버 밝기와 초록 포커스 링.
+   이 버튼만 영화 상세에 맞는 :hover 규칙이 없어 공용 `.state-btn:hover`(#3a3a3a, 배경 그대로)로 떨어져
+   커서를 올려도 테두리가 거의 밝아지지 않고 비활성 버튼처럼 보였다 (2026-12-28 윤 요청).
+   체크된 `.watched` 상태의 초록 호버는 건드리지 않도록 :not(.watched) 로 한정한다. */
+.movie-actions .state-btn.movie-state-btn:not(.watched):hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: #161616;
+}
+.movie-actions .state-btn.movie-state-btn:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
 .movie-actions .rating-control-inline .rating-badge {
   box-sizing: border-box;
   height: var(--poster-ctl-h);
