@@ -7,6 +7,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { getAllMovieIds } from "@/data/festivals";
 import { FESTIVAL_SERIES } from "@/lib/festival-series";
 import { LanguageProvider } from "@/lib/i18n";
+import { EnDataProvider } from "@/lib/i18n-data";
 import {
   buildHomeDescription,
   HOME_TITLE,
@@ -98,6 +99,7 @@ export default function RootLayout({
       <body>
         {/* 클라이언트 언어 토글(KOR/ENG) 컨텍스트 — 서버 컴포넌트·메타데이터는 그대로 둔다 */}
         <LanguageProvider>
+          <EnDataProvider>
           <Suspense fallback={null}>
             <NavigationProgress />
           </Suspense>
@@ -105,6 +107,7 @@ export default function RootLayout({
           <ResumeImageRecovery />
           {children}
           <SiteFooter />
+          </EnDataProvider>
         </LanguageProvider>
       </body>
     </html>

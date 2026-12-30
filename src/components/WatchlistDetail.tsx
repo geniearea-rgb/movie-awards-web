@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Movie } from "@/data/festivals";
 import { getTrailerId } from "@/data/trailers";
-import { useT } from "@/lib/i18n";
-import { formatAwards, parseMeta } from "@/lib/meta";
+import { useLang, useT } from "@/lib/i18n";
+import { localizeAwardsText, localizeMovieTitle, useEnData } from "@/lib/i18n-data";
+import { parseMeta } from "@/lib/meta";
 import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
 import type { ReviewMap } from "@/lib/reviews";
@@ -90,6 +91,8 @@ export default function WatchlistDetail({
   isLoggedIn = true,
 }: Props) {
   const t = useT();
+  const { lang } = useLang();
+  const { core } = useEnData();
   const { watched, pendingIds, toggleWatched, toast } = useWatched(
     initialWatched,
     isLoggedIn
@@ -209,6 +212,8 @@ export default function WatchlistDetail({
               const busy = pendingIds.has(m.id);
               const { year } = parseMeta(m.meta);
               const trailerId = getTrailerId(m.id);
+              const mTitle = localizeMovieTitle(m.id, m.title, lang, core);
+              const mAwards = localizeAwardsText(m.awards, lang, core);
               return (
                 <article
                   key={m.id}
@@ -221,7 +226,7 @@ export default function WatchlistDetail({
                     <Link
                       href={movieHref(m.id)}
                       className="poster-link"
-                      aria-label={t("{title} 상세 보기", { title: m.title })}
+                      aria-label={t("{title} 상세 보기", { title: mTitle })}
                     >
                       <Poster movie={m} festival={festival} />
                     </Link>
@@ -230,12 +235,12 @@ export default function WatchlistDetail({
                         href={movieHref(m.id)}
                         className="poster-pill poster-pill-title poster-pill-link"
                       >
-                        {m.title}
+                        {mTitle}
                       </Link>
                       {trailerId && (
                         <TrailerButton
                           videoId={trailerId}
-                          movieTitle={m.title}
+                          movieTitle={mTitle}
                           place="poster"
                         />
                       )}
@@ -244,7 +249,7 @@ export default function WatchlistDetail({
                       <div className="poster-ctl-group">
                         <RatingControl
                           movieId={m.id}
-                          movieTitle={m.title}
+                          movieTitle={mTitle}
                           rating={ratings[m.id]}
                           onRate={setRating}
                           isLoggedIn={isLoggedIn}
@@ -252,7 +257,7 @@ export default function WatchlistDetail({
                         />
                         <ReviewControl
                           movieId={m.id}
-                          movieTitle={m.title}
+                          movieTitle={mTitle}
                           review={reviews[m.id]}
                           onSave={setReview}
                           isLoggedIn={isLoggedIn}
@@ -267,8 +272,8 @@ export default function WatchlistDetail({
                         aria-pressed={w}
                         aria-label={
                           w
-                            ? t("{title} 본 영화 체크 해제", { title: m.title })
-                            : t("{title} 본 영화 체크", { title: m.title })
+                            ? t("{title} 본 영화 체크 해제", { title: mTitle })
+                            : t("{title} 본 영화 체크", { title: mTitle })
                         }
                         disabled={busy}
                         aria-busy={busy}
@@ -290,14 +295,14 @@ export default function WatchlistDetail({
                         <DirectorNames meta={m.meta} />
                       </p>
                       {year && <p className="poster-year">{year}</p>}
-                      {formatAwards(m.awards) && (
+                      {mAwards && (
                         <p className="poster-awards">
-                          {formatAwards(m.awards)}
+                          {mAwards}
                         </p>
                       )}
                     </div>
                     <WatchlistButton
-                      movieTitle={m.title}
+                      movieTitle={mTitle}
                       active={watchlist.has(m.id)}
                       busy={watchlistPendingIds.has(m.id)}
                       onToggle={() => toggleWatchlist(m.id)}

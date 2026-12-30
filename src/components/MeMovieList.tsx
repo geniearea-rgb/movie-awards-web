@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import type { Movie } from "@/data/festivals";
 import { useLang, useT } from "@/lib/i18n";
 import { parseMeta } from "@/lib/meta";
+import { localizeMovieTitle, useEnData } from "@/lib/i18n-data";
 import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
 import type { ReviewMap } from "@/lib/reviews";
@@ -79,6 +80,7 @@ export default function MeMovieList({
   const fixed = mode !== "all";
   const t = useT();
   const { lang } = useLang();
+  const { core } = useEnData();
   const INITIAL_VISIBLE =
     initialVisible ??
     (fixed ? FIXED_INITIAL_VISIBLE : DEFAULT_INITIAL_VISIBLE);
@@ -113,6 +115,8 @@ export default function MeMovieList({
     return { all: items.length, rated, reviewed };
   }, [items, ratings, reviews]);
 
+  const titleOf = (m: Movie) => localizeMovieTitle(m.id, m.title, lang, core);
+
   const filtered = useMemo(() => {
     const list = items.filter(({ movie }) => {
       if (tab === "rated") return (ratings[movie.id] ?? 0) > 0;
@@ -128,20 +132,21 @@ export default function MeMovieList({
         const rb = ratings[b.movie.id] ?? 0;
         if (ra !== rb) return rb - ra;
         if (ya !== yb) return yb - ya;
-        return a.movie.title.localeCompare(b.movie.title, "ko");
+        return titleOf(a.movie).localeCompare(titleOf(b.movie), lang === "en" ? "en" : "ko");
       }
       if (sort === "title") {
-        return a.movie.title.localeCompare(b.movie.title, "ko");
+        return titleOf(a.movie).localeCompare(titleOf(b.movie), lang === "en" ? "en" : "ko");
       }
       // recent: 최신 개봉순 → 최신 시상일 → 제목
       if (ya !== yb) return yb - ya;
       const da = a.festival.date || "";
       const db = b.festival.date || "";
       if (da !== db) return db.localeCompare(da);
-      return a.movie.title.localeCompare(b.movie.title, "ko");
+      return titleOf(a.movie).localeCompare(titleOf(b.movie), lang === "en" ? "en" : "ko");
     });
     return sorted;
-  }, [items, ratings, reviews, tab, sort]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items, ratings, reviews, tab, sort, lang, core]);
 
   const paged = filtered.slice(0, visible);
   const remaining = filtered.length - paged.length;
@@ -205,12 +210,13 @@ export default function MeMovieList({
         <ul className="me-row-list">
           {paged.map(({ movie, festival }) => {
             const year = parseMeta(movie.meta).year;
+            const title = localizeMovieTitle(movie.id, movie.title, lang, core);
             return (
               <li key={movie.id} className="me-row">
                 <Link
                   href={movieHref(movie.id)}
                   className="me-row-poster"
-                  aria-label={t("{title} 상세 보기", { title: movie.title })}
+                  aria-label={t("{title} 상세 보기", { title })}
                 >
                   <Poster movie={movie} festival={festival} />
                 </Link>
@@ -219,9 +225,9 @@ export default function MeMovieList({
                   <Link
                     href={movieHref(movie.id)}
                     className="me-row-title"
-                    title={t("{title} 상세 보기", { title: movie.title })}
+                    title={t("{title} 상세 보기", { title })}
                   >
-                    {movie.title}
+                    {title}
                   </Link>
                   <p className="me-row-director">
                     <DirectorNames meta={movie.meta} />
@@ -248,7 +254,7 @@ export default function MeMovieList({
                   <RatingControl
                     variant="inline"
                     movieId={movie.id}
-                    movieTitle={movie.title}
+                    movieTitle={title}
                     rating={ratings[movie.id]}
                     onRate={setRating}
                     isLoggedIn={isLoggedIn}
@@ -256,13 +262,13 @@ export default function MeMovieList({
                   />
                   <ReviewControl
                     movieId={movie.id}
-                    movieTitle={movie.title}
+                    movieTitle={title}
                     review={reviews[movie.id]}
                     onSave={setReview}
                     isLoggedIn={isLoggedIn}
                     busy={reviewPendingIds.has(movie.id)}
                   />
-                  <UncheckButton movieId={movie.id} movieTitle={movie.title} />
+                  <UncheckButton movieId={movie.id} movieTitle={title} />
                 </div>
               </li>
             );

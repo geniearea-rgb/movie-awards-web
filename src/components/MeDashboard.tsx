@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { seriesName, useLang, useT } from "@/lib/i18n";
+import { localizePersonName, useEnData } from "@/lib/i18n-data";
 import { StarIcon } from "./icons";
 
 /**
@@ -459,6 +460,7 @@ export function MeRankPanels({
 }) {
   const t = useT();
   const { lang } = useLang();
+  const { core } = useEnData();
   const dirMax = topDirectors.reduce((m, d) => Math.max(m, d.count), 0);
   const seriesMax = topSeries.reduce((m, s) => Math.max(m, s.done), 0);
 
@@ -479,18 +481,20 @@ export function MeRankPanels({
           </div>
         ) : (
           <ol className="me-rank-list directors">
-            {topDirectors.map((d, i) => (
+            {topDirectors.map((d, i) => {
+              const dirName = localizePersonName(d.name, lang, core);
+              return (
               <li key={d.name}>
                 <Link
                   href={d.href}
                   className="me-rank-row"
                   title={t("{name} 감독 · {n}편", {
-                    name: d.name,
+                    name: dirName,
                     n: d.count,
                   })}
                 >
                   <span className="me-rank-no">{i + 1}</span>
-                  <span className="me-rank-name">{d.name}</span>
+                  <span className="me-rank-name">{dirName}</span>
                   <span className="me-rank-track" aria-hidden="true">
                     <span
                       className="me-rank-fill green"
@@ -502,7 +506,8 @@ export function MeRankPanels({
                   </span>
                 </Link>
               </li>
-            ))}
+              );
+            })}
           </ol>
         )}
       </section>

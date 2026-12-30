@@ -12,6 +12,7 @@ import {
 import { findMovie, TROPHY_IMAGES } from "@/data/festivals";
 import { HERO_POOL_IDS } from "@/data/hero-pool";
 import { localizeFestivalText, useLang, useT } from "@/lib/i18n";
+import { localizeAwardsText, localizeMovieTitle, useEnData } from "@/lib/i18n-data";
 import { formatAwards } from "@/lib/meta";
 import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
@@ -51,6 +52,8 @@ export type HeroEntry = {
   festivalLabel: string;
   /** 예: "최우수작품상, 촬영조명상" */
   awardsText: string;
+  /** 원본 수상 내역 문자열 (예: "최우수작품상 · 촬영조명상") — 영문 변환용 */
+  awardsRaw: string;
   trophySrc: string;
   trophyAlt: string;
 };
@@ -84,6 +87,7 @@ function buildHeroPool(): HeroEntry[] {
       festivalId: festival.id,
       festivalLabel: `${festival.shortTitle} ${festival.year}`,
       awardsText: formatAwards(movie.awards) || "수상작",
+      awardsRaw: movie.awards || "",
       trophySrc: trophy.src,
       trophyAlt: trophy.alt,
     });
@@ -285,6 +289,7 @@ export default function HeroBanner({
 }: Props) {
   const { lang } = useLang();
   const t = useT();
+  const { core } = useEnData();
   const pool = useMemo(buildHeroPool, []);
   /** 현재 5장 창 — queue[0..1]=지나간, queue[2]=현재, queue[3..4]=예정 */
   const [queue, setQueue] = useState<HeroEntry[]>([]);
@@ -469,10 +474,15 @@ export default function HeroBanner({
   const currentFestLabel = current
     ? localizeFestivalText(current.festivalLabel, lang)
     : "";
+  const currentTitle = current
+    ? localizeMovieTitle(current.movieId, current.title, lang, core)
+    : "";
   const currentAwards =
     current && current.awardsText === "수상작"
       ? t("수상작")
-      : current?.awardsText ?? "";
+      : current
+        ? localizeAwardsText(current.awardsRaw, lang, core)
+        : "";
 
   return (
     <section className="hero" aria-label={t("오늘의 수상작")}>
@@ -529,19 +539,19 @@ export default function HeroBanner({
                   onClick={onOpen}
                   aria-label={t("{label}, {title} — {awards}. 영화 상세 보기", {
                     label: currentFestLabel,
-                    title: current.title,
+                    title: currentTitle,
                     awards: currentAwards,
                   })}
                 >
                   <span className="hero-fest">{currentFestLabel}</span>
-                  <span className="hero-title">{current.title}</span>
+                  <span className="hero-title">{currentTitle}</span>
                   <span className="hero-awards">{currentAwards}</span>
                 </Link>
 
                 <div className="hero-actions">
                   <RatingControl
                     movieId={current.movieId}
-                    movieTitle={current.title}
+                    movieTitle={currentTitle}
                     rating={rating}
                     onRate={setRating}
                     variant="inline"
@@ -556,8 +566,8 @@ export default function HeroBanner({
                     aria-pressed={isWatched}
                     aria-label={
                       isWatched
-                        ? t("{title} 본 영화 체크 해제", { title: current.title })
-                        : t("{title} 본 영화 체크", { title: current.title })
+                        ? t("{title} 본 영화 체크 해제", { title: currentTitle })
+                        : t("{title} 본 영화 체크", { title: currentTitle })
                     }
                     disabled={watchBusy}
                     aria-busy={watchBusy}
@@ -581,6 +591,7 @@ export default function HeroBanner({
               {queue.map((entry, slot) => {
                 const isCenter = slot === HERO_CENTER_SLOT;
                 const distance = slot - HERO_CENTER_SLOT;
+                const entryTitle = localizeMovieTitle(entry.movieId, entry.title, lang, core);
                 return (
                   <Link
                     key={entry.movieId}
@@ -608,20 +619,20 @@ export default function HeroBanner({
                       isCenter
                         ? undefined
                         : t("{title} — 누르면 이 작품으로 바로 전환", {
-                            title: entry.title,
+                            title: entryTitle,
                           })
                     }
                     aria-label={
                       isCenter
                         ? t("{title} 포스터 — 영화 상세 보기", {
-                            title: entry.title,
+                            title: entryTitle,
                           })
                         : distance < 0
                         ? t(
                             "지나간 포스터 {n}번째: {title} ({label}) — 누르면 이 작품으로 전환",
                             {
                               n: -distance,
-                              title: entry.title,
+                              title: entryTitle,
                               label: localizeFestivalText(
                                 entry.festivalLabel,
                                 lang
@@ -632,7 +643,7 @@ export default function HeroBanner({
                             "곧 열릴 포스터 {n}번째: {title} ({label}) — 누르면 이 작품으로 전환",
                             {
                               n: distance,
-                              title: entry.title,
+                              title: entryTitle,
                               label: localizeFestivalText(
                                 entry.festivalLabel,
                                 lang
@@ -644,7 +655,7 @@ export default function HeroBanner({
                     <HeroImg
                       className="hero-card-img"
                       src={entry.posterSrc}
-                      alt={isCenter ? t("{title} 포스터", { title: entry.title }) : ""}
+                      alt={isCenter ? t("{title} 포스터", { title: entryTitle }) : ""}
                       ariaHidden={!isCenter}
                       draggable={false}
                       surface

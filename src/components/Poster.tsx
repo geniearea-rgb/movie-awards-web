@@ -3,6 +3,11 @@
 import { useEffect, useState } from "react";
 import type { Festival, Movie } from "@/data/festivals";
 import { localizeFestivalText, useLang, useT } from "@/lib/i18n";
+import {
+  localizeDirectorDisplay,
+  localizeMovieTitle,
+  useEnData,
+} from "@/lib/i18n-data";
 import { parseMeta } from "@/lib/meta";
 import SafePosterImg from "./SafePosterImg";
 
@@ -37,6 +42,8 @@ export default function Poster({
   eager = false,
 }: Props) {
   const t = useT();
+  const { lang } = useLang();
+  const { core } = useEnData();
   const [failed, setFailed] = useState(false);
   const raw = (movie.poster || "").trim();
   const src = raw
@@ -44,6 +51,7 @@ export default function Poster({
       ? raw
       : `/${raw}`
     : "";
+  const title = localizeMovieTitle(movie.id, movie.title, lang, core);
 
   // 다른 작품으로 바뀌면(같은 인스턴스 재사용) 폴백 상태를 되돌린다
   useEffect(() => {
@@ -64,7 +72,7 @@ export default function Poster({
   return (
     <SafePosterImg
       src={src}
-      alt={t("{title} 포스터", { title: movie.title })}
+      alt={t("{title} 포스터", { title })}
       className={`poster-img ${className}`}
       eager={eager}
       surface={variant === "background"}
@@ -85,12 +93,21 @@ export function TypoPoster({
   variant?: "poster" | "background";
 }) {
   const { lang } = useLang();
+  const { core } = useEnData();
   const t = useT();
   const { director, year } = parseMeta(movie.meta);
+  const title = localizeMovieTitle(movie.id, movie.title, lang, core);
+  const directorText = localizeDirectorDisplay(director, lang, core);
   const awards = (movie.awards || "")
     .split(" · ")
     .map((a) => a.trim())
     .filter(Boolean);
+  const shownAwards =
+    lang === "en" && core
+      ? awards
+          .map((tok) => core.awards[tok.normalize("NFC").trim()] ?? tok)
+          .slice(0, 2)
+      : awards.slice(0, 2);
 
   return (
     <div
@@ -98,7 +115,7 @@ export function TypoPoster({
         variant === "background" ? " as-bg" : ""
       } ${className}`}
       role="img"
-      aria-label={t("{title} 포스터", { title: movie.title })}
+      aria-label={t("{title} 포스터", { title })}
     >
       <span className="typo-poster-glow" aria-hidden="true" />
       <div className="typo-poster-top">
@@ -108,14 +125,14 @@ export function TypoPoster({
         <span className="typo-poster-date">{festival.date}</span>
       </div>
       <div className="typo-poster-body">
-        <h3 className="typo-poster-title">{movie.title}</h3>
+        <h3 className="typo-poster-title">{title}</h3>
         <p className="typo-poster-credit">
-          {director}
+          {directorText}
           {year ? ` · ${year}` : ""}
         </p>
       </div>
       <div className="typo-poster-foot">
-        {awards.slice(0, 2).map((a, i) => (
+        {shownAwards.map((a, i) => (
           <span key={i} className="typo-poster-award">
             {a}
           </span>

@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { parseMeta } from "@/lib/meta";
-import { useT } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n";
+import { localizeMovieTitle, useEnData } from "@/lib/i18n-data";
 import { movieHref } from "@/lib/movies";
 import { useWatched } from "@/lib/use-watched";
 import { useWatchlist } from "@/lib/use-watchlist";
@@ -33,6 +34,8 @@ export default function MeWatchlist({
   initialWatched: string[];
 }) {
   const t = useT();
+  const { lang } = useLang();
+  const { core } = useEnData();
   const { watchlist, pendingIds, toggleWatchlist, toast } = useWatchlist(
     initialWatchlist,
     true
@@ -76,6 +79,7 @@ export default function MeWatchlist({
       <ul className="me-row-list">
         {paged.map(({ movie, festival }) => {
           const year = parseMeta(movie.meta).year;
+          const title = localizeMovieTitle(movie.id, movie.title, lang, core);
           const w = watched.has(movie.id);
           const watchedBusy = watchedPendingIds.has(movie.id);
           const watchBusy = pendingIds.has(movie.id);
@@ -84,7 +88,7 @@ export default function MeWatchlist({
               <Link
                 href={movieHref(movie.id)}
                 className="me-row-poster"
-                aria-label={t("{title} 상세 보기", { title: movie.title })}
+                aria-label={t("{title} 상세 보기", { title })}
               >
                 <Poster movie={movie} festival={festival} />
               </Link>
@@ -93,9 +97,9 @@ export default function MeWatchlist({
                 <Link
                   href={movieHref(movie.id)}
                   className="me-row-title"
-                  title={t("{title} 상세 보기", { title: movie.title })}
+                  title={t("{title} 상세 보기", { title })}
                 >
-                  {movie.title}
+                  {title}
                 </Link>
                 <p className="me-row-director">
                   <DirectorNames meta={movie.meta} />
@@ -120,8 +124,8 @@ export default function MeWatchlist({
                   aria-pressed={w}
                   aria-label={
                     w
-                      ? t("{title} 본 영화 체크 해제", { title: movie.title })
-                      : t("{title} 본 영화 체크", { title: movie.title })
+                      ? t("{title} 본 영화 체크 해제", { title })
+                      : t("{title} 본 영화 체크", { title })
                   }
                   disabled={watchedBusy}
                   aria-busy={watchedBusy}
@@ -136,7 +140,7 @@ export default function MeWatchlist({
                 </button>
                 <WatchlistButton
                   variant="pill"
-                  movieTitle={movie.title}
+                  movieTitle={title}
                   active
                   busy={watchBusy}
                   onToggle={() => toggleWatchlist(movie.id)}

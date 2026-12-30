@@ -6,6 +6,12 @@ import { useMemo, useState, type MouseEvent } from "react";
 import { getTrailerId } from "@/data/trailers";
 import type { Director, DirectorEntry } from "@/lib/directors";
 import { localizeFestivalText, useLang, useT } from "@/lib/i18n";
+import {
+  localizeAwardsText,
+  localizeMovieTitle,
+  localizePersonName,
+  useEnData,
+} from "@/lib/i18n-data";
 import { getMovieOrigin } from "@/lib/movie-origin";
 import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
@@ -109,6 +115,8 @@ export default function DirectorDetail({
   const router = useRouter();
   const { lang } = useLang();
   const t = useT();
+  const { core } = useEnData();
+  const shownName = localizePersonName(director.name, lang, core);
   const isActor = kind === "actor";
   const roleLabel = isActor ? "배우" : "감독";
   const roleEn = isActor ? "actor" : "director";
@@ -236,11 +244,11 @@ export default function DirectorDetail({
             </Link>
             {isActor ? (
               <span className="detail-title">
-                {t("{name} 배우", { name: director.name })}
+                {t("{name} 배우", { name: shownName })}
               </span>
             ) : (
               <h1 className="detail-title">
-                {t("{name} 감독", { name: director.name })}
+                {t("{name} 감독", { name: shownName })}
               </h1>
             )}
           </div>
@@ -286,19 +294,19 @@ export default function DirectorDetail({
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img
                   src={personPhoto}
-                  alt={t("{name} 프로필", { name: director.name })}
+                  alt={t("{name} 프로필", { name: shownName })}
                   decoding="async"
                   onError={() => setPhotoBroken(true)}
                 />
               ) : (
                 <span className="actor-avatar-initial" aria-hidden="true">
-                  {Array.from(director.name.trim())[0]?.toUpperCase() ?? "?"}
+                  {Array.from(shownName.trim())[0]?.toUpperCase() ?? "?"}
                 </span>
               )}
             </span>
             <div className="actor-hero-body">
               <h1 className="actor-name" id="actor-name">
-                {director.name}
+                {shownName}
               </h1>
               <p className="actor-stats">
                 <span>
@@ -419,6 +427,7 @@ export default function DirectorDetail({
                     const w = watched.has(m.id);
                     const busy = pendingIds.has(m.id);
                     const trailerId = getTrailerId(m.id);
+                    const mTitle = localizeMovieTitle(m.id, m.title, lang, core);
                     const awardRecords = entry.records.filter(
                       (record) => record.awardsText
                     );
@@ -437,7 +446,7 @@ export default function DirectorDetail({
                             href={movieHref(m.id)}
                             replace
                             className="director-card-link"
-                            aria-label={t("{title} 상세 보기", { title: m.title })}
+                            aria-label={t("{title} 상세 보기", { title: mTitle })}
                           >
                             <Poster movie={m} festival={entry.primary} />
                           </Link>
@@ -451,7 +460,7 @@ export default function DirectorDetail({
                                 replace
                                 className="director-card-title-link"
                               >
-                                {m.title}
+                                {mTitle}
                               </Link>
                             </h3>
                             {entry.year && (
@@ -483,7 +492,7 @@ export default function DirectorDetail({
                                     )}
                                   </span>{" "}
                                   <span className="award-name">
-                                    {record.awardsText}
+                                    {localizeAwardsText(record.awards, lang, core)}
                                   </span>
                                 </p>
                               ))}
@@ -493,7 +502,7 @@ export default function DirectorDetail({
                           <div className="director-card-controls">
                             <RatingControl
                               movieId={m.id}
-                              movieTitle={m.title}
+                              movieTitle={mTitle}
                               rating={ratings[m.id]}
                               onRate={setRating}
                               isLoggedIn={isLoggedIn}
@@ -502,7 +511,7 @@ export default function DirectorDetail({
                             />
                             <ReviewControl
                               movieId={m.id}
-                              movieTitle={m.title}
+                              movieTitle={mTitle}
                               review={reviews[m.id]}
                               onSave={setReview}
                               isLoggedIn={isLoggedIn}
@@ -510,7 +519,7 @@ export default function DirectorDetail({
                             />
                             <WatchlistButton
                               variant="round"
-                              movieTitle={m.title}
+                              movieTitle={mTitle}
                               active={watchlist.has(m.id)}
                               busy={watchlistPendingIds.has(m.id)}
                               onToggle={() => toggleWatchlist(m.id)}
@@ -523,8 +532,8 @@ export default function DirectorDetail({
                               aria-pressed={w}
                               aria-label={
                                 w
-                                  ? t("{title} 본 영화 체크 해제", { title: m.title })
-                                  : t("{title} 본 영화 체크", { title: m.title })
+                                  ? t("{title} 본 영화 체크 해제", { title: mTitle })
+                                  : t("{title} 본 영화 체크", { title: mTitle })
                               }
                               disabled={busy}
                               aria-busy={busy}
@@ -540,7 +549,7 @@ export default function DirectorDetail({
                             {trailerId && (
                               <TrailerButton
                                 videoId={trailerId}
-                                movieTitle={m.title}
+                                movieTitle={mTitle}
                                 place="row"
                               />
                             )}

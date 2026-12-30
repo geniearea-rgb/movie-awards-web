@@ -3,6 +3,12 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { localizeFestivalText, useLang, useT } from "@/lib/i18n";
+import {
+  localizeAwardsText,
+  localizeMovieTitle,
+  searchMoviesEn,
+  useEnData,
+} from "@/lib/i18n-data";
 import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
 import { searchMovies } from "@/lib/search";
@@ -26,8 +32,8 @@ type Props = {
 };
 
 const SUGGESTIONS_KO = ["청룡", "황금종려상", "봉준호", "아카데미", "2024"];
-/** 영문 모드에서는 한국어 데이터(제목·수상명) 대신 바로 결과가 나오는 연도로 제안한다 */
-const SUGGESTIONS_EN = ["2026", "2025", "2024"];
+/** 영문 모드 제안 검색어 — 영문 제목·영화제·수상명·감독명·연도로 바로 결과가 나오는 것들 */
+const SUGGESTIONS_EN = ["Parasite", "Cannes", "Best Picture", "Na Hong-jin", "2026"];
 
 export default function SearchModal({
   open,
@@ -45,6 +51,7 @@ export default function SearchModal({
   const inputRef = useRef<HTMLInputElement | null>(null);
   const { lang } = useLang();
   const t = useT();
+  const { core } = useEnData();
   const suggestions = lang === "en" ? SUGGESTIONS_EN : SUGGESTIONS_KO;
 
   useEffect(() => {
@@ -69,8 +76,13 @@ export default function SearchModal({
 
   const safeQuery = query.trim();
   const results = useMemo(
-    () => (open && safeQuery ? searchMovies(safeQuery) : []),
-    [open, safeQuery]
+    () =>
+      open && safeQuery
+        ? lang === "en"
+          ? searchMoviesEn(safeQuery, core)
+          : searchMovies(safeQuery)
+        : [],
+    [open, safeQuery, lang, core]
   );
   const hitCount = results.reduce((sum, r) => sum + r.hits.length, 0);
 
@@ -144,6 +156,7 @@ export default function SearchModal({
               results.map(({ movie, hits }) => {
                 const w = watched.has(movie.id);
                 const busy = pendingIds.has(movie.id);
+                const title = localizeMovieTitle(movie.id, movie.title, lang, core);
                 return (
                   <article
                     key={movie.id}
@@ -152,7 +165,7 @@ export default function SearchModal({
                     <Link
                       href={movieHref(movie.id)}
                       className="search-result-poster"
-                      aria-label={t("{title} 상세 보기", { title: movie.title })}
+                      aria-label={t("{title} 상세 보기", { title })}
                       onClick={() => {
                         onOpenFestival?.();
                         onClose();
@@ -172,7 +185,7 @@ export default function SearchModal({
                                 onClose();
                               }}
                             >
-                              {movie.title}
+                              {title}
                             </Link>
                           </h3>
                           <p className="search-result-meta">
@@ -187,7 +200,7 @@ export default function SearchModal({
                           <RatingControl
                             variant="inline"
                             movieId={movie.id}
-                            movieTitle={movie.title}
+                            movieTitle={title}
                             rating={ratings[movie.id]}
                             onRate={onRate}
                             isLoggedIn={isLoggedIn}
@@ -234,7 +247,7 @@ export default function SearchModal({
                                 </span>
                               </span>
                               <span className="search-hit-awards">
-                                {festivalMovie.awards}
+                                {localizeAwardsText(festivalMovie.awards, lang, core)}
                               </span>
                               <span className="search-hit-go">
                                 {t("영화제 보기 →")}
