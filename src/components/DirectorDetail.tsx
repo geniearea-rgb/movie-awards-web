@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState, type MouseEvent } from "react";
 import { getTrailerId } from "@/data/trailers";
 import type { Director, DirectorEntry } from "@/lib/directors";
+import { localizeFestivalText, useLang, useT } from "@/lib/i18n";
 import { getMovieOrigin } from "@/lib/movie-origin";
 import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
@@ -22,6 +23,7 @@ import {
 } from "./icons";
 import DirectorNames from "./DirectorNames";
 import FloatingBackButton from "./FloatingBackButton";
+import LanguageToggle from "./LanguageToggle";
 import Poster from "./Poster";
 import RatingControl from "./RatingControl";
 import ReviewControl from "./ReviewControl";
@@ -105,8 +107,11 @@ export default function DirectorDetail({
   avatarUrl,
 }: Props) {
   const router = useRouter();
+  const { lang } = useLang();
+  const t = useT();
   const isActor = kind === "actor";
   const roleLabel = isActor ? "배우" : "감독";
+  const roleEn = isActor ? "actor" : "director";
   const [photoBroken, setPhotoBroken] = useState(false);
   const { watched, pendingIds, toggleWatched, toast } = useWatched(
     initialWatched,
@@ -189,12 +194,14 @@ export default function DirectorDetail({
 
   const emptyMessage =
     filter === "watched"
-      ? "아직 본 영화로 체크한 작품이 없어요."
+      ? t("아직 본 영화로 체크한 작품이 없어요.")
       : filter === "unwatched"
         ? activeYear === "all"
-          ? `이 ${roleLabel} 수상작을 모두 봤어요!`
-          : "이 연도 수상작을 모두 봤어요!"
-        : "이 연도의 수상작이 없어요.";
+          ? t("이 {role} 수상작을 모두 봤어요!", {
+              role: lang === "en" ? roleEn : roleLabel,
+            })
+          : t("이 연도 수상작을 모두 봤어요!")
+        : t("이 연도의 수상작이 없어요.");
 
   // 어디서 들어왔든(영화제·영화 상세·감독·배우·검색) 원점(처음 들어온 영화제·홈 등)으로 돌아간다.
   // 영화 ↔ 감독 ↔ 배우 사이 이동은 모두 replace 라 히스토리 엔트리가 한 칸만 유지되므로,
@@ -222,15 +229,19 @@ export default function DirectorDetail({
             <Link
               href="/"
               className="back-link back-link-icon"
-              aria-label="뒤로가기"
+              aria-label={t("뒤로가기")}
               onClick={handleBack}
             >
               <ArrowLeftIcon className="glyph" />
             </Link>
             {isActor ? (
-              <span className="detail-title">{director.name} 배우</span>
+              <span className="detail-title">
+                {t("{name} 배우", { name: director.name })}
+              </span>
             ) : (
-              <h1 className="detail-title">{director.name} 감독</h1>
+              <h1 className="detail-title">
+                {t("{name} 감독", { name: director.name })}
+              </h1>
             )}
           </div>
 
@@ -246,6 +257,8 @@ export default function DirectorDetail({
               />
             )}
 
+            <LanguageToggle />
+
             {isLoggedIn ? (
               <SignOutButton />
             ) : (
@@ -256,7 +269,7 @@ export default function DirectorDetail({
             <button
               type="button"
               className="icon-btn"
-              aria-label="영화 검색"
+              aria-label={t("영화 검색")}
               onClick={() => setSearchOpen(true)}
             >
               <SearchIcon className="icon-btn-glyph" />
@@ -273,7 +286,7 @@ export default function DirectorDetail({
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img
                   src={personPhoto}
-                  alt={`${director.name} 프로필`}
+                  alt={t("{name} 프로필", { name: director.name })}
                   decoding="async"
                   onError={() => setPhotoBroken(true)}
                 />
@@ -289,21 +302,40 @@ export default function DirectorDetail({
               </h1>
               <p className="actor-stats">
                 <span>
-                  출연 수상작 <strong>{director.total}</strong>편
+                  {lang === "en" ? (
+                    <>
+                      <strong>{director.total}</strong> award-winning films
+                    </>
+                  ) : (
+                    <>
+                      출연 수상작 <strong>{director.total}</strong>편
+                    </>
+                  )}
                 </span>
                 <span className="actor-stats-sep" aria-hidden="true">
                   ·
                 </span>
                 <span>
-                  봄 <strong>{watchedCount}</strong>편
+                  {lang === "en" ? (
+                    <>
+                      <strong>{watchedCount}</strong> watched
+                    </>
+                  ) : (
+                    <>
+                      봄 <strong>{watchedCount}</strong>편
+                    </>
+                  )}
                 </span>
                 <span className="actor-stats-pct">
-                  관람달성률 {watchedPct}%
+                  {t("관람달성률 {pct}%", { pct: watchedPct })}
                 </span>
               </p>
               {director.years.length > 0 && (
                 <p className="actor-years">
-                  {director.years[director.years.length - 1]}~{director.years[0]}년 출연 수상작
+                  {t("{a}~{b}년 출연 수상작", {
+                    a: director.years[director.years.length - 1],
+                    b: director.years[0],
+                  })}
                 </p>
               )}
             </div>
@@ -311,39 +343,42 @@ export default function DirectorDetail({
         )}
 
         <div className="filter-row series-toolbar director-toolbar">
-          <div className="filter-chips" role="group" aria-label="영화 필터">
+          <div className="filter-chips" role="group" aria-label={t("영화 필터")}>
             {FILTERS.map(({ key, label, icon, ariaLabel }) => (
               <button
                 key={key}
                 type="button"
                 className={`chip chip-${key}${filter === key ? " active" : ""}`}
                 aria-pressed={filter === key}
-                aria-label={ariaLabel}
+                aria-label={t(ariaLabel)}
                 onClick={() => setFilter(key)}
               >
                 {icon === "check" && <CheckCircleIcon className="chip-icon" />}
                 {icon === "circle" && <CircleIcon className="chip-icon" />}
-                <span>{label}</span>
+                <span>{t(label)}</span>
               </button>
             ))}
           </div>
 
           <div className="director-toolbar-right">
             <span className="director-watch-stat">
-              <strong>{watchedCount}</strong> / {director.total}편 봄
+              <strong>{watchedCount}</strong>
+              {lang === "en" ? ` / ${director.total} watched` : ` / ${director.total}편 봄`}
               {director.total > 0 && (
                 <span className="director-watch-pct"> · {watchedPct}%</span>
               )}
             </span>
-            <span className="detail-count">총 {filteredEntries.length}편</span>
+            <span className="detail-count">
+              {t("총 {n}편", { n: filteredEntries.length })}
+            </span>
             <div className="year-filter">
               <select
                 className="year-select"
-                aria-label="연도 선택"
+                aria-label={t("연도 선택")}
                 value={activeYear}
                 onChange={(event) => setYearFilter(event.target.value)}
               >
-                <option value="all">전체 연도</option>
+                <option value="all">{t("전체 연도")}</option>
                 {years.map((y) => (
                   <option key={y} value={String(y)}>
                     {y}
@@ -368,11 +403,13 @@ export default function DirectorDetail({
                 <div className="section-head">
                   <div className="section-head-left">
                     <h2 className="section-heading">
-                      {group.year ?? "연도 미상"} 수상작
+                      {group.year === null
+                        ? t("연도 미상 수상작")
+                        : t("{year} 수상작", { year: group.year })}
                     </h2>
                   </div>
                   <span className="series-year-count">
-                    총 {group.entries.length}편
+                    {t("총 {n}편", { n: group.entries.length })}
                   </span>
                 </div>
 
@@ -400,7 +437,7 @@ export default function DirectorDetail({
                             href={movieHref(m.id)}
                             replace
                             className="director-card-link"
-                            aria-label={`${m.title} 상세 보기`}
+                            aria-label={t("{title} 상세 보기", { title: m.title })}
                           >
                             <Poster movie={m} festival={entry.primary} />
                           </Link>
@@ -440,7 +477,10 @@ export default function DirectorDetail({
                                   className="director-award-line"
                                 >
                                   <span className="award-fest">
-                                    {record.festivalShortTitle}
+                                    {localizeFestivalText(
+                                      record.festivalShortTitle,
+                                      lang
+                                    )}
                                   </span>{" "}
                                   <span className="award-name">
                                     {record.awardsText}
@@ -481,9 +521,11 @@ export default function DirectorDetail({
                                 w ? " watched" : ""
                               }`}
                               aria-pressed={w}
-                              aria-label={`${m.title} 본 영화 ${
-                                w ? "체크 해제" : "체크"
-                              }`}
+                              aria-label={
+                                w
+                                  ? t("{title} 본 영화 체크 해제", { title: m.title })
+                                  : t("{title} 본 영화 체크", { title: m.title })
+                              }
                               disabled={busy}
                               aria-busy={busy}
                               onClick={() => toggleWatched(m.id)}
@@ -493,7 +535,7 @@ export default function DirectorDetail({
                               ) : (
                                 <CircleIcon className="state-btn-icon state-btn-icon-off" />
                               )}
-                              <span>{w ? "본 영화" : "안 본 영화"}</span>
+                              <span>{w ? t("본 영화") : t("안 본 영화")}</span>
                             </button>
                             {trailerId && (
                               <TrailerButton
@@ -531,7 +573,7 @@ export default function DirectorDetail({
 
       {activeToast && (
         <div className="toast" role="status">
-          {activeToast}
+          {t(activeToast)}
         </div>
       )}
     </>

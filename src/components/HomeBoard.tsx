@@ -16,6 +16,13 @@ import {
   countSeriesWatched,
   type FestivalSeries,
 } from "@/lib/festival-series";
+import {
+  localizeFestivalCardTitle,
+  localizeFestivalText,
+  seriesShort,
+  useLang,
+  useT,
+} from "@/lib/i18n";
 import type { RatingMap } from "@/lib/ratings";
 import { useRatings } from "@/lib/use-ratings";
 import { useWatched } from "@/lib/use-watched";
@@ -25,6 +32,7 @@ import {
   GoldTrophyIcon,
   SearchIcon,
 } from "./icons";
+import LanguageToggle from "./LanguageToggle";
 import Poster from "./Poster";
 import ScrollToTopButton from "./ScrollToTopButton";
 import SearchModal from "./SearchModal";
@@ -145,6 +153,8 @@ function SeriesStrip({
   /** 시리즈 페이지로 떠나기 직전에 홈 스크롤 위치를 저장한다 */
   onOpen: () => void;
 }) {
+  const { lang } = useLang();
+  const t = useT();
   const trackRef = useRef<HTMLDivElement | null>(null);
   const dragRef = useRef<{
     active: boolean;
@@ -273,7 +283,7 @@ function SeriesStrip({
       : `linear-gradient(to right, #000 calc(100% - ${fade.right}px), transparent 100%)`;
 
   return (
-    <nav className="series-strip" aria-label="영화제별 수상작 보기">
+    <nav className="series-strip" aria-label={t("영화제별 수상작 보기")}>
       <div
         ref={trackRef}
         className={`series-strip-track${dragging ? " is-dragging" : ""}`}
@@ -302,8 +312,15 @@ function SeriesStrip({
               draggable={false}
               aria-label={
                 isLoggedIn
-                  ? `${series.name}, ${series.total}편 중 ${done}편 봄`
-                  : `${series.name}, 수상작 총 ${series.total}편`
+                  ? t("{name}, {total}편 중 {done}편 봄", {
+                      name: series.name,
+                      total: series.total,
+                      done,
+                    })
+                  : t("{name}, 수상작 총 {total}편", {
+                      name: series.name,
+                      total: series.total,
+                    })
               }
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -316,7 +333,9 @@ function SeriesStrip({
                 decoding="async"
                 draggable={false}
               />
-              <span className="series-chip-name">{series.shortLabel}</span>
+              <span className="series-chip-name">
+                {seriesShort(series.slug, series.shortLabel, lang)}
+              </span>
               {isLoggedIn ? (
                 <span className="series-chip-count">
                   <span
@@ -328,7 +347,9 @@ function SeriesStrip({
                   {series.total}
                 </span>
               ) : (
-                <span className="series-chip-count">총 {series.total}편</span>
+                <span className="series-chip-count">
+                  {t("총 {n}편", { n: series.total })}
+                </span>
               )}
             </Link>
           );
@@ -405,10 +426,15 @@ function FestivalCard({
   /** 첫 화면(접힌 부분)에 보이는 카드의 대표 포스터는 바로 불러온다 */
   eager?: boolean;
 }) {
+  const { lang } = useLang();
+  const t = useT();
   const trophy = TROPHY_IMAGES[festival.trophy];
   const allDone = total > 0 && done === total;
+  const festivalTitle = localizeFestivalText(festival.shortTitle, lang);
+  // 카드 안 좁은 폭에는 짧은 영문명(아래)을 쓰지만, 큰 화면·aria 에는 공식명을 쓴다
+  const cardTitle = localizeFestivalCardTitle(festival.shortTitle, lang);
   const titleStyle = {
-    "--title-chars": longestWordLength(festival.shortTitle),
+    "--title-chars": longestWordLength(cardTitle),
   } as CSSProperties;
 
   if (!isLoggedIn) {
@@ -416,7 +442,11 @@ function FestivalCard({
       <Link
         href={`/festival/${festival.id}`}
         className="festival-card card-out"
-        aria-label={`${festival.shortTitle} ${festival.date}, 수상작 총 ${total}편`}
+        aria-label={t("{title} {date}, 수상작 총 {total}편", {
+          title: festivalTitle,
+          date: festival.date,
+          total,
+        })}
         onClick={onOpen}
       >
         <div className="festival-card-bg" aria-hidden="true">
@@ -427,11 +457,11 @@ function FestivalCard({
         <span className="festival-card-shade" aria-hidden="true" />
         <div className="festival-card-top">
           <h3 className="festival-card-title" style={titleStyle}>
-            {festival.shortTitle}
+            {cardTitle}
           </h3>
           <p className="festival-card-date">{festival.date}</p>
         </div>
-        <span className="total-pill">총 {total}</span>
+        <span className="total-pill">{t("총 {n}", { n: total })}</span>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="festival-trophy"
@@ -449,7 +479,12 @@ function FestivalCard({
     <Link
       href={`/festival/${festival.id}`}
       className={`festival-card card-in${allDone ? " all-done" : ""}`}
-      aria-label={`${festival.shortTitle} ${festival.date}, ${total}편 중 ${done}편 봄`}
+      aria-label={t("{title} {date}, {total}편 중 {done}편 봄", {
+        title: festivalTitle,
+        date: festival.date,
+        total,
+        done,
+      })}
       onClick={onOpen}
     >
       <div className="festival-card-bg" aria-hidden="true">
@@ -460,7 +495,7 @@ function FestivalCard({
       <span className="festival-card-shade" aria-hidden="true" />
       <div className="festival-card-top">
         <h3 className="festival-card-title" style={titleStyle}>
-          {festival.shortTitle}
+          {cardTitle}
         </h3>
         <p className="festival-card-date">{festival.date}</p>
       </div>
@@ -490,6 +525,7 @@ export default function HomeBoard({
   saveFailed = false,
   shuffleSeed,
 }: Props) {
+  const t = useT();
   const sortedFestivals = useMemo(() => getFestivalsSorted(), []);
   const years = useMemo(() => getFestivalYears(), []);
   const allMovieIds = useMemo(() => getAllMovieIds(), []);
@@ -688,7 +724,7 @@ export default function HomeBoard({
     <>
       <header className="topbar">
         <div className="topbar-inner">
-          <Link href="/" className="brand" aria-label="AWARDSEEN 홈으로">
+          <Link href="/" className="brand" aria-label={t("AWARDSEEN 홈으로")}>
             <GoldTrophyIcon className="brand-icon" />
             <span className="brand-name">AWARDSEEN</span>
           </Link>
@@ -700,9 +736,9 @@ export default function HomeBoard({
               <Link
                 href="/login"
                 className="login-hint"
-                aria-label="나만의 영화기록, 나만의 평가"
+                aria-label={t("나만의 영화기록, 나만의 평가")}
               >
-                <span>나만의 영화기록, 나만의 평가</span>
+                <span>{t("나만의 영화기록, 나만의 평가")}</span>
               </Link>
             )}
 
@@ -715,6 +751,8 @@ export default function HomeBoard({
               />
             )}
 
+            <LanguageToggle />
+
             {isLoggedIn ? (
               <SignOutButton />
             ) : (
@@ -726,7 +764,7 @@ export default function HomeBoard({
             <button
               type="button"
               className="icon-btn"
-              aria-label="영화 검색"
+              aria-label={t("영화 검색")}
               onClick={() => setSearchOpen(true)}
             >
               <SearchIcon className="icon-btn-glyph" />
@@ -740,25 +778,30 @@ export default function HomeBoard({
           <div className="wrap home-banners">
             {authError && (
               <div className="banner error" role="alert">
-                {authError}
+                {t(authError)}
               </div>
             )}
 
             {savedTitle && (
               <div className="banner success" role="status">
                 <span>
-                  방금 누른 <strong>&lsquo;{savedTitle}&rsquo;</strong>를 내
-                  기록에 저장했어요!
+                  {t("방금 누른 ")}
+                  <strong>&lsquo;{savedTitle}&rsquo;</strong>
+                  {t("를 내 기록에 저장했어요!")}
                 </span>
-                <Link href="/me">내 기록 보기 →</Link>
+                <Link href="/me">{t("내 기록 보기 →")}</Link>
               </div>
             )}
 
             {saveFailed && (
               <div className="banner error" role="alert">
-                로그인은 됐지만 방금 누른 영화를 저장하지 못했어요. Supabase
-                SQL Editor에서 <code>supabase/schema.sql</code>을 실행했는지
-                확인한 뒤 영화제 화면에서 다시 체크해 주세요.
+                {t(
+                  "로그인은 됐지만 방금 누른 영화를 저장하지 못했어요. Supabase SQL Editor에서"
+                )}{" "}
+                <code>supabase/schema.sql</code>{" "}
+                {t(
+                  "을 실행했는지 확인한 뒤 영화제 화면에서 다시 체크해 주세요."
+                )}
               </div>
             )}
           </div>
@@ -789,10 +832,12 @@ export default function HomeBoard({
             <section key={year} className="year-section">
               <div className="section-head">
                 <div className="section-head-left">
-                  <h2 className="section-heading">{year} 수상작</h2>
+                  <h2 className="section-heading">
+                    {t("{year} 수상작", { year })}
+                  </h2>
                   {index === 0 && !isLoggedIn && (
                     <span className="section-hint">
-                      수상작중 내가 본 영화는 ?
+                      {t("수상작중 내가 본 영화는 ?")}
                     </span>
                   )}
                 </div>
@@ -800,11 +845,11 @@ export default function HomeBoard({
                   <div className="year-filter">
                     <select
                       className="year-select"
-                      aria-label="연도 선택"
+                      aria-label={t("연도 선택")}
                       value={activeYear}
                       onChange={(event) => setYearFilter(event.target.value)}
                     >
-                      <option value="all">전체</option>
+                      <option value="all">{t("전체")}</option>
                       {years.map((y) => (
                         <option key={y} value={String(y)}>
                           {y}
@@ -849,12 +894,17 @@ export default function HomeBoard({
                     Math.min(years.length, Math.max(count, YEARS_PAGE_SIZE) + YEARS_PAGE_SIZE)
                   )
                 }
-                aria-label={`${nextBatch}년 더 보기, 남은 ${remainingYears}년`}
+                aria-label={t("{n}년 더 보기, 남은 {m}년", {
+                  n: nextBatch,
+                  m: remainingYears,
+                })}
               >
                 <span className="load-more-label">
-                  더 보기 (+{nextBatch}년)
+                  {t("더 보기 (+{n}년)", { n: nextBatch })}
                 </span>
-                <span className="load-more-remaining">남은 {remainingYears}년</span>
+                <span className="load-more-remaining">
+                  {t("남은 {n}년", { n: remainingYears })}
+                </span>
               </button>
             </div>
           )}
@@ -883,7 +933,9 @@ export default function HomeBoard({
       )}
 
       {isLoggedIn && displayName && (
-        <span className="sr-only">{displayName} 님으로 로그인됨</span>
+        <span className="sr-only">
+          {t("{name} 님으로 로그인됨", { name: displayName })}
+        </span>
       )}
     </>
   );

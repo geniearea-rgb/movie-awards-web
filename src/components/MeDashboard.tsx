@@ -1,8 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { seriesName, useLang, useT } from "@/lib/i18n";
 import { StarIcon } from "./icons";
 
 /**
- * 대시보드 통계 조각들 (서버 컴포넌트).
+ * 대시보드 통계 조각들.
  * 모든 숫자·그래프는 로그인 사용자의 실제 기록(watched_movies · movie_ratings · movie_reviews)과
  * src/data/festivals.ts 의 실제 영화 메타(개봉 연도·감독·영화제)에서만 계산해 넘겨받는다.
  * 장르·국가·시청 시간처럼 데이터에 없는 값은 그리지 않는다.
@@ -10,6 +13,9 @@ import { StarIcon } from "./icons";
  * 2026-12-21 상단바 3대메뉴 분리로 /watched(본 영화) 와 /me(내 기록) 가 쓰는 조각으로 나눴다.
  * - /watched : WatchedKpiStrip · MeYearPanel · MeRankPanels
  * - /me      : RatingDistPanel · DonutRing
+ *
+ * KOR/ENG 토글에 맞춰 화면 문구를 바꾸기 위해 클라이언트 컴포넌트로 동작한다
+ * (서버 페이지에서 계산한 props 는 그대로 받는다).
  */
 
 export type MeYearBar = { year: number; count: number };
@@ -77,31 +83,40 @@ export function RatingDistPanel({
   ratedCount: number;
   avgRating: number | null;
 }) {
+  const t = useT();
   const ratingMax = ratingBars.reduce((m, b) => Math.max(m, b.count), 0);
 
   return (
-    <section className="me-panel me-rating-panel" aria-label="별점 분포">
+    <section
+      className="me-panel me-rating-panel"
+      aria-label={t("별점 분포")}
+    >
       <div className="me-panel-head">
-        <h2 className="me-panel-title">별점 분포</h2>
+        <h2 className="me-panel-title">{t("별점 분포")}</h2>
         <span className="me-panel-sub">
           {avgRating !== null
-            ? `평균 ★ ${avgRating.toFixed(1)} · ${fmt(ratedCount)}편`
-            : "아직 별점을 매긴 영화가 없어요"}
+            ? t("평균 ★ {avg} · {n}편", {
+                avg: avgRating.toFixed(1),
+                n: fmt(ratedCount),
+              })
+            : t("아직 별점을 매긴 영화가 없어요")}
         </span>
       </div>
 
       <div
         className="me-rating-bars"
         role="img"
-        aria-label={`별점 분포. ${ratingBars
-          .map((b) => `별 ${b.star}점 ${b.count}편`)
-          .join(", ")}.`}
+        aria-label={t("별점 분포. {items}.", {
+          items: ratingBars
+            .map((b) => t("별 {s}점 {n}편", { s: b.star, n: b.count }))
+            .join(", "),
+        })}
       >
         {ratingBars.map((b) => (
           <div
             key={b.star}
             className="me-rating-col"
-            title={`★${b.star} · ${b.count}편`}
+            title={t("★{s} · {n}편", { s: b.star, n: b.count })}
           >
             <span className="me-rating-count">{b.count > 0 ? b.count : ""}</span>
             <div className="me-rating-trackbox">
@@ -122,6 +137,104 @@ export function RatingDistPanel({
             </span>
           </div>
         ))}
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   /me 「내 기록」 — 별점/한줄평 작성률 패널 (도넛 + <b> 강조 문장)
+   ============================================================ */
+export function MeRatePanel({
+  kind,
+  watchedCount,
+  doneCount,
+}: {
+  kind: "rating" | "review";
+  watchedCount: number;
+  doneCount: number;
+}) {
+  const t = useT();
+  const { lang } = useLang();
+  const isRating = kind === "rating";
+  const pct =
+    watchedCount > 0 ? Math.round((doneCount / watchedCount) * 100) : 0;
+  const remain = Math.max(0, watchedCount - doneCount);
+  const title = isRating ? "별점 작성률" : "한줄평 작성률";
+
+  return (
+    <section
+      className={
+        isRating
+          ? "me-panel me-rate-panel me-rate-compact"
+          : "me-panel me-rate-panel me-rate-wide me-col-reviewrate"
+      }
+      aria-label={t(title)}
+    >
+      <div className="me-panel-head">
+        <h2 className="me-panel-title">{t(title)}</h2>
+        <span className="me-panel-sub">
+          {lang === "en"
+            ? `of ${fmt(watchedCount)} watched · ${fmt(doneCount)} ${
+                isRating ? "rated" : "noted"
+              }`
+            : t("본 영화 {w}편 중 {r}편", {
+                w: fmt(watchedCount),
+                r: fmt(doneCount),
+              })}
+        </span>
+      </div>
+      <div className="me-rate-body">
+        <DonutRing
+          value={doneCount}
+          total={watchedCount}
+          color={isRating ? "#15FF00" : "#38BDF8"}
+        />
+        <div className="me-rate-info">
+          <p
+            className={`me-rate-line${isRating ? "" : " me-rate-line-lg"}`}
+          >
+            <span className="me-rate-seg">
+              {isRating ? (
+                lang === "en" ? (
+                  <>
+                    <b>{fmt(doneCount)}</b> rated
+                  </>
+                ) : (
+                  <>
+                    별점 매긴 영화 <b>{fmt(doneCount)}편</b>
+                  </>
+                )
+              ) : lang === "en" ? (
+                <>
+                  <b>{fmt(doneCount)}</b> notes
+                </>
+              ) : (
+                <>
+                  한줄평 <b>{fmt(doneCount)}편</b>
+                </>
+              )}{" "}
+              ·
+            </span>{" "}
+            <span className="me-rate-seg">
+              {lang === "en" ? (
+                <>
+                  <b>{pct}%</b> of watched
+                </>
+              ) : (
+                <>
+                  본 영화의 <b>{pct}%</b>
+                </>
+              )}
+            </span>
+          </p>
+          <p className="me-rate-sub">
+            {t("작성 {r}편 · 미작성 {m}편", {
+              r: fmt(doneCount),
+              m: fmt(remain),
+            })}
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -150,22 +263,28 @@ export function WatchedKpiStrip({
   /** 비로그인 빈 상태(미리보기) 여부 */
   isGuest?: boolean;
 }) {
+  const t = useT();
   return (
     <div className="me-kpi-strip is-watched">
       <div className="me-kpi me-kpi-main">
-        <span className="me-kpi-label">본 영화</span>
+        <span className="me-kpi-label">{t("본 영화")}</span>
         <div className="me-kpi-value">
           <strong className="me-kpi-num acc-green">{fmt(doneUnique)}</strong>
-          <span className="me-kpi-total">/ {fmt(totalUnique)}편</span>
+          <span className="me-kpi-total">
+            {t("/ {n}편", { n: fmt(totalUnique) })}
+          </span>
         </div>
         <div className="me-kpi-sub">
           {isGuest ? (
             <>
-              수상작 관람달성률 · <b>{totalPct}%</b>
+              {t("수상작 관람달성률 · {pct}%", { pct: totalPct })}
             </>
           ) : (
             <>
-              {displayName} 님의 수상작 관람달성률 · <b>{totalPct}%</b>
+              {t("{name} 님의 수상작 관람달성률 · {pct}%", {
+                name: displayName,
+                pct: totalPct,
+              })}
             </>
           )}
         </div>
@@ -175,21 +294,23 @@ export function WatchedKpiStrip({
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={totalPct}
-          aria-label="전체 수상작 관람달성률"
+          aria-label={t("전체 수상작 관람달성률")}
         >
           <div className="progress-fill" style={{ width: `${totalPct}%` }} />
         </div>
       </div>
 
       <div className="me-kpi">
-        <span className="me-kpi-label">100% 완주 회차</span>
+        <span className="me-kpi-label">{t("100% 완주 회차")}</span>
         <div className="me-kpi-value">
           <strong className="me-kpi-num acc-green">
             {fmt(completeEditions)}
           </strong>
-          <span className="me-kpi-unit">개</span>
+          <span className="me-kpi-unit">{t("개")}</span>
         </div>
-        <div className="me-kpi-sub">전체 {fmt(totalEditions)}개 회차 중</div>
+        <div className="me-kpi-sub">
+          {t("전체 {n}개 회차 중", { n: fmt(totalEditions) })}
+        </div>
       </div>
     </div>
   );
@@ -205,6 +326,7 @@ export function MeYearPanel({
   yearBars: MeYearBar[];
   watchedCount: number;
 }) {
+  const t = useT();
   const yearMax = yearBars.reduce((m, b) => Math.max(m, b.count), 0);
   const bestYear =
     yearMax > 0
@@ -217,7 +339,7 @@ export function MeYearPanel({
     if (!yearBars.length) return [];
     const ticks = yearBars.map((b) => b.year).filter((y) => y % 10 === 0);
     const addEdge = (y: number) => {
-      if (!ticks.some((t) => Math.abs(t - y) <= 3)) ticks.push(y);
+      if (!ticks.some((tick) => Math.abs(tick - y) <= 3)) ticks.push(y);
     };
     addEdge(firstYear);
     addEdge(lastYear);
@@ -227,35 +349,46 @@ export function MeYearPanel({
     yearSpan > 1 ? ((year - firstYear + 0.5) / yearSpan) * 100 : 50;
 
   return (
-    <section className="me-panel me-year-panel" aria-label="연도별 본 영화">
+    <section className="me-panel me-year-panel" aria-label={t("연도별 본 영화")}>
       <div className="me-panel-head">
-        <h2 className="me-panel-title">연도별 본 영화</h2>
+        <h2 className="me-panel-title">{t("연도별 본 영화")}</h2>
         <span className="me-panel-sub">
           {yearBars.length > 0
-            ? `${firstYear}–${lastYear} · 총 ${fmt(watchedCount)}편`
-            : "아직 기록이 없어요"}
+            ? t("{a}–{b} · 총 {n}편", {
+                a: firstYear,
+                b: lastYear,
+                n: fmt(watchedCount),
+              })
+            : t("아직 기록이 없어요")}
         </span>
       </div>
 
       {yearBars.length === 0 ? (
         <div className="me-panel-empty">
-          본 영화를 체크하면 연도별 그래프가 그려져요.
+          {t("본 영화를 체크하면 연도별 그래프가 그려져요.")}
         </div>
       ) : (
         <>
           <div
             className="me-year-chart"
             role="img"
-            aria-label={`연도별 본 영화 막대 그래프. ${firstYear}년부터 ${lastYear}년까지, 가장 많은 해는 ${
-              bestYear ? `${bestYear.year}년 ${bestYear.count}편` : "-"
-            }.`}
+            aria-label={t(
+              "연도별 본 영화 막대 그래프. {a}년부터 {b}년까지, 가장 많은 해는 {peak}.",
+              {
+                a: firstYear,
+                b: lastYear,
+                peak: bestYear
+                  ? t("{y}년 {n}편", { y: bestYear.year, n: bestYear.count })
+                  : "-",
+              }
+            )}
           >
             <div className="me-year-bars">
               {yearBars.map((b) => (
                 <div
                   key={b.year}
                   className="me-year-col"
-                  title={`${b.year}년 · ${b.count}편`}
+                  title={t("{y}년 · {n}편", { y: b.year, n: b.count })}
                 >
                   {b.count > 0 ? (
                     <span
@@ -292,14 +425,20 @@ export function MeYearPanel({
           </div>
           <div className="me-year-foot">
             <span>
-              가장 많은 해{" "}
+              {t("가장 많은 해")}{" "}
               <b>
-                {bestYear ? `${bestYear.year}년 · ${bestYear.count}편` : "-"}
+                {bestYear
+                  ? t("{y}년 · {n}편", { y: bestYear.year, n: bestYear.count })
+                  : "-"}
               </b>
             </span>
             <span>
-              본 영화가 있는 해{" "}
-              <b>{yearBars.filter((b) => b.count > 0).length}개 연도</b>
+              {t("본 영화가 있는 해")}{" "}
+              <b>
+                {t("{n}개 연도", {
+                  n: yearBars.filter((b) => b.count > 0).length,
+                })}
+              </b>
             </span>
           </div>
         </>
@@ -318,21 +457,25 @@ export function MeRankPanels({
   topDirectors: MeTopDirector[];
   topSeries: MeTopSeries[];
 }) {
+  const t = useT();
+  const { lang } = useLang();
   const dirMax = topDirectors.reduce((m, d) => Math.max(m, d.count), 0);
   const seriesMax = topSeries.reduce((m, s) => Math.max(m, s.done), 0);
 
   return (
     <div className="me-rank-grid">
-      <section className="me-panel" aria-label="많이 본 감독">
+      <section className="me-panel" aria-label={t("많이 본 감독")}>
         <div className="me-panel-head">
-          <h2 className="me-panel-title">많이 본 감독</h2>
+          <h2 className="me-panel-title">{t("많이 본 감독")}</h2>
           <span className="me-panel-sub">
-            {topDirectors.length > 0 ? `TOP ${topDirectors.length}` : "기록 없음"}
+            {topDirectors.length > 0
+              ? `TOP ${topDirectors.length}`
+              : t("기록 없음")}
           </span>
         </div>
         {topDirectors.length === 0 ? (
           <div className="me-panel-empty">
-            감독 정보가 있는 본 영화가 아직 없어요.
+            {t("감독 정보가 있는 본 영화가 아직 없어요.")}
           </div>
         ) : (
           <ol className="me-rank-list directors">
@@ -341,7 +484,10 @@ export function MeRankPanels({
                 <Link
                   href={d.href}
                   className="me-rank-row"
-                  title={`${d.name} 감독 · ${d.count}편`}
+                  title={t("{name} 감독 · {n}편", {
+                    name: d.name,
+                    n: d.count,
+                  })}
                 >
                   <span className="me-rank-no">{i + 1}</span>
                   <span className="me-rank-name">{d.name}</span>
@@ -351,7 +497,9 @@ export function MeRankPanels({
                       style={{ width: `${(d.count / dirMax) * 100}%` }}
                     />
                   </span>
-                  <span className="me-rank-count">{d.count}편</span>
+                  <span className="me-rank-count">
+                    {t("{n}편", { n: d.count })}
+                  </span>
                 </Link>
               </li>
             ))}
@@ -359,41 +507,49 @@ export function MeRankPanels({
         )}
       </section>
 
-      <section className="me-panel" aria-label="상위 본 영화제">
+      <section className="me-panel" aria-label={t("상위 본 영화제")}>
         <div className="me-panel-head">
-          <h2 className="me-panel-title">상위 본 영화제</h2>
+          <h2 className="me-panel-title">{t("상위 본 영화제")}</h2>
           <span className="me-panel-sub">
-            {topSeries.length > 0 ? `TOP ${topSeries.length}` : "기록 없음"}
+            {topSeries.length > 0 ? `TOP ${topSeries.length}` : t("기록 없음")}
           </span>
         </div>
         {topSeries.length === 0 ? (
           <div className="me-panel-empty">
-            영화제 수상작을 체크하면 순위가 나타나요.
+            {t("영화제 수상작을 체크하면 순위가 나타나요.")}
           </div>
         ) : (
           <ol className="me-rank-list series">
-            {topSeries.map((s, i) => (
-              <li key={s.slug}>
-                <Link
-                  href={`/award/${s.slug}`}
-                  className="me-rank-row"
-                  title={`${s.name} · ${s.done} / ${s.total}편 (${s.pct}%)`}
-                >
-                  <span className="me-rank-no">{i + 1}</span>
-                  <span className="me-rank-name">{s.name}</span>
-                  <span className="me-rank-track" aria-hidden="true">
-                    <span
-                      className="me-rank-fill sky"
-                      style={{ width: `${(s.done / seriesMax) * 100}%` }}
-                    />
-                  </span>
-                  <span className="me-rank-count">
-                    {s.done}
-                    <span className="me-rank-total">/{s.total}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
+            {topSeries.map((s, i) => {
+              const label = seriesName(s.slug, s.name, lang);
+              return (
+                <li key={s.slug}>
+                  <Link
+                    href={`/award/${s.slug}`}
+                    className="me-rank-row"
+                    title={t("{name} · {done} / {total}편 ({pct}%)", {
+                      name: label,
+                      done: s.done,
+                      total: s.total,
+                      pct: s.pct,
+                    })}
+                  >
+                    <span className="me-rank-no">{i + 1}</span>
+                    <span className="me-rank-name">{label}</span>
+                    <span className="me-rank-track" aria-hidden="true">
+                      <span
+                        className="me-rank-fill sky"
+                        style={{ width: `${(s.done / seriesMax) * 100}%` }}
+                      />
+                    </span>
+                    <span className="me-rank-count">
+                      {s.done}
+                      <span className="me-rank-total">/{s.total}</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ol>
         )}
       </section>

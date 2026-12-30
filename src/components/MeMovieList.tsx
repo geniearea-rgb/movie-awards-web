@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Movie } from "@/data/festivals";
+import { useLang, useT } from "@/lib/i18n";
 import { parseMeta } from "@/lib/meta";
 import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
@@ -29,16 +30,16 @@ const DEFAULT_PAGE_STEP = 20;
 const FIXED_INITIAL_VISIBLE = 10;
 const FIXED_PAGE_STEP = 10;
 
-const TABS: { key: TabKey; label: string }[] = [
-  { key: "all", label: "전체" },
-  { key: "rated", label: "별점 있음" },
-  { key: "reviewed", label: "한줄평 있음" },
+const TABS: { key: TabKey; labelKey: string }[] = [
+  { key: "all", labelKey: "전체" },
+  { key: "rated", labelKey: "별점 있음" },
+  { key: "reviewed", labelKey: "한줄평 있음" },
 ];
 
-const SORTS: { key: SortKey; label: string }[] = [
-  { key: "recent", label: "최신 개봉순" },
-  { key: "rating", label: "별점 높은순" },
-  { key: "title", label: "제목순" },
+const SORTS: { key: SortKey; labelKey: string }[] = [
+  { key: "recent", labelKey: "최신 개봉순" },
+  { key: "rating", labelKey: "별점 높은순" },
+  { key: "title", labelKey: "제목순" },
 ];
 
 function yearOf(movie: Movie): number {
@@ -76,6 +77,8 @@ export default function MeMovieList({
   isLoggedIn?: boolean;
 }) {
   const fixed = mode !== "all";
+  const t = useT();
+  const { lang } = useLang();
   const INITIAL_VISIBLE =
     initialVisible ??
     (fixed ? FIXED_INITIAL_VISIBLE : DEFAULT_INITIAL_VISIBLE);
@@ -157,8 +160,8 @@ export default function MeMovieList({
     <>
       {!fixed && (
         <div className="me-list-toolbar">
-          <div className="me-tabs" role="group" aria-label="내가 본 영화 필터">
-            {TABS.map(({ key, label }) => (
+          <div className="me-tabs" role="group" aria-label={t("내가 본 영화 필터")}>
+            {TABS.map(({ key, labelKey }) => (
               <button
                 key={key}
                 type="button"
@@ -166,22 +169,22 @@ export default function MeMovieList({
                 aria-pressed={tab === key}
                 onClick={() => changeTab(key)}
               >
-                {label}
+                {t(labelKey)}
                 <span className="me-tab-count">{counts[key]}</span>
               </button>
             ))}
           </div>
           <label className="me-sort">
-            <span className="sr-only">정렬 방식</span>
+            <span className="sr-only">{t("정렬 방식")}</span>
             <select
               className="me-sort-select"
               value={sort}
-              aria-label="정렬 방식"
+              aria-label={t("정렬 방식")}
               onChange={(e) => changeSort(e.target.value as SortKey)}
             >
-              {SORTS.map(({ key, label }) => (
+              {SORTS.map(({ key, labelKey }) => (
                 <option key={key} value={key}>
-                  {label}
+                  {t(labelKey)}
                 </option>
               ))}
             </select>
@@ -193,10 +196,10 @@ export default function MeMovieList({
       {filtered.length === 0 ? (
         <div className="me-list-empty">
           {tab === "rated"
-            ? "아직 별점을 매긴 영화가 없어요. 별 아이콘을 눌러 별점을 남겨 보세요."
+            ? t("아직 별점을 매긴 영화가 없어요. 별 아이콘을 눌러 별점을 남겨 보세요.")
             : tab === "reviewed"
-            ? "아직 한줄평을 남긴 영화가 없어요. 연필 아이콘을 눌러 한 줄 평을 적어 보세요."
-            : "아직 본 영화가 없어요. 영화제에서 본 영화를 체크해 보세요."}
+            ? t("아직 한줄평을 남긴 영화가 없어요. 연필 아이콘을 눌러 한 줄 평을 적어 보세요.")
+            : t("아직 본 영화가 없어요. 영화제에서 본 영화를 체크해 보세요.")}
         </div>
       ) : (
         <ul className="me-row-list">
@@ -207,7 +210,7 @@ export default function MeMovieList({
                 <Link
                   href={movieHref(movie.id)}
                   className="me-row-poster"
-                  aria-label={`${movie.title} 상세 보기`}
+                  aria-label={t("{title} 상세 보기", { title: movie.title })}
                 >
                   <Poster movie={movie} festival={festival} />
                 </Link>
@@ -216,7 +219,7 @@ export default function MeMovieList({
                   <Link
                     href={movieHref(movie.id)}
                     className="me-row-title"
-                    title={`${movie.title} 상세 보기`}
+                    title={t("{title} 상세 보기", { title: movie.title })}
                   >
                     {movie.title}
                   </Link>
@@ -232,7 +235,11 @@ export default function MeMovieList({
 
                 <span
                   className="me-row-year"
-                  aria-label={year ? `${year}년 개봉` : "개봉 연도 정보 없음"}
+                  aria-label={
+                    year
+                      ? t("{y}년 개봉", { y: year })
+                      : t("개봉 연도 정보 없음")
+                  }
                 >
                   {year || "—"}
                 </span>
@@ -273,7 +280,7 @@ export default function MeMovieList({
                 setVisible((v) => Math.min(v + PAGE_STEP, filtered.length))
               }
             >
-              더 보기 (+{Math.min(PAGE_STEP, remaining)}편)
+              {t("더 보기 (+{n}편)", { n: Math.min(PAGE_STEP, remaining) })}
             </button>
           )}
           {!fixed && remaining > PAGE_STEP && (
@@ -282,7 +289,7 @@ export default function MeMovieList({
               className="me-more-btn ghost"
               onClick={() => setVisible(filtered.length)}
             >
-              전체 보기 ({filtered.length}편)
+              {t("전체 보기 ({n}편)", { n: filtered.length })}
             </button>
           )}
           {visible > INITIAL_VISIBLE && (
@@ -291,7 +298,7 @@ export default function MeMovieList({
               className="me-more-btn ghost"
               onClick={() => setVisible(INITIAL_VISIBLE)}
             >
-              접기
+              {t("접기")}
             </button>
           )}
         </div>
@@ -299,7 +306,7 @@ export default function MeMovieList({
 
       {activeToast && (
         <div className="toast" role="status">
-          {activeToast}
+          {t(activeToast)}
         </div>
       )}
     </>

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, type MouseEvent } from "react";
 import { TROPHY_IMAGES } from "@/data/festivals";
 import type { CreditPerson, MovieCredits } from "@/lib/credits";
+import { localizeFestivalText, useLang, useT } from "@/lib/i18n";
 import { actorHref, directorHref } from "@/lib/meta";
 import { getMovieOrigin } from "@/lib/movie-origin";
 import type { MovieEntry } from "@/lib/movies";
@@ -24,6 +25,7 @@ import {
 } from "./icons";
 import DirectorNames from "./DirectorNames";
 import FloatingBackButton from "./FloatingBackButton";
+import LanguageToggle from "./LanguageToggle";
 import Poster from "./Poster";
 import RatingControl from "./RatingControl";
 import ReviewControl from "./ReviewControl";
@@ -71,6 +73,7 @@ function posterSrcOf(poster: string): string {
 
 /** 원형 프로필 아바타 — 사진이 없거나 로드 실패하면 이니셜 아바타로 대체 */
 function CreditAvatar({ person }: { person: CreditPerson }) {
+  const t = useT();
   const initial = Array.from(person.name.trim())[0]?.toUpperCase() ?? "?";
   const [broken, setBroken] = useState(false);
   const photo = !broken ? person.photo : undefined;
@@ -80,13 +83,16 @@ function CreditAvatar({ person }: { person: CreditPerson }) {
         /* eslint-disable-next-line @next/next/no-img-element */
         <img
           src={photo}
-          alt={`${person.name} 프로필`}
+          alt={t("{name} 프로필", { name: person.name })}
           loading="lazy"
           decoding="async"
           onError={() => setBroken(true)}
         />
       ) : (
-        <span className="movie-cast-initial" aria-label={`${person.name} 프로필 사진 없음`}>
+        <span
+          className="movie-cast-initial"
+          aria-label={t("{name} 프로필 사진 없음", { name: person.name })}
+        >
           {initial}
         </span>
       )}
@@ -123,6 +129,8 @@ export default function MovieDetail({
   avatarUrl,
 }: Props) {
   const router = useRouter();
+  const { lang } = useLang();
+  const t = useT();
   const { watched, pendingIds, toggleWatched, toast } = useWatched(
     initialWatched,
     isLoggedIn
@@ -194,7 +202,7 @@ export default function MovieDetail({
             <Link
               href="/"
               className="back-link back-link-icon"
-              aria-label="뒤로가기"
+              aria-label={t("뒤로가기")}
               onClick={handleBack}
             >
               <ArrowLeftIcon className="glyph" />
@@ -221,6 +229,8 @@ export default function MovieDetail({
               />
             )}
 
+            <LanguageToggle />
+
             {isLoggedIn ? (
               <SignOutButton />
             ) : (
@@ -231,7 +241,7 @@ export default function MovieDetail({
             <button
               type="button"
               className="icon-btn"
-              aria-label="영화 검색"
+              aria-label={t("영화 검색")}
               onClick={() => setSearchOpen(true)}
             >
               <SearchIcon className="icon-btn-glyph" />
@@ -275,13 +285,13 @@ export default function MovieDetail({
                   )}
                 </p>
 
-                <div className="movie-awards-inline" aria-label="수상 요약">
+                <div className="movie-awards-inline" aria-label={t("수상 요약")}>
                   <GoldTrophyIcon className="movie-awards-icon" />
-                  총 {movie.totalFestivals}개 영화제 수상
+                  {t("총 {f}개 영화제 수상", { f: movie.totalFestivals })}
                   {movie.totalAwardMentions > 0 &&
-                    `, 수상 ${movie.totalAwardMentions}개 부문`}
+                    t(", 수상 {m}개 부문", { m: movie.totalAwardMentions })}
                   {movie.totalEditions > movie.totalFestivals &&
-                    `, 영화제 ${movie.totalEditions}개 회차`}
+                    t(", 영화제 {e}개 회차", { e: movie.totalEditions })}
                 </div>
               </div>
 
@@ -294,7 +304,11 @@ export default function MovieDetail({
                   type="button"
                   className={`state-btn movie-state-btn${w ? " watched" : ""}`}
                   aria-pressed={w}
-                  aria-label={`${movie.title} 본 영화 ${w ? "체크 해제" : "체크"}`}
+                  aria-label={
+                    w
+                      ? t("{title} 본 영화 체크 해제", { title: movie.title })
+                      : t("{title} 본 영화 체크", { title: movie.title })
+                  }
                   disabled={watchBusy}
                   aria-busy={watchBusy}
                   onClick={() => toggleWatched(movie.id)}
@@ -304,7 +318,7 @@ export default function MovieDetail({
                   ) : (
                     <CircleIcon className="state-btn-icon state-btn-icon-off" />
                   )}
-                  <span>{w ? "본 영화" : "안 본 영화"}</span>
+                  <span>{w ? t("본 영화") : t("안 본 영화")}</span>
                 </button>
 
                 <RatingControl
@@ -339,20 +353,20 @@ export default function MovieDetail({
                     videoId={movie.trailerId}
                     movieTitle={movie.title}
                     place="row"
-                    label="공식 예고편 보기"
+                    label={t("공식 예고편 보기")}
                   />
                 )}
               </div>
 
               {review.trim().length > 0 && (
                 <p className="movie-my-review">
-                  <span className="movie-my-review-label">내 한줄평</span>
+                  <span className="movie-my-review-label">{t("내 한줄평")}</span>
                   <span className="movie-my-review-text">{review}</span>
                 </p>
               )}
 
               {credits && (credits.directors.length > 0 || credits.cast.length > 0) && (
-                <div className="movie-cast" role="group" aria-label="감독 및 주연 배우">
+                <div className="movie-cast" role="group" aria-label={t("감독 및 주연 배우")}>
                   <ul className="movie-cast-list">
                     {credits.directors.map((director, index) => (
                       <li
@@ -363,12 +377,14 @@ export default function MovieDetail({
                           href={directorHref(director.name)}
                           replace
                           className="movie-cast-link"
-                          aria-label={`${director.name} 감독 — 감독 페이지 보기`}
+                          aria-label={t("{name} 감독 — 감독 페이지 보기", {
+                            name: director.name,
+                          })}
                         >
                           <CreditAvatar person={director} />
                           <span className="movie-cast-name">{director.name}</span>
                         </Link>
-                        <span className="movie-cast-role">감독</span>
+                        <span className="movie-cast-role">{t("감독")}</span>
                       </li>
                     ))}
                     {credits.cast.map((person, index) => {
@@ -380,7 +396,9 @@ export default function MovieDetail({
                               href={actorHref(person.name)}
                               replace
                               className="movie-cast-link movie-cast-link-actor"
-                              aria-label={`${person.name} 배우 — 출연 수상작 보기`}
+                              aria-label={t("{name} 배우 — 출연 수상작 보기", {
+                                name: person.name,
+                              })}
                             >
                               <CreditAvatar person={person} />
                               <span className="movie-cast-name">{person.name}</span>
@@ -406,14 +424,19 @@ export default function MovieDetail({
           <div className="section-head">
             <div className="section-head-left">
               <h2 className="section-heading" id="movie-wins-heading">
-                수상 내역
+                {t("수상 내역")}
               </h2>
               <span className="movie-section-sub">
-                영화제 {movie.totalFestivals}곳 · {movie.totalEditions}개 회차 ·
-                수상 {movie.totalAwardMentions}개 부문
+                {t("영화제 {f}곳 · {e}개 회차 · 수상 {m}개 부문", {
+                  f: movie.totalFestivals,
+                  e: movie.totalEditions,
+                  m: movie.totalAwardMentions,
+                })}
               </span>
             </div>
-            <span className="detail-count">총 {movie.totalEditions}회 시상</span>
+            <span className="detail-count">
+              {t("총 {e}회 시상", { e: movie.totalEditions })}
+            </span>
           </div>
 
           <ul className="movie-win-list">
@@ -422,7 +445,14 @@ export default function MovieDetail({
                 <Link
                   href={`/festival/${encodeURIComponent(win.festivalId)}`}
                   className="movie-win-card"
-                  aria-label={`${win.shortTitle} ${win.date} — ${win.awardsText}. 영화제 수상작 보기`}
+                  aria-label={t(
+                    "{title} {date} — {awards}. 영화제 수상작 보기",
+                    {
+                      title: localizeFestivalText(win.shortTitle, lang),
+                      date: win.date,
+                      awards: win.awardsText,
+                    }
+                  )}
                 >
                   <span className="movie-win-trophy-wrap" aria-hidden="true">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -436,7 +466,9 @@ export default function MovieDetail({
                   </span>
                   <span className="movie-win-body">
                     <span className="movie-win-top">
-                      <span className="movie-win-fest">{win.shortTitle}</span>
+                      <span className="movie-win-fest">
+                        {localizeFestivalText(win.shortTitle, lang)}
+                      </span>
                       <span className="movie-win-date">{win.date}</span>
                     </span>
                     <span className="movie-win-awards">
@@ -451,7 +483,7 @@ export default function MovieDetail({
                     </span>
                   </span>
                   <span className="movie-win-go" aria-hidden="true">
-                    영화제 보기 →
+                    {t("영화제 보기 →")}
                   </span>
                 </Link>
               </li>
@@ -464,11 +496,15 @@ export default function MovieDetail({
             <div className="section-head">
               <div className="section-head-left">
                 <h2 className="section-heading" id="movie-same-heading">
-                  같은 감독의 다른 수상작
+                  {t("같은 감독의 다른 수상작")}
                 </h2>
-                <span className="movie-section-sub">{directorNames} 감독</span>
+                <span className="movie-section-sub">
+                  {t("{names} 감독", { names: directorNames })}
+                </span>
               </div>
-              <span className="detail-count">총 {sameDirectorCount}편</span>
+              <span className="detail-count">
+                {t("총 {n}편", { n: sameDirectorCount })}
+              </span>
             </div>
 
             <div className="movie-same-grid">
@@ -478,15 +514,19 @@ export default function MovieDetail({
                   href={movieHref(item.id)}
                   replace
                   className="movie-same-card"
-                  aria-label={`${item.title} 상세 보기`}
+                  aria-label={t("{title} 상세 보기", { title: item.title })}
                 >
                   <span className="movie-same-media">
                     <Poster movie={item.movie} festival={item.festival} />
                   </span>
                   <span className="movie-same-title">{item.title}</span>
                   <span className="movie-same-meta">
-                    {item.year !== null ? `${item.year} · ` : ""}영화제{" "}
-                    {item.festivalCount}곳 수상
+                    {item.year !== null
+                      ? t("{year} · 영화제 {n}곳 수상", {
+                          year: item.year,
+                          n: item.festivalCount,
+                        })
+                      : t("영화제 {n}곳 수상", { n: item.festivalCount })}
                   </span>
                 </Link>
               ))}
@@ -496,7 +536,7 @@ export default function MovieDetail({
 
         {credits && (
           <p className="movie-credit-note">
-            인물 정보·이미지: Wikidata / Wikimedia Commons
+            {t("인물 정보·이미지: Wikidata / Wikimedia Commons")}
           </p>
         )}
       </main>
@@ -518,7 +558,7 @@ export default function MovieDetail({
 
       {activeToast && (
         <div className="toast" role="status">
-          {activeToast}
+          {t(activeToast)}
         </div>
       )}
     </>

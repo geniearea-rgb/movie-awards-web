@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useT } from "@/lib/i18n";
 import { REVIEW_MAX_LENGTH } from "@/lib/reviews";
 import { PencilIcon } from "./icons";
 
@@ -35,6 +36,7 @@ export default function ReviewControl({
   busy = false,
 }: Props) {
   const router = useRouter();
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -107,10 +109,14 @@ export default function ReviewControl({
       <button
         type="button"
         className={`review-btn${review ? " has-review" : ""}`}
-        aria-label={`${movieTitle} 한줄평 ${review ? "수정" : "작성"}`}
+        aria-label={
+          review
+            ? t("{title} 한줄평 수정", { title: movieTitle })
+            : t("{title} 한줄평 작성", { title: movieTitle })
+        }
         aria-haspopup="dialog"
         aria-expanded={open}
-        title={review || "한줄평 남기기"}
+        title={review || t("한줄평 남기기")}
         disabled={busy}
         onClick={toggle}
       >
@@ -131,18 +137,18 @@ export default function ReviewControl({
               className="review-modal"
               role="dialog"
               aria-modal="true"
-              aria-label={`${movieTitle} 한줄평`}
+              aria-label={t("{title} 한줄평", { title: movieTitle })}
             >
               <div className="review-modal-head">
                 <span className="review-modal-eyebrow">
                   <PencilIcon className="review-modal-pencil" />
-                  한줄평
+                  {t("한줄평")}
                 </span>
                 <h3 className="review-modal-title">{movieTitle}</h3>
                 <p className="review-modal-sub">
                   {review
-                    ? "남겨 둔 한줄평을 고치거나 지울 수 있어요."
-                    : "이 영화를 한 줄로 남겨 보세요."}
+                    ? t("남겨 둔 한줄평을 고치거나 지울 수 있어요.")
+                    : t("이 영화를 한 줄로 남겨 보세요.")}
                 </p>
               </div>
 
@@ -152,8 +158,8 @@ export default function ReviewControl({
                 type="text"
                 value={draft}
                 maxLength={REVIEW_MAX_LENGTH}
-                placeholder="한 줄 평을 입력하세요 (최대 120자)"
-                aria-label={`${movieTitle} 한줄평 입력`}
+                placeholder={t("한 줄 평을 입력하세요 (최대 120자)")}
+                aria-label={t("{title} 한줄평 입력", { title: movieTitle })}
                 autoComplete="off"
                 spellCheck={false}
                 enterKeyHint="done"
@@ -179,7 +185,7 @@ export default function ReviewControl({
                     disabled={busy}
                     onClick={remove}
                   >
-                    삭제
+                    {t("삭제")}
                   </button>
                 ) : (
                   <span />
@@ -190,7 +196,7 @@ export default function ReviewControl({
                     className="review-modal-cancel"
                     onClick={close}
                   >
-                    닫기
+                    {t("닫기")}
                   </button>
                   <button
                     type="button"
@@ -198,7 +204,7 @@ export default function ReviewControl({
                     disabled={!canSave || busy}
                     onClick={submit}
                   >
-                    저장
+                    {t("저장")}
                   </button>
                 </div>
               </div>

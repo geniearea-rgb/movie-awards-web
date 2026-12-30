@@ -6,6 +6,12 @@ import { useMemo, useState, type MouseEvent } from "react";
 import { getTrailerId } from "@/data/trailers";
 import type { Festival } from "@/data/festivals";
 import { getSeriesByTrophy } from "@/lib/festival-series";
+import {
+  localizeFestivalText,
+  seriesDescription,
+  useLang,
+  useT,
+} from "@/lib/i18n";
 import { formatAwards, parseMeta } from "@/lib/meta";
 import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
@@ -17,6 +23,7 @@ import { useWatchlist } from "@/lib/use-watchlist";
 import { ArrowLeftIcon, CheckCircleIcon, CircleIcon, SearchIcon } from "./icons";
 import DirectorNames from "./DirectorNames";
 import FloatingBackButton from "./FloatingBackButton";
+import LanguageToggle from "./LanguageToggle";
 import Poster from "./Poster";
 import RatingControl from "./RatingControl";
 import ReviewControl from "./ReviewControl";
@@ -86,6 +93,8 @@ export default function FestivalDetail({
   avatarUrl,
 }: Props) {
   const router = useRouter();
+  const { lang } = useLang();
+  const t = useT();
   const { watched, pendingIds, toggleWatched, toast } = useWatched(
     initialWatched,
     isLoggedIn
@@ -154,12 +163,14 @@ export default function FestivalDetail({
             <Link
               href="/"
               className="back-link back-link-icon"
-              aria-label="영화제 목록으로"
+              aria-label={t("영화제 목록으로")}
               onClick={handleBack}
             >
               <ArrowLeftIcon className="glyph" />
             </Link>
-            <h1 className="detail-title">{festival.shortTitle}</h1>
+            <h1 className="detail-title">
+              {localizeFestivalText(festival.shortTitle, lang)}
+            </h1>
           </div>
 
           <TopNav isLoggedIn={isLoggedIn} isAdmin={isAdmin} />
@@ -174,6 +185,8 @@ export default function FestivalDetail({
               />
             )}
 
+            <LanguageToggle />
+
             {isLoggedIn ? (
               <SignOutButton />
             ) : (
@@ -184,7 +197,7 @@ export default function FestivalDetail({
             <button
               type="button"
               className="icon-btn"
-              aria-label="영화 검색"
+              aria-label={t("영화 검색")}
               onClick={() => setSearchOpen(true)}
             >
               <SearchIcon className="icon-btn-glyph" />
@@ -207,37 +220,47 @@ export default function FestivalDetail({
             {/* 2026-12-23 윤 확정 레이아웃 "두줄이 되는거지": 왼쪽 트로피 옆 텍스트 컬럼에
                 ① 한 줄 소개 ② 흰색 '주요 수상작' 헤딩이 2줄 스택으로 붙는다 */}
             <div className="festival-tagline-copy">
-              <p className="festival-tagline-text">{series.description}</p>
-              <h2 className="festival-featured-heading">주요 수상작 : {festival.date}</h2>
+              <p className="festival-tagline-text">
+                {seriesDescription(series.slug, series.description, lang)}
+              </p>
+              <h2 className="festival-featured-heading">
+                {t("주요 수상작 : {date}", { date: festival.date })}
+              </h2>
             </div>
           </div>
         )}
-        {!series && <h2 className="festival-featured-heading">주요 수상작 : {festival.date}</h2>}
+        {!series && (
+          <h2 className="festival-featured-heading">
+            {t("주요 수상작 : {date}", { date: festival.date })}
+          </h2>
+        )}
         <div className="filter-row">
-          <div className="filter-chips" role="group" aria-label="영화 필터">
+          <div className="filter-chips" role="group" aria-label={t("영화 필터")}>
             {FILTERS.map(({ key, label, icon, ariaLabel }) => (
               <button
                 key={key}
                 type="button"
                 className={`chip chip-${key}${filter === key ? " active" : ""}`}
                 aria-pressed={filter === key}
-                aria-label={ariaLabel}
+                aria-label={t(ariaLabel)}
                 onClick={() => setFilter(key)}
               >
                 {icon === "check" && <CheckCircleIcon className="chip-icon" />}
                 {icon === "circle" && <CircleIcon className="chip-icon" />}
-                <span>{label}</span>
+                <span>{t(label)}</span>
               </button>
             ))}
           </div>
-          <span className="detail-count">총 {filteredMovies.length}편</span>
+          <span className="detail-count">
+            {t("총 {n}편", { n: filteredMovies.length })}
+          </span>
         </div>
 
         {filteredMovies.length === 0 ? (
           <div className="empty-msg">
             {filter === "watched"
-              ? "아직 본 영화로 체크한 작품이 없어요."
-              : "이 영화제 수상작을 모두 봤어요!"}
+              ? t("아직 본 영화로 체크한 작품이 없어요.")
+              : t("이 영화제 수상작을 모두 봤어요!")}
           </div>
         ) : (
           <div className="movie-grid">
@@ -258,7 +281,7 @@ export default function FestivalDetail({
                     <Link
                       href={movieHref(m.id)}
                       className="poster-link"
-                      aria-label={`${m.title} 상세 보기`}
+                      aria-label={t("{title} 상세 보기", { title: m.title })}
                     >
                       <Poster movie={m} festival={festival} />
                     </Link>
@@ -302,9 +325,11 @@ export default function FestivalDetail({
                           w ? " watched" : ""
                         }`}
                         aria-pressed={w}
-                        aria-label={`${m.title} 본 영화 ${
-                          w ? "체크 해제" : "체크"
-                        }`}
+                        aria-label={
+                          w
+                            ? t("{title} 본 영화 체크 해제", { title: m.title })
+                            : t("{title} 본 영화 체크", { title: m.title })
+                        }
                         disabled={busy}
                         aria-busy={busy}
                         onClick={() => toggleWatched(m.id)}
@@ -314,7 +339,7 @@ export default function FestivalDetail({
                         ) : (
                           <CircleIcon className="state-btn-icon state-btn-icon-off" />
                         )}
-                        <span>{w ? "본 영화" : "안 본 영화"}</span>
+                        <span>{w ? t("본 영화") : t("안 본 영화")}</span>
                       </button>
                     </div>
                   </TrailerHoverArea>
@@ -362,7 +387,7 @@ export default function FestivalDetail({
 
       {activeToast && (
         <div className="toast" role="status">
-          {activeToast}
+          {t(activeToast)}
         </div>
       )}
     </>

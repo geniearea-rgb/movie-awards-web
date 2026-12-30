@@ -309,6 +309,48 @@ button {
   cursor: default;
 }
 
+/* 상단바 KOR/ENG 언어 토글 — 2단 알약 (#262626 활성 · 은은한 테두리) */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  height: 25px;
+  padding: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: #141414;
+}
+.lang-opt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #8a8a8a;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 140ms ease-out, color 140ms ease-out;
+}
+.lang-opt:hover {
+  color: #d6d6d6;
+}
+.lang-opt.active {
+  background: #262626;
+  color: #ffffff;
+}
+.lang-opt:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
 /* 상단 프로필 + 전체 관람달성률 위젯 (로그인 상태 · 한 줄: [게이지][%] [아바타][이름 님] · 클릭 시 /me) */
 .user-progress {
   display: flex;
@@ -527,6 +569,14 @@ button {
     padding: 0 10px;
     font-size: 12px;
   }
+  .lang-toggle {
+    height: 24px;
+    padding: 2px;
+  }
+  .lang-opt {
+    padding: 0 6px;
+    font-size: 10.5px;
+  }
   .icon-btn {
     width: 25px;
     height: 25px;
@@ -647,6 +697,18 @@ button {
     padding: 0 9px;
     font-size: 11.5px;
   }
+  .lang-toggle {
+    height: 23px;
+  }
+  .lang-opt {
+    padding: 0 5px;
+    font-size: 10px;
+  }
+  /* KOR/ENG 토글이 들어간 뒤로는 좁은 화면에서 우측 클러스터가 한 줄을 넘지 않도록
+     홈 상단바 퍼센트도 숨긴다 (게이지 바 안에 본 수·전체 수는 그대로) */
+  .topbar .user-progress-pct {
+    display: none;
+  }
   .icon-btn {
     width: 23px;
     height: 23px;
@@ -682,14 +744,14 @@ button {
     font-size: 16px;
   }
   .topbar-actions {
-    gap: 4px;
+    gap: 3px;
   }
   .user-progress {
     gap: 5px;
   }
   .user-progress-bar {
-    width: 70px;
-    flex-basis: 70px;
+    width: 54px;
+    flex-basis: 54px;
     font-size: 10.5px;
   }
   .user-progress-pct {
@@ -706,6 +768,15 @@ button {
   .login-cta {
     padding: 0 7px;
     font-size: 11px;
+  }
+  .lang-toggle {
+    gap: 0;
+    padding: 1px;
+  }
+  .lang-opt {
+    padding: 0 3px;
+    font-size: 9.5px;
+    letter-spacing: 0.02em;
   }
   .icon-btn {
     width: 21px;
@@ -724,12 +795,23 @@ button {
   .brand-name {
     font-size: 15px;
   }
+  .topbar-actions {
+    gap: 3px;
+  }
   .user-progress {
     gap: 4px;
   }
   .user-progress-bar {
     width: 52px;
     flex-basis: 52px;
+  }
+  .logout-btn {
+    padding: 0 6px;
+  }
+  .lang-opt {
+    padding: 0 2px;
+    font-size: 9px;
+    letter-spacing: 0.01em;
   }
 }
 @media (max-width: 350px) {
@@ -789,6 +871,15 @@ button {
   }
   .topbar-inner > .topnav-right {
     display: contents;
+  }
+  /* 로그인 화면 헤더(topnav-right)의 언어 토글은 첫 줄 오른쪽 끝으로 */
+  .topbar-inner > .topnav-right > .lang-toggle {
+    order: 2;
+    margin-left: auto;
+  }
+  .topbar-inner > .lang-toggle {
+    order: 2;
+    margin-left: auto;
   }
   .topbar .topbar-actions {
     order: 2;

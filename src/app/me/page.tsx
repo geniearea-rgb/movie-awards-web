@@ -1,8 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import FloatingBackButton from "@/components/FloatingBackButton";
+import LanguageToggle from "@/components/LanguageToggle";
+import T from "@/components/T";
 import {
-  DonutRing,
+  MeRatePanel,
   RatingDistPanel,
   type MeRatingBar,
 } from "@/components/MeDashboard";
@@ -151,7 +153,7 @@ export default async function MePage({ searchParams }: MePageProps) {
     <>
       <header className="topbar">
         <div className="topbar-inner">
-          <Link href="/" className="brand" aria-label="AWARDSEEN 홈으로">
+          <Link href="/" className="brand" aria-label="AWARDSEEN home">
             <GoldTrophyIcon className="brand-icon" />
             <span className="brand-name">AWARDSEEN</span>
           </Link>
@@ -159,6 +161,7 @@ export default async function MePage({ searchParams }: MePageProps) {
           <TopNav isLoggedIn={isLoggedIn} isAdmin={isAdminEmail(user?.email)} />
 
           <div className="topbar-actions">
+            <LanguageToggle />
             {isLoggedIn ? (
               <SignOutButton />
             ) : (
@@ -171,25 +174,28 @@ export default async function MePage({ searchParams }: MePageProps) {
       </header>
 
       <main className="wrap me-wrap me-record-wrap">
-        <h1 className="sr-only">내 기록</h1>
+        <h1 className="sr-only">
+          <T k="내 기록" />
+        </h1>
 
         {savedOk && savedMovie && (
           <div className="banner success" role="status">
             <span>
-              방금 누른 <strong>&lsquo;{savedMovie.movie.title}&rsquo;</strong>를
-              내 기록에 저장했어요!
+              <T k="방금 누른 " />
+              <strong>&lsquo;{savedMovie.movie.title}&rsquo;</strong>
+              <T k="를 내 기록에 저장했어요!" />
             </span>
             <Link href={`/festival/${savedMovie.festival.id}`}>
-              영화제 계속 보기 →
+              <T k="영화제 계속 보기 →" />
             </Link>
           </div>
         )}
 
         {saveFailed && (
           <div className="banner error" role="alert">
-            로그인은 됐지만 방금 누른 영화를 저장하지 못했어요. Supabase SQL
-            Editor에서 <code>supabase/schema.sql</code>을 실행했는지 확인한 뒤
-            영화제 화면에서 다시 체크해 주세요.
+            <T k="로그인은 됐지만 방금 누른 영화를 저장하지 못했어요. Supabase SQL Editor에서" />{" "}
+            <code>supabase/schema.sql</code>{" "}
+            <T k="을 실행했는지 확인한 뒤 영화제 화면에서 다시 체크해 주세요." />
           </div>
         )}
 
@@ -202,38 +208,11 @@ export default async function MePage({ searchParams }: MePageProps) {
               avgRating={avgRating}
             />
 
-            <section
-              className="me-panel me-rate-panel me-rate-compact"
-              aria-label="별점 작성률"
-            >
-              <div className="me-panel-head">
-                <h2 className="me-panel-title">별점 작성률</h2>
-                <span className="me-panel-sub">
-                  본 영화 {fmt(watchedCount)}편 중 {fmt(ratedCount)}편
-                </span>
-              </div>
-              <div className="me-rate-body">
-                <DonutRing
-                  value={ratedCount}
-                  total={watchedCount}
-                  color="#15FF00"
-                />
-                <div className="me-rate-info">
-                  <p className="me-rate-line">
-                    <span className="me-rate-seg">
-                      별점 매긴 영화 <b>{fmt(ratedCount)}편</b> ·
-                    </span>{" "}
-                    <span className="me-rate-seg">
-                      본 영화의 <b>{ratedPct}%</b>
-                    </span>
-                  </p>
-                  <p className="me-rate-sub">
-                    작성 {fmt(ratedCount)}편 · 미작성{" "}
-                    {fmt(Math.max(0, watchedCount - ratedCount))}편
-                  </p>
-                </div>
-              </div>
-            </section>
+            <MeRatePanel
+              kind="rating"
+              watchedCount={watchedCount}
+              doneCount={ratedCount}
+            />
           </div>
 
           {/* 왼쪽 열 하단 — 별점 기록 TOP 10 */}
@@ -243,10 +222,13 @@ export default async function MePage({ searchParams }: MePageProps) {
           >
             <div className="me-panel-head">
               <h2 className="me-panel-title" id="me-top10-title">
-                별점 기록 TOP 10
+                <T k="별점 기록 TOP 10" />
               </h2>
               <span className="me-panel-sub">
-                별점 매긴 영화 {fmt(ratedCount)}편 · 높은 별점순
+                <T
+                  k="별점 매긴 영화 {r}편 · 높은 별점순"
+                  v={{ r: fmt(ratedCount) }}
+                />
               </span>
             </div>
             <MeMovieList
@@ -261,38 +243,11 @@ export default async function MePage({ searchParams }: MePageProps) {
           </section>
 
           {/* 오른쪽 열 상단 — 한줄평 작성률 (왼쪽 상단 행과 높이 일치) */}
-          <section
-            className="me-panel me-rate-panel me-rate-wide me-col-reviewrate"
-            aria-label="한줄평 작성률"
-          >
-            <div className="me-panel-head">
-              <h2 className="me-panel-title">한줄평 작성률</h2>
-              <span className="me-panel-sub">
-                본 영화 {fmt(watchedCount)}편 중 {fmt(reviewedCount)}편
-              </span>
-            </div>
-            <div className="me-rate-body">
-              <DonutRing
-                value={reviewedCount}
-                total={watchedCount}
-                color="#38BDF8"
-              />
-              <div className="me-rate-info">
-                <p className="me-rate-line me-rate-line-lg">
-                  <span className="me-rate-seg">
-                    한줄평 <b>{fmt(reviewedCount)}편</b> ·
-                  </span>{" "}
-                  <span className="me-rate-seg">
-                    본 영화의 <b>{reviewedPct}%</b>
-                  </span>
-                </p>
-                <p className="me-rate-sub">
-                  작성 {fmt(reviewedCount)}편 · 미작성{" "}
-                  {fmt(Math.max(0, watchedCount - reviewedCount))}편
-                </p>
-              </div>
-            </div>
-          </section>
+          <MeRatePanel
+            kind="review"
+            watchedCount={watchedCount}
+            doneCount={reviewedCount}
+          />
 
           {/* 오른쪽 열 하단 — 한줄평 목록 */}
           <section
@@ -301,10 +256,13 @@ export default async function MePage({ searchParams }: MePageProps) {
           >
             <div className="me-panel-head">
               <h2 className="me-panel-title" id="me-reviews-title">
-                한줄평 목록
+                <T k="한줄평 목록" />
               </h2>
               <span className="me-panel-sub">
-                한줄평 {fmt(reviewedCount)}편 · 최신 개봉순
+                <T
+                  k="한줄평 {r}편 · 최신 개봉순"
+                  v={{ r: fmt(reviewedCount) }}
+                />
               </span>
             </div>
             <MeMovieList

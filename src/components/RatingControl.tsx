@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useT } from "@/lib/i18n";
 import { StarIcon } from "./icons";
 
 type Props = {
@@ -46,6 +47,7 @@ export default function RatingControl({
   busy = false,
 }: Props) {
   const router = useRouter();
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<{
     left: number;
@@ -143,7 +145,10 @@ export default function RatingControl({
         className={`rating-badge${rating > 0 ? " rated" : ""}`}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={`${movieTitle} 내 별점 ${shown}점. 별점 선택`}
+        aria-label={t("{title} 내 별점 {n}점. 별점 선택", {
+          title: movieTitle,
+          n: shown,
+        })}
         disabled={busy}
         onClick={toggle}
       >
@@ -161,7 +166,7 @@ export default function RatingControl({
             ref={popRef}
             className="rating-popover"
             role="listbox"
-            aria-label={`${movieTitle} 별점 선택`}
+            aria-label={t("{title} 별점 선택", { title: movieTitle })}
             style={{
               left: pos.left,
               ...(pos.bottom !== undefined

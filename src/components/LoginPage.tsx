@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { providerLabel, startOAuthLogin, type OAuthProvider } from "@/lib/auth-client";
+import { useT } from "@/lib/i18n";
 import { SUPABASE_CONFIG_HELP } from "@/lib/supabase/config";
 import { ArrowLeftIcon, GoldTrophyIcon, GoogleIcon, KakaoIcon } from "./icons";
+import LanguageToggle from "./LanguageToggle";
 import TopNav from "./TopNav";
 
 type Notice = { kind: "config" } | { kind: "error"; text: string } | null;
@@ -16,6 +18,7 @@ export default function LoginPage({
   useCustomGoogleOAuth?: boolean;
 }) {
   const router = useRouter();
+  const t = useT();
   // 지금 로그인 창으로 이동 중인 제공자 (null 이면 아무 버튼도 누르지 않은 상태)
   const [busyProvider, setBusyProvider] = useState<OAuthProvider | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
@@ -62,16 +65,19 @@ export default function LoginPage({
     } else {
       setNotice({
         kind: "error",
-        text: `로그인 창을 열지 못했어요. Supabase Authentication에서 ${providerLabel(provider)} 로그인이 켜져 있는지 확인해 주세요. (${result.message})`,
+        text: t(
+          "로그인 창을 열지 못했어요. Supabase Authentication에서 {provider} 로그인이 켜져 있는지 확인해 주세요. ({msg})",
+          { provider: providerLabel(provider), msg: result.message }
+        ),
       });
     }
   }
 
   const progressText =
     busyProvider === "kakao"
-      ? "카카오 로그인 창으로 이동하는 중..."
+      ? t("카카오 로그인 창으로 이동하는 중...")
       : busyProvider === "google"
-        ? "Google 로그인 창으로 이동하는 중..."
+        ? t("Google 로그인 창으로 이동하는 중...")
         : "";
 
   return (
@@ -82,17 +88,18 @@ export default function LoginPage({
             type="button"
             className="back-link"
             onClick={goBack}
-            aria-label="뒤로 가기"
+            aria-label={t("뒤로 가기")}
           >
             <ArrowLeftIcon className="glyph" />
-            <span className="back-link-text">로그인</span>
+            <span className="back-link-text">{t("로그인")}</span>
           </button>
           <div className="topnav-right">
-            <Link href="/" className="brand" aria-label="AWARDSEEN 홈으로">
+            <Link href="/" className="brand" aria-label={t("AWARDSEEN 홈으로")}>
               <GoldTrophyIcon className="brand-icon" />
               <span className="brand-name">AWARDSEEN</span>
             </Link>
             <TopNav isLoggedIn={false} />
+            <LanguageToggle />
           </div>
         </div>
       </header>
@@ -101,16 +108,16 @@ export default function LoginPage({
         <div className="login-center">
           <div className="login-copy">
             <p className="login-copy-text">
-              AWARDSEEN의 별점과 감상평은 다른 사람에게 공개되지 않습니다.
+              {t("AWARDSEEN의 별점과 감상평은 다른 사람에게 공개되지 않습니다.")}
               <br />
-              평균 평점도, 다른 사람의 평가도 없습니다.
+              {t("평균 평점도, 다른 사람의 평가도 없습니다.")}
             </p>
             <p className="login-copy-text">
-              이 기록은 오롯이 내 영화 취향의 역사입니다.
+              {t("이 기록은 오롯이 내 영화 취향의 역사입니다.")}
             </p>
           </div>
           <h1 className="login-tagline">
-            타인의 평가에 휘둘리지 않는, 나만의 영화 기록.
+            {t("타인의 평가에 휘둘리지 않는, 나만의 영화 기록.")}
           </h1>
 
           <div className="login-buttons">
@@ -121,7 +128,7 @@ export default function LoginPage({
               disabled={busy}
             >
               <GoogleIcon />
-              <span>Google 로그인</span>
+              <span>{t("Google 로그인")}</span>
             </button>
 
             <button
@@ -131,7 +138,7 @@ export default function LoginPage({
               disabled={busy}
             >
               <KakaoIcon />
-              <span>카카오 로그인</span>
+              <span>{t("카카오 로그인")}</span>
             </button>
           </div>
 
@@ -150,7 +157,9 @@ export default function LoginPage({
                 <>
                   {SUPABASE_CONFIG_HELP}
                   <br />
-                  자세한 순서는 <code>README.md</code>에 정리해 뒀어요.
+                  {t("자세한 순서는 ")}
+                  <code>README.md</code>
+                  {t("에 정리해 뒀어요.")}
                 </>
               ) : (
                 notice.text

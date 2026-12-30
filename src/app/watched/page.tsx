@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import FloatingBackButton from "@/components/FloatingBackButton";
+import LanguageToggle from "@/components/LanguageToggle";
+import T from "@/components/T";
 import {
   MeRankPanels,
   MeYearPanel,
@@ -216,7 +218,7 @@ export default async function WatchedPage() {
     <>
       <header className="topbar">
         <div className="topbar-inner">
-          <Link href="/" className="brand" aria-label="AWARDSEEN 홈으로">
+          <Link href="/" className="brand" aria-label="AWARDSEEN home">
             <GoldTrophyIcon className="brand-icon" />
             <span className="brand-name">AWARDSEEN</span>
           </Link>
@@ -224,6 +226,7 @@ export default async function WatchedPage() {
           <TopNav isLoggedIn={isLoggedIn} isAdmin={isAdminEmail(user?.email)} />
 
           <div className="topbar-actions">
+            <LanguageToggle />
             {isLoggedIn ? (
               <SignOutButton />
             ) : (
@@ -236,7 +239,9 @@ export default async function WatchedPage() {
       </header>
 
       <main className="wrap me-wrap watched-wrap">
-        <h1 className="sr-only">본 영화</h1>
+        <h1 className="sr-only">
+          <T k="본 영화" />
+        </h1>
 
         <div className="me-dash">
           {/* 1) 맨 위 1행 3열 — 본 영화 · 100% 완주 회차 · 연도별 본 영화 */}
@@ -260,9 +265,12 @@ export default async function WatchedPage() {
 
         {/* 5) 영화제별 관람달성률 */}
         <h2 className="section-title">
-          영화제별 관람달성률
+          <T k="영화제별 관람달성률" />
           <span className="section-count">
-            {FESTIVAL_SERIES.length}개 영화제 · {fmt(watchedCount)}편 기준
+            <T
+              k="{n}개 영화제 · {m}편 기준"
+              v={{ n: FESTIVAL_SERIES.length, m: fmt(watchedCount) }}
+            />
           </span>
         </h2>
         <SeriesRingGrid items={seriesProgress} />

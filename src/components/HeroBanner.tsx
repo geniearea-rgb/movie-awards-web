@@ -11,6 +11,7 @@ import {
 } from "react";
 import { findMovie, TROPHY_IMAGES } from "@/data/festivals";
 import { HERO_POOL_IDS } from "@/data/hero-pool";
+import { localizeFestivalText, useLang, useT } from "@/lib/i18n";
 import { formatAwards } from "@/lib/meta";
 import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
@@ -282,6 +283,8 @@ export default function HeroBanner({
   isLoggedIn,
   onOpen,
 }: Props) {
+  const { lang } = useLang();
+  const t = useT();
   const pool = useMemo(buildHeroPool, []);
   /** 현재 5장 창 — queue[0..1]=지나간, queue[2]=현재, queue[3..4]=예정 */
   const [queue, setQueue] = useState<HeroEntry[]>([]);
@@ -463,9 +466,16 @@ export default function HeroBanner({
   const watchBusy = current ? pendingIds.has(current.movieId) : false;
   const rating = current ? ratings[current.movieId] : undefined;
   const ratingBusy = current ? ratingPendingIds.has(current.movieId) : false;
+  const currentFestLabel = current
+    ? localizeFestivalText(current.festivalLabel, lang)
+    : "";
+  const currentAwards =
+    current && current.awardsText === "수상작"
+      ? t("수상작")
+      : current?.awardsText ?? "";
 
   return (
-    <section className="hero" aria-label="오늘의 수상작">
+    <section className="hero" aria-label={t("오늘의 수상작")}>
       <div className="hero-bg" aria-hidden="true">
         <div className="hero-backdrop-stage">
           {previous && (
@@ -517,11 +527,15 @@ export default function HeroBanner({
                   href={movieHref(current.movieId)}
                   className="hero-info"
                   onClick={onOpen}
-                  aria-label={`${current.festivalLabel}, ${current.title} — ${current.awardsText}. 영화 상세 보기`}
+                  aria-label={t("{label}, {title} — {awards}. 영화 상세 보기", {
+                    label: currentFestLabel,
+                    title: current.title,
+                    awards: currentAwards,
+                  })}
                 >
-                  <span className="hero-fest">{current.festivalLabel}</span>
+                  <span className="hero-fest">{currentFestLabel}</span>
                   <span className="hero-title">{current.title}</span>
-                  <span className="hero-awards">{current.awardsText}</span>
+                  <span className="hero-awards">{currentAwards}</span>
                 </Link>
 
                 <div className="hero-actions">
@@ -540,9 +554,11 @@ export default function HeroBanner({
                       isWatched ? " watched" : ""
                     }`}
                     aria-pressed={isWatched}
-                    aria-label={`${current.title} 본 영화 ${
-                      isWatched ? "체크 해제" : "체크"
-                    }`}
+                    aria-label={
+                      isWatched
+                        ? t("{title} 본 영화 체크 해제", { title: current.title })
+                        : t("{title} 본 영화 체크", { title: current.title })
+                    }
                     disabled={watchBusy}
                     aria-busy={watchBusy}
                     onClick={() => toggleWatched(current.movieId)}
@@ -552,7 +568,7 @@ export default function HeroBanner({
                     ) : (
                       <CircleIcon className="state-btn-icon state-btn-icon-off" />
                     )}
-                    <span>{isWatched ? "본 영화" : "안 본 영화"}</span>
+                    <span>{isWatched ? t("본 영화") : t("안 본 영화")}</span>
                   </button>
                 </div>
               </div>
@@ -560,7 +576,7 @@ export default function HeroBanner({
 
             <div
               className="hero-stack"
-              aria-label="지나간 수상작과 다음에 보여 줄 수상작 미리보기"
+              aria-label={t("지나간 수상작과 다음에 보여 줄 수상작 미리보기")}
             >
               {queue.map((entry, slot) => {
                 const isCenter = slot === HERO_CENTER_SLOT;
@@ -591,24 +607,44 @@ export default function HeroBanner({
                     title={
                       isCenter
                         ? undefined
-                        : `${entry.title} — 누르면 이 작품으로 바로 전환`
+                        : t("{title} — 누르면 이 작품으로 바로 전환", {
+                            title: entry.title,
+                          })
                     }
                     aria-label={
                       isCenter
-                        ? `${entry.title} 포스터 — 영화 상세 보기`
+                        ? t("{title} 포스터 — 영화 상세 보기", {
+                            title: entry.title,
+                          })
                         : distance < 0
-                        ? `지나간 포스터 ${-distance}번째: ${entry.title} (${
-                            entry.festivalLabel
-                          }) — 누르면 이 작품으로 전환`
-                        : `곧 열릴 포스터 ${distance}번째: ${entry.title} (${
-                            entry.festivalLabel
-                          }) — 누르면 이 작품으로 전환`
+                        ? t(
+                            "지나간 포스터 {n}번째: {title} ({label}) — 누르면 이 작품으로 전환",
+                            {
+                              n: -distance,
+                              title: entry.title,
+                              label: localizeFestivalText(
+                                entry.festivalLabel,
+                                lang
+                              ),
+                            }
+                          )
+                        : t(
+                            "곧 열릴 포스터 {n}번째: {title} ({label}) — 누르면 이 작품으로 전환",
+                            {
+                              n: distance,
+                              title: entry.title,
+                              label: localizeFestivalText(
+                                entry.festivalLabel,
+                                lang
+                              ),
+                            }
+                          )
                     }
                   >
                     <HeroImg
                       className="hero-card-img"
                       src={entry.posterSrc}
-                      alt={isCenter ? `${entry.title} 포스터` : ""}
+                      alt={isCenter ? t("{title} 포스터", { title: entry.title }) : ""}
                       ariaHidden={!isCenter}
                       draggable={false}
                       surface

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useT } from "@/lib/i18n";
 import { ArrowLeftIcon } from "./icons";
 
 /** 홈에서 영화제/시리즈 페이지로 떠날 때 저장하는 스크롤·연도 필터 상태 키 */
@@ -20,6 +21,7 @@ export default function FloatingBackButton({
   onBack?: () => void;
 }) {
   const router = useRouter();
+  const t = useT();
 
   const goBack = () => {
     if (onBack) {
@@ -42,7 +44,7 @@ export default function FloatingBackButton({
     <button
       type="button"
       className="floating-back"
-      aria-label="뒤로가기"
+      aria-label={t("뒤로가기")}
       onClick={goBack}
     >
       <ArrowLeftIcon className="floating-back-icon" />

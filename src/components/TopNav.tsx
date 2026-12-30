@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useT } from "@/lib/i18n";
 
 type NavKey = "home" | "watched" | "me" | "watchlist";
 
@@ -12,6 +13,7 @@ type NavKey = "home" | "watched" | "me" | "watchlist";
  *   각 페이지의 비로그인 빈 상태(0% / 0편 미리보기)로 이동한다. (쓰기 액션만 /login 으로 보낸다)
  * - 데스크톱에서는 로고 오른쪽 같은 줄, 좁은 화면(≤760px)에서는 상단바 아래 서브 내비 줄로
  *   내려간다 (globals.css 의 .topnav 반응형 규칙).
+ * - KOR/ENG 토글에 맞춰 메뉴 이름과 aria-label 도 영문으로 바뀐다.
  */
 export default function TopNav({
   isAdmin = false,
@@ -22,6 +24,7 @@ export default function TopNav({
   isAdmin?: boolean;
 }) {
   const pathname = usePathname() ?? "/";
+  const t = useT();
   const adminActive = pathname === "/admin" || pathname.startsWith("/admin/");
 
   const items: {
@@ -32,25 +35,25 @@ export default function TopNav({
   }[] = [
     {
       key: "home",
-      label: "홈",
+      label: t("홈"),
       href: "/",
       active: pathname === "/",
     },
     {
       key: "watched",
-      label: "본 영화",
+      label: t("본 영화"),
       href: "/watched",
       active: pathname === "/watched" || pathname.startsWith("/watched/"),
     },
     {
       key: "me",
-      label: "내 기록",
+      label: t("내 기록"),
       href: "/me",
       active: pathname === "/me" || pathname.startsWith("/me/"),
     },
     {
       key: "watchlist",
-      label: "보고싶은 영화",
+      label: t("보고싶은 영화"),
       href: "/watchlist",
       active:
         pathname === "/watchlist" || pathname.startsWith("/watchlist/"),
@@ -58,7 +61,7 @@ export default function TopNav({
   ];
 
   return (
-    <nav className="topnav" aria-label="주요 메뉴">
+    <nav className="topnav" aria-label={t("주요 메뉴")}>
       {items.map((item) => (
         <Link
           key={item.key}
@@ -74,9 +77,9 @@ export default function TopNav({
           href="/admin"
           className={`topnav-admin${adminActive ? " active" : ""}`}
           aria-current={adminActive ? "page" : undefined}
-          aria-label="관리자 회원 현황"
+          aria-label={t("관리자 회원 현황")}
         >
-          관리
+          {t("관리")}
         </Link>
       )}
     </nav>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useLang, useT } from "@/lib/i18n";
 
 type Props = {
   displayName: string;
@@ -24,6 +25,8 @@ export default function UserProgressWidget({
   done,
   total,
 }: Props) {
+  const { lang } = useLang();
+  const t = useT();
   const [avatarFailed, setAvatarFailed] = useState(false);
   const barRef = useRef<HTMLSpanElement>(null);
   const fillRef = useRef<HTMLSpanElement>(null);
@@ -34,7 +37,7 @@ export default function UserProgressWidget({
   const safeTotal = Math.max(0, total);
   const safeDone = Math.max(0, Math.min(done, safeTotal));
   const pct = safeTotal > 0 ? Math.round((safeDone / safeTotal) * 100) : 0;
-  const name = displayName.trim() || "회원";
+  const name = displayName.trim() || t("회원");
   const initial = Array.from(name)[0]?.toUpperCase() ?? "?";
   const showAvatar = Boolean(avatarUrl) && !avatarFailed;
 
@@ -68,7 +71,10 @@ export default function UserProgressWidget({
     <Link
       href="/me"
       className="user-progress"
-      aria-label={`${name} 님의 수상작 관람달성률 ${safeDone} / ${safeTotal}편, ${pct}%. 내 기록 보기`}
+      aria-label={t(
+        "{name} 님의 수상작 관람달성률 {done} / {total}편, {pct}%. 내 기록 보기",
+        { name, done: safeDone, total: safeTotal, pct }
+      )}
     >
       <span className="user-progress-meter">
         <span
@@ -113,7 +119,9 @@ export default function UserProgressWidget({
             <span className="user-avatar-fallback">{initial}</span>
           )}
         </span>
-        <span className="user-progress-name">{name} 님</span>
+        <span className="user-progress-name">
+          {lang === "en" ? name : `${name} 님`}
+        </span>
       </span>
     </Link>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import type { MouseEvent } from "react";
+import { useT } from "@/lib/i18n";
 import { BookmarkClockIcon } from "./icons";
 
 type Props = {
@@ -29,6 +30,7 @@ export default function WatchlistButton({
   onToggle,
   variant = "poster",
 }: Props) {
+  const t = useT();
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
     event.stopPropagation();
@@ -40,15 +42,21 @@ export default function WatchlistButton({
       type="button"
       className={`watchlist-btn watchlist-btn-${variant}${active ? " active" : ""}`}
       aria-pressed={active}
-      aria-label={active ? `${movieTitle} 찜 해제` : `${movieTitle} 찜하기`}
-      title={active ? "찜 해제" : "나중에 볼 영화로 찜하기"}
+      aria-label={
+        active
+          ? t("{title} 찜 해제", { title: movieTitle })
+          : t("{title} 찜하기", { title: movieTitle })
+      }
+      title={active ? t("찜 해제") : t("나중에 볼 영화로 찜하기")}
       disabled={busy}
       aria-busy={busy}
       onClick={handleClick}
     >
       <BookmarkClockIcon className="watchlist-glyph" />
       {variant === "pill" && (
-        <span className="watchlist-btn-label">{active ? "찜 해제" : "찜하기"}</span>
+        <span className="watchlist-btn-label">
+          {active ? t("찜 해제") : t("찜하기")}
+        </span>
       )}
     </button>
   );

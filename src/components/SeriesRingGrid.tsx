@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { seriesName, useLang, useT } from "@/lib/i18n";
 
 export type SeriesRingItem = {
   slug: string;
@@ -29,6 +30,8 @@ export default function SeriesRingGrid({
   initialVisible?: number;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const { lang } = useLang();
+  const t = useT();
   const shown = expanded ? items : items.slice(0, initialVisible);
   const hiddenCount = Math.max(0, items.length - initialVisible);
 
@@ -40,14 +43,20 @@ export default function SeriesRingGrid({
           const state = complete ? "complete" : item.done > 0 ? "progress" : "zero";
           const offset =
             RING_CIRCUMFERENCE * (1 - Math.max(0, Math.min(100, item.pct)) / 100);
+          const name = seriesName(item.slug, item.name, lang);
           return (
             <Link
               key={item.slug}
               href={`/award/${item.slug}`}
               className={`ring-card ring-${state}`}
-              aria-label={`${item.name} ${item.pct}% · ${item.done} / ${item.total}편${
-                complete ? " · 완주" : ""
-              }`}
+              aria-label={
+                t("{name} {pct}% · {done} / {total}편", {
+                  name,
+                  pct: item.pct,
+                  done: item.done,
+                  total: item.total,
+                }) + (complete ? t(" · 완주") : "")
+              }
             >
               <svg className="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
                 <circle
@@ -69,7 +78,7 @@ export default function SeriesRingGrid({
                 )}
               </svg>
               <span className="ring-center">
-                <span className="ring-name">{item.name}</span>
+                <span className="ring-name">{name}</span>
                 <span className="ring-pct">{item.pct}%</span>
                 <span className="ring-count">
                   {complete ? "Complete!" : `${item.done} / ${item.total}`}
@@ -88,7 +97,7 @@ export default function SeriesRingGrid({
             aria-expanded={expanded}
             onClick={() => setExpanded((v) => !v)}
           >
-            {expanded ? "접기" : `나머지 ${hiddenCount}개 더 보기`}
+            {expanded ? t("접기") : t("나머지 {n}개 더 보기", { n: hiddenCount })}
           </button>
         </div>
       )}

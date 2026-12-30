@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Movie } from "@/data/festivals";
 import { getTrailerId } from "@/data/trailers";
+import { useT } from "@/lib/i18n";
 import { formatAwards, parseMeta } from "@/lib/meta";
 import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
@@ -15,6 +16,7 @@ import { useWatchlist } from "@/lib/use-watchlist";
 import { CheckCircleIcon, CircleIcon, GoldTrophyIcon } from "./icons";
 import DirectorNames from "./DirectorNames";
 import FloatingBackButton from "./FloatingBackButton";
+import LanguageToggle from "./LanguageToggle";
 import Poster, { type PosterFestival } from "./Poster";
 import RatingControl from "./RatingControl";
 import ReviewControl from "./ReviewControl";
@@ -87,6 +89,7 @@ export default function WatchlistDetail({
   isAdmin = false,
   isLoggedIn = true,
 }: Props) {
+  const t = useT();
   const { watched, pendingIds, toggleWatched, toast } = useWatched(
     initialWatched,
     isLoggedIn
@@ -134,7 +137,7 @@ export default function WatchlistDetail({
     <>
       <header className="topbar">
         <div className="topbar-inner">
-          <Link href="/" className="brand" aria-label="AWARDSEEN 홈으로">
+          <Link href="/" className="brand" aria-label={t("AWARDSEEN 홈으로")}>
             <GoldTrophyIcon className="brand-icon" />
             <span className="brand-name">AWARDSEEN</span>
           </Link>
@@ -142,6 +145,7 @@ export default function WatchlistDetail({
           <TopNav isLoggedIn={isLoggedIn} isAdmin={isAdmin} />
 
           <div className="topbar-actions">
+            <LanguageToggle />
             {isLoggedIn ? (
               <SignOutButton />
             ) : (
@@ -154,46 +158,49 @@ export default function WatchlistDetail({
       </header>
 
       <main className="wrap detail-wrap watchlist-wrap">
-        <h1 className="sr-only">보고싶은 영화</h1>
+        <h1 className="sr-only">{t("보고싶은 영화")}</h1>
 
         <div className="filter-row">
-          <div className="filter-chips" role="group" aria-label="영화 필터">
+          <div className="filter-chips" role="group" aria-label={t("영화 필터")}>
             {FILTERS.map(({ key, label, icon, ariaLabel }) => (
               <button
                 key={key}
                 type="button"
                 className={`chip chip-${key}${filter === key ? " active" : ""}`}
                 aria-pressed={filter === key}
-                aria-label={ariaLabel}
+                aria-label={t(ariaLabel)}
                 onClick={() => setFilter(key)}
               >
                 {icon === "check" && <CheckCircleIcon className="chip-icon" />}
                 {icon === "circle" && <CircleIcon className="chip-icon" />}
-                <span>{label}</span>
+                <span>{t(label)}</span>
               </button>
             ))}
           </div>
-          <span className="detail-count">총 {filteredItems.length}편</span>
+          <span className="detail-count">
+            {t("총 {n}편", { n: filteredItems.length })}
+          </span>
         </div>
 
         {missingTable ? (
           <div className="empty-msg">
-            찜하기 저장소가 아직 준비되지 않았어요.
+            {t("찜하기 저장소가 아직 준비되지 않았어요.")}
             <br />
-            Supabase SQL Editor에서{" "}
-            <code>supabase/add-watchlist.sql</code>을 실행한 뒤 다시 열어 주세요.
+            {t("Supabase SQL Editor에서")}{" "}
+            <code>supabase/add-watchlist.sql</code>{" "}
+            {t("을 실행한 뒤 다시 열어 주세요.")}
           </div>
         ) : items.length === 0 ? (
           <div className="empty-msg">
-            아직 보고싶은 영화가 없어요.
+            {t("아직 보고싶은 영화가 없어요.")}
             <br />
-            영화 카드 아래 책갈피 아이콘을 눌러 나중에 볼 영화를 모아 보세요.
+            {t("영화 카드 아래 책갈피 아이콘을 눌러 나중에 볼 영화를 모아 보세요.")}
           </div>
         ) : filteredItems.length === 0 ? (
           <div className="empty-msg">
             {filter === "watched"
-              ? "보고싶은 영화 중 아직 본 영화로 체크한 작품이 없어요."
-              : "보고싶은 영화를 모두 봤어요!"}
+              ? t("보고싶은 영화 중 아직 본 영화로 체크한 작품이 없어요.")
+              : t("보고싶은 영화를 모두 봤어요!")}
           </div>
         ) : (
           <div className="movie-grid">
@@ -214,7 +221,7 @@ export default function WatchlistDetail({
                     <Link
                       href={movieHref(m.id)}
                       className="poster-link"
-                      aria-label={`${m.title} 상세 보기`}
+                      aria-label={t("{title} 상세 보기", { title: m.title })}
                     >
                       <Poster movie={m} festival={festival} />
                     </Link>
@@ -258,9 +265,11 @@ export default function WatchlistDetail({
                           w ? " watched" : ""
                         }`}
                         aria-pressed={w}
-                        aria-label={`${m.title} 본 영화 ${
-                          w ? "체크 해제" : "체크"
-                        }`}
+                        aria-label={
+                          w
+                            ? t("{title} 본 영화 체크 해제", { title: m.title })
+                            : t("{title} 본 영화 체크", { title: m.title })
+                        }
                         disabled={busy}
                         aria-busy={busy}
                         onClick={() => toggleWatched(m.id)}
@@ -270,7 +279,7 @@ export default function WatchlistDetail({
                         ) : (
                           <CircleIcon className="state-btn-icon state-btn-icon-off" />
                         )}
-                        <span>{w ? "본 영화" : "안 본 영화"}</span>
+                        <span>{w ? t("본 영화") : t("안 본 영화")}</span>
                       </button>
                     </div>
                   </TrailerHoverArea>
@@ -306,7 +315,7 @@ export default function WatchlistDetail({
 
       {activeToast && (
         <div className="toast" role="status">
-          {activeToast}
+          {t(activeToast)}
         </div>
       )}
     </>

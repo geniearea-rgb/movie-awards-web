@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Festival, Movie } from "@/data/festivals";
+import { localizeFestivalText, useLang, useT } from "@/lib/i18n";
 import { parseMeta } from "@/lib/meta";
 import SafePosterImg from "./SafePosterImg";
 
@@ -35,6 +36,7 @@ export default function Poster({
   variant = "poster",
   eager = false,
 }: Props) {
+  const t = useT();
   const [failed, setFailed] = useState(false);
   const raw = (movie.poster || "").trim();
   const src = raw
@@ -62,7 +64,7 @@ export default function Poster({
   return (
     <SafePosterImg
       src={src}
-      alt={`${movie.title} 포스터`}
+      alt={t("{title} 포스터", { title: movie.title })}
       className={`poster-img ${className}`}
       eager={eager}
       surface={variant === "background"}
@@ -82,6 +84,8 @@ export function TypoPoster({
   className?: string;
   variant?: "poster" | "background";
 }) {
+  const { lang } = useLang();
+  const t = useT();
   const { director, year } = parseMeta(movie.meta);
   const awards = (movie.awards || "")
     .split(" · ")
@@ -94,11 +98,13 @@ export function TypoPoster({
         variant === "background" ? " as-bg" : ""
       } ${className}`}
       role="img"
-      aria-label={`${movie.title} 포스터`}
+      aria-label={t("{title} 포스터", { title: movie.title })}
     >
       <span className="typo-poster-glow" aria-hidden="true" />
       <div className="typo-poster-top">
-        <span className="typo-poster-fest">{festival.shortTitle}</span>
+        <span className="typo-poster-fest">
+          {localizeFestivalText(festival.shortTitle, lang)}
+        </span>
         <span className="typo-poster-date">{festival.date}</span>
       </div>
       <div className="typo-poster-body">

@@ -8,6 +8,13 @@ import {
   getSeriesYearEntries,
   type FestivalSeries,
 } from "@/lib/festival-series";
+import {
+  localizeFestivalText,
+  seriesDescription,
+  seriesName,
+  useLang,
+  useT,
+} from "@/lib/i18n";
 import { formatAwards, parseMeta } from "@/lib/meta";
 import { movieHref } from "@/lib/movies";
 import type { RatingMap } from "@/lib/ratings";
@@ -25,6 +32,7 @@ import {
 } from "./icons";
 import DirectorNames from "./DirectorNames";
 import FloatingBackButton from "./FloatingBackButton";
+import LanguageToggle from "./LanguageToggle";
 import Poster from "./Poster";
 import RatingControl from "./RatingControl";
 import ReviewControl from "./ReviewControl";
@@ -99,6 +107,8 @@ export default function SeriesDetail({
   avatarUrl,
 }: Props) {
   const router = useRouter();
+  const { lang } = useLang();
+  const t = useT();
   const { watched, pendingIds, toggleWatched, toast } = useWatched(
     initialWatched,
     isLoggedIn
@@ -163,12 +173,12 @@ export default function SeriesDetail({
   );
   const emptyMessage =
     filter === "watched"
-      ? "아직 본 영화로 체크한 작품이 없어요."
+      ? t("아직 본 영화로 체크한 작품이 없어요.")
       : filter === "unwatched"
         ? activeYear === "all"
-          ? "이 영화제 수상작을 모두 봤어요!"
-          : "이 연도 수상작을 모두 봤어요!"
-        : "이 연도의 수상작이 없어요.";
+          ? t("이 영화제 수상작을 모두 봤어요!")
+          : t("이 연도 수상작을 모두 봤어요!")
+        : t("이 연도의 수상작이 없어요.");
 
   // 홈에서 넘어온 경우(저장된 스크롤 상태가 있음) 브라우저 뒤로가기로 돌아가
   // 홈의 이전 스크롤 위치를 다시 복원한다. 그렇지 않으면 기본 링크("/")로 이동한다.
@@ -192,12 +202,14 @@ export default function SeriesDetail({
             <Link
               href="/"
               className="back-link back-link-icon"
-              aria-label="영화제 목록으로"
+              aria-label={t("영화제 목록으로")}
               onClick={handleBack}
             >
               <ArrowLeftIcon className="glyph" />
             </Link>
-            <h1 className="detail-title">{series.name}</h1>
+            <h1 className="detail-title">
+              {seriesName(series.slug, series.name, lang)}
+            </h1>
           </div>
 
           <TopNav isLoggedIn={isLoggedIn} isAdmin={isAdmin} />
@@ -212,6 +224,8 @@ export default function SeriesDetail({
               />
             )}
 
+            <LanguageToggle />
+
             {isLoggedIn ? (
               <SignOutButton />
             ) : (
@@ -222,7 +236,7 @@ export default function SeriesDetail({
             <button
               type="button"
               className="icon-btn"
-              aria-label="영화 검색"
+              aria-label={t("영화 검색")}
               onClick={() => setSearchOpen(true)}
             >
               <SearchIcon className="icon-btn-glyph" />
@@ -241,46 +255,51 @@ export default function SeriesDetail({
             decoding="async"
             draggable={false}
           />
-          <p className="festival-tagline-text">{series.description}</p>
+          <p className="festival-tagline-text">
+            {seriesDescription(series.slug, series.description, lang)}
+          </p>
         </div>
         <div className="filter-row series-toolbar director-toolbar">
-          <div className="filter-chips" role="group" aria-label="영화 필터">
+          <div className="filter-chips" role="group" aria-label={t("영화 필터")}>
             {FILTERS.map(({ key, label, icon, ariaLabel }) => (
               <button
                 key={key}
                 type="button"
                 className={`chip chip-${key}${filter === key ? " active" : ""}`}
                 aria-pressed={filter === key}
-                aria-label={ariaLabel}
+                aria-label={t(ariaLabel)}
                 onClick={() => setFilter(key)}
               >
                 {icon === "check" && <CheckCircleIcon className="chip-icon" />}
                 {icon === "circle" && <CircleIcon className="chip-icon" />}
-                <span>{label}</span>
+                <span>{t(label)}</span>
               </button>
             ))}
           </div>
 
           <div className="director-toolbar-right">
             <div className="series-toolbar-meta">
-              <span className="detail-count">총 {filteredTotal}편</span>
+              <span className="detail-count">
+                {t("총 {n}편", { n: filteredTotal })}
+              </span>
               {years.length > 0 && (
                 <span className="series-toolbar-sub">
                   {oldestYear === newestYear
-                    ? `${newestYear}년`
-                    : `${oldestYear}~${newestYear}`}{" "}
-                  · {series.editions.length}개 회차
+                    ? t("{year}년", { year: newestYear })
+                    : t("{a}~{b}", { a: oldestYear, b: newestYear })}
+                  {" · "}
+                  {t("{n}개 회차", { n: series.editions.length })}
                 </span>
               )}
             </div>
             <div className="year-filter">
               <select
                 className="year-select"
-                aria-label="연도 선택"
+                aria-label={t("연도 선택")}
                 value={activeYear}
                 onChange={(event) => setYearFilter(event.target.value)}
               >
-                <option value="all">전체</option>
+                <option value="all">{t("전체")}</option>
                 {years.map((y) => (
                   <option key={y} value={String(y)}>
                     {y}
@@ -298,20 +317,22 @@ export default function SeriesDetail({
           yearSections.map(({ year, entries }) => {
           const editions = series.editions.filter((e) => e.year === year);
           const editionLabel = editions
-            .map((e) => e.subtitle.split(" · ")[0])
+            .map((e) => localizeFestivalText(e.subtitle.split(" · ")[0], lang))
             .join(" · ");
 
           return (
             <section key={year} className="series-year">
               <div className="section-head">
                 <div className="section-head-left">
-                  <h2 className="section-heading">{year} 주요 수상작</h2>
+                  <h2 className="section-heading">
+                    {t("{year} 주요 수상작", { year })}
+                  </h2>
                   {editionLabel && (
                     <span className="series-edition-sub">{editionLabel}</span>
                   )}
                 </div>
                 <span className="series-year-count">
-                  총 {entries.length}편
+                  {t("총 {n}편", { n: entries.length })}
                 </span>
               </div>
 
@@ -335,7 +356,7 @@ export default function SeriesDetail({
                         <Link
                           href={movieHref(m.id)}
                           className="poster-link"
-                          aria-label={`${m.title} 상세 보기`}
+                          aria-label={t("{title} 상세 보기", { title: m.title })}
                         >
                           <Poster movie={m} festival={edition} />
                         </Link>
@@ -379,9 +400,11 @@ export default function SeriesDetail({
                               w ? " watched" : ""
                             }`}
                             aria-pressed={w}
-                            aria-label={`${m.title} 본 영화 ${
-                              w ? "체크 해제" : "체크"
-                            }`}
+                            aria-label={
+                              w
+                                ? t("{title} 본 영화 체크 해제", { title: m.title })
+                                : t("{title} 본 영화 체크", { title: m.title })
+                            }
                             disabled={busy}
                             aria-busy={busy}
                             onClick={() => toggleWatched(m.id)}
@@ -391,8 +414,8 @@ export default function SeriesDetail({
                             ) : (
                               <CircleIcon className="state-btn-icon state-btn-icon-off" />
                             )}
-                              <span>{w ? "본 영화" : "안 본 영화"}</span>
-                            </button>
+                            <span>{w ? t("본 영화") : t("안 본 영화")}</span>
+                          </button>
                         </div>
                       </TrailerHoverArea>
 
@@ -444,7 +467,7 @@ export default function SeriesDetail({
 
       {activeToast && (
         <div className="toast" role="status">
-          {activeToast}
+          {t(activeToast)}
         </div>
       )}
     </>

@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
+import { useT } from "@/lib/i18n";
 import { CloseIcon, PlayIcon, VolumeOffIcon, VolumeOnIcon } from "./icons";
 
 /** 0.8초 이상 머물렀을 때만 미리보기 iframe 을 띄운다 (스쳐 지나가는 호버는 iframe 0개) */
@@ -95,6 +96,7 @@ type TrailerModalProps = {
 
 /** 예고편 모달 플레이어 — 닫으면 iframe 을 즉시 언마운트해 소리까지 끊는다 */
 export function TrailerModal({ videoId, title, onClose }: TrailerModalProps) {
+  const t = useT();
   const closeRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -126,13 +128,13 @@ export function TrailerModal({ videoId, title, onClose }: TrailerModalProps) {
         className="trailer-modal"
         role="dialog"
         aria-modal="true"
-        aria-label={`${title} 공식 예고편`}
+        aria-label={t("{title} 공식 예고편", { title })}
       >
         <div className="trailer-modal-head">
           <div className="trailer-modal-heading">
             <span className="trailer-modal-eyebrow">
               <PlayIcon className="trailer-modal-eyebrow-icon" />
-              공식 예고편
+              {t("공식 예고편")}
             </span>
             <h3 className="trailer-modal-title">{title}</h3>
           </div>
@@ -140,7 +142,7 @@ export function TrailerModal({ videoId, title, onClose }: TrailerModalProps) {
             ref={closeRef}
             type="button"
             className="trailer-modal-close"
-            aria-label="예고편 닫기"
+            aria-label={t("예고편 닫기")}
             onClick={onClose}
           >
             <CloseIcon className="trailer-modal-close-icon" />
@@ -151,7 +153,7 @@ export function TrailerModal({ videoId, title, onClose }: TrailerModalProps) {
             key={videoId}
             className="trailer-modal-iframe"
             src={trailerModalUrl(videoId)}
-            title={`${title} 공식 예고편`}
+            title={t("{title} 공식 예고편", { title })}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
           />
@@ -176,15 +178,16 @@ export function TrailerButton({
   videoId,
   movieTitle,
   place = "row",
-  label = "예고편",
+  label,
 }: TrailerButtonProps) {
   const [open, setOpen] = useState(false);
+  const t = useT();
   return (
     <>
       <button
         type="button"
         className={`trailer-btn trailer-btn-${place}`}
-        aria-label={`${movieTitle} 공식 예고편 보기`}
+        aria-label={t("{title} 공식 예고편 보기", { title: movieTitle })}
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={(event) => {
@@ -194,7 +197,7 @@ export function TrailerButton({
         }}
       >
         <PlayIcon className="trailer-btn-icon" />
-        <span>{label}</span>
+        <span>{label ?? t("예고편")}</span>
       </button>
       {open && (
         <TrailerModal
@@ -292,6 +295,7 @@ export function TrailerHoverArea({
   className = "",
   children,
 }: TrailerHoverAreaProps) {
+  const t = useT();
   /** 포스터 위 `.trailer-preview` 레이어 마운트 — 마우스를 올린 순간부터(암전 스크림 1.0초 ease) */
   const [previewing, setPreviewing] = useState(false);
   /** `hover + 800ms` 뒤 YouTube iframe 마운트 — 뒤에서 음소거 자동재생 시작(스쳐 지나가는 호버는 iframe 0개) */
@@ -760,9 +764,9 @@ export function TrailerHoverArea({
         <button
           type="button"
           className={`trailer-preview-sound${muted ? "" : " is-on"}`}
-          aria-label={muted ? "소리 켜기" : "소리 끄기"}
+          aria-label={muted ? t("소리 켜기") : t("소리 끄기")}
           aria-pressed={!muted}
-          title={muted ? "소리 켜기" : "소리 끄기"}
+          title={muted ? t("소리 켜기") : t("소리 끄기")}
           onPointerDown={(event) => event.stopPropagation()}
           onClick={togglePreviewSound}
         >

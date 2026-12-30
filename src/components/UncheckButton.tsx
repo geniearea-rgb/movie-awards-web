@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useT } from "@/lib/i18n";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { removeFromWatchedSnapshot } from "@/lib/watched-sync";
 import { CheckCircleIcon } from "./icons";
@@ -20,6 +21,7 @@ type Props = {
  */
 export default function UncheckButton({ movieId, movieTitle }: Props) {
   const router = useRouter();
+  const t = useT();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -68,15 +70,15 @@ export default function UncheckButton({ movieId, movieTitle }: Props) {
         disabled={busy}
         aria-busy={busy}
         aria-pressed={true}
-        aria-label={`${movieTitle} 본 영화 체크 해제`}
-        title="클릭하면 본 영화에서 해제"
+        aria-label={t("{title} 본 영화 체크 해제", { title: movieTitle })}
+        title={t("클릭하면 본 영화에서 해제")}
       >
         <CheckCircleIcon className="state-btn-icon" />
-        <span>{busy ? "해제 중…" : "본 영화"}</span>
+        <span>{busy ? t("해제 중…") : t("본 영화")}</span>
       </button>
       {error && (
         <span className="uncheck-error" role="alert">
-          {error}
+          {t(error)}
         </span>
       )}
     </div>

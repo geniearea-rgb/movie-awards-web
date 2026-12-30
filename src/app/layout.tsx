@@ -6,6 +6,7 @@ import ResumeImageRecovery from "@/components/ResumeImageRecovery";
 import SiteFooter from "@/components/SiteFooter";
 import { getAllMovieIds } from "@/data/festivals";
 import { FESTIVAL_SERIES } from "@/lib/festival-series";
+import { LanguageProvider } from "@/lib/i18n";
 import {
   buildHomeDescription,
   HOME_TITLE,
@@ -95,13 +96,16 @@ export default function RootLayout({
         ></script>
       </head>
       <body>
-        <Suspense fallback={null}>
-          <NavigationProgress />
-        </Suspense>
-        <MovieOriginTracker />
-        <ResumeImageRecovery />
-        {children}
-        <SiteFooter />
+        {/* 클라이언트 언어 토글(KOR/ENG) 컨텍스트 — 서버 컴포넌트·메타데이터는 그대로 둔다 */}
+        <LanguageProvider>
+          <Suspense fallback={null}>
+            <NavigationProgress />
+          </Suspense>
+          <MovieOriginTracker />
+          <ResumeImageRecovery />
+          {children}
+          <SiteFooter />
+        </LanguageProvider>
       </body>
     </html>
   );

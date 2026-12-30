@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useT } from "@/lib/i18n";
 import { ChevronUpIcon } from "./icons";
 
 /** 이 픽셀 이상 스크롤을 내리면 버튼이 나타난다. */
@@ -12,6 +13,7 @@ const SHOW_AFTER_PX = 300;
  */
 export default function ScrollToTopButton() {
   const [visible, setVisible] = useState(false);
+  const t = useT();
 
   useEffect(() => {
     let rafId = 0;
@@ -50,7 +52,7 @@ export default function ScrollToTopButton() {
     <button
       type="button"
       className={`scroll-top${visible ? " visible" : ""}`}
-      aria-label="맨 위로 이동"
+      aria-label={t("맨 위로 이동")}
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
       onClick={scrollToTop}

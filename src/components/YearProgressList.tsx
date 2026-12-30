@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { localizeFestivalText, useLang, useT } from "@/lib/i18n";
 
 export type YearEditionItem = {
   id: string;
@@ -39,18 +40,25 @@ export default function YearProgressList({
   step?: number;
 }) {
   const [visible, setVisible] = useState(initialYears);
+  const { lang } = useLang();
+  const t = useT();
   const shown = years.slice(0, visible);
   const remaining = years.length - shown.length;
 
   return (
     <section
       className="me-accordion me-year-section"
-      aria-label="연도별 영화제 회차 상세"
+      aria-label={t("연도별 영화제 회차 상세")}
     >
       <div className="me-accordion-summary me-year-head">
-        <span className="me-accordion-title">연도별 영화제 회차 상세</span>
+        <span className="me-accordion-title">
+          {t("연도별 영화제 회차 상세")}
+        </span>
         <span className="me-accordion-meta">
-          {totalEditions.toLocaleString("ko-KR")}개 회차 · {years.length}개 연도
+          {t("{n}개 회차 · {m}개 연도", {
+            n: totalEditions.toLocaleString("ko-KR"),
+            m: years.length,
+          })}
         </span>
       </div>
 
@@ -84,7 +92,7 @@ export default function YearProgressList({
                       {group.done}
                     </span>
                     {" / "}
-                    {group.total}편
+                    {t("{n}편", { n: group.total })}
                   </span>
                 </summary>
                 <div className="board-list">
@@ -97,8 +105,12 @@ export default function YearProgressList({
                         className="board-row"
                       >
                         <div className="board-info">
-                          <div className="board-title">{item.shortTitle}</div>
-                          <div className="board-sub">{item.subtitle}</div>
+                          <div className="board-title">
+                            {localizeFestivalText(item.shortTitle, lang)}
+                          </div>
+                          <div className="board-sub">
+                            {localizeFestivalText(item.subtitle, lang)}
+                          </div>
                           <div className="row-progress" aria-hidden="true">
                             <span style={{ width: `${item.pct}%` }} />
                           </div>
@@ -136,7 +148,7 @@ export default function YearProgressList({
                   setVisible((v) => Math.min(v + step, years.length))
                 }
               >
-                더 보기 (+{Math.min(step, remaining)}년)
+                {t("더 보기 (+{n}년)", { n: Math.min(step, remaining) })}
               </button>
             )}
             {remaining > step && (
@@ -145,7 +157,7 @@ export default function YearProgressList({
                 className="me-more-btn ghost"
                 onClick={() => setVisible(years.length)}
               >
-                전체 보기 ({years.length}개 연도)
+                {t("전체 보기 ({n}개 연도)", { n: years.length })}
               </button>
             )}
             {visible > initialYears && (
@@ -154,7 +166,7 @@ export default function YearProgressList({
                 className="me-more-btn ghost"
                 onClick={() => setVisible(initialYears)}
               >
-                접기
+                {t("접기")}
               </button>
             )}
           </div>

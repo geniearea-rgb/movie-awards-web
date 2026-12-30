@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { parseMeta } from "@/lib/meta";
+import { useT } from "@/lib/i18n";
 import { movieHref } from "@/lib/movies";
 import { useWatched } from "@/lib/use-watched";
 import { useWatchlist } from "@/lib/use-watchlist";
@@ -31,6 +32,7 @@ export default function MeWatchlist({
   initialWatchlist: string[];
   initialWatched: string[];
 }) {
+  const t = useT();
   const { watchlist, pendingIds, toggleWatchlist, toast } = useWatchlist(
     initialWatchlist,
     true
@@ -56,12 +58,13 @@ export default function MeWatchlist({
     return (
       <>
         <div className="me-list-empty">
-          아직 찜한 영화가 없어요. 영화 카드 아래 책갈피 아이콘을 눌러 나중에
-          볼 영화를 모아 보세요.
+          {t(
+            "아직 찜한 영화가 없어요. 영화 카드 아래 책갈피 아이콘을 눌러 나중에 볼 영화를 모아 보세요."
+          )}
         </div>
         {activeToast && (
           <div className="toast" role="status">
-            {activeToast}
+            {t(activeToast)}
           </div>
         )}
       </>
@@ -81,7 +84,7 @@ export default function MeWatchlist({
               <Link
                 href={movieHref(movie.id)}
                 className="me-row-poster"
-                aria-label={`${movie.title} 상세 보기`}
+                aria-label={t("{title} 상세 보기", { title: movie.title })}
               >
                 <Poster movie={movie} festival={festival} />
               </Link>
@@ -90,7 +93,7 @@ export default function MeWatchlist({
                 <Link
                   href={movieHref(movie.id)}
                   className="me-row-title"
-                  title={`${movie.title} 상세 보기`}
+                  title={t("{title} 상세 보기", { title: movie.title })}
                 >
                   {movie.title}
                 </Link>
@@ -101,7 +104,11 @@ export default function MeWatchlist({
 
               <span
                 className="me-row-year"
-                aria-label={year ? `${year}년 개봉` : "개봉 연도 정보 없음"}
+                aria-label={
+                  year
+                    ? t("{y}년 개봉", { y: year })
+                    : t("개봉 연도 정보 없음")
+                }
               >
                 {year || "—"}
               </span>
@@ -111,7 +118,11 @@ export default function MeWatchlist({
                   type="button"
                   className={`state-btn me-watch-btn${w ? " watched" : ""}`}
                   aria-pressed={w}
-                  aria-label={`${movie.title} 본 영화 ${w ? "체크 해제" : "체크"}`}
+                  aria-label={
+                    w
+                      ? t("{title} 본 영화 체크 해제", { title: movie.title })
+                      : t("{title} 본 영화 체크", { title: movie.title })
+                  }
                   disabled={watchedBusy}
                   aria-busy={watchedBusy}
                   onClick={() => toggleWatched(movie.id)}
@@ -121,7 +132,7 @@ export default function MeWatchlist({
                   ) : (
                     <CircleIcon className="state-btn-icon state-btn-icon-off" />
                   )}
-                  <span>{w ? "본 영화" : "안 본 영화"}</span>
+                  <span>{w ? t("본 영화") : t("안 본 영화")}</span>
                 </button>
                 <WatchlistButton
                   variant="pill"
@@ -146,7 +157,7 @@ export default function MeWatchlist({
                 setVisible((v) => Math.min(v + PAGE_STEP, activeItems.length))
               }
             >
-              더 보기 (+{Math.min(PAGE_STEP, remaining)}편)
+              {t("더 보기 (+{n}편)", { n: Math.min(PAGE_STEP, remaining) })}
             </button>
           )}
           {visible > INITIAL_VISIBLE && (
@@ -155,7 +166,7 @@ export default function MeWatchlist({
               className="me-more-btn ghost"
               onClick={() => setVisible(INITIAL_VISIBLE)}
             >
-              접기
+              {t("접기")}
             </button>
           )}
         </div>
@@ -163,7 +174,7 @@ export default function MeWatchlist({
 
       {activeToast && (
         <div className="toast" role="status">
-          {activeToast}
+          {t(activeToast)}
         </div>
       )}
     </>
