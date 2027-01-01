@@ -510,7 +510,7 @@ export default function HeroBanner({
         <span className="hero-shade" />
       </div>
 
-      <div className="hero-inner">
+      <div className={`hero-inner${current ? " has-content" : ""}`}>
         {current ? (
           <>
             <div className="hero-left">

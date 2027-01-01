@@ -5746,6 +5746,43 @@ img.img-resume-dead {
     /* 110% 확대 (50px·15vw·66px → ×1.1) */
     --stack-card-w: clamp(55px, 16.5vw, 72.6px);
   }
+  /* 2027-01-02 윤 요청: 모바일(≤480px)에서 `★ 0` 별점 배지와 `○ 안 본 영화` 버튼이
+     좁은 좌측 텍스트 칸에 갇혀 두 줄로 꺾이던 문제 수정.
+     좌측 칸을 [트로피 | 제목·수상내역 | 미니 포스터] 한 행으로 놓고,
+     버튼 줄(.hero-actions)은 그 아래 행에서 미니 포스터 아래까지 이어지는
+     넓은 한 줄 영역을 쓰게 해 320~480px · KOR/ENG 모두 한 줄로 유지한다.
+     (데스크톱·태블릿 레이아웃과 버튼·포스터 디자인은 그대로 둔다) */
+  .hero-inner.has-content {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "trophy info stack"
+      ". actions actions";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 12px;
+  }
+  .hero-inner.has-content .hero-left,
+  .hero-inner.has-content .hero-col {
+    display: contents;
+  }
+  .hero-inner.has-content .hero-trophy-link {
+    grid-area: trophy;
+    align-self: start;
+  }
+  .hero-inner.has-content .hero-info {
+    grid-area: info;
+    align-self: start;
+  }
+  .hero-inner.has-content .hero-actions {
+    grid-area: actions;
+    margin-top: 0;
+    flex-wrap: nowrap;
+  }
+  .hero-inner.has-content .hero-stack {
+    grid-area: stack;
+    align-self: center;
+  }
   .home-wrap-hero {
     margin-top: -50px;
   }
