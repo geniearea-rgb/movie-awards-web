@@ -400,7 +400,7 @@ export const FESTIVALS: Festival[] = [
         "id": "minotaur",
         "title": "미노타우로스 (Minotaure)",
         "meta": "안드레이 즈비아긴체프 감독 · 2026",
-        "awards": "심사위원대상",
+        "awards": "그랑프리",
         "poster": "posters/minotaur.jpg"
       },
       {
