@@ -5,8 +5,8 @@
       "namespace": "android_app",
       "package_name": "com.awardseen.app",
       "sha256_cert_fingerprints": [
-        "REPLACE_WITH_PLAY_APP_SIGNING_KEY_SHA256_FINGERPRINT",
-        "REPLACE_WITH_UPLOAD_KEY_SHA256_FINGERPRINT"
+        "6D:E5:BF:5D:0C:5B:AB:74:56:1D:69:22:57:59:47:70:F6:B6:AB:FB:28:01:F6:85:F1:0E:18:0E:C7:FD:A2:09",
+        "B6:DD:87:45:45:20:65:D7:B2:55:35:42:1A:19:2F:C9:77:95:E6:17:4D:5B:8A:BE:86:95:CB:9C:84:CD:EE:0E"
       ]
     }
   }
