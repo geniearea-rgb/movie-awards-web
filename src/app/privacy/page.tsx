@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import FloatingBackButton from "@/components/FloatingBackButton";
 import PageTopbar from "@/components/PageTopbar";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
@@ -38,7 +39,7 @@ export default function PrivacyPage() {
 
       <main className="wrap legal-wrap">
         <h1 className="legal-title">개인정보처리방침</h1>
-        <p className="legal-updated">시행일 2026-12-25</p>
+        <p className="legal-updated">시행일 2027-01-01 · 운영 Yoon Studio</p>
 
         <section className="legal-section">
           <h2>1. 수집하는 정보</h2>
@@ -75,9 +76,15 @@ export default function PrivacyPage() {
             수집한 정보는 Supabase에 저장되며, Google·Kakao 계정으로 본인을
             구분합니다.
             삭제를 요청하면 지체 없이 파기합니다. 요청처:{" "}
-            <a href="mailto:master@awardseen.com" className="legal-link">
-              master@awardseen.com
+            <a href="mailto:yoonstudio.help@gmail.com" className="legal-link">
+              yoonstudio.help@gmail.com
             </a>
+            <br />
+            계정과 저장된 기록을 삭제하는 방법은{" "}
+            <Link href="/account-deletion" className="legal-link">
+              계정 및 데이터 삭제 안내
+            </Link>
+            에서 확인할 수 있습니다.
           </p>
         </section>
 
@@ -111,19 +118,25 @@ export default function PrivacyPage() {
           <h2>6. 이용자의 권리</h2>
           <p>
             자신의 정보를 열람·정정·삭제하거나 처리 정지를 요청할 수 있습니다.{" "}
-            <a href="mailto:master@awardseen.com" className="legal-link">
-              master@awardseen.com
+            <a href="mailto:yoonstudio.help@gmail.com" className="legal-link">
+              yoonstudio.help@gmail.com
             </a>
-            로 요청해 주세요.
+            로 요청해 주세요. 계정 삭제 절차는{" "}
+            <Link href="/account-deletion" className="legal-link">
+              계정 및 데이터 삭제 안내
+            </Link>
+            를 참고해 주세요.
           </p>
         </section>
 
         <section className="legal-section">
           <h2>7. 문의처</h2>
           <p>
+            운영: Yoon Studio (AWARDSEEN)
+            <br />
             이메일:{" "}
-            <a href="mailto:master@awardseen.com" className="legal-link">
-              master@awardseen.com
+            <a href="mailto:yoonstudio.help@gmail.com" className="legal-link">
+              yoonstudio.help@gmail.com
             </a>
           </p>
         </section>

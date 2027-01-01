@@ -53,6 +53,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.3,
     },
+    {
+      url: `${BASE_URL}/account-deletion`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.2,
+    },
   ];
 
   const journalArticlePages: MetadataRoute.Sitemap = JOURNAL_ARTICLES.map(
