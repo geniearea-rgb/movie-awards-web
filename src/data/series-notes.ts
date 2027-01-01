@@ -17,44 +17,44 @@ export type SeriesNote = {
 
 export const SERIES_NOTES: Record<string, SeriesNote> = {
   bluedragon: {
-    ko: "1990년 제11회부터 2026년 제47회까지 37개 회차, 수상작 162편이 실려 있다. 최우수작품상·감독상·남우주연상·여우주연상 네 부문을 중심으로 조연·각본·신인 감독·신인 배우·촬영조명·편집·음악상까지 폭넓게 다룬다. 2026년 제47회에서는 「호프」가 최우수작품상을, 「가능한 사랑」이 남우주연상(설경구)·여우주연상(전도연)·여우조연상·각본상을 가져갔다. 2025년 「어쩔수가없다」의 6관왕, 2024년 「서울의 봄」과 「파묘」의 수상처럼 한 해 한국영화의 흐름이 한 회차에 압축되어 보인다. 각 연도 섹션에서 최우수작품상부터 훑으면 그 해 청룡의 선택이 한눈에 들어온다.",
-    en: "Korea's leading popular film awards, with 37 editions (1990–2026) and 162 films on AWARDSEEN. Best Picture, Director, Actor and Actress anchor each ceremony, and the 2026 edition honored Hope and Possible Love.",
+    ko: "1990년 제11회부터 2026년 제47회까지 37개 회차, 수상작 198편이 실려 있다. 최우수작품상·감독상·각본상·남우주연상·여우주연상·남우조연상·여우조연상 일곱 부문이 37개 회차 모두에 기록되고, 신인감독상(17회)·신인남녀상·촬영조명상·편집상·음악상 등이 더해진다. 2026년 제47회에서는 「호프」가 최우수작품상을, 「가능한 사랑」이 남우주연상(설경구)·여우주연상(전도연)·여우조연상·각본상을 가져갔다. 2025년 「어쩔수가없다」의 6관왕, 2024년 「서울의 봄」과 「파묘」의 수상처럼 한 해 한국영화의 흐름이 한 회차에 압축되어 보인다. 각 연도 섹션에서 최우수작품상부터 훑으면 그 해 청룡의 선택이 한눈에 들어온다.",
+    en: "Korea's leading popular film awards, with 37 editions (1990–2026) and 198 films on AWARDSEEN. Best Picture, Director, Screenplay, Actor, Actress and both Supporting awards are recorded for every edition, and the 2026 edition honored Hope and Possible Love.",
   },
   buil: {
-    ko: "1958년 제정되어 부산에서 열리는 한국영화 시상식으로, awardseen에는 2008년 제17회부터 2026년 제35회까지 19개 회차·77편이 실려 있다. 최우수작품상·최우수감독상·남우주연상·여우주연상 네 부문을 중심으로 조연상·각본상·촬영상·음악상 등을 함께 다룬다. 2026년에는 「세계의 주인」이 최우수작품상과 여우주연상(서수빈)을, 「호프」가 최우수감독상과 남우조연상·촬영상 등 5관왕을 기록했다. 2025년 최우수작품상은 「장손」, 2024년은 「리볼버」로, 매년 부산에서 열린 시상식의 최고상 수상작을 연도별로 따라갈 수 있다.",
-    en: "Korean film awards founded in 1958 and held in Busan; AWARDSEEN covers 19 editions from 2008 to 2026 (77 films). Best Picture, Director, Actor and Actress lead, with 2026's top prize going to The World's Owner and five wins for Hope.",
+    ko: "1958년 제정되어 부산에서 열리는 한국영화 시상식으로, awardseen에는 2008년 제17회부터 2026년 제35회까지 19개 회차·103편이 실려 있다. 최우수작품상·최우수감독상·각본상·남우주연상·여우주연상·남우조연상·여우조연상 일곱 부문이 19개 회차 모두에 기록되고, 신인 연기상·촬영상·음악상 등이 일부 회차에 더해진다. 2026년에는 「세계의 주인」이 최우수작품상과 여우주연상(서수빈)을, 「호프」가 최우수감독상과 남우조연상·촬영상 등 5관왕을 기록했다. 2025년 최우수작품상은 「장손」, 2024년은 「리볼버」로, 매년 부산에서 열린 시상식의 최고상 수상작을 연도별로 따라갈 수 있다.",
+    en: "Korean film awards founded in 1958 and held in Busan; AWARDSEEN covers 19 editions from 2008 to 2026 (103 films). Best Picture, Director, Screenplay, Actor, Actress and both Supporting awards are recorded for all 19 editions, with 2026's top prize going to The World's Owner and five wins for Hope.",
   },
   biff: {
     ko: "1996년 제1회부터 2026년 제31회까지 31개 회차·125편이 수록되어 있다. 신인 감독의 장편을 발굴하는 뉴 커런츠상이 52회로 가장 많이 기록됐고, NETPAC상(30)·FIPRESCI상(28)·김지석상(15)이 뒤를 잇는다. 2026년에는 「Midday Meal」이 대상을, 「Birds in the Dark」가 뉴 커런츠상을 받았다. 뉴 커런츠상 수상작만 따라 봐도 매년 부산이 주목한 신인 감독을 빠짐없이 만날 수 있다.",
     en: "Asia's largest international film festival, held every autumn in Busan. AWARDSEEN covers 31 editions (1996–2026, 125 films), led by 52 New Currents awards for emerging directors; Midday Meal took the 2026 top prize.",
   },
   venice: {
-    ko: "세계에서 가장 오래된 국제영화제로, 최고상은 황금사자상이다. awardseen에는 1990년 제47회부터 2026년 제83회까지 37개 회차·135편이 실려 있다. 황금사자상(39)·심사위원대상(38)·감독상(31)이 가장 많이 기록된 부문이고, 2026년에는 「우먼 언노운」이 황금사자상과 볼피컵 여우주연상을, 「가능한 사랑」이 심사위원대상과 국제비평가협회상을 받았다. 같은 해 한국영화 「가능한 사랑」은 베니스 이후 청룡·영평상·뉴욕·LA 비평가상까지 가져가며 2026년 최고의 화두로 남았다.",
-    en: "The world's oldest international film festival — top prize: the Golden Lion. AWARDSEEN holds 37 editions (1990–2026, 135 films); in 2026 Woman Unknown won the Golden Lion and the Korean film Possible Love took the Grand Jury Prize.",
+    ko: "세계에서 가장 오래된 국제영화제로, 최고상은 황금사자상이다. awardseen에는 1990년 제47회부터 2026년 제83회까지 37개 회차·209편이 실려 있다. 황금사자상(39)·심사위원대상(39)·볼피컵 여우주연상(38)·볼피컵 남우주연상(37)이 가장 많이 기록된 부문이고 감독상(31)·각본상(31)·심사위원특별상(14)이 뒤를 잇는다. 2026년에는 「우먼 언노운」이 황금사자상과 볼피컵 여우주연상을, 「가능한 사랑」이 심사위원대상과 국제비평가협회상을 받았고, 「와일드 호스 나인」의 존 말코비치가 볼피컵 남우주연상을 받았다. 같은 해 한국영화 「가능한 사랑」은 베니스 이후 청룡·영평상·뉴욕·LA 비평가상까지 가져가며 2026년 최고의 화두로 남았다.",
+    en: "The world's oldest international film festival — top prize: the Golden Lion. AWARDSEEN holds 37 editions (1990–2026, 209 films) with the Golden Lion, Grand Jury Prize, Volpi Cups for Actor and Actress, Best Director and Screenplay; in 2026 Woman Unknown won the Golden Lion and the Korean film Possible Love took the Grand Jury Prize.",
   },
   cannes: {
-    ko: "프랑스 칸에서 열리는 세계 최고 권위의 국제영화제로, 최고상은 황금종려상이다. awardseen에는 2020년을 뺀 1990~2026년 36개 회차·153편이 실려 있다. 황금종려상(38)·그랑프리(40)·감독상(40)이 핵심이고 심사위원상·남녀주연상·각본상이 뒤를 잇는다. 2026년에는 「피오르드」가 황금종려상을, 「미노타우로스」가 심사위원대상을 받았고 감독상은 「파더랜드」와 「라 볼라 네그라」가 공동 수상했다. 한국영화로는 「기생충」(2019 황금종려상), 「헤어질 결심」(2022 감독상), 「올드보이」(2004 그랑프리), 「취화선」(2002 감독상)이 기록돼 있다.",
-    en: "The world's most prestigious film festival, held in Cannes — top prize: the Palme d'Or. AWARDSEEN has 36 editions (1990–2026, excluding 2020) and 153 films, from Parasite's 2019 Palme d'Or to Decision to Leave's 2022 Best Director award.",
+    ko: "프랑스 칸에서 열리는 세계 최고 권위의 국제영화제로, 최고상은 황금종려상이다. awardseen에는 2020년을 뺀 1990~2026년 36개 회차·249편이 실려 있다. 황금종려상(38)·그랑프리(41)·감독상(40)·심사위원상(49)·남우주연상(37)·여우주연상(38)·각본상(33)을 모두 기록한다. 2026년에는 「피오르드」가 황금종려상을, 「미노타우로스」가 그랑프리를 받았고 감독상은 「파더랜드」와 「라 볼라 네그라」가 공동 수상했다. 한국영화로는 「기생충」(2019 황금종려상), 「헤어질 결심」(2022 감독상), 「올드보이」(2004 그랑프리), 「취화선」(2002 감독상)이 기록돼 있다.",
+    en: "The world's most prestigious film festival, held in Cannes — top prize: the Palme d'Or. AWARDSEEN has 36 editions (1990–2026, excluding 2020) and 249 films, covering the Palme d'Or, Grand Prix, Director, Jury Prize, Actor, Actress and Screenplay awards, from Parasite's 2019 Palme d'Or to Decision to Leave's 2022 Best Director award.",
   },
   baeksang: {
     ko: "한 해 방송·영화·연극을 아우르는 국내 종합 예술 시상식으로, awardseen에는 영화부문만 1990년 제26회부터 2026년 제62회까지 37개 회차·171편이 수록되어 있다. 영화 대상(34회)과 작품상·감독상·남녀 최우수 연기상이 중심이며 조연·신인·각본·예술상이 함께 기록된다. 2026년에는 「왕과 사는 남자」가 영화 대상(유해진)·남자신인상·임팩트 어워드를, 「어쩔수가없다」가 작품상과 남자조연상(이성민)을 받았다. TV 부문을 제외한 영화부문 수상작만 모아 보여 주므로, 백상의 영화 취향만 따로 따라가기 편하다.",
     en: "Korea's comprehensive arts awards spanning television, film and theatre; AWARDSEEN keeps the film section only — 37 editions (1990–2026, 171 films). In 2026 the film Grand Prize went to Yoo Hae-jin for The Man Who Lives with the King.",
   },
   oscar: {
-    ko: "미국 영화예술과학아카데미가 주최하는 세계 최고 권위의 영화상으로, 1990년 제62회부터 2026년 제98회까지 37개 회차·173편이 실려 있다. 작품상·감독상·남우주연상·여우주연상·각본상을 기본으로 장편애니메이션상(2001년~)·남녀조연상 등이 함께 기록된다. 2026년 제98회에서는 「원 배틀 애프터 어나더」가 작품상·감독상 등 6관왕에 올랐고, 「햄넷」의 제시 버클리가 여우주연상을, 「케이팝 데몬 헌터스」가 장편애니메이션상과 주제가상을 받았다. 다음 회차인 제99회 아카데미는 2027년 3월 14일(현지) 열린다.",
-    en: "The Academy Awards, the world's most prestigious film prize. AWARDSEEN covers 37 editions (1990–2026, 173 films); One Battle After Another swept six Oscars in 2026, and the 99th Oscars take place on March 14, 2027.",
+    ko: "미국 영화예술과학아카데미가 주최하는 세계 최고 권위의 영화상으로, 1990년 제62회부터 2026년 제98회까지 37개 회차·246편이 실려 있다. 작품상·감독상·남우주연상·여우주연상·남우조연상·여우조연상·각본상·각색상·국제장편영화상이 37개 회차 모두에 기록되고, 장편애니메이션상(2002년~, 25회)과 주제가상 등이 함께 기록된다. 2026년 제98회에서는 「원 배틀 애프터 어나더」가 작품상·감독상 등 6관왕에 올랐고, 「햄넷」의 제시 버클리가 여우주연상을, 「케이팝 데몬 헌터스」가 장편애니메이션상과 주제가상을 받았다. 다음 회차인 제99회 아카데미는 2027년 3월 14일(현지) 열린다.",
+    en: "The Academy Awards, the world's most prestigious film prize. AWARDSEEN covers 37 editions (1990–2026, 246 films) with Picture, Director, the four acting races, Screenplay, Adapted Screenplay and International Feature in every edition, plus Animated Feature (since 2002); One Battle After Another swept six Oscars in 2026, and the 99th Oscars take place on March 14, 2027.",
   },
   bafta: {
-    ko: "영국 영화·텔레비전 예술아카데미가 주최하는 시상식으로, awardseen에는 1990년 제43회부터 2026년 제79회까지 37개 회차·217편이 수록되어 30개 시리즈 가운데 두 번째로 많은 작품을 담고 있다. 작품상·감독상·남녀주연상·남녀조연상·각본상(각색 포함)·장편애니메이션상을 기록하며, 2026년에는 「원 배틀 애프터 어나더」가 작품상·감독상·남우조연상·각본상을 받았다. 2025년 「콘클라베」, 2024년 「오펜하이머」처럼 아카데미와 겹치는 작품이 많아 미국 시상식 전초전으로 읽기 좋다. 제80회 시상식은 2027년 2월 21일 런던에서 열린다.",
+    ko: "영국 영화·텔레비전 예술아카데미가 주최하는 시상식으로, awardseen에는 1990년 제43회부터 2026년 제79회까지 37개 회차·217편이 수록되어 있다. 작품상·감독상·남녀주연상·남녀조연상·각본상(각색 포함)·장편애니메이션상을 기록하며, 2026년에는 「원 배틀 애프터 어나더」가 작품상·감독상·남우조연상·각본상을 받았다. 2025년 「콘클라베」, 2024년 「오펜하이머」처럼 아카데미와 겹치는 작품이 많아 미국 시상식 전초전으로 읽기 좋다. 제80회 시상식은 2027년 2월 21일 런던에서 열린다.",
     en: "Film awards presented by the British Academy of Film and Television Arts — 37 editions (1990–2026, 217 films). In 2026 One Battle After Another took Best Film, Director, Supporting Actor and Screenplay; the 80th BAFTAs are on February 21, 2027.",
   },
   berlin: {
-    ko: "독일 베를린에서 열리는 유럽 3대 국제영화제로 최고상은 황금곰상이다. awardseen에는 1990년 제40회부터 2026년 제76회까지 37개 회차·142편이 실려 있다. 황금곰상(40)·심사위원대상(39)·감독상(38)이 가장 많이 기록된 부문이고 남녀주연상이 뒤를 잇는다. 2026년에는 「옐로우 레터스」가 황금곰상, 「에브리바디 딕스 빌 에반스」가 은곰상 감독상, 「로즈」가 은곰상 주연상(산드라 휠러)을 받았다. 제77회 베를리날레는 2027년 2월 10~21일 열리며, 공식 시상식은 2월 19일이다.",
-    en: "One of Europe's three major festivals, held in Berlin — top prize: the Golden Bear. AWARDSEEN covers 37 editions (1990–2026, 142 films); Yellow Letters won the 2026 Golden Bear and the 77th Berlinale runs February 10–21, 2027.",
+    ko: "독일 베를린에서 열리는 유럽 3대 국제영화제로 최고상은 황금곰상이다. awardseen에는 1990년 제40회부터 2026년 제76회까지 37개 회차·203편이 실려 있다. 황금곰상(40)·감독상(40, 2025년부터는 은곰상 감독상)·심사위원대상(39)이 가장 많이 기록된 부문이고, 은곰상 남우주연상(31)·여우주연상(31), 2021년부터 성별 구분 없이 주는 은곰상 주연상(6)·조연상(6), 각본상(19)·심사위원상(6)이 뒤를 잇는다. 2026년에는 「옐로우 레터스」가 황금곰상, 「에브리바디 딕스 빌 에반스」가 은곰상 감독상, 「로즈」가 은곰상 주연상(산드라 휠러)을 받았다. 제77회 베를리날레는 2027년 2월 10~21일 열리며, 공식 시상식은 2월 19일이다.",
+    en: "One of Europe's three major festivals, held in Berlin — top prize: the Golden Bear. AWARDSEEN covers 37 editions (1990–2026, 203 films) with the Golden Bear, Silver Bear Grand Jury Prize, Director, acting and screenplay awards plus the Jury Prize (the acting Bears became gender-neutral in 2021); Yellow Letters won the 2026 Golden Bear and the 77th Berlinale runs February 10–21, 2027.",
   },
   globes: {
-    ko: "외국인 기자단이 뽑는 미국 영화·드라마 시상식으로 아카데미의 전초전이라 불린다. awardseen에는 영화 부문만 1990년 제47회부터 2026년 제83회까지 37개 회차·226편이 실려 있어 30개 시리즈 가운데 가장 많다. 드라마 작품상과 뮤지컬·코미디 작품상을 따로 시상하고 감독상·남녀 주연상·조연상·장편애니메이션상·주제가상 등을 기록한다. 2026년 제83회에서는 「햄넷」이 드라마 작품상과 여우주연상(제시 버클리)을, 「원 배틀 애프터 어나더」가 뮤지컬·코미디 작품상과 감독상·각본상 등 4관왕을 차지했다. 제84회 골든글로브는 2027년 1월 10일(현지) 열린다.",
-    en: "Film and TV awards from the Hollywood Foreign Press Association, a bellwether for the Oscars. AWARDSEEN holds 37 editions (1990–2026, 226 films — the largest series); Hamnet and One Battle After Another led 2026, and the 84th Globes are on January 10, 2027.",
+    ko: "외국인 기자단이 뽑는 미국 영화·드라마 시상식으로 아카데미의 전초전이라 불린다. awardseen에는 영화 부문만 1990년 제47회부터 2026년 제83회까지 37개 회차·226편이 실려 있다. 드라마 작품상과 뮤지컬·코미디 작품상을 따로 시상하고 감독상·남녀 주연상·조연상·장편애니메이션상·주제가상 등을 기록한다. 2026년 제83회에서는 「햄넷」이 드라마 작품상과 여우주연상(제시 버클리)을, 「원 배틀 애프터 어나더」가 뮤지컬·코미디 작품상과 감독상·각본상 등 4관왕을 차지했다. 제84회 골든글로브는 2027년 1월 10일(현지) 열린다.",
+    en: "Film and TV awards from the Hollywood Foreign Press Association, a bellwether for the Oscars. AWARDSEEN holds 37 editions (1990–2026, 226 films); Hamnet and One Battle After Another led 2026, and the 84th Globes are on January 10, 2027.",
   },
   daejong: {
     ko: "1962년 시작된 한국영화 시상식으로, awardseen에는 1990년 제28회부터 2023년 제59회까지 31개 회차·167편이 실려 있다. 작품상·감독상·남우주연상·여우주연상·조연상·신인감독상·각본상을 중심으로 기록하며, 2023년 제59회는 「콘크리트 유토피아」가 작품상과 남우주연상(이병헌)·여우조연상(김선영)을 받았다. 1998·2019·2021년은 수록된 회차가 없고 2024~2026년은 개최되지 않았으며, 제60회 대종상영화제는 2027년 3월 12일 4년 만에 돌아온다. 국내 시상식 가운데 가장 긴 역사를 가진 만큼 청룡·백상과 다른, 옛 대종상의 선택을 연도별로 비교해 보기 좋다.",
@@ -125,8 +125,8 @@ export const SERIES_NOTES: Record<string, SeriesNote> = {
     en: "The Annie Awards, presented by ASIFA-Hollywood. AWARDSEEN covers 34 editions (1992–2026, 53 films); KPop Demon Hunters swept Feature, Director and Screenplay in 2026.",
   },
   goldenhorse: {
-    ko: "대만에서 열리는 중화권 최고 권위의 영화상이다. awardseen에는 1990년 제27회부터 2026년 제63회까지 37개 회차·111편이 실려 있다. 최우수작품상·감독상·남우주연상·여우주연상 네 부문을 기록한다. 2026년 제63회에서는 「We Are Born Good」이 최우수작품상을, 「Double Happiness」가 감독상·남우주연상(류관팅)을, 「Afterpiece」가 여우주연상(윈라이람)을 받았다. 2024년 「An Unfinished Film」, 2025년 「A Foggy Tale」처럼 최우수작품상 수상작을 따라가면 중화권 화제작의 흐름을 빠르게 훑을 수 있다.",
-    en: "Taiwan's Golden Horse Awards, the Chinese-language world's top honors. AWARDSEEN holds 37 editions (1990–2026, 111 films); We Are Born Good won Best Feature at the 63rd awards in 2026.",
+    ko: "대만에서 열리는 중화권 최고 권위의 영화상이다. awardseen에는 1990년 제27회부터 2026년 제63회까지 37개 회차·201편이 실려 있다. 최우수작품상·감독상·남우주연상·여우주연상·남우조연상·여우조연상·원작각본상·각색상을 기록한다(각색상은 34개 회차). 2026년 제63회에서는 「We Are Born Good」이 최우수작품상과 원작각본상을, 「Double Happiness」가 감독상·남우주연상(류관팅)을, 「Afterpiece」가 여우주연상(윈라이람)을 받았다. 2024년 「An Unfinished Film」, 2025년 「A Foggy Tale」처럼 최우수작품상 수상작을 따라가면 중화권 화제작의 흐름을 빠르게 훑을 수 있다.",
+    en: "Taiwan's Golden Horse Awards, the Chinese-language world's top honors. AWARDSEEN holds 37 editions (1990–2026, 201 films) across Best Feature, Director, the four acting awards, Original Screenplay and Adapted Screenplay; We Are Born Good won Best Feature at the 63rd awards in 2026.",
   },
   jpacademy: {
     ko: "일본 영화 아카데미가 수여하는 일본 대표 영화상이다. awardseen에는 1990년 제13회부터 2026년 제49회까지 37개 회차·108편이 실려 있다. 최우수작품상·최우수감독상·최우수남우주연상·최우수여우주연상과 최우수애니메이션작품상(2007년~)을 기록한다. 2026년 제49회에서는 「국보」가 최우수작품상·최우수감독상·최우수남우주연상(요시자와 료) 3관왕에 올랐고, 「극장판 귀멸의 칼날: 무한성편」이 최우수애니메이션작품상을 받았다. 제50회 시상식은 2027년 3월 12일 도쿄 국제포럼에서 열린다.",

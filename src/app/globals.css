@@ -444,41 +444,39 @@ button {
   background: var(--green);
   transition: width 220ms ease-out;
 }
-.user-progress-done,
-.user-progress-total {
+/* 숫자 겹 — 막대 위에 숫자 두 겹(트랙용 밝은 글씨 + 초록 필 위용 어두운 글씨)을 겹쳐 둔다.
+   · .user-progress-labels            : 트랙 위 기본 겹 (밝은 글씨)
+   · .user-progress-labels.is-on-fill : 초록 필 위 겹 (어두운 글씨) — 컴포넌트가 clip-path 로
+     초록 필과 똑같은 너비·둥근 모양만큼만 잘라 보여 준다. 필이 글자를 일부만 덮어도
+     덮인 부분만 정확히 어두운 글씨가 된다. */
+.user-progress-labels {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
   font-size: 1em;
   font-weight: 800;
   letter-spacing: -0.01em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  color: #f5f5f5;
   pointer-events: none;
 }
-.user-progress-done {
-  left: 8px;
+.user-progress-labels > span {
+  flex: 0 0 auto;
+}
+.user-progress-labels .user-progress-total {
+  margin-left: auto;
+}
+.user-progress-labels.is-on-fill {
   color: #111111;
 }
-/* 본 영화가 없을 때는 초록 필이 없으므로 트랙 위에서 밝은 글씨로 */
-.user-progress-done.is-empty {
-  color: #f5f5f5;
-}
-.user-progress-total {
-  right: 8px;
-  color: #f5f5f5;
-}
-/* 초록 필이 전체 수 글자까지 덮을 만큼 길어지면 어두운 글씨로 */
-.user-progress-total.is-on-fill {
-  color: #111111;
-}
-/* 막대가 아주 좁을 때(초소형 화면)는 안쪽 전체 수를 숨겨 숫자끼리 겹치지 않게 */
-.user-progress-bar.is-tight .user-progress-total {
-  display: none;
-}
-.user-progress-bar.is-tight .user-progress-done {
-  left: 4px;
+/* 막대가 아주 좁아 두 숫자가 부딪히기 직전(초소형 화면)에는 전체 수를 숨긴다 */
+.user-progress-bar.is-compact .user-progress-total {
+  opacity: 0;
 }
 .user-progress-pct {
   flex-shrink: 0;
@@ -603,11 +601,8 @@ button {
     height: 14px;
     font-size: 11.5px;
   }
-  .user-progress-done {
-    left: 6px;
-  }
-  .user-progress-total {
-    right: 6px;
+  .user-progress-labels {
+    padding: 0 6px;
   }
   .user-progress-pct {
     font-size: 12px;
@@ -677,11 +672,8 @@ button {
     height: 12px;
     font-size: 11px;
   }
-  .user-progress-done {
-    left: 6px;
-  }
-  .user-progress-total {
-    right: 6px;
+  .user-progress-labels {
+    padding: 0 6px;
   }
   .user-progress-pct {
     font-size: 11px;
@@ -833,6 +825,39 @@ button {
   .icon-btn-glyph {
     width: 10px;
     height: 10px;
+  }
+}
+
+/* 홈 상단바 모바일(≤480px): 로고와 우측 클러스터 사이에 남는 폭을 게이지 바가 흡수한다.
+   고정 54px 막대에서는 4자리 전체 수와 본 수가 부딪혔으므로, 바를 유연하게 늘려
+   숫자 사이에 여유를 준다 (최대 120px, 페이지만 홈 — 서브페이지 상단바는 그대로). */
+@media (max-width: 480px) {
+  .topbar:not(.topbar-detail) .topbar-actions {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: flex-end;
+  }
+  .topbar:not(.topbar-detail) .topbar-actions > *:not(.user-progress) {
+    flex-shrink: 0;
+  }
+  .topbar:not(.topbar-detail) .user-progress {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: flex-end;
+  }
+  .topbar:not(.topbar-detail) .user-progress-meter {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 120px;
+  }
+  .topbar:not(.topbar-detail) .user-progress-user {
+    flex: 0 0 auto;
+  }
+  .topbar:not(.topbar-detail) .user-progress-bar {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: 120px;
   }
 }
 
