@@ -51,6 +51,8 @@ import WatchlistButton from "./WatchlistButton";
 
 type Props = {
   series: FestivalSeries;
+  /** 시리즈 고유 해설 (서버 페이지에서 읽어 props 로 내려온다 · 홈 번들 미포함) */
+  note?: { ko: string; en: string } | null;
   /** 로그인 사용자가 체크한 전체 영화 ID (이 영화제 밖 영화 포함 — 헤더 관람달성률 계산·동기화 기준) */
   initialWatched: string[];
   /** 로그인 사용자의 개인 별점 (movie_id -> 1~5) */
@@ -100,6 +102,7 @@ const FILTERS: {
  */
 export default function SeriesDetail({
   series,
+  note = null,
   initialWatched,
   initialRatings,
   initialReviews,
@@ -265,6 +268,13 @@ export default function SeriesDetail({
             {seriesDescription(series.slug, series.description, lang)}
           </p>
         </div>
+        {note && (
+          <section className="series-note" aria-label={t("영화제 해설")}>
+            <p className="series-note-text">
+              {lang === "en" ? note.en : note.ko}
+            </p>
+          </section>
+        )}
         <div className="filter-row series-toolbar director-toolbar">
           <div className="filter-chips" role="group" aria-label={t("영화 필터")}>
             {FILTERS.map(({ key, label, icon, ariaLabel }) => (

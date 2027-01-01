@@ -61,6 +61,14 @@ export function festivalPath(id: string): string {
   return `${SITE_URL}/festival/${encodeURIComponent(id)}`;
 }
 
+export function journalPath(): string {
+  return `${SITE_URL}/journal`;
+}
+
+export function journalPostPath(slug: string): string {
+  return `${SITE_URL}/journal/${encodeURIComponent(slug)}`;
+}
+
 /* -------------------------------------------------------------------------- */
 /* 영화제 순위 · 짧은 이름                                                      */
 /* -------------------------------------------------------------------------- */
@@ -701,6 +709,94 @@ export function buildSeriesJsonLd(
       "@type": "Thing",
       name: series.name,
       description: series.description,
+    },
+  };
+}
+
+/* -------------------------------------------------------------------------- */
+/* 저널 (/journal · /journal/[slug])                                           */
+/* -------------------------------------------------------------------------- */
+
+export const JOURNAL_TITLE = `저널 — 영화제·시상식 읽을거리 | ${SITE_NAME}`;
+export const JOURNAL_DESCRIPTION =
+  "칸·베니스·베를린부터 아카데미·골든글로브·비평가상까지, AWARDSEEN에 수록된 수상 기록을 바탕으로 쓴 영화제·시상식 가이드와 해설.";
+
+export function buildJournalArticleTitle(title: string): string {
+  const withSite = `${title} | ${SITE_NAME}`;
+  // 제목이 길면 사이트 이름을 붙이지 않고 원제를 그대로 둔다 (중간에 잘라 말줄임하지 않는다)
+  return textWidth(withSite) <= TITLE_MAX_WIDTH ? withSite : title;
+}
+
+/** 저널 목록 CollectionPage + ItemList 구조화 데이터 */
+export function buildJournalListJsonLd(
+  articles: { slug: string; title: string }[]
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${journalPath()}#collection`,
+    url: journalPath(),
+    name: "저널",
+    description: JOURNAL_DESCRIPTION,
+    inLanguage: "ko-KR",
+    isPartOf: {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: articles.map((article, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: journalPostPath(article.slug),
+        name: article.title,
+      })),
+    },
+  };
+}
+
+/** Article 구조화 데이터 — headline·날짜·발행자·대표 이미지 */
+export function buildJournalArticleJsonLd(input: {
+  slug: string;
+  title: string;
+  description: string;
+  category: string;
+  publishedAt: string;
+  canonical: string;
+}): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${input.canonical}#article`,
+    url: input.canonical,
+    headline: input.title,
+    description: input.description,
+    articleSection: input.category,
+    datePublished: input.publishedAt,
+    dateModified: input.publishedAt,
+    inLanguage: "ko-KR",
+    author: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      email: CONTACT_EMAIL,
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl(LOGO_PATH),
+        width: 512,
+        height: 512,
+      },
+    },
+    image: absoluteUrl(OG_IMAGE.url),
+    mainEntityOfPage: { "@type": "WebPage", "@id": input.canonical },
+    isPartOf: {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
     },
   };
 }

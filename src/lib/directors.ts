@@ -4,6 +4,7 @@ import {
   type Movie,
   type TrophyKey,
 } from "@/data/festivals";
+import { getMovieCredits } from "@/lib/credits";
 import { formatAwards, parseDirectors, slugifyDirectorName } from "@/lib/meta";
 
 /**
@@ -207,4 +208,31 @@ export function getDirectorBySlug(slug: string): Director | undefined {
 /** 이름으로 감독 찾기 (예: "봉준호") */
 export function getDirectorByName(name: string): Director | undefined {
   return DIRECTOR_BY_NAME.get(name.trim());
+}
+
+/**
+ * credits.json 에서 이 감독의 프로필 사진(위키미디어 공용 160px)을 찾는다 — 없으면 undefined.
+ * (감독 페이지 OG 이미지·Person JSON-LD·빈약 페이지 판정에 함께 쓴다)
+ */
+export function getDirectorPhoto(director: Director): string | undefined {
+  for (const entry of director.entries) {
+    const credits = getMovieCredits(entry.movie.id);
+    const match = credits?.directors.find(
+      (person) => person.name === director.name && person.photo
+    );
+    if (match?.photo) return match.photo;
+  }
+  return undefined;
+}
+
+/**
+ * 검색에 내놓기엔 내용이 빈약한 감독 페이지 — 수상작이 1편뿐이고 프로필 사진도 없는 경우.
+ *
+ * 이런 페이지는 영화 상세 페이지와 거의 같은 내용(포스터 1장 · 수상 1줄)이 중복되고
+ * 고유 정보가 사실상 감독 이름 하나뿐이라, 검색 색인 가치가 낮다.
+ * → `/director/[slug]` 메타는 `noindex, follow` 로 두고, `sitemap.xml` 에서도 뺀다.
+ *   (수상작 2편 이상인 감독·사진이 있는 감독은 그대로 색인·사이트맵 유지)
+ */
+export function isThinDirector(director: Director): boolean {
+  return director.total <= 1 && !getDirectorPhoto(director);
 }

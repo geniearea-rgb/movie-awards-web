@@ -4,10 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useT } from "@/lib/i18n";
 
-type NavKey = "home" | "watched" | "me" | "watchlist";
+type NavKey = "home" | "watched" | "me" | "watchlist" | "journal";
 
 /**
- * 상단바 대메뉴 4개 — 홈(/) · 본 영화(/watched) · 내 기록(/me) · 보고싶은 영화(/watchlist).
+ * 상단바 대메뉴 5개 — 홈(/) · 본 영화(/watched) · 내 기록(/me) · 보고싶은 영화(/watchlist) · 저널(/journal).
  * - 현재 경로에 맞는 메뉴에 둥근 어두운 회색 알약(#262626) 활성 스타일을 입힌다.
  * - 비로그인 상태에서도 `본 영화` · `내 기록` · `보고싶은 영화` 는 /login 으로 보내지 않고
  *   각 페이지의 비로그인 빈 상태(0% / 0편 미리보기)로 이동한다. (쓰기 액션만 /login 으로 보낸다)
@@ -57,6 +57,12 @@ export default function TopNav({
       href: "/watchlist",
       active:
         pathname === "/watchlist" || pathname.startsWith("/watchlist/"),
+    },
+    {
+      key: "journal",
+      label: t("저널"),
+      href: "/journal",
+      active: pathname === "/journal" || pathname.startsWith("/journal/"),
     },
   ];
 

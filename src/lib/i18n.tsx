@@ -380,6 +380,8 @@ const EN: Record<string, string> = {
   "본 영화": "Watched",
   "내 기록": "My Log",
   "보고싶은 영화": "Watchlist",
+  "저널": "Journal",
+  "영화제 해설": "About this festival",
   "관리": "Admin",
   "전체": "All",
   "안 본 영화": "Unwatched",

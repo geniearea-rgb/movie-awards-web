@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import SeriesDetail from "@/components/SeriesDetail";
 import { getAllMovieIds } from "@/data/festivals";
+import { getSeriesNote } from "@/data/series-notes";
 import { isAdminEmail } from "@/lib/admin";
 import { getSeries } from "@/lib/festival-series";
 import { getMovieRatings } from "@/lib/ratings";
@@ -67,6 +68,9 @@ export default async function AwardSeriesPage({ params }: PageProps) {
   const series = getSeries(slug);
   if (!series) notFound();
 
+  // 시리즈 고유 해설(3~5문장) — 이 페이지에서만 읽어 클라이언트 컴포넌트로 props 전달
+  const note = getSeriesNote(series.slug) ?? null;
+
   const supabase = await getSupabaseServerClient();
   const user = await getCurrentUser(supabase);
   const watchedIds = await getWatchedMovieIds(supabase, user?.id ?? null);
@@ -88,6 +92,7 @@ export default async function AwardSeriesPage({ params }: PageProps) {
     <>
       <SeriesDetail
         series={series}
+        note={note}
         initialWatched={validWatched}
         initialRatings={ratings}
         initialReviews={reviews}

@@ -4,11 +4,11 @@ import DirectorDetail from "@/components/DirectorDetail";
 import JsonLd from "@/components/JsonLd";
 import { getAllMovieIds } from "@/data/festivals";
 import { isAdminEmail } from "@/lib/admin";
-import { getMovieCredits } from "@/lib/credits";
 import {
   DIRECTORS,
   getDirectorBySlug,
-  type Director,
+  getDirectorPhoto,
+  isThinDirector,
 } from "@/lib/directors";
 import { getMovieRatings } from "@/lib/ratings";
 import { getMovieReviews } from "@/lib/reviews";
@@ -41,18 +41,6 @@ type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
-/** credits.json 에서 이 감독의 프로필 사진(위키미디어 공용 160px)을 찾는다 — 없으면 undefined */
-function findDirectorPhoto(director: Director): string | undefined {
-  for (const entry of director.entries) {
-    const credits = getMovieCredits(entry.movie.id);
-    const match = credits?.directors.find(
-      (person) => person.name === director.name && person.photo
-    );
-    if (match?.photo) return match.photo;
-  }
-  return undefined;
-}
-
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
@@ -71,7 +59,7 @@ export async function generateMetadata({
     highlights
   );
   const canonical = directorPath(director.slug);
-  const photo = findDirectorPhoto(director);
+  const photo = getDirectorPhoto(director);
   const imageUrl = photo ? absoluteUrl(photo) : FALLBACK_OG_IMAGE;
   const imageAlt =
     imageUrl === FALLBACK_OG_IMAGE ? OG_IMAGE_ALT : `${director.name} 감독 프로필`;
@@ -80,7 +68,10 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical },
-    robots: { index: true, follow: true },
+    // 빈약한 감독 페이지(수상작 1편 · 사진 없음)는 색인하지 않되 페이지 안 링크는 따라가게 둔다
+    robots: isThinDirector(director)
+      ? { index: false, follow: true }
+      : { index: true, follow: true },
     openGraph: {
       type: "website",
       locale: "ko_KR",
@@ -138,7 +129,7 @@ export default async function DirectorPage({ params }: PageProps) {
     kind: "director",
     name: director.name,
     canonical: directorPath(director.slug),
-    photo: findDirectorPhoto(director),
+    photo: getDirectorPhoto(director),
     description,
     knownFor: highlights.slice(0, 5).map((highlight) => ({
       title: highlight.entry.movie.title,
