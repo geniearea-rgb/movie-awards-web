@@ -115,7 +115,7 @@ export const TROPHY_IMAGES: Record<
   tiff: { src: "/trophies/tiff.png", alt: "토론토 트로피" },
   tokyo: { src: "/trophies/tokyo.png", alt: "도쿄 트로피" },
   jiff: { src: "/trophies/jiff.png", alt: "전주 트로피" },
-  bifan: { src: "/trophies/bifan.png", alt: "부천 트로피" },
+  bifan: { src: "/trophies/bifan.png?v=2", alt: "부천 트로피" },
   siff: { src: "/trophies/siff.png", alt: "서울독립 트로피" },
   locarno: { src: "/trophies/locarno.png", alt: "황금표범 트로피" },
   kafcc: { src: "/trophies/kafcc.png", alt: "한국영화평론가협회상 트로피" },
