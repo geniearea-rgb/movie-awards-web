@@ -5747,20 +5747,23 @@ img.img-resume-dead {
     --stack-card-w: clamp(55px, 16.5vw, 72.6px);
   }
   /* 2027-01-02 윤 요청: 모바일(≤480px)에서 `★ 0` 별점 배지와 `○ 안 본 영화` 버튼이
-     좁은 좌측 텍스트 칸에 갇혀 두 줄로 꺾이던 문제 수정.
+     좁은 좌측 텍스트 칸에 갇혀 두 줄로 꺾이던 문제 수정(52444f1), 이어서
+     포스터 스택 높이에 끌려 아래로 처지고(430px에서 부제 아래 44px까지 벌어짐)
+     텍스트 왼쪽(=트로피 오른쪽)에 붙던 위치를 윤의 스크린샷 표시대로 바로잡는다.
      좌측 칸을 [트로피 | 제목·수상내역 | 미니 포스터] 한 행으로 놓고,
-     버튼 줄(.hero-actions)은 그 아래 행에서 미니 포스터 아래까지 이어지는
-     넓은 한 줄 영역을 쓰게 해 320~480px · KOR/ENG 모두 한 줄로 유지한다.
-     (데스크톱·태블릿 레이아웃과 버튼·포스터 디자인은 그대로 둔다) */
+     버튼 줄(.hero-actions)은 그 아래 행에서 **트로피 왼쪽 끝(컬럼 1 시작)**에 맞춰
+     왼쪽 정렬하며, 포스터(.hero-stack)는 두 행에 걸쳐 위쪽에 붙인다.
+     → 버튼은 부제(수상내역) 바로 아래 간격(row-gap 8px)에 올라오고,
+       데스크톱·태블릿 레이아웃과 버튼·포스터 디자인은 그대로 둔다 */
   .hero-inner.has-content {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas:
       "trophy info stack"
-      ". actions actions";
-    align-items: center;
+      "actions actions stack";
+    align-items: start;
     column-gap: 10px;
-    row-gap: 12px;
+    row-gap: 8px;
   }
   .hero-inner.has-content .hero-left,
   .hero-inner.has-content .hero-col {
@@ -5776,12 +5779,15 @@ img.img-resume-dead {
   }
   .hero-inner.has-content .hero-actions {
     grid-area: actions;
+    align-self: center;
+    justify-self: start;
+    min-width: 0;
     margin-top: 0;
     flex-wrap: nowrap;
   }
   .hero-inner.has-content .hero-stack {
     grid-area: stack;
-    align-self: center;
+    align-self: start;
   }
   .home-wrap-hero {
     margin-top: -50px;
